@@ -4,4 +4,3 @@ build/
 *.ll
 *.log
 __pycache__/
-reconnaissance/

@@ -1,0 +1,130 @@
+MPFR 4.3.0-dev  GMP 6.3.0
+rewrite                              prec   before_ns    after_ns  speedup mismatch/NCHK
+sin+cos -> sin_cos                     53      1166.4       694.4    1.68x 0/4000 
+sinh+cosh -> sinh_cosh                 53      1370.3       844.6    1.62x 0/4000 
+sqrt+ui_div(1) -> rec_sqrt             53        28.2        63.1    0.45x 1195/4000 2 roundings -> 1
+log/log(2) -> log2                     53       924.3       554.1    1.67x 1147/4000 
+log/const_log2 -> log2                 53       465.3       555.2    0.84x 1147/4000 
+log/log(10) -> log10                   53       913.8      1109.5    0.82x 2361/4000 
+exp-1 -> expm1 (|x|<1/64)              53       452.1       557.7    0.81x 3973/4000 accuracy
+log(1+x) -> log1p                      53       612.6       463.8    1.32x 3922/4000 accuracy
+pow(x,set_ui n) -> pow_ui              53       116.8        46.5    2.51x 0/4000 
+pow(x,0.5) -> sqrt                     53      1138.0         7.3  155.18x 0/4000 x>0 (differs at -0,-inf)
+pow(x,1/3) vs cbrt                     53      1149.0       214.8    5.35x 661/4000 NOT equivalent (1/3 inexact)
+pow(2,x) -> exp2                       53       649.2       604.1    1.07x 0/4000 
+pow(10,x) -> exp10                     53      1096.9      1104.8    0.99x 0/4000 
+set_ui k; mul -> mul_ui                53        12.8        11.3    1.14x 0/4000 prec(k)>=64
+set_ui k; div -> div_ui                53        21.9        16.8    1.30x 0/4000 prec(k)>=64
+mul by int-valued k -> mul_ui          53         9.0        11.3    0.80x 0/4000 fact: k integer, |k|<2^64
+div by int-valued k -> div_ui          53        17.5        16.7    1.04x 0/4000 fact: k integer, |k|<2^64
+set_ui k; add -> add_ui                53        16.3        14.5    1.12x 0/4000 
+set_ui 1; div -> ui_div                53        11.4        20.8    0.55x 0/4000 
+sqrt(a^2+b^2) -> hypot                 53        20.2        91.0    0.22x 661/4000 3 roundings -> 1
+a*b+c*d -> fmma                        53        15.2        23.6    0.64x 1019/4000 3 roundings -> 1
+const_pi in loop -> hoist              53        10.6         4.7    2.25x 0/4000 
+sub; sgn -> cmp                        53         6.6         3.4    1.96x 0/4000 flag differences only
+sin/cos -> tan                         53       707.1       766.6    0.92x 1252/4000 
+atan(y/x) -> atan2 (x>0)               53      1073.2      1219.2    0.88x 736/4000 needs x>0
+exp(y*log x) -> pow                    53      1047.7      1169.6    0.90x 2221/4000 accuracy
+rootn_ui(x,2) -> sqrt                  53        57.6         7.4    7.74x 0/4000 
+gamma(n+1) -> fac_ui(n)                53      2260.3       426.2    5.30x 0/4000 
+sqrt(sqr x) -> abs x                   53        11.7         5.0    2.35x 0/4000 exact vs 2 roundings
+mul by set_d(0.5) -> div_2ui           53        11.2         4.8    2.35x 0/4000 
+set_ui n; sqrt -> sqrt_ui              53        16.6        28.5    0.58x 0/4000 
+1/exp(x) -> exp(-x)                    53       455.7       431.9    1.06x 1296/4000 
+sin+cos -> sin_cos                    128      1599.1       996.8    1.60x 0/4000 
+sinh+cosh -> sinh_cosh                128      2154.7      1214.0    1.77x 0/4000 
+sqrt+ui_div(1) -> rec_sqrt            128       102.5       113.6    0.90x 1109/4000 2 roundings -> 1
+log/log(2) -> log2                    128      2322.8      1283.7    1.81x 1255/4000 
+log/const_log2 -> log2                128      1184.3      1285.9    0.92x 1255/4000 
+log/log(10) -> log10                  128      2323.7      2628.1    0.88x 1071/4000 
+exp-1 -> expm1 (|x|<1/64)             128       746.2       865.8    0.86x 3970/4000 accuracy
+log(1+x) -> log1p                     128      1231.8      1249.4    0.99x 3910/4000 accuracy
+pow(x,set_ui n) -> pow_ui             128       119.9        59.0    2.03x 0/4000 
+pow(x,0.5) -> sqrt                    128      2410.7        71.1   33.89x 0/4000 x>0 (differs at -0,-inf)
+pow(x,1/3) vs cbrt                    128      2417.8       333.8    7.24x 652/4000 NOT equivalent (1/3 inexact)
+pow(2,x) -> exp2                      128       972.3       929.4    1.05x 0/4000 
+pow(10,x) -> exp10                    128      2369.1      2371.4    1.00x 0/4000 
+set_ui k; mul -> mul_ui               128        18.2        11.2    1.62x 0/4000 prec(k)>=64
+set_ui k; div -> div_ui               128        31.3        19.4    1.61x 0/4000 prec(k)>=64
+mul by int-valued k -> mul_ui         128        11.4        10.9    1.05x 0/4000 fact: k integer, |k|<2^64
+div by int-valued k -> div_ui         128        27.2        19.4    1.40x 0/4000 fact: k integer, |k|<2^64
+set_ui k; add -> add_ui               128         9.8        15.9    0.62x 0/4000 
+set_ui 1; div -> ui_div               128        31.4        30.2    1.04x 0/4000 
+sqrt(a^2+b^2) -> hypot                128       102.8       169.5    0.61x 700/4000 3 roundings -> 1
+a*b+c*d -> fmma                       128        29.6        43.3    0.68x 1003/4000 3 roundings -> 1
+const_pi in loop -> hoist             128        16.7        11.5    1.46x 0/4000 
+sub; sgn -> cmp                       128         7.2         3.4    2.13x 0/4000 flag differences only
+sin/cos -> tan                        128      1069.6      1251.9    0.85x 1251/4000 
+atan(y/x) -> atan2 (x>0)              128      2182.1      2259.6    0.97x 664/4000 needs x>0
+exp(y*log x) -> pow                   128      2147.9      2425.4    0.89x 2257/4000 accuracy
+rootn_ui(x,2) -> sqrt                 128       114.1        71.6    1.59x 0/4000 
+gamma(n+1) -> fac_ui(n)               128      1812.5       273.6    6.62x 0/4000 
+sqrt(sqr x) -> abs x                  128        87.1         4.5   19.19x 0/4000 exact vs 2 roundings
+mul by set_d(0.5) -> div_2ui          128        23.9         4.6    5.20x 0/4000 
+set_ui n; sqrt -> sqrt_ui             128        75.6        73.9    1.02x 0/4000 
+1/exp(x) -> exp(-x)                   128       760.2       710.5    1.07x 1211/4000 
+sin+cos -> sin_cos                    512      5209.4      3037.9    1.71x 0/4000 
+sinh+cosh -> sinh_cosh                512      6010.5      3144.9    1.91x 0/4000 
+sqrt+ui_div(1) -> rec_sqrt            512       256.3       236.1    1.09x 1131/4000 2 roundings -> 1
+log/log(2) -> log2                    512      7067.1      3650.8    1.94x 1214/4000 
+log/const_log2 -> log2                512      3505.4      3653.2    0.96x 1214/4000 
+log/log(10) -> log10                  512      6909.6      7138.7    0.97x 2290/4000 
+exp-1 -> expm1 (|x|<1/64)             512      2540.9      2749.6    0.92x 3977/4000 accuracy
+log(1+x) -> log1p                     512      3500.7      3462.2    1.01x 3934/4000 accuracy
+pow(x,set_ui n) -> pow_ui             512       199.4       154.5    1.29x 0/4000 
+pow(x,0.5) -> sqrt                    512      6521.5       161.9   40.29x 0/4000 x>0 (differs at -0,-inf)
+pow(x,1/3) vs cbrt                    512      6546.6       506.1   12.94x 625/4000 NOT equivalent (1/3 inexact)
+pow(2,x) -> exp2                      512      2902.3      2847.2    1.02x 0/4000 
+pow(10,x) -> exp10                    512      6448.1      6497.7    0.99x 0/4000 
+set_ui k; mul -> mul_ui               512        47.4        17.0    2.79x 0/4000 prec(k)>=64
+set_ui k; div -> div_ui               512        95.1        34.7    2.74x 0/4000 prec(k)>=64
+mul by int-valued k -> mul_ui         512        42.7        16.9    2.52x 0/4000 fact: k integer, |k|<2^64
+div by int-valued k -> div_ui         512        90.3        34.4    2.62x 0/4000 fact: k integer, |k|<2^64
+set_ui k; add -> add_ui               512        15.3        17.0    0.90x 0/4000 
+set_ui 1; div -> ui_div               512        92.5        90.4    1.02x 0/4000 
+sqrt(a^2+b^2) -> hypot                512       246.8       320.4    0.77x 669/4000 3 roundings -> 1
+a*b+c*d -> fmma                       512       104.5       111.5    0.94x 1015/4000 3 roundings -> 1
+const_pi in loop -> hoist             512        49.0        42.1    1.16x 0/4000 
+sub; sgn -> cmp                       512        18.5         3.3    5.55x 0/4000 flag differences only
+sin/cos -> tan                        512      3110.4      3141.9    0.99x 1262/4000 
+atan(y/x) -> atan2 (x>0)              512     10386.8     10590.4    0.98x 694/4000 needs x>0
+exp(y*log x) -> pow                   512      6193.5      6525.4    0.95x 2250/4000 accuracy
+rootn_ui(x,2) -> sqrt                 512       264.5       160.9    1.64x 0/4000 
+gamma(n+1) -> fac_ui(n)               512      1404.8       413.0    3.40x 0/4000 
+sqrt(sqr x) -> abs x                  512       200.4         4.3   46.85x 0/4000 exact vs 2 roundings
+mul by set_d(0.5) -> div_2ui          512        55.6         4.4   12.75x 0/4000 
+set_ui n; sqrt -> sqrt_ui             512       166.4       165.5    1.01x 0/4000 
+1/exp(x) -> exp(-x)                   512      2615.9      2479.7    1.05x 1195/4000 
+sin+cos -> sin_cos                   4096    133746.3     68422.2    1.95x 0/4000 
+sinh+cosh -> sinh_cosh               4096    147731.0     74225.5    1.99x 0/4000 
+sqrt+ui_div(1) -> rec_sqrt           4096      2887.9      3305.3    0.87x 1146/4000 2 roundings -> 1
+log/log(2) -> log2                   4096     99829.7     50404.5    1.98x 1863/4000 
+log/const_log2 -> log2               4096     50188.6     50422.4    1.00x 1863/4000 
+log/log(10) -> log10                 4096     97537.9     97914.3    1.00x 980/4000 
+exp-1 -> expm1 (|x|<1/64)            4096     70026.3     70520.2    0.99x 3953/4000 accuracy
+log(1+x) -> log1p                    4096     48557.4     48611.9    1.00x 3941/4000 accuracy
+pow(x,set_ui n) -> pow_ui            4096      2371.6      2995.0    0.79x 0/4000 
+pow(x,0.5) -> sqrt                   4096    122247.8      1232.9   99.15x 0/4000 x>0 (differs at -0,-inf)
+pow(x,1/3) vs cbrt                   4096    123191.7      3556.0   34.64x 640/4000 NOT equivalent (1/3 inexact)
+pow(2,x) -> exp2                     4096     71294.8     70831.6    1.01x 0/4000 
+pow(10,x) -> exp10                   4096    119845.5    118258.4    1.01x 0/4000 
+set_ui k; mul -> mul_ui              4096       103.6        80.2    1.29x 0/4000 prec(k)>=64
+set_ui k; div -> div_ui              4096      1661.3       198.7    8.36x 0/4000 prec(k)>=64
+mul by int-valued k -> mul_ui        4096        97.7        80.0    1.22x 0/4000 fact: k integer, |k|<2^64
+div by int-valued k -> div_ui        4096      1651.6       199.0    8.30x 0/4000 fact: k integer, |k|<2^64
+set_ui k; add -> add_ui              4096        56.1        37.9    1.48x 0/4000 
+set_ui 1; div -> ui_div              4096      1631.7      1615.6    1.01x 0/4000 
+sqrt(a^2+b^2) -> hypot               4096      2696.1      3026.8    0.89x 681/4000 3 roundings -> 1
+a*b+c*d -> fmma                      4096      2550.3      2681.5    0.95x 1038/4000 3 roundings -> 1
+const_pi in loop -> hoist            4096      1280.3      1248.7    1.03x 0/4000 
+sub; sgn -> cmp                      4096        56.6         3.4   16.60x 0/4000 flag differences only
+sin/cos -> tan                       4096     70936.1     71349.0    0.99x 1288/4000 
+atan(y/x) -> atan2 (x>0)             4096    135674.1    137161.1    0.99x 664/4000 needs x>0
+exp(y*log x) -> pow                  4096    123363.9    124351.3    0.99x 2278/4000 accuracy
+rootn_ui(x,2) -> sqrt                4096      1410.2      1253.6    1.12x 0/4000 
+gamma(n+1) -> fac_ui(n)              4096      2608.2      1600.8    1.63x 0/4000 
+sqrt(sqr x) -> abs x                 4096      1970.6         8.2  238.92x 0/4000 exact vs 2 roundings
+mul by set_d(0.5) -> div_2ui         4096       108.4         9.0   12.02x 0/4000 
+set_ui n; sqrt -> sqrt_ui            4096      1266.9      1247.4    1.02x 0/4000 
+1/exp(x) -> exp(-x)                  4096     71974.6     70558.6    1.02x 1236/4000 

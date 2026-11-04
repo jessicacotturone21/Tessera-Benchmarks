@@ -1,0 +1,48 @@
+== main round 1
+Linear solve converged due to CONVERGED_RTOL iterations 55
+Soln norm: 167.727
+MatMult              513 1.0 1.5943e+00 1.0 5.57e+09 1.0 0.0e+00 0.0e+00 0.0e+00 10 28  0  0  0  10 28  0  0  0  3495
+KSPSolve               1 1.0 9.4387e+00 1.0 1.94e+10 1.0 0.0e+00 0.0e+00 0.0e+00 60 98  0  0  0  60 98  0  0  0  2057
+PCSetUp                1 1.0 1.6212e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00 10  2  0  0  0  10  2  0  0  0   278
+-ksp_converged_reason # (source: environment)
+wall 17.57 s
+== main_tfqmr round 1
+Linear solve converged due to CONVERGED_RTOL iterations 58
+Soln norm: 167.709
+MatMult             1062 1.0 3.2114e+00 1.0 1.12e+10 1.0 0.0e+00 0.0e+00 0.0e+00 12 27  0  0  0  12 27  0  0  0  3487
+KSPSolve               1 1.0 1.9967e+01 1.0 4.06e+10 1.0 0.0e+00 0.0e+00 0.0e+00 76 99  0  0  0  76 99  0  0  0  2032
+PCSetUp                1 1.0 1.6138e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00  6  1  0  0  0   6  1  0  0  0   280
+-ksp_converged_reason # (source: environment)
+wall 28.04 s
+== main round 2
+Linear solve converged due to CONVERGED_RTOL iterations 55
+Soln norm: 167.727
+MatMult              513 1.0 1.5942e+00 1.0 5.57e+09 1.0 0.0e+00 0.0e+00 0.0e+00 10 28  0  0  0  10 28  0  0  0  3495
+KSPSolve               1 1.0 9.5226e+00 1.0 1.94e+10 1.0 0.0e+00 0.0e+00 0.0e+00 60 98  0  0  0  60 98  0  0  0  2039
+PCSetUp                1 1.0 1.6028e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00 10  2  0  0  0  10  2  0  0  0   282
+-ksp_converged_reason # (source: environment)
+wall 17.61 s
+== main_tfqmr round 2
+Linear solve converged due to CONVERGED_RTOL iterations 58
+Soln norm: 167.709
+MatMult             1062 1.0 3.6587e+00 1.0 1.12e+10 1.0 0.0e+00 0.0e+00 0.0e+00 13 27  0  0  0  13 27  0  0  0  3061
+KSPSolve               1 1.0 2.2496e+01 1.0 4.06e+10 1.0 0.0e+00 0.0e+00 0.0e+00 78 99  0  0  0  78 99  0  0  0  1803
+PCSetUp                1 1.0 1.6775e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00  6  1  0  0  0   6  1  0  0  0   269
+-ksp_converged_reason # (source: environment)
+wall 30.66 s
+== main round 3
+Linear solve converged due to CONVERGED_RTOL iterations 55
+Soln norm: 167.727
+MatMult              513 1.0 1.6264e+00 1.0 5.57e+09 1.0 0.0e+00 0.0e+00 0.0e+00 10 28  0  0  0  10 28  0  0  0  3426
+KSPSolve               1 1.0 9.5148e+00 1.0 1.94e+10 1.0 0.0e+00 0.0e+00 0.0e+00 60 98  0  0  0  60 98  0  0  0  2041
+PCSetUp                1 1.0 1.6269e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00 10  2  0  0  0  10  2  0  0  0   277
+-ksp_converged_reason # (source: environment)
+wall 17.88 s
+== main_tfqmr round 3
+Linear solve converged due to CONVERGED_RTOL iterations 58
+Soln norm: 167.709
+MatMult             1062 1.0 3.2555e+00 1.0 1.12e+10 1.0 0.0e+00 0.0e+00 0.0e+00 12 27  0  0  0  12 27  0  0  0  3440
+KSPSolve               1 1.0 1.9764e+01 1.0 4.06e+10 1.0 0.0e+00 0.0e+00 0.0e+00 75 99  0  0  0  75 99  0  0  0  2053
+PCSetUp                1 1.0 1.6603e+00 1.0 4.51e+08 1.0 0.0e+00 0.0e+00 0.0e+00  6  1  0  0  0   6  1  0  0  0   272
+-ksp_converged_reason # (source: environment)
+wall 28.05 s

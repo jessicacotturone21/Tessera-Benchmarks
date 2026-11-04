@@ -1,0 +1,6 @@
+nroot= 1  orig=0.0432s  hoisted=0.0051s  speedup=8.51x  results_identical=yes
+nroot= 3  orig=0.0452s  hoisted=0.0069s  speedup=6.55x  results_identical=yes
+nroot= 7  orig=0.0563s  hoisted=0.0178s  speedup=3.15x  results_identical=yes
+nroot=13  orig=0.0875s  hoisted=0.0490s  speedup=1.79x  results_identical=yes
+nroot=25  orig=0.1910s  hoisted=0.1502s  speedup=1.27x  results_identical=yes
+nroot=40  orig=0.3915s  hoisted=0.3552s  speedup=1.10x  results_identical=yes
