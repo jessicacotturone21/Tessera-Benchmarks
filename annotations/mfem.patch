@@ -1,0 +1,366 @@
+diff --git a/fem/bilinearform.hpp b/fem/bilinearform.hpp
+index b713908380..73b6a4bbf8 100644
+--- a/fem/bilinearform.hpp
++++ b/fem/bilinearform.hpp
+@@ -165,6 +165,10 @@ private:
+ public:
+    /// Creates bilinear form associated with FE space @a *f.
+    /** The pointer @a f is not owned by the newly constructed object. */
++   /// Annotated for Tessera: it keeps @a f, but nothing keeps the form.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_noescape("this")))
++#endif
+    BilinearForm(FiniteElementSpace *f);
+ 
+    /** @brief Create a BilinearForm on the FiniteElementSpace @a f, using the
+@@ -192,6 +196,9 @@ public:
+        - AssemblyLevel::NONE
+ 
+        If used, this method must be called before assembly. */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_preserves("affine_coefficients", "this")))
++#endif
+    void SetAssemblyLevel(AssemblyLevel assembly_level);
+ 
+    /** @brief Force the sparse matrix column indices to be sorted when using
+@@ -405,6 +412,12 @@ public:
+    }
+ 
+    /// Adds new Domain Integrator. Assumes ownership of @a bfi.
++   /// Annotated for Tessera: `this` and `bfi` are handles (no :val). Gated
++   /// behind a define so that an unannotated baseline build comes from
++   /// identical source.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.add_domain_integrator(this, bfi)")))
++#endif
+    void AddDomainIntegrator(BilinearFormIntegrator *bfi);
+ 
+    /// Adds new Domain Integrator restricted to certain elements specified by
+@@ -706,6 +719,9 @@ public:
+    MFEM_DEPRECATED FiniteElementSpace *GetFES() { return fes; }
+ 
+    /// Return the FE space associated with the BilinearForm.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.form_fespace(this)")))
++#endif
+    FiniteElementSpace *FESpace() { return fes; }
+ 
+    /// Read-only access to the associated FiniteElementSpace.
+diff --git a/fem/fe_coll.hpp b/fem/fe_coll.hpp
+index cb91b107fe..8e8327b984 100644
+--- a/fem/fe_coll.hpp
++++ b/fem/fe_coll.hpp
+@@ -241,6 +241,9 @@ public:
+    /** @brief Return the order (polynomial degree) of the FE collection,
+        corresponding to the order/degree returned by FiniteElement::GetOrder()
+        of the highest-dimensional FiniteElement%s defined by the collection. */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.fec_order(this)")))
++#endif
+    int GetOrder() const { return base_p; }
+ 
+    /// Instantiate a new collection of the same type with a different order.
+diff --git a/fem/fespace.hpp b/fem/fespace.hpp
+index c459175c55..cb8fa12581 100644
+--- a/fem/fespace.hpp
++++ b/fem/fespace.hpp
+@@ -635,6 +635,9 @@ public:
+    FiniteElementSpace& operator=(const FiniteElementSpace&) = delete;
+ 
+    /// Returns the mesh
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.fes_mesh(this)")))
++#endif
+    inline Mesh *GetMesh() const { return mesh; }
+ 
+    const NURBSExtension *GetNURBSext() const { return NURBSext; }
+@@ -850,6 +853,9 @@ public:
+    /// Return the ordering method.
+    inline Ordering::Type GetOrdering() const { return ordering; }
+ 
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.fes_fec(this)")))
++#endif
+    const FiniteElementCollection *FEColl() const { return fec; }
+ 
+    /// Number of all scalar vertex dofs
+diff --git a/fem/integrator.hpp b/fem/integrator.hpp
+index 365df7bc6b..f7c0a6decf 100644
+--- a/fem/integrator.hpp
++++ b/fem/integrator.hpp
+@@ -43,6 +43,9 @@ public:
+ 
+        @see SetIntRule(const IntegrationRule*)
+    */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.set_integration_rule(this, ir)")))
++#endif
+    void SetIntegrationRule(const IntegrationRule &ir) { SetIntRule(&ir); }
+ 
+    /** @brief Sets an integration rule for use on NURBS patches.
+diff --git a/fem/intrules.hpp b/fem/intrules.hpp
+index 385f1cc263..26623abfb2 100644
+--- a/fem/intrules.hpp
++++ b/fem/intrules.hpp
+@@ -486,6 +486,9 @@ public:
+                              int type = Quadrature1D::GaussLegendre);
+ 
+    /// Returns an integration rule for given GeomType and Order.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.int_rules_get(this, GeomType, Order)")))
++#endif
+    const IntegrationRule &Get(int GeomType, int Order);
+ 
+    void Set(int GeomType, int Order, IntegrationRule &IntRule);
+diff --git a/fem/linearform.hpp b/fem/linearform.hpp
+index 1e93565c69..8354aa4de5 100644
+--- a/fem/linearform.hpp
++++ b/fem/linearform.hpp
+@@ -126,11 +126,18 @@ public:
+    MFEM_DEPRECATED FiniteElementSpace *GetFES() { return fes; }
+ 
+    /// Read+write access to the associated FiniteElementSpace.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.lform_fespace(this)")))
++#endif
+    FiniteElementSpace *FESpace() { return fes; }
+    /// Read-only access to the associated FiniteElementSpace.
+    const FiniteElementSpace *FESpace() const { return fes; }
+ 
+    /// Adds new Domain Integrator. Assumes ownership of @a lfi.
++   /// Annotated for Tessera, same convention as BilinearForm's.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.add_domain_lf_integrator(this, lfi)")))
++#endif
+    void AddDomainIntegrator(LinearFormIntegrator *lfi);
+    /// Adds new Domain Integrator restricted to certain elements specified by
+    /// the @a elem_attr_marker.
+diff --git a/linalg/densemat.hpp b/linalg/densemat.hpp
+index 13ffdcd453..9f2ce8e17e 100644
+--- a/linalg/densemat.hpp
++++ b/linalg/densemat.hpp
+@@ -116,9 +116,15 @@ public:
+    { data.DeleteAll(); height = width = 0; }
+ 
+    /// For backward compatibility define Size to be synonym of Width()
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.size(this:val=in)")))
++#endif
+    int Size() const { return Width(); }
+ 
+    /// Total size = width*height
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.total_size(this:val=in)")))
++#endif
+    int TotalSize() const { return width*height; }
+ 
+    /// Change the size of the DenseMatrix to s x s.
+@@ -128,6 +134,9 @@ public:
+    void SetSize(int h, int w);
+ 
+    /// Returns the matrix data array. Warning: this method casts away constness.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.data(this:val=in)")))
++#endif
+    inline real_t *Data() const
+    { return const_cast<real_t*>((const real_t*)data);}
+ 
+@@ -229,6 +238,12 @@ public:
+    MatrixInverse *Inverse() const override;
+ 
+    /// Replaces the current matrix with its inverse
++   /// Annotated for Tessera: `this` is both read and overwritten, so it is
++   /// marked :val=inout. Gated behind a define so that an unannotated
++   /// baseline build comes from identical source.
++   #ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++      __attribute__((tessera_op("mfem.invert(this:val=inout)")))
++   #endif
+    void Invert();
+ 
+    /// Replaces the current matrix with its square root inverse
+@@ -551,6 +566,13 @@ void Add(real_t alpha, const DenseMatrix &A,
+ bool LinearSolve(DenseMatrix& A, real_t* X, real_t TOL = 1.e-9);
+ 
+ /// Matrix matrix multiplication.  A = B * C.
++/// Annotated for Tessera: b and c are read (:val=in); a is :val=inout because
++/// its entries are overwritten but its header -- size and data pointer -- is
++/// read to find where they go. Same gating as Invert() above, so an
++/// unannotated baseline build comes from identical source.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult(b:val=in, c:val=in, a:val=inout)")))
++#endif
+ void Mult(const DenseMatrix &b, const DenseMatrix &c, DenseMatrix &a);
+ 
+ /// Matrix matrix multiplication.  A += B * C.
+@@ -570,6 +592,9 @@ void CalcAdjugateTranspose(const DenseMatrix &a, DenseMatrix &adjat);
+ 
+ /** Calculate the inverse of a matrix (for NxN matrices, N=1,2,3) or the
+     left inverse (A^t.A)^{-1}.A^t (for 2x1, 3x1, or 3x2 matrices) */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.calc_inverse(a:val=in, inva:val=inout)")))
++#endif
+ void CalcInverse(const DenseMatrix &a, DenseMatrix &inva);
+ 
+ /// Calculate the inverse transpose of a matrix (for NxN matrices, N=1,2,3)
+@@ -581,6 +606,10 @@ void CalcInverseTranspose(const DenseMatrix &a, DenseMatrix &inva);
+ void CalcOrtho(const DenseMatrix &J, Vector &n);
+ 
+ /// Calculate the matrix A.At
++/// Annotated for Tessera, same convention as Mult below.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_aat(a:val=in, aat:val=inout)")))
++#endif
+ void MultAAt(const DenseMatrix &a, DenseMatrix &aat);
+ 
+ /// ADAt = A D A^t, where D is diagonal
+@@ -590,6 +619,10 @@ void MultADAt(const DenseMatrix &A, const Vector &D, DenseMatrix &ADAt);
+ void AddMultADAt(const DenseMatrix &A, const Vector &D, DenseMatrix &ADAt);
+ 
+ /// Multiply a matrix A with the transpose of a matrix B:   A*Bt
++/// Annotated for Tessera, same convention as Mult above.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_abt(A:val=in, B:val=in, ABt:val=inout)")))
++#endif
+ void MultABt(const DenseMatrix &A, const DenseMatrix &B, DenseMatrix &ABt);
+ 
+ /// ADBt = A D B^t, where D is diagonal
+@@ -608,6 +641,10 @@ void AddMult_a_ABt(real_t a, const DenseMatrix &A, const DenseMatrix &B,
+                    DenseMatrix &ABt);
+ 
+ /// Multiply the transpose of a matrix A with a matrix B:   At*B
++/// Annotated for Tessera, same convention as Mult above.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_at_b(A:val=in, B:val=in, AtB:val=inout)")))
++#endif
+ void MultAtB(const DenseMatrix &A, const DenseMatrix &B, DenseMatrix &AtB);
+ 
+ /// AtB += A^t * B
+diff --git a/linalg/kernels.hpp b/linalg/kernels.hpp
+index af7588dfcf..d024e329d9 100644
+--- a/linalg/kernels.hpp
++++ b/linalg/kernels.hpp
+@@ -428,6 +428,9 @@ void AddMult(const int Aheight, const int Awidth, const int Bwidth,
+     C are of sizes @a Aheight x @a Awidth, @a Aheight x @a Bwidth and @a Bwidth
+     x @a Awidth, respectively. */
+ template<typename TA, typename TB, typename TC>
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.kernels_mult(ah, aw, bw, bd, cd, ad)")))
++#endif
+ MFEM_HOST_DEVICE inline
+ void Mult(const int Aheight, const int Awidth, const int Bwidth,
+           const TB *Bdata, const TC *Cdata, TA *Adata)
+@@ -503,6 +506,9 @@ void AddMultAtB(const int Aheight, const int Awidth, const int Bwidth,
+     and data @a Adata with a matrix of size @a Aheight x @a Bwidth and data @a
+     Bdata: At * B. Return the result in a matrix with data @a AtBdata. */
+ template<typename TA, typename TB, typename TC>
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.kernels_mult_at_b(ah, aw, bw, ad, bd, cd)")))
++#endif
+ MFEM_HOST_DEVICE inline
+ void MultAtB(const int Aheight, const int Awidth, const int Bwidth,
+              const TA *Adata, const TB *Bdata, TC *AtBdata)
+diff --git a/mesh/mesh.cpp b/mesh/mesh.cpp
+index f7d092beef..867dc29300 100644
+--- a/mesh/mesh.cpp
++++ b/mesh/mesh.cpp
+@@ -1654,6 +1654,65 @@ Geometry::Type Mesh::GetTypicalElementGeometry() const
+    return geom;
+ }
+ 
++bool Mesh::IsAffine() const
++{
++   // Order-1 Nodes, which MFEM adds for partial assembly, leave the elements
++   // multilinear, so their corners still decide.
++   if (NURBSext || (Nodes && GetNodalFESpace()->GetMaxElementOrder() > 1))
++   {
++      return false;
++   }
++
++   // The quadrilateral faces of each element type, which are all
++   // parallelograms exactly when the element is affine.
++   static const int square[1][4] = {{0, 1, 2, 3}};
++   static const int cube[6][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}, {0, 1, 5, 4},
++      {3, 2, 6, 7}, {0, 3, 7, 4}, {1, 2, 6, 5}
++   };
++   static const int prism[3][4] = {{0, 1, 4, 3}, {1, 2, 5, 4}, {2, 0, 3, 5}};
++
++   IsoparametricTransformation T;
++   DenseMatrix x;
++   for (int e = 0; e < GetNE(); e++)
++   {
++      const Geometry::Type geom = GetElementGeometry(e);
++      const int (*faces)[4];
++      int num_faces;
++      switch (geom)
++      {
++         case Geometry::SEGMENT:
++         case Geometry::TRIANGLE:
++         case Geometry::TETRAHEDRON: continue;
++         case Geometry::SQUARE: faces = square; num_faces = 1; break;
++         case Geometry::CUBE: faces = cube; num_faces = 6; break;
++         case Geometry::PRISM: faces = prism; num_faces = 3; break;
++         default: return false;
++      }
++      // The corners, as columns of x.
++      GetElementTransformation(e, &T);
++      T.Transform(*Geometries.GetVertices(geom), x);
++      real_t size = 0.0, twist = 0.0;
++      for (int k = 1; k < x.Width(); k++)
++      {
++         for (int d = 0; d < x.Height(); d++)
++         {
++            size = std::max(size, std::abs(x(d, k) - x(d, 0)));
++         }
++      }
++      for (int f = 0; f < num_faces; f++)
++      {
++         const int *c = faces[f];
++         for (int d = 0; d < x.Height(); d++)
++         {
++            twist = std::max(twist, std::abs(x(d, c[0]) - x(d, c[1]) +
++                                             x(d, c[2]) - x(d, c[3])));
++         }
++      }
++      if (twist > 1e-12 * size) { return false; }
++   }
++   return true;
++}
++
+ 
+ void Mesh::GetExteriorFaceMarker(Array<int> & face_marker) const
+ {
+diff --git a/mesh/mesh.hpp b/mesh/mesh.hpp
+index 42b7d2f958..a2592c8a39 100644
+--- a/mesh/mesh.hpp
++++ b/mesh/mesh.hpp
+@@ -1349,6 +1349,9 @@ public:
+    /** @brief Return the number of geometries of the given dimension present in
+        the mesh. */
+    /** For a parallel mesh only the local geometries are counted. */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.mesh_num_geometries(this, dim)")))
++#endif
+    int GetNumGeometries(int dim) const;
+ 
+    /// Return all element geometries of the given dimension present in the mesh.
+@@ -1553,8 +1556,20 @@ public:
+ 
+        This method can be used to replace calls like GetElementGeometry(0) in
+        order to handle empty local meshes better. */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.mesh_typical_geometry(this)")))
++#endif
+    Geometry::Type GetTypicalElementGeometry() const;
+ 
++   /** @brief Return true if every element is the image of its reference
++       element under an affine map, so that its Jacobian is constant. */
++   /** A mesh with Nodes of order above 1, or NURBS, is reported as not
++       affine. For a parallel mesh only the local elements are checked. */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.mesh_is_affine(this)")))
++#endif
++   bool IsAffine() const;
++
+    Geometry::Type GetBdrElementGeometry(int i) const
+    {
+       return boundary[i]->GetGeometryType();

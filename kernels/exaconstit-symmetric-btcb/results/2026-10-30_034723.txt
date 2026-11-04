@@ -1,0 +1,32 @@
+# exaconstit B^T C B, Fri Oct 30 03:47:23 AM CDT 2026, CPU 8, 3 rounds, 0 sites, load 1.98 68.19 132.07
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021176 iterations=34133 ns_per_op=620.4 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.020472 iterations=34133 ns_per_op=599.8 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.022255 iterations=34133 ns_per_op=652.0 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.020331 iterations=34133 ns_per_op=595.6 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021878 iterations=34133 ns_per_op=641.0 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.020429 iterations=34133 ns_per_op=598.5 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021300 iterations=34133 ns_per_op=624.0 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.020759 iterations=34133 ns_per_op=608.2 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021462 iterations=34133 ns_per_op=628.8 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.020971 iterations=34133 ns_per_op=614.4 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.020577 iterations=34133 ns_per_op=602.9 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.020457 iterations=34133 ns_per_op=599.3 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027435 iterations=2996 ns_per_op=9157.2 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.009933 iterations=2996 ns_per_op=3315.4 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027409 iterations=2996 ns_per_op=9148.5 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.009920 iterations=2996 ns_per_op=3311.1 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027228 iterations=2996 ns_per_op=9088.1 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010452 iterations=2996 ns_per_op=3488.7 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010143 iterations=2996 ns_per_op=3385.5 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.009930 iterations=2996 ns_per_op=3314.4 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010682 iterations=2996 ns_per_op=3565.4 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.009948 iterations=2996 ns_per_op=3320.4 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010234 iterations=2996 ns_per_op=3415.9 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010219 iterations=2996 ns_per_op=3410.9 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+
+== median ns per call; speedup = base / rw ==
+ dof    n sym        rw      base  speedup
+   8   24   1     641.0     598.5    0.93x
+   8   24   0     624.0     608.2    0.97x
+  27   81   1    9148.5    3315.4    0.36x
+  27   81   0    3415.9    3320.4    0.97x

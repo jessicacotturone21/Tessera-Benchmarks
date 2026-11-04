@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+#
+# Times the arms built by build.sh.
+#
+#   ./run.sh [runs] [n ...]        defaults: 5 runs, n = 64 100 128 160
+#
+# Four arms: the three builds, plus manual run with -ksp_type cg, the solver
+# choice a user can make without changing the code (CG + ICC).
+#
+# Each run is 1 MPI rank, 1 thread, pinned to CPU $CPU, with the benchmark's
+# default options; the time is its own "KSPSolve:" line (PCSetUp + KSPSolve).
+# Raw runs and the summary go to results/<date>.txt.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$HERE/../../env.sh"
+cd "$HERE"
+
+RUNS="${1:-5}"
+shift || true
+SIZES=("$@")
+[[ ${#SIZES[@]} -gt 0 ]] || SIZES=(64 100 128 160)
+ARMS=(stripped manual manual+cg tessera)
+# An arm is a binary and the options it runs with.
+bin() { echo "build/bench_${1%%+*}"; }
+opts() { [[ $1 == *+cg ]] && echo "-ksp_type cg" || true; }
+for arm in stripped manual tessera; do [[ -x build/bench_$arm ]] || { echo "run ./build.sh first" >&2; exit 1; }; done
+
+mkdir -p results
+RAW="results/$(date +%F_%H%M%S).txt"
+echo "# bench_kspsolve, $(date), CPU $CPU, $RUNS runs, n = ${SIZES[*]}, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+echo "# n arm run seconds iterations error_norm" | tee -a "$RAW"
+run() {
+  OMP_NUM_THREADS=1 taskset -c "$CPU" "$(bin "$1")" -n "$2" $(opts "$1") 2>/dev/null |
+    awk '/^KSPSolve:/{t=$2} /^KSP iters:/{i=$3} /^Error norm:/{e=$3} END{print t, i, e}'
+}
+# Alternate the binaries so any drift in machine load hits all of them alike.
+for n in "${SIZES[@]}"; do
+  for ((r = 1; r <= RUNS; r++)); do
+    for arm in "${ARMS[@]}"; do
+      echo "$n $arm $r $(run "$arm" "$n")" | tee -a "$RAW"
+    done
+  done
+done
+
+echo | tee -a "$RAW"
+awk -v arms="${ARMS[*]}" '
+  /^#/ || NF < 4 { next }
+  BEGIN { na = split(arms, a, " ") }
+  { k = $1 " " $2; v[k, ++c[k]] = $4; it[k] = $5; err[k] = $6
+    if (!(k in lo) || $4 < lo[k]) lo[k] = $4; if (!(k in hi) || $4 > hi[k]) hi[k] = $4
+    if (!($1 in seen)) { seen[$1] = 1; ns[++nn] = $1 } }
+  # Median, not mean: a solve of a few ms can double when the machine is busy
+  # for a moment, and one such run would pull a mean off.
+  function median(k,   n, i, j, t, x) {
+    n = c[k]
+    for (i = 1; i <= n; i++) x[i] = v[k, i]
+    for (i = 2; i <= n; i++) { t = x[i]; for (j = i - 1; j >= 1 && x[j] > t; j--) x[j + 1] = x[j]; x[j + 1] = t }
+    return n % 2 ? x[(n + 1) / 2] : (x[n / 2] + x[n / 2 + 1]) / 2
+  }
+  function speedups(base, title,   i, j, b) {
+    printf "\nspeedup over %s\n%-5s", title, "n"
+    for (i = 1; i <= na; i++) if (a[i] != base) printf " %-10s", a[i]
+    printf "\n"
+    for (j = 1; j <= nn; j++) {
+      b = median(ns[j] " " base); printf "%-5s", ns[j]
+      for (i = 1; i <= na; i++) if (a[i] != base) printf " %-10s", sprintf("%.2fx", b / median(ns[j] " " a[i]))
+      printf "\n"
+    }
+  }
+  END {
+    printf "== median KSPSolve seconds [min, max] ==\n%-5s", "n"
+    for (i = 1; i <= na; i++) printf " %-26s", a[i]
+    printf "\n"
+    for (j = 1; j <= nn; j++) {
+      printf "%-5s", ns[j]
+      for (i = 1; i <= na; i++) printf " %-26s", sprintf("%.4f [%.4f, %.4f]", median(ns[j] " " a[i]), lo[ns[j] " " a[i]], hi[ns[j] " " a[i]])
+      printf "\n"
+    }
+    speedups("stripped", "stripped (nothing declared: gmres ilu)")
+    speedups("manual", "manual (as shipped: gmres icc)")
+
+    printf "\nKSP iterations\n%-5s", "n"
+    for (i = 1; i <= na; i++) printf " %-10s", a[i]
+    printf "\n"
+    for (j = 1; j <= nn; j++) { printf "%-5s", ns[j]; for (i = 1; i <= na; i++) printf " %-10s", it[ns[j] " " a[i]]; printf "\n" }
+
+    # CG and GMRES stop on different residuals, so accuracy is not held equal.
+    printf "\nfinal error norm (accuracy is not held equal across solvers)\n%-5s", "n"
+    for (i = 1; i <= na; i++) printf " %-10s", a[i]
+    printf "\n"
+    for (j = 1; j <= nn; j++) { printf "%-5s", ns[j]; for (i = 1; i <= na; i++) printf " %-10s", err[ns[j] " " a[i]]; printf "\n" }
+  }' "$RAW" | tee -a "$RAW"

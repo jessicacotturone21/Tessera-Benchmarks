@@ -1,0 +1,14 @@
+  0 KSP Residual norm 4.167056418706e+01
+  1 KSP Residual norm 1.447496988547e+01
+  2 KSP Residual norm 7.557163781418e+00
+  3 KSP Residual norm 4.678814643694e+00
+  4 KSP Residual norm 2.774956954838e+00
+  5 KSP Residual norm 8.053078304063e-01
+  6 KSP Residual norm 2.209715436975e-01
+  7 KSP Residual norm 6.900599802678e-02
+  8 KSP Residual norm 2.472340703699e-02
+  9 KSP Residual norm 7.104638276926e-03
+ 10 KSP Residual norm 2.845354671832e-03
+ 11 KSP Residual norm 1.272070297603e-03
+ 12 KSP Residual norm 5.029904346962e-04
+ 13 KSP Residual norm 1.707451157948e-04

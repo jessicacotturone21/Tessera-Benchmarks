@@ -1,0 +1,326 @@
+# Sun Oct 18 05:28:13 PM CDT 2026, core 9, rounds 3, load at start: 28.95 30.41 37.11
+round 1 bench quad_bench config pa_p1 lib native arm rcbase TIME assemble_form 0.432354 assemble_rhs 0.0375462 form_system 0.0204622 solve 0.964512 iterations 117 
+round 1 bench quad_bench config pa_p1 lib native arm annotated TIME assemble_form 0.362501 assemble_rhs 0.00781734 form_system 0.00950941 solve 0.387934 iterations 117 
+round 1 bench quad_bench config pa_p1 lib noarch arm rcbase TIME assemble_form 0.442548 assemble_rhs 0.0389293 form_system 0.0281821 solve 0.982001 iterations 117 
+round 1 bench quad_bench config pa_p1 lib noarch arm annotated TIME assemble_form 0.348113 assemble_rhs 0.00723685 form_system 0.010017 solve 0.396702 iterations 117 
+round 1 bench quad_bench config pa_p2 lib native arm rcbase TIME assemble_form 0.463448 assemble_rhs 0.136498 form_system 0.0727475 solve 10.3915 iterations 302 
+round 1 bench quad_bench config pa_p2 lib native arm annotated TIME assemble_form 0.455872 assemble_rhs 0.0440324 form_system 0.0438324 solve 5.46583 iterations 302 
+round 1 bench quad_bench config pa_p2 lib noarch arm rcbase TIME assemble_form 0.440779 assemble_rhs 0.120002 form_system 0.0912549 solve 13.4333 iterations 302 
+round 1 bench quad_bench config pa_p2 lib noarch arm annotated TIME assemble_form 0.44127 assemble_rhs 0.0399074 form_system 0.047743 solve 6.01357 iterations 302 
+round 1 bench quad_bench config pa_p3 lib native arm rcbase TIME assemble_form 1.17249 assemble_rhs 0.370315 form_system 0.172389 solve 44.1762 iterations 571 
+round 1 bench quad_bench config pa_p3 lib native arm annotated TIME assemble_form 0.45036 assemble_rhs 0.0545466 form_system 0.132649 solve 27.6885 iterations 571 
+round 1 bench quad_bench config pa_p3 lib noarch arm rcbase TIME assemble_form 1.14169 assemble_rhs 0.338239 form_system 0.215133 solve 54.8634 iterations 571 
+round 1 bench quad_bench config pa_p3 lib noarch arm annotated TIME assemble_form 0.443711 assemble_rhs 0.0520061 form_system 0.168957 solve 40.8616 iterations 571 
+round 1 bench quad_bench config pa_p4 lib native arm rcbase TIME assemble_form 1.793 assemble_rhs 0.877071 form_system 0.400631 solve 129.255 iterations 861 
+round 1 bench quad_bench config pa_p4 lib native arm annotated TIME assemble_form 1.12104 assemble_rhs 0.203145 form_system 0.304898 solve 103.579 iterations 861 
+round 1 bench quad_bench config pa_p4 lib noarch arm rcbase TIME assemble_form 1.69483 assemble_rhs 0.863574 form_system 0.497051 solve 160.094 iterations 861 
+round 1 bench quad_bench config pa_p4 lib noarch arm annotated TIME assemble_form 1.09097 assemble_rhs 0.197354 form_system 0.373478 solve 130.763 iterations 861 
+round 1 bench quad_bench config pa_p3_src1 lib native arm rcbase TIME assemble_form 1.07389 assemble_rhs 0.438608 form_system 0.166698 solve 42.1984 iterations 581 
+round 1 bench quad_bench config pa_p3_src1 lib native arm annotated TIME assemble_form 0.434025 assemble_rhs 0.190513 form_system 0.122736 solve 28.1412 iterations 581 
+round 1 bench quad_bench config pa_p3_src1 lib noarch arm rcbase TIME assemble_form 1.06939 assemble_rhs 0.411001 form_system 0.210727 solve 54.9345 iterations 581 
+round 1 bench quad_bench config pa_p3_src1 lib noarch arm annotated TIME assemble_form 0.427062 assemble_rhs 0.179279 form_system 0.161272 solve 36.9383 iterations 581 
+round 1 bench quad_bench config sparse_p1 lib native arm rcbase TIME assemble_form 0.0448257 assemble_rhs 0.00335459 form_system 0.00658046 solve 0.00332629 iterations 58 
+round 1 bench quad_bench config sparse_p1 lib native arm annotated TIME assemble_form 0.0161705 assemble_rhs 0.000604112 form_system 0.00632094 solve 0.00339828 iterations 58 
+round 1 bench quad_bench config sparse_p1 lib noarch arm rcbase TIME assemble_form 0.0428851 assemble_rhs 0.00300014 form_system 0.00611139 solve 0.0035318 iterations 58 
+round 1 bench quad_bench config sparse_p1 lib noarch arm annotated TIME assemble_form 0.0151284 assemble_rhs 0.000572525 form_system 0.00632226 solve 0.00346996 iterations 58 
+round 1 bench quad_bench config sparse_p2 lib native arm rcbase TIME assemble_form 0.33065 assemble_rhs 0.0126584 form_system 0.213174 solve 0.199325 iterations 149 
+round 1 bench quad_bench config sparse_p2 lib native arm annotated TIME assemble_form 0.205118 assemble_rhs 0.00385058 form_system 0.174727 solve 0.201251 iterations 149 
+round 1 bench quad_bench config sparse_p2 lib noarch arm rcbase TIME assemble_form 0.397187 assemble_rhs 0.0113538 form_system 0.176441 solve 0.1803 iterations 149 
+round 1 bench quad_bench config sparse_p2 lib noarch arm annotated TIME assemble_form 0.191103 assemble_rhs 0.00345558 form_system 0.188438 solve 0.214339 iterations 149 
+round 1 bench quad_bench config sparse_p3 lib native arm rcbase TIME assemble_form 2.63254 assemble_rhs 0.0354015 form_system 1.03485 solve 2.88542 iterations 282 
+round 1 bench quad_bench config sparse_p3 lib native arm annotated TIME assemble_form 1.62999 assemble_rhs 0.00501511 form_system 1.09909 solve 2.60661 iterations 282 
+round 1 bench quad_bench config sparse_p3 lib noarch arm rcbase TIME assemble_form 2.59351 assemble_rhs 0.0335545 form_system 1.01842 solve 2.58746 iterations 282 
+round 1 bench quad_bench config sparse_p3 lib noarch arm annotated TIME assemble_form 1.62552 assemble_rhs 0.00484555 form_system 1.00168 solve 2.71903 iterations 282 
+round 1 bench quad_bench config sparse_p4 lib native arm rcbase TIME assemble_form 14.7348 assemble_rhs 0.0870817 form_system 3.95471 solve 18.5715 iterations 425 
+round 1 bench quad_bench config sparse_p4 lib native arm annotated TIME assemble_form 8.64934 assemble_rhs 0.0200872 form_system 3.91053 solve 18.4751 iterations 425 
+round 1 bench quad_bench config sparse_p4 lib noarch arm rcbase TIME assemble_form 14.9348 assemble_rhs 0.0919983 form_system 4.02804 solve 19.6199 iterations 425 
+round 1 bench quad_bench config sparse_p4 lib noarch arm annotated TIME assemble_form 9.22189 assemble_rhs 0.0214186 form_system 3.96214 solve 18.829 iterations 425 
+round 1 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.46 iterations 50
+round 1 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.29 iterations 50
+round 1 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.45 iterations 50
+round 1 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.29 iterations 50
+round 1 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 3.76 iterations 128
+round 1 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.76 iterations 128
+round 1 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 5.00 iterations 128
+round 1 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.86 iterations 128
+round 1 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 17.60 iterations 271
+round 1 bench ex1 config fichera_pa_p3 lib native arm annotated wall 12.16 iterations 271
+round 1 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 21.87 iterations 271
+round 1 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 16.27 iterations 271
+round 1 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 48.46 iterations 401
+round 1 bench ex1 config fichera_pa_p4 lib native arm annotated wall 39.13 iterations 401
+round 1 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 59.40 iterations 401
+round 1 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 48.70 iterations 401
+round 1 bench ex1 config beam_pa_p2 lib native arm rcbase wall 4.45 iterations 129
+round 1 bench ex1 config beam_pa_p2 lib native arm annotated wall 2.12 iterations 129
+round 1 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 5.77 iterations 129
+round 1 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 2.30 iterations 129
+round 1 bench ex1 config beam_pa_p3 lib native arm rcbase wall 19.34 iterations 272
+round 1 bench ex1 config beam_pa_p3 lib native arm annotated wall 12.84 iterations 272
+round 1 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 24.72 iterations 272
+round 1 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 17.92 iterations 272
+round 1 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 5.87 iterations 71
+round 1 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 4.98 iterations 71
+round 1 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 5.64 iterations 71
+round 1 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 4.80 iterations 71
+round 1 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 49.62 iterations 113
+round 1 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 45.39 iterations 113
+round 1 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 48.97 iterations 113
+round 1 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 43.52 iterations 113
+round 1 bench ex26 config fichera lib native arm rcbase wall 1.02 iterations 7
+round 1 bench ex26 config fichera lib native arm annotated wall 0.71 iterations 7
+round 1 bench ex26 config fichera lib noarch arm rcbase wall 1.22 iterations 7
+round 1 bench ex26 config fichera lib noarch arm annotated wall 0.87 iterations 7
+round 1 bench ex26 config fichera_gr1 lib native arm rcbase wall 8.87 iterations 6
+round 1 bench ex26 config fichera_gr1 lib native arm annotated wall 6.47 iterations 6
+round 1 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 10.34 iterations 6
+round 1 bench ex26 config fichera_gr1 lib noarch arm annotated wall 7.56 iterations 6
+round 1 bench ex26 config beam_gr1 lib native arm rcbase wall 9.95 iterations 6
+round 1 bench ex26 config beam_gr1 lib native arm annotated wall 7.23 iterations 6
+round 1 bench ex26 config beam_gr1 lib noarch arm rcbase wall 11.83 iterations 6
+round 1 bench ex26 config beam_gr1 lib noarch arm annotated wall 8.95 iterations 6
+round 1 bench ex26 config fichera_or3 lib native arm rcbase wall 11.96 iterations 9
+round 1 bench ex26 config fichera_or3 lib native arm annotated wall 9.14 iterations 9
+round 1 bench ex26 config fichera_or3 lib noarch arm rcbase wall 12.69 iterations 9
+round 1 bench ex26 config fichera_or3 lib noarch arm annotated wall 9.59 iterations 9
+# load after round 1: 26.46 26.75 28.16
+round 2 bench quad_bench config pa_p1 lib native arm rcbase TIME assemble_form 0.452786 assemble_rhs 0.0411764 form_system 0.0215825 solve 0.965369 iterations 117 
+round 2 bench quad_bench config pa_p1 lib native arm annotated TIME assemble_form 0.362734 assemble_rhs 0.00772078 form_system 0.00921799 solve 0.364306 iterations 117 
+round 2 bench quad_bench config pa_p1 lib noarch arm rcbase TIME assemble_form 0.422202 assemble_rhs 0.0346597 form_system 0.0210404 solve 0.973006 iterations 117 
+round 2 bench quad_bench config pa_p1 lib noarch arm annotated TIME assemble_form 0.362307 assemble_rhs 0.00757282 form_system 0.0103765 solve 0.40946 iterations 117 
+round 2 bench quad_bench config pa_p2 lib native arm rcbase TIME assemble_form 0.445996 assemble_rhs 0.136023 form_system 0.0727717 solve 9.95677 iterations 302 
+round 2 bench quad_bench config pa_p2 lib native arm annotated TIME assemble_form 0.464236 assemble_rhs 0.0473676 form_system 0.0451303 solve 4.93603 iterations 302 
+round 2 bench quad_bench config pa_p2 lib noarch arm rcbase TIME assemble_form 0.429999 assemble_rhs 0.120815 form_system 0.0923476 solve 13.6342 iterations 302 
+round 2 bench quad_bench config pa_p2 lib noarch arm annotated TIME assemble_form 0.443019 assemble_rhs 0.0414709 form_system 0.0488492 solve 5.86687 iterations 302 
+round 2 bench quad_bench config pa_p3 lib native arm rcbase TIME assemble_form 1.13964 assemble_rhs 0.366482 form_system 0.165613 solve 41.9421 iterations 571 
+round 2 bench quad_bench config pa_p3 lib native arm annotated TIME assemble_form 0.451149 assemble_rhs 0.055607 form_system 0.128017 solve 27.8889 iterations 571 
+round 2 bench quad_bench config pa_p3 lib noarch arm rcbase TIME assemble_form 1.09333 assemble_rhs 0.33993 form_system 0.21276 solve 55.5528 iterations 571 
+round 2 bench quad_bench config pa_p3 lib noarch arm annotated TIME assemble_form 0.463184 assemble_rhs 0.0566018 form_system 0.172556 solve 41.6494 iterations 571 
+round 2 bench quad_bench config pa_p4 lib native arm rcbase TIME assemble_form 1.87507 assemble_rhs 0.89305 form_system 0.411808 solve 130.017 iterations 861 
+round 2 bench quad_bench config pa_p4 lib native arm annotated TIME assemble_form 1.17574 assemble_rhs 0.21503 form_system 0.3288 solve 105.969 iterations 861 
+round 2 bench quad_bench config pa_p4 lib noarch arm rcbase TIME assemble_form 1.7578 assemble_rhs 0.857445 form_system 0.50433 solve 166.045 iterations 861 
+round 2 bench quad_bench config pa_p4 lib noarch arm annotated TIME assemble_form 1.1795 assemble_rhs 0.237293 form_system 0.427723 solve 135.62 iterations 861 
+round 2 bench quad_bench config pa_p3_src1 lib native arm rcbase TIME assemble_form 1.15082 assemble_rhs 0.487565 form_system 0.167164 solve 43.4568 iterations 581 
+round 2 bench quad_bench config pa_p3_src1 lib native arm annotated TIME assemble_form 0.460573 assemble_rhs 0.201494 form_system 0.137168 solve 28.8561 iterations 581 
+round 2 bench quad_bench config pa_p3_src1 lib noarch arm rcbase TIME assemble_form 1.28356 assemble_rhs 0.56736 form_system 0.21558 solve 55.0379 iterations 581 
+round 2 bench quad_bench config pa_p3_src1 lib noarch arm annotated TIME assemble_form 0.450677 assemble_rhs 0.189243 form_system 0.170247 solve 41.4116 iterations 581 
+round 2 bench quad_bench config sparse_p1 lib native arm rcbase TIME assemble_form 0.0469755 assemble_rhs 0.00358466 form_system 0.00705272 solve 0.00349538 iterations 58 
+round 2 bench quad_bench config sparse_p1 lib native arm annotated TIME assemble_form 0.0170576 assemble_rhs 0.000637756 form_system 0.00637134 solve 0.00354198 iterations 58 
+round 2 bench quad_bench config sparse_p1 lib noarch arm rcbase TIME assemble_form 0.0432979 assemble_rhs 0.00317578 form_system 0.00505829 solve 0.00358574 iterations 58 
+round 2 bench quad_bench config sparse_p1 lib noarch arm annotated TIME assemble_form 0.0156095 assemble_rhs 0.000608793 form_system 0.00427922 solve 0.00359725 iterations 58 
+round 2 bench quad_bench config sparse_p2 lib native arm rcbase TIME assemble_form 0.346589 assemble_rhs 0.0135663 form_system 0.16931 solve 0.206498 iterations 149 
+round 2 bench quad_bench config sparse_p2 lib native arm annotated TIME assemble_form 0.178522 assemble_rhs 0.00413894 form_system 0.179537 solve 0.20107 iterations 149 
+round 2 bench quad_bench config sparse_p2 lib noarch arm rcbase TIME assemble_form 0.349663 assemble_rhs 0.0120833 form_system 0.166377 solve 0.210451 iterations 149 
+round 2 bench quad_bench config sparse_p2 lib noarch arm annotated TIME assemble_form 0.183035 assemble_rhs 0.00377877 form_system 0.152502 solve 0.205145 iterations 149 
+round 2 bench quad_bench config sparse_p3 lib native arm rcbase TIME assemble_form 2.625 assemble_rhs 0.0396486 form_system 0.955968 solve 2.91336 iterations 282 
+round 2 bench quad_bench config sparse_p3 lib native arm annotated TIME assemble_form 1.49846 assemble_rhs 0.0053842 form_system 0.96699 solve 2.91224 iterations 282 
+round 2 bench quad_bench config sparse_p3 lib noarch arm rcbase TIME assemble_form 2.66451 assemble_rhs 0.0356139 form_system 0.96382 solve 2.91207 iterations 282 
+round 2 bench quad_bench config sparse_p3 lib noarch arm annotated TIME assemble_form 1.54368 assemble_rhs 0.00518115 form_system 0.978782 solve 3.05114 iterations 282 
+round 2 bench quad_bench config sparse_p4 lib native arm rcbase TIME assemble_form 14.7191 assemble_rhs 0.0910563 form_system 3.72226 solve 18.4633 iterations 425 
+round 2 bench quad_bench config sparse_p4 lib native arm annotated TIME assemble_form 9.01352 assemble_rhs 0.020649 form_system 3.75439 solve 18.6019 iterations 425 
+round 2 bench quad_bench config sparse_p4 lib noarch arm rcbase TIME assemble_form 15.2156 assemble_rhs 0.0955811 form_system 3.73176 solve 18.5973 iterations 425 
+# resumed Sun Oct 18 06:16:00 PM CDT 2026, core 9, rounds 3, load: 24.83 26.16 27.00
+round 2 bench quad_bench config sparse_p4 lib noarch arm annotated TIME assemble_form 9.38871 assemble_rhs 0.0212225 form_system 3.78674 solve 18.5823 iterations 425 
+round 2 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.47 iterations 50
+round 2 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.30 iterations 50
+round 2 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.45 iterations 50
+round 2 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.29 iterations 50
+round 2 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 3.65 iterations 128
+round 2 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.77 iterations 128
+round 2 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 4.96 iterations 128
+round 2 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.83 iterations 128
+round 2 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 17.08 iterations 271
+round 2 bench ex1 config fichera_pa_p3 lib native arm annotated wall 11.76 iterations 271
+round 2 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 22.56 iterations 271
+round 2 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 15.94 iterations 271
+round 2 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 47.56 iterations 401
+round 2 bench ex1 config fichera_pa_p4 lib native arm annotated wall 39.06 iterations 401
+round 2 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 58.26 iterations 401
+round 2 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 48.36 iterations 401
+round 2 bench ex1 config beam_pa_p2 lib native arm rcbase wall 4.37 iterations 129
+round 2 bench ex1 config beam_pa_p2 lib native arm annotated wall 2.18 iterations 129
+round 2 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 6.24 iterations 129
+round 2 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 2.27 iterations 129
+round 2 bench ex1 config beam_pa_p3 lib native arm rcbase wall 20.76 iterations 272
+round 2 bench ex1 config beam_pa_p3 lib native arm annotated wall 14.36 iterations 272
+round 2 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 25.92 iterations 272
+round 2 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 21.52 iterations 272
+round 2 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 5.96 iterations 71
+round 2 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 4.86 iterations 71
+round 2 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 5.57 iterations 71
+round 2 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 4.91 iterations 71
+round 2 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 51.68 iterations 113
+round 2 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 44.68 iterations 113
+round 2 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 50.26 iterations 113
+round 2 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 44.26 iterations 113
+round 2 bench ex26 config fichera lib native arm rcbase wall 0.97 iterations 7
+round 2 bench ex26 config fichera lib native arm annotated wall 0.68 iterations 7
+round 2 bench ex26 config fichera lib noarch arm rcbase wall 1.17 iterations 7
+round 2 bench ex26 config fichera lib noarch arm annotated wall 0.83 iterations 7
+round 2 bench ex26 config fichera_gr1 lib native arm rcbase wall 8.56 iterations 6
+round 2 bench ex26 config fichera_gr1 lib native arm annotated wall 6.36 iterations 6
+# resumed Sun Oct 18 06:26:42 PM CDT 2026, core 9, rounds 3, benches ex1 ex26 ex14, load: 25.55 25.71 26.26
+round 1 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.55 iterations 87
+round 1 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.52 iterations 87
+round 1 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.55 iterations 87
+round 1 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.51 iterations 87
+round 1 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 2.16 iterations 174
+round 1 bench ex14 config fichera_pa_p2 lib native arm annotated wall 1.88 iterations 174
+round 1 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 2.34 iterations 174
+round 1 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.87 iterations 174
+round 1 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 5.33 iterations 227
+round 1 bench ex14 config fichera_pa_p3 lib native arm annotated wall 5.26 iterations 227
+round 1 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 8.00 iterations 227
+round 1 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 6.43 iterations 227
+round 1 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 16.48 iterations 329
+round 1 bench ex14 config fichera_pa_p4 lib native arm annotated wall 14.57 iterations 329
+round 1 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 15.25 iterations 329
+round 1 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 14.25 iterations 329
+round 1 bench ex14 config beam_pa_p3 lib native arm rcbase wall 6.14 iterations 225
+round 1 bench ex14 config beam_pa_p3 lib native arm annotated wall 5.69 iterations 225
+round 1 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 6.90 iterations 225
+round 1 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 6.22 iterations 225
+round 1 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 4.02 iterations 88
+round 1 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.80 iterations 88
+round 1 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 3.05 iterations 88
+round 1 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.81 iterations 88
+# load after round 1: 30.65 29.35 27.65
+round 2 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 10.09 iterations 6
+round 2 bench ex26 config fichera_gr1 lib noarch arm annotated wall 7.48 iterations 6
+round 2 bench ex26 config beam_gr1 lib native arm rcbase wall 9.86 iterations 6
+round 2 bench ex26 config beam_gr1 lib native arm annotated wall 7.31 iterations 6
+round 2 bench ex26 config beam_gr1 lib noarch arm rcbase wall 11.68 iterations 6
+round 2 bench ex26 config beam_gr1 lib noarch arm annotated wall 8.70 iterations 6
+round 2 bench ex26 config fichera_or3 lib native arm rcbase wall 11.48 iterations 9
+round 2 bench ex26 config fichera_or3 lib native arm annotated wall 8.44 iterations 9
+round 2 bench ex26 config fichera_or3 lib noarch arm rcbase wall 12.33 iterations 9
+round 2 bench ex26 config fichera_or3 lib noarch arm annotated wall 9.38 iterations 9
+round 2 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.55 iterations 87
+round 2 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.52 iterations 87
+round 2 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.54 iterations 87
+round 2 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.50 iterations 87
+round 2 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 2.29 iterations 174
+round 2 bench ex14 config fichera_pa_p2 lib native arm annotated wall 2.03 iterations 174
+round 2 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 2.43 iterations 174
+round 2 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.93 iterations 174
+round 2 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 5.44 iterations 227
+round 2 bench ex14 config fichera_pa_p3 lib native arm annotated wall 4.72 iterations 227
+round 2 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 5.85 iterations 227
+round 2 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 4.87 iterations 227
+round 2 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 13.19 iterations 329
+round 2 bench ex14 config fichera_pa_p4 lib native arm annotated wall 12.38 iterations 329
+round 2 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 14.15 iterations 329
+round 2 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 13.61 iterations 329
+round 2 bench ex14 config beam_pa_p3 lib native arm rcbase wall 6.07 iterations 225
+round 2 bench ex14 config beam_pa_p3 lib native arm annotated wall 5.30 iterations 225
+round 2 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 6.47 iterations 225
+round 2 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 5.73 iterations 225
+round 2 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 3.85 iterations 88
+round 2 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.78 iterations 88
+round 2 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 3.01 iterations 88
+round 2 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.80 iterations 88
+# load after round 2: 26.21 27.58 27.27
+round 3 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.45 iterations 50
+round 3 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.29 iterations 50
+round 3 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.47 iterations 50
+round 3 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.29 iterations 50
+round 3 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 3.78 iterations 128
+round 3 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.79 iterations 128
+round 3 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 5.13 iterations 128
+round 3 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.95 iterations 128
+round 3 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 16.83 iterations 271
+round 3 bench ex1 config fichera_pa_p3 lib native arm annotated wall 11.72 iterations 271
+round 3 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 21.52 iterations 271
+round 3 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 15.66 iterations 271
+round 3 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 47.15 iterations 401
+round 3 bench ex1 config fichera_pa_p4 lib native arm annotated wall 39.03 iterations 401
+round 3 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 57.64 iterations 401
+round 3 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 47.92 iterations 401
+round 3 bench ex1 config beam_pa_p2 lib native arm rcbase wall 4.30 iterations 129
+round 3 bench ex1 config beam_pa_p2 lib native arm annotated wall 2.09 iterations 129
+round 3 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 5.84 iterations 129
+round 3 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 2.21 iterations 129
+round 3 bench ex1 config beam_pa_p3 lib native arm rcbase wall 18.83 iterations 272
+round 3 bench ex1 config beam_pa_p3 lib native arm annotated wall 14.19 iterations 272
+round 3 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 25.40 iterations 272
+round 3 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 18.28 iterations 272
+round 3 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 5.81 iterations 71
+round 3 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 4.95 iterations 71
+round 3 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 5.68 iterations 71
+round 3 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 4.83 iterations 71
+round 3 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 49.96 iterations 113
+round 3 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 44.56 iterations 113
+round 3 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 48.70 iterations 113
+round 3 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 42.59 iterations 113
+round 3 bench ex26 config fichera lib native arm rcbase wall 0.99 iterations 7
+round 3 bench ex26 config fichera lib native arm annotated wall 0.70 iterations 7
+round 3 bench ex26 config fichera lib noarch arm rcbase wall 1.21 iterations 7
+round 3 bench ex26 config fichera lib noarch arm annotated wall 0.88 iterations 7
+round 3 bench ex26 config fichera_gr1 lib native arm rcbase wall 8.55 iterations 6
+round 3 bench ex26 config fichera_gr1 lib native arm annotated wall 6.38 iterations 6
+round 3 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 10.07 iterations 6
+round 3 bench ex26 config fichera_gr1 lib noarch arm annotated wall 7.36 iterations 6
+round 3 bench ex26 config beam_gr1 lib native arm rcbase wall 9.75 iterations 6
+round 3 bench ex26 config beam_gr1 lib native arm annotated wall 7.60 iterations 6
+round 3 bench ex26 config beam_gr1 lib noarch arm rcbase wall 11.66 iterations 6
+round 3 bench ex26 config beam_gr1 lib noarch arm annotated wall 8.70 iterations 6
+round 3 bench ex26 config fichera_or3 lib native arm rcbase wall 11.60 iterations 9
+round 3 bench ex26 config fichera_or3 lib native arm annotated wall 8.73 iterations 9
+round 3 bench ex26 config fichera_or3 lib noarch arm rcbase wall 12.38 iterations 9
+round 3 bench ex26 config fichera_or3 lib noarch arm annotated wall 9.53 iterations 9
+round 3 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.57 iterations 87
+round 3 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.54 iterations 87
+round 3 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.57 iterations 87
+round 3 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.53 iterations 87
+round 3 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 2.27 iterations 174
+round 3 bench ex14 config fichera_pa_p2 lib native arm annotated wall 1.99 iterations 174
+round 3 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 2.42 iterations 174
+round 3 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.97 iterations 174
+round 3 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 5.52 iterations 227
+round 3 bench ex14 config fichera_pa_p3 lib native arm annotated wall 4.91 iterations 227
+round 3 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 6.07 iterations 227
+round 3 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 5.29 iterations 227
+round 3 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 14.68 iterations 329
+round 3 bench ex14 config fichera_pa_p4 lib native arm annotated wall 13.79 iterations 329
+round 3 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 15.43 iterations 329
+round 3 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 14.52 iterations 329
+round 3 bench ex14 config beam_pa_p3 lib native arm rcbase wall 6.38 iterations 225
+round 3 bench ex14 config beam_pa_p3 lib native arm annotated wall 5.73 iterations 225
+round 3 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 7.03 iterations 225
+round 3 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 6.21 iterations 225
+round 3 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 4.02 iterations 88
+round 3 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.83 iterations 88
+round 3 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 3.07 iterations 88
+round 3 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.83 iterations 88
+# load after round 3: 25.76 25.94 26.41
+
+# medians (s), quad_bench = sum of phases, examples = wall time of the run
+# speedup = rcbase / annotated; march gain = rcbase noarch / rcbase native
+bench      config             | noarch rc   annot speedup | native rc   annot speedup |  march | iters  max diff (noarch, native)
+quad_bench pa_p1              |      1.47    0.78   1.90x |      1.47    0.76   1.94x |  1.00x | 117    2.4e-15, 1.3e-15
+quad_bench pa_p2              |     14.18    6.47   2.19x |     10.84    5.75   1.88x |  1.31x | 302    4.3e-15, 3.5e-15
+quad_bench pa_p3              |     56.88   41.93   1.36x |     44.75   28.42   1.57x |  1.27x | 571    7.8e-15, 8.1e-15
+quad_bench pa_p4              |    166.16  134.94   1.23x |    132.76  106.45   1.25x |  1.25x | 861    1.0e-14, 1.0e-14
+quad_bench pa_p3_src1         |     56.87   39.96   1.42x |     44.57   29.27   1.52x |  1.28x | 581    8.3e-15, 6.6e-15
+quad_bench sparse_p1          |      0.06    0.02   2.23x |      0.06    0.03   2.20x |  0.93x | 58     1.3e-15, 1.1e-15
+quad_bench sparse_p2          |      0.75    0.57   1.32x |      0.75    0.57   1.30x |  1.01x | 149    4.4e-15, 4.3e-15
+quad_bench sparse_p3          |      6.40    5.46   1.17x |      6.56    5.36   1.22x |  0.98x | 282    1.2e-14, 1.0e-14
+quad_bench sparse_p4          |     38.16   31.91   1.20x |     37.17   31.22   1.19x |  1.03x | 425    3.9e-14, 1.9e-14
+ex1        fichera_pa_p1      |      0.45    0.29   1.55x |      0.46    0.29   1.59x |  0.98x | 50     0.0e+00, 0.0e+00
+ex1        fichera_pa_p2      |      5.00    1.86   2.69x |      3.76    1.77   2.12x |  1.33x | 128    0.0e+00, 0.0e+00
+ex1        fichera_pa_p3      |     21.87   15.94   1.37x |     17.08   11.76   1.45x |  1.28x | 271    6.5e-09, 6.5e-09
+ex1        fichera_pa_p4      |     58.26   48.36   1.20x |     47.56   39.06   1.22x |  1.22x | 401    6.5e-08, 6.5e-08
+ex1        beam_pa_p2         |      5.84    2.27   2.57x |      4.37    2.12   2.06x |  1.34x | 129    0.0e+00, 0.0e+00
+ex1        beam_pa_p3         |     25.40   18.28   1.39x |     19.34   14.19   1.36x |  1.31x | 272    1.4e-08, 0.0e+00
+ex1        fichera_sparse_p2  |      5.64    4.83   1.17x |      5.87    4.95   1.19x |  0.96x | 71     6.5e-09, 6.5e-09
+ex1        fichera_sparse_p3  |     48.97   43.52   1.13x |     49.96   44.68   1.12x |  0.98x | 113    6.5e-09, 6.5e-09
+ex26       fichera            |      1.21    0.87   1.39x |      0.99    0.70   1.41x |  1.22x | 7      0.0e+00, 0.0e+00
+ex26       fichera_gr1        |     10.09    7.48   1.35x |      8.56    6.38   1.34x |  1.18x | 6      0.0e+00, 0.0e+00
+ex26       beam_gr1           |     11.68    8.70   1.34x |      9.86    7.31   1.35x |  1.18x | 6      0.0e+00, 0.0e+00
+ex26       fichera_or3        |     12.38    9.53   1.30x |     11.60    8.73   1.33x |  1.07x | 9      0.0e+00, 0.0e+00
+ex14       fichera_pa_p1      |      0.55    0.51   1.08x |      0.55    0.52   1.06x |  1.00x | 87     0.0e+00, 0.0e+00
+ex14       fichera_pa_p2      |      2.42    1.93   1.25x |      2.27    1.99   1.14x |  1.07x | 174    6.5e-17, 1.3e-16
+ex14       fichera_pa_p3      |      6.07    5.29   1.15x |      5.44    4.91   1.11x |  1.12x | 227    6.5e-14, 6.5e-14
+ex14       fichera_pa_p4      |     15.25   14.25   1.07x |     14.68   13.79   1.06x |  1.04x | 329    6.5e-08, 6.5e-08
+ex14       beam_pa_p3         |      6.90    6.21   1.11x |      6.14    5.69   1.08x |  1.12x | 225    1.4e-08, 1.4e-08
+ex14       fichera_sparse_p2  |      3.05    2.81   1.09x |      4.02    3.80   1.06x |  0.76x | 88     0.0e+00, 6.5e-09

@@ -1,0 +1,68 @@
+diff --git a/include/numerics/dense_matrix.h b/include/numerics/dense_matrix.h
+index 0a7797454e..84ed2d66c7 100644
+--- a/include/numerics/dense_matrix.h
++++ b/include/numerics/dense_matrix.h
+@@ -52,6 +52,14 @@
+ #include "metaphysicl/raw_type.h"
+ #endif
+ 
++// Tessera annotations, for reactant-clang with the Tessera plugin. Without
++// LIBMESH_ENABLE_TESSERA_ANNOTATIONS the header is stock in effect.
++#ifdef LIBMESH_ENABLE_TESSERA_ANNOTATIONS
++#define LIBMESH_TESSERA_OP(op) __attribute__((tessera_op(op)))
++#else
++#define LIBMESH_TESSERA_OP(op)
++#endif
++
+ namespace libMesh
+ {
+ 
+@@ -414,7 +422,8 @@ public:
+    * it possible to "shoot yourself in the foot", so be careful!
+    */
+   void lu_solve (const DenseVector<T> & b,
+-                 DenseVector<T> & x);
++                 DenseVector<T> & x)
++    LIBMESH_TESSERA_OP("libmesh.lu_solve(this, b, x)");
+ 
+   /**
+    * For symmetric positive definite (SPD) matrices. A Cholesky factorization
+@@ -439,7 +448,8 @@ public:
+    */
+   template <typename T2>
+   void cholesky_solve(const DenseVector<T2> & b,
+-                      DenseVector<T2> & x);
++                      DenseVector<T2> & x)
++    LIBMESH_TESSERA_OP("libmesh.cholesky_solve(this, b, x)");
+ 
+   /**
+    * Compute the singular value decomposition of the matrix.
+@@ -1264,6 +1274,28 @@ T DenseMatrix<T>::transpose (const unsigned int i,
+ // }
+ 
+ 
++#ifdef LIBMESH_ENABLE_TESSERA_ANNOTATIONS
++// An LU solve with a matrix known to be symmetric positive definite, such as
++// a Gram or mass matrix sum_q w_q phi_i(q) phi_j(q) with positive weights and
++// linearly independent phi, is a Cholesky solve: half the flops, no pivoting.
++//
++// The rewrite switches the one call site, so every solve there with the same
++// matrix switches together, and the factorization lu_solve and cholesky_solve
++// cache on the matrix stays consistent.
++//
++// cholesky_solve is a member template, so nothing instantiates the declaration
++// the rewrite calls unless something here refers to it; the Tessera plugin
++// cannot take the address of an uninstantiated template for itself. The
++// definition stays in the library (dense_matrix.C instantiates it).
++extern template void DenseMatrix<Real>::cholesky_solve<Real>(const DenseVector<Real> &,
++                                                             DenseVector<Real> &);
++[[maybe_unused]] static void (DenseMatrix<Real>::*const libmesh_tessera_cholesky_solve_ref)
++  (const DenseVector<Real> &, DenseVector<Real> &) __attribute__((used)) =
++  &DenseMatrix<Real>::cholesky_solve<Real>;
++
++#pragma optimize "if SPD(A), libmesh.lu_solve(A, b, x) -> libmesh.cholesky_solve(A, b, x)"
++#endif
++
+ } // namespace libMesh
+ 
+ #ifdef LIBMESH_HAVE_METAPHYSICL

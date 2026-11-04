@@ -1,0 +1,98 @@
+# started Sun Oct 18 07:12:47 PM CDT 2026, cores 9-16, rounds 3, load: 23.88 23.97 24.90
+round 1 config np1_p1_pc1 arm rcbase wall 1.60 iterations 58 error 0.000359192
+round 1 config np1_p1_pc1 arm annotated wall 1.31 iterations 58 error 0.000359192
+round 1 config np1_p1_pc2 arm rcbase wall 1.71 iterations 54 error 0.000359192
+round 1 config np1_p1_pc2 arm annotated wall 1.38 iterations 54 error 0.000359192
+round 1 config np1_p2_pc1 arm rcbase wall 9.16 iterations 174 error 3.33105e-06
+round 1 config np1_p2_pc1 arm annotated wall 3.96 iterations 165 error 3.33105e-06
+round 1 config np1_p2_pc2 arm rcbase wall 9.19 iterations 132 error 3.33105e-06
+round 1 config np1_p2_pc2 arm annotated wall 4.42 iterations 132 error 3.33105e-06
+round 1 config np1_p3_pc1 arm rcbase wall 26.79 iterations 264 error 1.88819e-08
+round 1 config np1_p3_pc1 arm annotated wall 19.83 iterations 277 error 1.88819e-08
+round 1 config np1_p3_pc2 arm rcbase wall 38.04 iterations 243 error 1.88818e-08
+round 1 config np1_p3_pc2 arm annotated wall 26.20 iterations 243 error 1.88818e-08
+round 1 config np1_p4_pc1 arm rcbase wall 70.44 iterations 399 error 2.0806e-10
+round 1 config np1_p4_pc1 arm annotated wall 56.61 iterations 381 error 2.26989e-10
+round 1 config np1_p4_pc2 arm rcbase wall 151.83 iterations 362 error 1.87777e-10
+round 1 config np1_p4_pc2 arm annotated wall 107.41 iterations 362 error 1.87774e-10
+round 1 config np1_p2_pc1_kershaw arm rcbase wall 41.94 iterations 931 error 0.000246003
+round 1 config np1_p2_pc1_kershaw arm annotated wall 43.94 iterations 931 error 0.000246003
+round 1 config np8_p2_pc1 arm rcbase wall 25.92 iterations 341 error 4.16484e-07
+round 1 config np8_p2_pc1 arm annotated wall 19.03 iterations 324 error 4.16484e-07
+round 1 config np8_p2_pc2 arm rcbase wall 24.77 iterations 262 error 4.16484e-07
+round 1 config np8_p2_pc2 arm annotated wall 14.57 iterations 262 error 4.16484e-07
+round 1 config np8_p3_pc1 arm rcbase wall 93.46 iterations 519 error 1.20374e-09
+round 1 config np8_p3_pc1 arm annotated wall 79.69 iterations 545 error 1.20457e-09
+round 1 config np8_p3_pc2 arm rcbase wall 120.52 iterations 476 error 1.20078e-09
+round 1 config np8_p3_pc2 arm annotated wall 100.05 iterations 476 error 1.20076e-09
+# load after round 1: 31.93 30.86 28.15
+round 2 config np1_p1_pc1 arm rcbase wall 1.57 iterations 58 error 0.000359192
+round 2 config np1_p1_pc1 arm annotated wall 1.31 iterations 58 error 0.000359192
+round 2 config np1_p1_pc2 arm rcbase wall 1.66 iterations 54 error 0.000359192
+round 2 config np1_p1_pc2 arm annotated wall 1.38 iterations 54 error 0.000359192
+round 2 config np1_p2_pc1 arm rcbase wall 9.03 iterations 174 error 3.33105e-06
+round 2 config np1_p2_pc1 arm annotated wall 3.94 iterations 165 error 3.33105e-06
+round 2 config np1_p2_pc2 arm rcbase wall 8.57 iterations 132 error 3.33105e-06
+round 2 config np1_p2_pc2 arm annotated wall 4.47 iterations 132 error 3.33105e-06
+round 2 config np1_p3_pc1 arm rcbase wall 25.87 iterations 264 error 1.88819e-08
+round 2 config np1_p3_pc1 arm annotated wall 21.05 iterations 277 error 1.88819e-08
+round 2 config np1_p3_pc2 arm rcbase wall 38.37 iterations 243 error 1.88818e-08
+round 2 config np1_p3_pc2 arm annotated wall 27.87 iterations 243 error 1.88818e-08
+round 2 config np1_p4_pc1 arm rcbase wall 72.79 iterations 399 error 2.0806e-10
+round 2 config np1_p4_pc1 arm annotated wall 56.15 iterations 381 error 2.26989e-10
+round 2 config np1_p4_pc2 arm rcbase wall 148.55 iterations 362 error 1.87777e-10
+round 2 config np1_p4_pc2 arm annotated wall 105.99 iterations 362 error 1.87774e-10
+round 2 config np1_p2_pc1_kershaw arm rcbase wall 39.44 iterations 931 error 0.000246003
+round 2 config np1_p2_pc1_kershaw arm annotated wall 41.95 iterations 931 error 0.000246003
+round 2 config np8_p2_pc1 arm rcbase wall 29.78 iterations 341 error 4.16484e-07
+round 2 config np8_p2_pc1 arm annotated wall 13.92 iterations 324 error 4.16484e-07
+round 2 config np8_p2_pc2 arm rcbase wall 25.56 iterations 262 error 4.16484e-07
+round 2 config np8_p2_pc2 arm annotated wall 14.79 iterations 262 error 4.16484e-07
+round 2 config np8_p3_pc1 arm rcbase wall 99.93 iterations 519 error 1.20374e-09
+round 2 config np8_p3_pc1 arm annotated wall 73.71 iterations 545 error 1.20457e-09
+round 2 config np8_p3_pc2 arm rcbase wall 116.55 iterations 476 error 1.20078e-09
+round 2 config np8_p3_pc2 arm annotated wall 107.64 iterations 476 error 1.20076e-09
+# load after round 2: 31.09 30.30 29.06
+round 3 config np1_p1_pc1 arm rcbase wall 1.57 iterations 58 error 0.000359192
+round 3 config np1_p1_pc1 arm annotated wall 1.32 iterations 58 error 0.000359192
+round 3 config np1_p1_pc2 arm rcbase wall 1.70 iterations 54 error 0.000359192
+round 3 config np1_p1_pc2 arm annotated wall 1.36 iterations 54 error 0.000359192
+round 3 config np1_p2_pc1 arm rcbase wall 9.08 iterations 174 error 3.33105e-06
+round 3 config np1_p2_pc1 arm annotated wall 3.88 iterations 165 error 3.33105e-06
+round 3 config np1_p2_pc2 arm rcbase wall 8.87 iterations 132 error 3.33105e-06
+round 3 config np1_p2_pc2 arm annotated wall 4.31 iterations 132 error 3.33105e-06
+round 3 config np1_p3_pc1 arm rcbase wall 25.40 iterations 264 error 1.88819e-08
+round 3 config np1_p3_pc1 arm annotated wall 20.30 iterations 277 error 1.88819e-08
+round 3 config np1_p3_pc2 arm rcbase wall 37.80 iterations 243 error 1.88818e-08
+round 3 config np1_p3_pc2 arm annotated wall 26.30 iterations 243 error 1.88818e-08
+round 3 config np1_p4_pc1 arm rcbase wall 68.85 iterations 399 error 2.0806e-10
+round 3 config np1_p4_pc1 arm annotated wall 56.60 iterations 381 error 2.26989e-10
+round 3 config np1_p4_pc2 arm rcbase wall 147.49 iterations 362 error 1.87777e-10
+round 3 config np1_p4_pc2 arm annotated wall 104.82 iterations 362 error 1.87774e-10
+round 3 config np1_p2_pc1_kershaw arm rcbase wall 39.59 iterations 931 error 0.000246003
+round 3 config np1_p2_pc1_kershaw arm annotated wall 41.94 iterations 931 error 0.000246003
+round 3 config np8_p2_pc1 arm rcbase wall 25.53 iterations 341 error 4.16484e-07
+round 3 config np8_p2_pc1 arm annotated wall 13.37 iterations 324 error 4.16484e-07
+round 3 config np8_p2_pc2 arm rcbase wall 27.12 iterations 262 error 4.16484e-07
+round 3 config np8_p2_pc2 arm annotated wall 14.35 iterations 262 error 4.16484e-07
+round 3 config np8_p3_pc1 arm rcbase wall 100.95 iterations 519 error 1.20374e-09
+round 3 config np8_p3_pc1 arm annotated wall 75.35 iterations 545 error 1.20457e-09
+round 3 config np8_p3_pc2 arm rcbase wall 117.48 iterations 476 error 1.20078e-09
+round 3 config np8_p3_pc2 arm annotated wall 89.54 iterations 476 error 1.20076e-09
+# load after round 3: 30.85 29.46 28.22
+
+# medians (s), wall time of the run; speedup = rcbase / annotated
+config                 rcbase    annot  speedup  iterations (rc/annot)  L2 error (rc/annot)
+np1_p1_pc1               1.57     1.31    1.20x     58/58                0.000359192/0.000359192
+np1_p1_pc2               1.70     1.38    1.23x     54/54                0.000359192/0.000359192
+np1_p2_pc1               9.08     3.94    2.30x    174/165               3.33105e-06/3.33105e-06
+np1_p2_pc2               8.87     4.42    2.01x    132/132               3.33105e-06/3.33105e-06
+np1_p3_pc1              25.87    20.30    1.27x    264/277               1.88819e-08/1.88819e-08
+np1_p3_pc2              38.04    26.30    1.45x    243/243               1.88818e-08/1.88818e-08
+np1_p4_pc1              70.44    56.60    1.24x    399/381               2.0806e-10/2.26989e-10
+np1_p4_pc2             148.55   105.99    1.40x    362/362               1.87777e-10/1.87774e-10
+np1_p2_pc1_kershaw      39.59    41.95    0.94x    931/931               0.000246003/0.000246003
+np8_p2_pc1              25.92    13.92    1.86x    341/324               4.16484e-07/4.16484e-07
+np8_p2_pc2              25.56    14.57    1.75x    262/262               4.16484e-07/4.16484e-07
+np8_p3_pc1              99.93    75.35    1.33x    519/545               1.20374e-09/1.20457e-09
+np8_p3_pc2             117.48   100.05    1.17x    476/476               1.20078e-09/1.20076e-09

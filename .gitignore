@@ -1,0 +1,7 @@
+# Everything build.sh writes. Rebuild with ./build.sh in each benchmark.
+build/
+*.o
+*.ll
+*.log
+__pycache__/
+reconnaissance/

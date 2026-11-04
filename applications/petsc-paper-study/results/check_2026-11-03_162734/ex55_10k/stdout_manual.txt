@@ -1,0 +1,178 @@
+# taskset -c 60 /mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-ksp-tutorials/build/ex55_manual -ne 70 -ksp_converged_reason -ksp_max_it 100000 -log_view -ksp_view -ksp_view_final_residual -ksp_monitor ascii:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/monitor_manual.txt -ksp_view_solution binary:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/x_manual.bin -ksp_view_rhs binary:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/b_manual.bin
+  Linear solve converged due to CONVERGED_RTOL iterations 253
+KSP final norm of residual 5.80591e-05
+KSP Object: 1 MPI process
+  type: gmres
+    restart=30, using classical (unmodified) Gram-Schmidt orthogonalization with no iterative refinement
+    happy breakdown tolerance=1e-30
+  maximum iterations=100000, initial guess is zero
+  tolerances: relative=1e-05, absolute=1e-50, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: 1 MPI process
+  type: icc
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    using Manteuffel shift [POSITIVE_DEFINITE]
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix:
+        Mat Object: 1 MPI process
+          type: seqsbaij
+          rows=10082, cols=10082
+          package used to perform factorization: petsc
+          total: nonzeros=94083, allocated nonzeros=94083
+  linear system matrix, which is also used to construct the preconditioner:
+  Mat Object: 1 MPI process
+    type: seqaij
+    rows=10082, cols=10082, bs=2
+    total: nonzeros=178084, allocated nonzeros=181476
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 5041 nodes, limit used is 5
+****************************************************************************************************************************************************************
+***                                WIDEN YOUR WINDOW TO 160 CHARACTERS.  Use 'enscript -r -fCourier9' to print this document                                 ***
+****************************************************************************************************************************************************************
+
+------------------------------------------------------------------ PETSc Performance Summary: ------------------------------------------------------------------
+
+/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-ksp-tutorials/build/ex55_manual on a arch-tessera-opt named hydra with 1 process, by jessicacotturone21 on Tue Nov  3 16:35:18 2026
+Using PETSc Release Version 3.25.6, unknown
+
+                         Max       Max/Min     Avg       Total
+Time (sec):           8.068e-02     1.000   8.068e-02
+Objects:              0.000e+00     0.000   0.000e+00
+Flops:                3.486e+08     1.000   3.486e+08  3.486e+08
+Flops/sec:            4.320e+09     1.000   4.320e+09  4.320e+09
+MPI Msg Count:        0.000e+00     0.000   0.000e+00  0.000e+00
+MPI Msg Len (bytes):  0.000e+00     0.000   0.000e+00  0.000e+00
+MPI Reductions:       0.000e+00     0.000
+
+Flop counting convention: 1 flop = 1 real number operation of type (multiply/divide/add/subtract)
+                            e.g., VecAXPY() for real vectors of length N --> 2N flops
+                            and VecAXPY() for complex vectors of length N --> 8N flops
+
+Summary of Stages:   ----- Time ------  ----- Flop ------  --- Messages ---  -- Message Lengths --  -- Reductions --
+                        Avg     %Total     Avg     %Total    Count   %Total     Avg         %Total    Count   %Total
+ 0:      Main Stage: 4.2345e-03   5.2%  1.3552e+05   0.0%  0.000e+00   0.0%  0.000e+00        0.0%  0.000e+00   0.0%
+ 1:           Setup: 1.6987e-03   2.1%  1.0082e+04   0.0%  0.000e+00   0.0%  0.000e+00        0.0%  0.000e+00   0.0%
+ 2:           Solve: 7.4744e-02  92.6%  3.4843e+08 100.0%  0.000e+00   0.0%  0.000e+00        0.0%  0.000e+00   0.0%
+
+------------------------------------------------------------------------------------------------------------------------
+See the 'Profiling' chapter of the users' manual for details on interpreting output.
+Phase summary info:
+   Count: number of times phase was executed
+   Time and Flop: Max - maximum over all processes
+                  Ratio - ratio of maximum to minimum over all processes
+   Mess: number of messages sent
+   AvgLen: average message length (bytes)
+   Reduct: number of global reductions
+   Global: entire computation
+   Stage: stages of a computation. Set stages with PetscLogStagePush() and PetscLogStagePop().
+      %T - percent time in this phase         %F - percent flop in this phase
+      %M - percent messages in this phase     %L - percent message lengths in this phase
+      %R - percent reductions in this phase
+   Total Mflop/s: 1e-6 * (sum of flop over all processes)/(max time over all processes)
+------------------------------------------------------------------------------------------------------------------------
+Event                Count      Time (sec)     Flop                              --- Global ---  --- Stage ----  Total
+                   Max Ratio  Max     Ratio   Max  Ratio  Mess   AvgLen  Reduct  %T %F %M %L %R  %T %F %M %L %R Mflop/s
+------------------------------------------------------------------------------------------------------------------------
+
+--- Event Stage 0: Main Stage
+
+MatAssemblyBegin       1 1.0 1.9000e-07 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+MatAssemblyEnd         1 1.0 1.3786e-04 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   3  0  0  0  0     0
+VecAssemblyBegin       1 1.0 1.5000e-07 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+VecAssemblyEnd         1 1.0 8.0000e-08 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+
+--- Event Stage 1: Setup
+
+MatCholFctrNum         1 1.0 9.2656e-04 1.0 1.01e+04 1.0 0.0e+00 0.0e+00 0.0e+00  1  0  0  0  0  55 100  0  0  0    11
+MatICCFactorSym        1 1.0 2.1815e-04 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0  13  0  0  0  0     0
+MatGetRowIJ            1 1.0 3.2100e-07 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+MatGetOrdering         1 1.0 1.3755e-04 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   8  0  0  0  0     0
+KSPSetUp               1 1.0 3.2828e-04 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0  19  0  0  0  0     0
+PCSetUp                1 1.0 1.3314e-03 1.0 1.01e+04 1.0 0.0e+00 0.0e+00 0.0e+00  2  0  0  0  0  78 100  0  0  0     8
+
+--- Event Stage 2: Solve
+
+MatMult              262 1.0 1.5792e-02 1.0 9.07e+07 1.0 0.0e+00 0.0e+00 0.0e+00 20 26  0  0  0  21 26  0  0  0  5742
+MatSolve             262 1.0 2.2357e-02 1.0 9.07e+07 1.0 0.0e+00 0.0e+00 0.0e+00 28 26  0  0  0  30 26  0  0  0  4056
+MatView                2 1.0 3.4192e-05 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+VecView                2 1.0 2.8159e-04 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+VecMDot              253 1.0 2.5593e-02 1.0 7.68e+07 1.0 0.0e+00 0.0e+00 0.0e+00 32 22  0  0  0  34 22  0  0  0  3002
+VecNorm              263 1.0 1.7968e-03 1.0 5.30e+06 1.0 0.0e+00 0.0e+00 0.0e+00  2  2  0  0  0   2  2  0  0  0  2951
+VecScale             262 1.0 3.8266e-04 1.0 2.64e+06 1.0 0.0e+00 0.0e+00 0.0e+00  0  1  0  0  0   1  1  0  0  0  6903
+VecCopy                9 1.0 1.9218e-05 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+VecSet                 9 1.0 8.3020e-06 1.0 0.00e+00 0.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0     0
+VecAXPY               17 1.0 3.2039e-05 1.0 3.43e+05 1.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0 10699
+VecAYPX                1 1.0 4.8380e-06 1.0 1.01e+04 1.0 0.0e+00 0.0e+00 0.0e+00  0  0  0  0  0   0  0  0  0  0  2084
+VecMAXPY             262 1.0 6.1281e-03 1.0 8.19e+07 1.0 0.0e+00 0.0e+00 0.0e+00  8 24  0  0  0   8 24  0  0  0 13372
+VecNormalize         262 1.0 2.2305e-03 1.0 7.92e+06 1.0 0.0e+00 0.0e+00 0.0e+00  3  2  0  0  0   3  2  0  0  0  3553
+KSPSolve               1 1.0 7.4255e-02 1.0 3.48e+08 1.0 0.0e+00 0.0e+00 0.0e+00 92 100  0  0  0  99 100  0  0  0  4687
+KSPGMRESOrthog       253 1.0 3.1475e-02 1.0 1.54e+08 1.0 0.0e+00 0.0e+00 0.0e+00 39 44  0  0  0  42 44  0  0  0  4883
+PCApply              262 1.0 2.2394e-02 1.0 9.07e+07 1.0 0.0e+00 0.0e+00 0.0e+00 28 26  0  0  0  30 26  0  0  0  4049
+------------------------------------------------------------------------------------------------------------------------
+
+Object Type          Creations   Destructions. Reports information only for process 0.
+
+--- Event Stage 0: Main Stage
+
+              Matrix     1              2
+              Vector     2             36
+       Krylov Solver     1              1
+              Viewer     4              4
+      Preconditioner     1              1
+           Index Set     0              2
+    Distributed Mesh     0              1
+   Star Forest Graph     0              2
+     Discrete System     0              1
+           Weak Form     0              1
+
+--- Event Stage 1: Setup
+
+              Matrix     2              1
+              Vector    10              1
+           Index Set     5              3
+
+--- Event Stage 2: Solve
+
+              Vector    26              1
+    Distributed Mesh     1              0
+   Star Forest Graph     2              0
+     Discrete System     1              0
+           Weak Form     1              0
+========================================================================================================================
+Average time to get PetscTime(): 2.4e-08
+#PETSc Option Table entries:
+-ksp_converged_reason # (source: command line)
+-ksp_max_it 100000 # (source: command line)
+-ksp_monitor ascii:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/monitor_manual.txt # (source: command line)
+-ksp_view # (source: command line)
+-ksp_view_final_residual # (source: command line)
+-ksp_view_rhs binary:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/b_manual.bin # (source: command line)
+-ksp_view_solution binary:/mnt2/jessicacotturone21/Tessera-Benchmarks/applications/petsc-paper-study/results/check_2026-11-03_162734/ex55_10k/x_manual.bin # (source: command line)
+-log_view # (source: command line)
+-ne 70 # (source: command line)
+#End of PETSc Option Table entries
+Compiled without FORTRAN kernels
+Compiled with full precision matrices (default)
+sizeof(short) 2 sizeof(int) 4 sizeof(long) 8 sizeof(void*) 8 sizeof(PetscScalar) 8 sizeof(PetscInt) 4
+Configure options: PETSC_ARCH=arch-tessera-opt --with-debugging=0 --with-cc=mpicc --with-cxx=mpicxx --with-fc=0 COPTFLAGS="-O2 -march=native" CXXOPTFLAGS="-O2 -march=native"
+-----------------------------------------
+Libraries compiled on 2026-09-29 02:13:23 on hydra
+Machine characteristics: Linux-6.8.0-45-generic-x86_64-with-glibc2.39
+Using PETSc directory: /mnt2/jessicacotturone21/petsc
+Using PETSc arch: arch-tessera-opt
+-----------------------------------------
+
+Using C compiler: mpicc  -fPIC -Wall -Wwrite-strings -Wno-unknown-pragmas -Wno-lto-type-mismatch -Wno-stringop-overflow -fstack-protector -fvisibility=hidden -O2 -march=native 
+-----------------------------------------
+
+Using include paths: -I/mnt2/jessicacotturone21/petsc/include -I/mnt2/jessicacotturone21/petsc/arch-tessera-opt/include
+-----------------------------------------
+
+Using C linker: mpicc
+Using libraries: -Wl,-rpath,/mnt2/jessicacotturone21/petsc/arch-tessera-opt/lib -L/mnt2/jessicacotturone21/petsc/arch-tessera-opt/lib -lpetsc -llapack -lblas -lm -lX11 -lstdc++ -lquadmath
+-----------------------------------------
+

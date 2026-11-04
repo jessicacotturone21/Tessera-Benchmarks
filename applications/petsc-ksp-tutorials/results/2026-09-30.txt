@@ -1,0 +1,307 @@
+== solver each arm uses (expected: stripped gmres ilu, manual gmres icc, manual+cg and tessera cg icc) ==
+  ex2   stripped  gmres ilu 
+  ex2   manual    gmres icc 
+  ex2   manual+cg cg icc 
+  ex2   tessera   cg icc 
+  ex54  stripped  gmres ilu 
+  ex54  manual    gmres icc 
+  ex54  manual+cg cg icc 
+  ex54  tessera   cg icc 
+  ex55  stripped  gmres ilu 
+  ex55  manual    gmres icc 
+  ex55  manual+cg cg icc 
+  ex55  tessera   cg icc 
+  ex56  stripped  gmres ilu 
+  ex56  manual    gmres icc 
+  ex56  manual+cg cg icc 
+  ex56  tessera   cg icc 
+
+== timing: 5 runs of each size ==
+ex2 100 stripped 1 0.022723 84
+ex2 100 manual 1 0.020988 84
+ex2 100 manual+cg 1 0.007689 58
+ex2 100 tessera 1 0.007709 58
+ex2 100 stripped 2 0.021675 84
+ex2 100 manual 2 0.020968 84
+ex2 100 manual+cg 2 0.007704 58
+ex2 100 tessera 2 0.007722 58
+ex2 100 stripped 3 0.021669 84
+ex2 100 manual 3 0.020895 84
+ex2 100 manual+cg 3 0.007724 58
+ex2 100 tessera 3 0.007683 58
+ex2 100 stripped 4 0.039804 84
+ex2 100 manual 4 0.040462 84
+ex2 100 manual+cg 4 0.007713 58
+ex2 100 tessera 4 0.016808 58
+ex2 100 stripped 5 0.042775 84
+ex2 100 manual 5 0.020900 84
+ex2 100 manual+cg 5 0.014833 58
+ex2 100 tessera 5 0.017852 58
+ex2 200 stripped 1 0.541880 342
+ex2 200 manual 1 0.670820 342
+ex2 200 manual+cg 1 0.070415 111
+ex2 200 tessera 1 0.115260 111
+ex2 200 stripped 2 0.674040 342
+ex2 200 manual 2 0.672110 342
+ex2 200 manual+cg 2 0.115020 111
+ex2 200 tessera 2 0.112500 111
+ex2 200 stripped 3 0.707860 342
+ex2 200 manual 3 0.682990 342
+ex2 200 manual+cg 3 0.117470 111
+ex2 200 tessera 3 0.117330 111
+ex2 200 stripped 4 0.638870 342
+ex2 200 manual 4 0.678400 342
+ex2 200 manual+cg 4 0.066683 111
+ex2 200 tessera 4 0.059017 111
+ex2 200 stripped 5 0.346530 342
+ex2 200 manual 5 0.333180 342
+ex2 200 manual+cg 5 0.059068 111
+ex2 200 tessera 5 0.058974 111
+ex2 300 stripped 1 1.297100 561
+ex2 300 manual 1 1.378600 561
+ex2 300 manual+cg 1 0.199190 166
+ex2 300 tessera 1 0.199220 166
+ex2 300 stripped 2 1.296900 561
+ex2 300 manual 2 1.289900 561
+ex2 300 manual+cg 2 0.199510 166
+ex2 300 tessera 2 0.199560 166
+ex2 300 stripped 3 1.311600 561
+ex2 300 manual 3 1.255200 561
+ex2 300 manual+cg 3 0.199710 166
+ex2 300 tessera 3 0.199690 166
+ex2 300 stripped 4 1.301700 561
+ex2 300 manual 4 1.253800 561
+ex2 300 manual+cg 4 0.199220 166
+ex2 300 tessera 4 0.200600 166
+ex2 300 stripped 5 1.484900 561
+ex2 300 manual 5 1.249200 561
+ex2 300 manual+cg 5 0.199340 166
+ex2 300 tessera 5 0.199250 166
+ex54 99 stripped 1 0.037897 126
+ex54 99 manual 1 0.034691 126
+ex54 99 manual+cg 1 0.012122 76
+ex54 99 tessera 1 0.012130 76
+ex54 99 stripped 2 0.037829 126
+ex54 99 manual 2 0.034734 126
+ex54 99 manual+cg 2 0.012136 76
+ex54 99 tessera 2 0.012171 76
+ex54 99 stripped 3 0.037899 126
+ex54 99 manual 3 0.034742 126
+ex54 99 manual+cg 3 0.012153 76
+ex54 99 tessera 3 0.012124 76
+ex54 99 stripped 4 0.037862 126
+ex54 99 manual 4 0.034802 126
+ex54 99 manual+cg 4 0.012061 76
+ex54 99 tessera 4 0.012190 76
+ex54 99 stripped 5 0.038131 126
+ex54 99 manual 5 0.034831 126
+ex54 99 manual+cg 5 0.012206 76
+ex54 99 tessera 5 0.012118 76
+ex54 199 stripped 1 0.639541 537
+ex54 199 manual 1 0.583491 537
+ex54 199 manual+cg 1 0.096233 152
+ex54 199 tessera 1 0.096512 152
+ex54 199 stripped 2 0.636937 537
+ex54 199 manual 2 0.583330 537
+ex54 199 manual+cg 2 0.096446 152
+ex54 199 tessera 2 0.096435 152
+ex54 199 stripped 3 0.637526 537
+ex54 199 manual 3 0.584382 537
+ex54 199 manual+cg 3 0.096070 152
+ex54 199 tessera 3 0.096176 152
+ex54 199 stripped 4 0.635258 537
+ex54 199 manual 4 0.580431 537
+ex54 199 manual+cg 4 0.096391 152
+ex54 199 tessera 4 0.096040 152
+ex54 199 stripped 5 0.639326 537
+ex54 199 manual 5 0.581626 537
+ex54 199 manual+cg 5 0.096311 152
+ex54 199 tessera 5 0.096135 152
+ex54 299 stripped 1 2.451134 899
+ex54 299 manual 1 2.251546 899
+ex54 299 manual+cg 1 0.297679 208
+ex54 299 tessera 1 0.297903 208
+ex54 299 stripped 2 2.473378 899
+ex54 299 manual 2 2.241214 899
+ex54 299 manual+cg 2 0.297846 208
+ex54 299 tessera 2 0.297647 208
+ex54 299 stripped 3 2.440102 899
+ex54 299 manual 3 2.240672 899
+ex54 299 manual+cg 3 0.297930 208
+ex54 299 tessera 3 0.298128 208
+ex54 299 stripped 4 2.449771 899
+ex54 299 manual 4 2.235704 899
+ex54 299 manual+cg 4 0.298646 208
+ex54 299 tessera 4 0.298631 208
+ex54 299 stripped 5 2.440120 899
+ex54 299 manual 5 2.250664 899
+ex54 299 manual+cg 5 0.298155 208
+ex54 299 tessera 5 0.298246 208
+ex55 70 stripped 1 0.072532 253
+ex55 70 manual 1 0.072111 253
+ex55 70 manual+cg 1 0.018410 107
+ex55 70 tessera 1 0.018245 107
+ex55 70 stripped 2 0.072395 253
+ex55 70 manual 2 0.071754 253
+ex55 70 manual+cg 2 0.018365 107
+ex55 70 tessera 2 0.018178 107
+ex55 70 stripped 3 0.072684 253
+ex55 70 manual 3 0.072089 253
+ex55 70 manual+cg 3 0.018447 107
+ex55 70 tessera 3 0.018425 107
+ex55 70 stripped 4 0.072660 253
+ex55 70 manual 4 0.072207 253
+ex55 70 manual+cg 4 0.018352 107
+ex55 70 tessera 4 0.018277 107
+ex55 70 stripped 5 0.072600 253
+ex55 70 manual 5 0.072349 253
+ex55 70 manual+cg 5 0.018262 107
+ex55 70 tessera 5 0.018399 107
+ex55 141 stripped 1 1.482296 1281
+ex55 141 manual 1 1.563087 1378
+ex55 141 manual+cg 1 0.146811 218
+ex55 141 tessera 1 0.147388 218
+ex55 141 stripped 2 1.482643 1281
+ex55 141 manual 2 1.567905 1378
+ex55 141 manual+cg 2 0.147026 218
+ex55 141 tessera 2 0.146908 218
+ex55 141 stripped 3 1.474019 1281
+ex55 141 manual 3 1.561944 1378
+ex55 141 manual+cg 3 0.147554 218
+ex55 141 tessera 3 0.147080 218
+ex55 141 stripped 4 1.481546 1281
+ex55 141 manual 4 1.566790 1378
+ex55 141 manual+cg 4 0.146651 218
+ex55 141 tessera 4 0.148107 218
+ex55 141 stripped 5 1.518242 1281
+ex55 141 manual 5 1.564173 1378
+ex55 141 manual+cg 5 0.146717 218
+ex55 141 tessera 5 0.147338 218
+ex55 211 stripped 1 6.270529 2298
+ex55 211 manual 1 5.096271 1925
+ex55 211 manual+cg 1 0.508711 329
+ex55 211 tessera 1 0.508275 329
+ex55 211 stripped 2 6.288910 2298
+ex55 211 manual 2 5.097951 1925
+ex55 211 manual+cg 2 0.506488 329
+ex55 211 tessera 2 0.510693 329
+ex55 211 stripped 3 6.250514 2298
+ex55 211 manual 3 5.088808 1925
+ex55 211 manual+cg 3 0.508912 329
+ex55 211 tessera 3 0.508925 329
+ex55 211 stripped 4 6.259761 2298
+ex55 211 manual 4 5.093217 1925
+ex55 211 manual+cg 4 0.508841 329
+ex55 211 tessera 4 0.509805 329
+ex55 211 stripped 5 6.228005 2298
+ex55 211 manual 5 5.108371 1925
+ex55 211 manual+cg 5 0.508792 329
+ex55 211 tessera 5 0.511459 329
+ex56 14 stripped 1 0.016940 30
+ex56 14 manual 1 0.020028 30
+ex56 14 manual+cg 1 0.019007 37
+ex56 14 tessera 1 0.018826 37
+ex56 14 stripped 2 0.017245 30
+ex56 14 manual 2 0.020101 30
+ex56 14 manual+cg 2 0.018908 37
+ex56 14 tessera 2 0.018904 37
+ex56 14 stripped 3 0.017524 30
+ex56 14 manual 3 0.020738 30
+ex56 14 manual+cg 3 0.018785 37
+ex56 14 tessera 3 0.018753 37
+ex56 14 stripped 4 0.017109 30
+ex56 14 manual 4 0.020098 30
+ex56 14 manual+cg 4 0.018997 37
+ex56 14 tessera 4 0.018821 37
+ex56 14 stripped 5 0.017234 30
+ex56 14 manual 5 0.020109 30
+ex56 14 manual+cg 5 0.018912 37
+ex56 14 tessera 5 0.018756 37
+ex56 23 stripped 1 0.240906 55
+ex56 23 manual 1 0.238320 55
+ex56 23 manual+cg 1 0.225732 62
+ex56 23 tessera 1 0.227320 62
+ex56 23 stripped 2 0.242443 55
+ex56 23 manual 2 0.237246 55
+ex56 23 manual+cg 2 0.233248 62
+ex56 23 tessera 2 0.221955 62
+ex56 23 stripped 3 0.244660 55
+ex56 23 manual 3 0.245181 55
+ex56 23 manual+cg 3 0.231568 62
+ex56 23 tessera 3 0.234405 62
+ex56 23 stripped 4 0.243771 55
+ex56 23 manual 4 0.237495 55
+ex56 23 manual+cg 4 0.234494 62
+ex56 23 tessera 4 0.219908 62
+ex56 23 stripped 5 0.239358 55
+ex56 23 manual 5 0.243924 55
+ex56 23 manual+cg 5 0.226480 62
+ex56 23 tessera 5 0.231103 62
+ex56 30 stripped 1 0.716956 69
+ex56 30 manual 1 0.764153 69
+ex56 30 manual+cg 1 0.725492 80
+ex56 30 tessera 1 0.722208 80
+ex56 30 stripped 2 0.719717 69
+ex56 30 manual 2 0.720311 69
+ex56 30 manual+cg 2 0.725010 80
+ex56 30 tessera 2 0.722642 80
+ex56 30 stripped 3 0.709710 69
+ex56 30 manual 3 0.716010 69
+ex56 30 manual+cg 3 0.720872 80
+ex56 30 tessera 3 0.718716 80
+ex56 30 stripped 4 0.713030 69
+ex56 30 manual 4 0.717290 69
+ex56 30 manual+cg 4 0.717289 80
+ex56 30 tessera 4 0.716319 80
+ex56 30 stripped 5 0.714248 69
+ex56 30 manual 5 0.715089 69
+ex56 30 manual+cg 5 0.720543 80
+ex56 30 tessera 5 0.719575 80
+
+== mean seconds +- std dev over 5 runs (results_tutorials_2026-09-30_171531.txt) ==
+      n    stripped            manual              manual+cg           tessera            
+ex2   100  0.0297 +- 0.0106    0.0248 +- 0.0087    0.0091 +- 0.0032    0.0116 +- 0.0053   
+ex2   200  0.5818 +- 0.1454    0.6075 +- 0.1534    0.0857 +- 0.0282    0.0926 +- 0.0307   
+ex2   300  1.3384 +- 0.0821    1.2853 +- 0.0546    0.1994 +- 0.0002    0.1997 +- 0.0006   
+ex54  99   0.0379 +- 0.0001    0.0348 +- 0.0001    0.0121 +- 0.0001    0.0121 +- 0.0000   
+ex54  199  0.6377 +- 0.0018    0.5827 +- 0.0016    0.0963 +- 0.0001    0.0963 +- 0.0002   
+ex54  299  2.4509 +- 0.0136    2.2440 +- 0.0069    0.2981 +- 0.0004    0.2981 +- 0.0004   
+ex55  70   0.0726 +- 0.0001    0.0721 +- 0.0002    0.0184 +- 0.0001    0.0183 +- 0.0001   
+ex55  141  1.4877 +- 0.0174    1.5648 +- 0.0025    0.1470 +- 0.0004    0.1474 +- 0.0005   
+ex55  211  6.2595 +- 0.0227    5.0969 +- 0.0073    0.5083 +- 0.0010    0.5098 +- 0.0013   
+ex56  14   0.0172 +- 0.0002    0.0202 +- 0.0003    0.0189 +- 0.0001    0.0188 +- 0.0001   
+ex56  23   0.2422 +- 0.0021    0.2404 +- 0.0038    0.2303 +- 0.0040    0.2269 +- 0.0061   
+ex56  30   0.7147 +- 0.0038    0.7266 +- 0.0211    0.7218 +- 0.0034    0.7199 +- 0.0026   
+
+speedup over stripped, and KSP iterations
+      n    manual     manual+cg  tessera      iterations (stripped / manual / manual+cg / tessera)
+ex2   100  1.20x      3.26x      2.57x        84 / 84 / 58 / 58
+ex2   200  0.96x      6.79x      6.28x        342 / 342 / 111 / 111
+ex2   300  1.04x      6.71x      6.70x        561 / 561 / 166 / 166
+ex54  99   1.09x      3.12x      3.12x        126 / 126 / 76 / 76
+ex54  199  1.09x      6.62x      6.62x        537 / 537 / 152 / 152
+ex54  299  1.09x      8.22x      8.22x        899 / 899 / 208 / 208
+ex55  70   1.01x      3.95x      3.96x        253 / 253 / 107 / 107
+ex55  141  0.95x      10.12x     10.10x       1281 / 1378 / 218 / 218
+ex55  211  1.23x      12.31x     12.28x       2298 / 1925 / 329 / 329
+ex56  14   0.85x      0.91x      0.91x        30 / 30 / 37 / 37
+ex56  23   1.01x      1.05x      1.07x        55 / 55 / 62 / 62
+ex56  30   0.98x      0.99x      0.99x        69 / 69 / 80 / 80
+
+speedup over manual (the tutorial as shipped)
+      n    manual+cg  tessera   
+ex2   100  2.72x      2.15x     
+ex2   200  7.09x      6.56x     
+ex2   300  6.45x      6.44x     
+ex54  99   2.86x      2.86x     
+ex54  199  6.05x      6.05x     
+ex54  299  7.53x      7.53x     
+ex55  70   3.93x      3.94x     
+ex55  141  10.65x     10.62x    
+ex55  211  10.03x     10.00x    
+ex56  14   1.07x      1.07x     
+ex56  23   1.04x      1.06x     
+ex56  30   1.01x      1.01x 
+
+
+

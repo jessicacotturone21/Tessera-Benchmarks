@@ -1,0 +1,207 @@
+diff --git a/src/mpfr.h b/src/mpfr.h
+index a89655653..357a62738 100644
+--- a/src/mpfr.h
++++ b/src/mpfr.h
+@@ -459,8 +459,21 @@ __MPFR_DECLSPEC void mpfr_flags_restore (mpfr_flags_t,
+ 
+ __MPFR_DECLSPEC int mpfr_check_range (mpfr_ptr, int, mpfr_rnd_t);
+ 
++/* init2 and clear are resource operations, not value operations: init2
++   allocates the limb array and clear frees it. They are annotated so that
++   they stop taking an mpfr_t's alloca by raw address, which is what pins
++   that alloca and prevents polygeist-mem2reg from promoting it -- without
++   that promotion no use-def edge can reach across a loop boundary. Note
++   init2 needs its rop marked written because it writes the whole struct,
++   while clear only reads the struct to free the pointer inside it. */
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.init2(rop:val=out, prec)")))
++#endif
+ __MPFR_DECLSPEC void mpfr_init2 (mpfr_ptr, mpfr_prec_t);
+ __MPFR_DECLSPEC void mpfr_init (mpfr_ptr);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.clear(rop:val=in)")))
++#endif
+ __MPFR_DECLSPEC void mpfr_clear (mpfr_ptr);
+ 
+ __MPFR_DECLSPEC void
+@@ -533,7 +546,13 @@ __MPFR_DECLSPEC int mpfr_get_f (mpf_ptr, mpfr_srcptr, mpfr_rnd_t);
+ #endif
+ __MPFR_DECLSPEC int mpfr_set_si (mpfr_ptr, long, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_set_ui (mpfr_ptr, unsigned long, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.set_si_2exp(rop:val=inout, op, e, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_set_si_2exp (mpfr_ptr, long, mpfr_exp_t, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.set_ui_2exp(rop:val=inout, op, e, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_set_ui_2exp (mpfr_ptr, unsigned long, mpfr_exp_t,
+                                       mpfr_rnd_t);
+ #ifndef MPFR_USE_MINI_GMP
+@@ -551,8 +570,19 @@ __MPFR_DECLSPEC int mpfr_init_set_str (mpfr_ptr, const char *, int,
+                                        mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_set4 (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t, int);
+ __MPFR_DECLSPEC int mpfr_abs (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++/* Reachable as a call only where the mpfr_set macro below has been #undef'd;
++   see mpfr_add_zero_bench.c. */
++__attribute__((tessera_op("mpfr.set(rop:val=inout, x:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_set (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.neg(rop:val=inout, x:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_neg (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.signbit(x:val=in)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_signbit (mpfr_srcptr);
+ __MPFR_DECLSPEC int mpfr_setsign (mpfr_ptr, mpfr_srcptr, int, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_copysign (mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
+@@ -605,11 +635,27 @@ __MPFR_DECLSPEC int mpfr_sprintf (char*, const char*, ...);
+ __MPFR_DECLSPEC int mpfr_snprintf (char*, size_t, const char*, ...);
+ #endif
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.pow(rop:val=inout, x:val=in, y:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_pow (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++/* x^0.5 is sqrt(x): both are correctly rounded, so the value, the ternary
++   value and the flags are the same, except at x = -0 (pow gives +0, sqrt -0)
++   and x = -inf (pow gives +inf, sqrt NaN), which the sign bit excludes.
++   mpfr_pow has no special case for 0.5 and takes its general exp/log path.
++   y is tested for NaN first because mpfr_cmp_d returns 0 for a NaN (as if
++   equal) and raises the erange flag; the condition short-circuits. */
++#pragma optimize "if mpfr.nan_p(y) == 0 && mpfr.cmp_d(y, 0.5) == 0 && mpfr.signbit(x) == 0, mpfr.pow(rop, x, y, rnd) -> mpfr.sqrt(rop, x, rnd)"
++#endif
+ __MPFR_DECLSPEC int mpfr_powr (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_pow_si (mpfr_ptr, mpfr_srcptr, long, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_compound (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_compound_si (mpfr_ptr, mpfr_srcptr, long, mpfr_rnd_t);
++
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.pow_ui(rop:val=inout, base:val=in, exp, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_pow_ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                  mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_ui_pow_ui (mpfr_ptr, unsigned long, unsigned long,
+@@ -618,13 +664,26 @@ __MPFR_DECLSPEC int mpfr_ui_pow (mpfr_ptr, unsigned long, mpfr_srcptr,
+                                  mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_pow_z (mpfr_ptr, mpfr_srcptr, mpz_srcptr, mpfr_rnd_t);
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.sqrt(rop:val=inout, x:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_sqrt (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_sqrt_ui (mpfr_ptr, unsigned long, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_rec_sqrt (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.add(rop:val=inout, x:val=in, y:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_add (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_sub (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
++
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((pure_tessera_op("mpfr.mul(rop:val=inout, x:val=in, y:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_mul (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.div(rop:val=inout, x:val=in, y:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_div (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t);
+ 
+ __MPFR_DECLSPEC int mpfr_add_ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+@@ -633,8 +692,14 @@ __MPFR_DECLSPEC int mpfr_sub_ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                  mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_ui_sub (mpfr_ptr, unsigned long, mpfr_srcptr,
+                                  mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.mul_ui(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_mul_ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                  mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.div_ui(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_div_ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                  mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_ui_div (mpfr_ptr, unsigned long, mpfr_srcptr,
+@@ -654,6 +719,9 @@ __MPFR_DECLSPEC int mpfr_mul_d (mpfr_ptr, mpfr_srcptr, double, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_div_d (mpfr_ptr, mpfr_srcptr, double, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_d_div (mpfr_ptr, double, mpfr_srcptr, mpfr_rnd_t);
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.sqr(rop:val=inout, x:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_sqr (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
+ 
+ __MPFR_DECLSPEC int mpfr_const_pi (mpfr_ptr, mpfr_rnd_t);
+@@ -682,6 +750,9 @@ __MPFR_DECLSPEC int mpfr_li2 (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
+ 
+ __MPFR_DECLSPEC int mpfr_cmp  (mpfr_srcptr, mpfr_srcptr);
+ __MPFR_DECLSPEC int mpfr_cmp3 (mpfr_srcptr, mpfr_srcptr, int);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.cmp_d(x:val=in, d)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_cmp_d (mpfr_srcptr, double);
+ __MPFR_DECLSPEC int mpfr_cmp_ld (mpfr_srcptr, long double);
+ __MPFR_DECLSPEC int mpfr_cmp_ui (mpfr_srcptr, unsigned long);
+@@ -699,11 +770,36 @@ __MPFR_DECLSPEC int mpfr_mul_2exp (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                    mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_div_2exp (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                    mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.mul_2ui(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_mul_2ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                   mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.div_2ui(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_div_2ui (mpfr_ptr, mpfr_srcptr, unsigned long,
+                                   mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++/* What the mpfr_mul_ui and mpfr_div_ui macros further down do for a literal
++   power of two, as rules: scaling by 2^k only moves the exponent, so it is
++   exact up to overflow and underflow, which the 2ui functions handle as the
++   ui ones do (mpfr_div_ui itself ends in mpfr_div_2si for a power of two).
++   Unlike the macros these need no compiler extension and still apply with
++   MPFR_USE_NO_MACRO. As in the macros (__builtin_constant_p), only a
++   constant n is rewritten, and the condition and log2(n) are both settled at
++   compile time, so nothing is ever checked at run time. Any other n is left
++   to mpfr_mul_ui and mpfr_div_ui, which test for a power of two themselves. */
++#pragma optimize "if constant(n) && power_of_two(n), mpfr.mul_ui(rop, x, n, rnd) -> mpfr.mul_2ui(rop, x, log2(n), rnd)"
++#pragma optimize "if constant(n) && power_of_two(n), mpfr.div_ui(rop, x, n, rnd) -> mpfr.div_2ui(rop, x, log2(n), rnd)"
++#endif
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.mul_2si(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_mul_2si (mpfr_ptr, mpfr_srcptr, long, mpfr_rnd_t);
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.div_2si(rop:val=inout, x:val=in, n, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_div_2si (mpfr_ptr, mpfr_srcptr, long, mpfr_rnd_t);
+ 
+ __MPFR_DECLSPEC int mpfr_rint (mpfr_ptr, mpfr_srcptr, mpfr_rnd_t);
+@@ -741,6 +837,9 @@ __MPFR_DECLSPEC int mpfr_fits_intmax_p (mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC void mpfr_swap (mpfr_ptr, mpfr_ptr);
+ __MPFR_DECLSPEC void mpfr_dump (mpfr_srcptr);
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.nan_p(x:val=in)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_nan_p (mpfr_srcptr);
+ __MPFR_DECLSPEC int mpfr_inf_p (mpfr_srcptr);
+ __MPFR_DECLSPEC int mpfr_number_p (mpfr_srcptr);
+@@ -840,6 +939,9 @@ __MPFR_DECLSPEC int mpfr_sub_z (mpfr_ptr, mpfr_srcptr, mpz_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_z_sub (mpfr_ptr, mpz_srcptr, mpfr_srcptr, mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_cmp_z (mpfr_srcptr, mpz_srcptr);
+ 
++#ifdef MPFR_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfr.fma(rop:val=inout, x:val=in, y:val=in, z:val=in, rnd)")))
++#endif
+ __MPFR_DECLSPEC int mpfr_fma (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_srcptr,
+                               mpfr_rnd_t);
+ __MPFR_DECLSPEC int mpfr_fms (mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_srcptr,

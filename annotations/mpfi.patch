@@ -1,0 +1,108 @@
+diff --git a/src/mpfi.h b/src/mpfi.h
+index 04fbe3f..3166d4b 100644
+--- a/src/mpfi.h
++++ b/src/mpfi.h
+@@ -75,6 +75,9 @@ void    mpfi_set_prec   (mpfi_ptr, mpfr_prec_t);
+ /* assignment functions                         */
+ int     mpfi_set        (mpfi_ptr, mpfi_srcptr);
+ int     mpfi_set_si     (mpfi_ptr, const long);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.set_ui(rop:val=inout, n)")))
++#endif
+ int     mpfi_set_ui     (mpfi_ptr, const unsigned long);
+ /* int     mpfi_set_sj     (mpfi_ptr, const intmax_t); */
+ /* int     mpfi_set_uj     (mpfi_ptr, const uintmax_t); */
+@@ -136,7 +139,13 @@ void    mpfi_get_fr     (mpfr_ptr, mpfi_srcptr);
+ /* arithmetic operations between two interval operands */
+ int     mpfi_add        (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
+ int     mpfi_sub        (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.mul(rop:val=inout, x:val=in, y:val=in)")))
++#endif
+ int     mpfi_mul        (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.div(rop:val=inout, x:val=in, y:val=in)")))
++#endif
+ int     mpfi_div        (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
+ 
+ /* arithmetic operations between an interval operand and a double prec. floating-point */
+@@ -151,7 +160,13 @@ int     mpfi_d_div      (mpfi_ptr, const double, mpfi_srcptr);
+ int     mpfi_add_ui     (mpfi_ptr, mpfi_srcptr, const unsigned long);
+ int     mpfi_sub_ui     (mpfi_ptr, mpfi_srcptr, const unsigned long);
+ int     mpfi_ui_sub     (mpfi_ptr, const unsigned long, mpfi_srcptr);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.mul_ui(rop:val=inout, x:val=in, n)")))
++#endif
+ int     mpfi_mul_ui     (mpfi_ptr, mpfi_srcptr, const unsigned long);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.div_ui(rop:val=inout, x:val=in, n)")))
++#endif
+ int     mpfi_div_ui     (mpfi_ptr, mpfi_srcptr, const unsigned long);
+ int     mpfi_ui_div     (mpfi_ptr, const unsigned long, mpfi_srcptr);
+ 
+@@ -207,11 +222,30 @@ int	mpfi_div_ext	(mpfi_ptr, mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
+ 
+ /* various operations */
+ int     mpfi_mul_2exp   (mpfi_ptr, mpfi_srcptr, unsigned long);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.mul_2ui(rop:val=inout, x:val=in, n)")))
++#endif
+ int     mpfi_mul_2ui    (mpfi_ptr, mpfi_srcptr, unsigned long);
+ int     mpfi_mul_2si    (mpfi_ptr, mpfi_srcptr, long);
+ int     mpfi_div_2exp   (mpfi_ptr, mpfi_srcptr, unsigned long);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.div_2ui(rop:val=inout, x:val=in, n)")))
++#endif
+ int     mpfi_div_2ui    (mpfi_ptr, mpfi_srcptr, unsigned long);
+ int     mpfi_div_2si    (mpfi_ptr, mpfi_srcptr, long);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++/* Scaling by a literal power of two is an exponent shift, as MPFR's
++   mpfr_mul_ui and mpfr_div_ui macros do for points, which MPFI has no
++   counterpart of. For n = 2^k >= 1 both pairs round each endpoint outward
++   the same way (exactly, barring overflow and underflow, which MPFR handles
++   alike) and return the same inexact flags. The one difference is an
++   interval with a single NaN endpoint, which MPFI's functions never make:
++   mpfi_mul_ui makes both endpoints NaN, mpfi_mul_2ui leaves the other; both
++   are NaN intervals. Only a constant n is rewritten, and the condition and
++   log2(n) are settled at compile time, so nothing is checked at run time. */
++#pragma optimize "if constant(n) && power_of_two(n), mpfi.mul_ui(rop, x, n) -> mpfi.mul_2ui(rop, x, log2(n))"
++#pragma optimize "if constant(n) && power_of_two(n), mpfi.div_ui(rop, x, n) -> mpfi.div_2ui(rop, x, log2(n))"
++#endif
+ 
+ /* Special functions                                        */
+ int     mpfi_log        (mpfi_ptr, mpfi_srcptr);
+@@ -279,11 +313,24 @@ extern int    (*mpfi_is_nonpos) (mpfi_srcptr);
+ extern int    (*mpfi_is_zero)   (mpfi_srcptr);
+ extern int    (*mpfi_is_strictly_pos) (mpfi_srcptr);
+ extern int    (*mpfi_is_strictly_neg) (mpfi_srcptr);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++/* mpfi_is_zero is a function pointer, which cannot carry an annotation. This
++   is the function it points to unless a program replaces it; a rule that
++   asks whether an interval is [0, 0] calls it directly. */
++__attribute__((tessera_op("mpfi.is_zero(x:val=in)")))
++int     mpfi_is_zero_default (mpfi_srcptr);
++#endif
+ 
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.has_zero(x:val=in)")))
++#endif
+ int     mpfi_has_zero   (mpfi_srcptr);
+ 
+ int     mpfi_nan_p      (mpfi_srcptr);
+ int     mpfi_inf_p      (mpfi_srcptr);
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.bounded_p(x:val=in)")))
++#endif
+ int     mpfi_bounded_p  (mpfi_srcptr);
+ 
+ /* Interval manipulation */
+@@ -334,6 +381,9 @@ int     mpfi_is_inside_q      	(mpq_srcptr, mpfi_srcptr);
+ int     mpfi_is_inside_fr   	(mpfr_srcptr, mpfi_srcptr);
+ 
+ /* set operations */
++#ifdef MPFI_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mpfi.is_empty(x:val=in)")))
++#endif
+ int     mpfi_is_empty   (mpfi_srcptr);
+ int     mpfi_intersect  (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);
+ int     mpfi_union      (mpfi_ptr, mpfi_srcptr, mpfi_srcptr);

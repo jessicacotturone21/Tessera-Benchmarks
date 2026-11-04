@@ -1,0 +1,4 @@
+Tue Nov  3 02:49:01 AM CST 2026 waiting for timing pass (pid 3069297)
+Tue Nov  3 02:57:16 AM CST 2026 timing pass did not finish; re-timing: ex55,ex56
+Tue Nov  3 04:10:18 AM CST 2026 running the equal-accuracy pass
+Tue Nov  3 04:25:27 AM CST 2026 all measurements finished

@@ -1,0 +1,124 @@
+diff --git a/linalg/densemat.hpp b/linalg/densemat.hpp
+index d066c08ce..fa0a238de 100644
+--- a/linalg/densemat.hpp
++++ b/linalg/densemat.hpp
+@@ -99,9 +99,15 @@ public:
+    { if (OwnsData()) { data.Delete(); } ClearExternalData(); }
+ 
+    /// For backward compatibility define Size to be synonym of Width()
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.size(this:val=in)")))
++#endif
+    int Size() const { return Width(); }
+ 
+    // Total size = width*height
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.total_size(this:val=in)")))
++#endif
+    int TotalSize() const { return width*height; }
+ 
+    /// Change the size of the DenseMatrix to s x s.
+@@ -111,6 +117,9 @@ public:
+    void SetSize(int h, int w);
+ 
+    /// Returns the matrix data array.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.data(this:val=in)")))
++#endif
+    inline real_t *Data() const
+    { return const_cast<real_t*>((const real_t*)data);}
+ 
+@@ -205,6 +214,9 @@ public:
+    MatrixInverse *Inverse() const override;
+ 
+    /// Replaces the current matrix with its inverse
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.invert(this:val=inout)")))
++#endif
+    void Invert();
+ 
+    /// Replaces the current matrix with its square root inverse
+@@ -244,6 +256,9 @@ public:
+    DenseMatrix &operator=(const real_t *d);
+ 
+    /// Sets the matrix size and elements equal to those of m
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   __attribute__((tessera_op("mfem.assign(this:val=inout, m:val=in)")))
++#endif
+    DenseMatrix &operator=(const DenseMatrix &m);
+ 
+    DenseMatrix &operator+=(const real_t *m);
+@@ -529,6 +544,9 @@ void Add(real_t alpha, const DenseMatrix &A,
+ bool LinearSolve(DenseMatrix& A, real_t* X, real_t TOL = 1.e-9);
+ 
+ /// Matrix matrix multiplication.  A = B * C.
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult(b:val=in, c:val=in, a:val=inout)")))
++#endif
+ void Mult(const DenseMatrix &b, const DenseMatrix &c, DenseMatrix &a);
+ 
+ /// Matrix matrix multiplication.  A += B * C.
+@@ -548,6 +566,9 @@ void CalcAdjugateTranspose(const DenseMatrix &a, DenseMatrix &adjat);
+ 
+ /** Calculate the inverse of a matrix (for NxN matrices, N=1,2,3) or the
+     left inverse (A^t.A)^{-1}.A^t (for 2x1, 3x1, or 3x2 matrices) */
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.calc_inverse(a:val=in, inva:val=inout)")))
++#endif
+ void CalcInverse(const DenseMatrix &a, DenseMatrix &inva);
+ 
+ /// Calculate the inverse transpose of a matrix (for NxN matrices, N=1,2,3)
+@@ -559,6 +580,9 @@ void CalcInverseTranspose(const DenseMatrix &a, DenseMatrix &inva);
+ void CalcOrtho(const DenseMatrix &J, Vector &n);
+ 
+ /// Calculate the matrix A.At
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_aat(a:val=in, aat:val=inout)")))
++#endif
+ void MultAAt(const DenseMatrix &a, DenseMatrix &aat);
+ 
+ /// ADAt = A D A^t, where D is diagonal
+@@ -568,6 +592,9 @@ void MultADAt(const DenseMatrix &A, const Vector &D, DenseMatrix &ADAt);
+ void AddMultADAt(const DenseMatrix &A, const Vector &D, DenseMatrix &ADAt);
+ 
+ /// Multiply a matrix A with the transpose of a matrix B:   A*Bt
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_abt(A:val=in, B:val=in, ABt:val=inout)")))
++#endif
+ void MultABt(const DenseMatrix &A, const DenseMatrix &B, DenseMatrix &ABt);
+ 
+ /// ADBt = A D B^t, where D is diagonal
+@@ -586,6 +613,9 @@ void AddMult_a_ABt(real_t a, const DenseMatrix &A, const DenseMatrix &B,
+                    DenseMatrix &ABt);
+ 
+ /// Multiply the transpose of a matrix A with a matrix B:   At*B
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.mult_at_b(A:val=in, B:val=in, AtB:val=inout)")))
++#endif
+ void MultAtB(const DenseMatrix &A, const DenseMatrix &B, DenseMatrix &AtB);
+ 
+ /// AtB += A^t * B
+diff --git a/linalg/kernels.hpp b/linalg/kernels.hpp
+index 76d1f997b..fcc30ccb3 100644
+--- a/linalg/kernels.hpp
++++ b/linalg/kernels.hpp
+@@ -368,6 +368,9 @@ void AddMult(const int Aheight, const int Awidth, const int Bwidth,
+     C are of sizes @a Aheight x @a Awidth, @a Aheight x @a Bwidth and @a Bwidth
+     x @a Awidth, respectively. */
+ template<typename TA, typename TB, typename TC>
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.kernels_mult(ah, aw, bw, bd, cd, ad)")))
++#endif
+ MFEM_HOST_DEVICE inline
+ void Mult(const int Aheight, const int Awidth, const int Bwidth,
+           const TB *Bdata, const TC *Cdata, TA *Adata)
+@@ -443,6 +446,9 @@ void AddMultAtB(const int Aheight, const int Awidth, const int Bwidth,
+     and data @a Adata with a matrix of size @a Aheight x @a Bwidth and data @a
+     Bdata: At * B. Return the result in a matrix with data @a AtBdata. */
+ template<typename TA, typename TB, typename TC>
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("mfem.kernels_mult_at_b(ah, aw, bw, ad, bd, cd)")))
++#endif
+ MFEM_HOST_DEVICE inline
+ void MultAtB(const int Aheight, const int Awidth, const int Bwidth,
+              const TA *Adata, const TB *Bdata, TC *AtBdata)

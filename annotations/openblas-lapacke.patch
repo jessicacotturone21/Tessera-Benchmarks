@@ -1,0 +1,80 @@
+--- a/include/lapacke.h
++++ b/include/lapacke.h
+@@ -908,6 +908,14 @@
+ lapack_int LAPACKE_sgesv( int matrix_layout, lapack_int n, lapack_int nrhs,
+                           float* a, lapack_int lda, lapack_int* ipiv, float* b,
+                           lapack_int ldb );
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++/* The arrays are passed as the pointers they are, so a property of the matrix
++   behind `a` -- SPD, say -- is tracked on the pointer. (This used the old
++   :byref markers, which Tessera no longer accepts; see
++   Tessera-Benchmarks/tessera_lapack.h for the inv->solve rule they served.) */
++__attribute__((tessera_op(
++    "lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb)")))
++#endif
+ lapack_int LAPACKE_dgesv( int matrix_layout, lapack_int n, lapack_int nrhs,
+                           double* a, lapack_int lda, lapack_int* ipiv,
+                           double* b, lapack_int ldb );
+@@ -1100,6 +1108,11 @@
+ 
+ lapack_int LAPACKE_sgetrf( int matrix_layout, lapack_int m, lapack_int n,
+                            float* a, lapack_int lda, lapack_int* ipiv );
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++/* a: overwritten with its LU factors. ipiv: pivot indices, written. */
++__attribute__((tessera_op(
++    "lapack.getrf(layout, m, n, a:byref:result, lda, ipiv:byref:result)")))
++#endif
+ lapack_int LAPACKE_dgetrf( int matrix_layout, lapack_int m, lapack_int n,
+                            double* a, lapack_int lda, lapack_int* ipiv );
+ lapack_int LAPACKE_cgetrf( int matrix_layout, lapack_int m, lapack_int n,
+@@ -1122,6 +1135,11 @@
+ 
+ lapack_int LAPACKE_sgetri( int matrix_layout, lapack_int n, float* a,
+                            lapack_int lda, const lapack_int* ipiv );
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++/* a: LU factors in, explicit inverse out. ipiv: read only. */
++__attribute__((tessera_op(
++    "lapack.getri(layout, n, a:byref:result, lda, ipiv:byref)")))
++#endif
+ lapack_int LAPACKE_dgetri( int matrix_layout, lapack_int n, double* a,
+                            lapack_int lda, const lapack_int* ipiv );
+ lapack_int LAPACKE_cgetri( int matrix_layout, lapack_int n,
+@@ -2999,9 +3017,23 @@
+ lapack_int LAPACKE_sposv( int matrix_layout, char uplo, lapack_int n,
+                           lapack_int nrhs, float* a, lapack_int lda, float* b,
+                           lapack_int ldb );
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++__attribute__((tessera_op(
++    "lapack.posv(layout, uplo, n, nrhs, a, lda, b, ldb)")))
++#endif
+ lapack_int LAPACKE_dposv( int matrix_layout, char uplo, lapack_int n,
+                           lapack_int nrhs, double* a, lapack_int lda, double* b,
+                           lapack_int ldb );
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++/* An SPD system solved by Cholesky instead of LU: about half the flops, and
++   no pivoting. Both leave the solution in b. What they leave in a differs --
++   LU factors and pivots in ipiv from dgesv, the Cholesky factor in a's upper
++   triangle (85 is 'U') from dposv, which does not touch ipiv -- so this is for
++   callers that use b, not the factors. A matrix that is SPD in exact
++   arithmetic but too ill-conditioned for Cholesky makes dposv return info > 0
++   where dgesv would have succeeded. */
++#pragma optimize "if SPD(a), lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb) -> lapack.posv(layout, 85, n, nrhs, a, lda, b, ldb)"
++#endif
+ lapack_int LAPACKE_cposv( int matrix_layout, char uplo, lapack_int n,
+                           lapack_int nrhs, lapack_complex_float* a,
+                           lapack_int lda, lapack_complex_float* b,
+--- a/include/cblas.h
++++ b/include/cblas.h
+@@ -233,6 +233,12 @@
+ 
+ void cblas_sgemv(OPENBLAS_CONST enum CBLAS_ORDER order,  OPENBLAS_CONST enum CBLAS_TRANSPOSE trans,  OPENBLAS_CONST blasint m, OPENBLAS_CONST blasint n,
+ 		 OPENBLAS_CONST float alpha, OPENBLAS_CONST float  *a, OPENBLAS_CONST blasint lda,  OPENBLAS_CONST float  *x, OPENBLAS_CONST blasint incx,  OPENBLAS_CONST float beta,  float  *y, OPENBLAS_CONST blasint incy);
++#ifdef TESSERA_ENABLE_ANNOTATIONS
++/* y := alpha*A*x + beta*y. Root of the inv(A)@x -> solve(A,x) match. */
++__attribute__((tessera_op(
++    "blas.gemv(layout, trans, m, n, alpha, a:byref, lda, x:byref, incx, beta, "
++    "y:byref:result, incy)")))
++#endif
+ void cblas_dgemv(OPENBLAS_CONST enum CBLAS_ORDER order,  OPENBLAS_CONST enum CBLAS_TRANSPOSE trans,  OPENBLAS_CONST blasint m, OPENBLAS_CONST blasint n,
+ 		 OPENBLAS_CONST double alpha, OPENBLAS_CONST double  *a, OPENBLAS_CONST blasint lda,  OPENBLAS_CONST double  *x, OPENBLAS_CONST blasint incx,  OPENBLAS_CONST double beta,  double  *y, OPENBLAS_CONST blasint incy);
+ void cblas_cgemv(OPENBLAS_CONST enum CBLAS_ORDER order,  OPENBLAS_CONST enum CBLAS_TRANSPOSE trans,  OPENBLAS_CONST blasint m, OPENBLAS_CONST blasint n,

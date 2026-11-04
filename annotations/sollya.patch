@@ -1,0 +1,33 @@
+diff --git a/mpfi-compat.h b/mpfi-compat.h
+index 908a4d8e..8fcde560 100644
+--- a/mpfi-compat.h
++++ b/mpfi-compat.h
+@@ -149,7 +149,28 @@ int sollya_mpfi_log2(sollya_mpfi_t rop, sollya_mpfi_t op);
+ int sollya_mpfi_log10(sollya_mpfi_t rop, sollya_mpfi_t op);
+ int sollya_mpfi_log1p(sollya_mpfi_t rop, sollya_mpfi_t op);
+ int sollya_mpfi_div(sollya_mpfi_t rop, sollya_mpfi_t op1, sollya_mpfi_t op2);
++#ifdef SOLLYA_ENABLE_TESSERA_ANNOTATIONS
++__attribute__((tessera_op("sollya_mpfi.mul(rop:val=inout, x:val=in, y:val=in)")))
++#endif
+ int sollya_mpfi_mul(sollya_mpfi_t rop, sollya_mpfi_t op1, sollya_mpfi_t op2);
++#ifdef SOLLYA_ENABLE_TESSERA_ANNOTATIONS
++/* For bounded, non-empty operands none of sollya_mpfi_mul's special cases
++   (empty, NaN, 0 * infinity, infinite operand) can apply, and it ends in
++   mpfi_mul. The one it keeps is a zero operand, which it answers with a new
++   [+0, -0] where mpfi_mul copies the operand. Those differ when the operand
++   is a zero with other signs, like the [+0, +0] sollya_mpfi_set_z_2exp makes
++   from a zero integer, so a zero operand takes the second rule instead.
++   Getting there takes sollya_mpfi_mul about eleven mpfr_greater_p calls, one
++   per emptiness test inside its predicates; this condition makes two
++   comparisons and four sign tests. bounded_p goes first: it excludes NaN,
++   which is_empty would count as empty. Needs MPFI_ENABLE_TESSERA_ANNOTATIONS
++   for the mpfi ops. */
++#pragma optimize "if mpfi.bounded_p(x) != 0 && mpfi.bounded_p(y) != 0 && mpfi.is_empty(x) == 0 && mpfi.is_empty(y) == 0 && mpfi.is_zero(x) == 0 && mpfi.is_zero(y) == 0, sollya_mpfi.mul(rop, x, y) -> mpfi.mul(rop, x, y)"
++/* The zero operand itself: with both operands bounded and non-empty,
++   sollya_mpfi_mul answers it with sollya_mpfi_set_ui(rop, 0), which is
++   mpfi_set_ui(rop, 0), [+0, -0]. */
++#pragma optimize "if mpfi.bounded_p(x) != 0 && mpfi.bounded_p(y) != 0 && mpfi.is_empty(x) == 0 && mpfi.is_empty(y) == 0 && (mpfi.is_zero(x) != 0 || mpfi.is_zero(y) != 0), sollya_mpfi.mul(rop, x, y) -> mpfi.set_ui(rop, 0)"
++#endif
+ int sollya_mpfi_add(sollya_mpfi_t rop, sollya_mpfi_t op1, sollya_mpfi_t op2);
+ int sollya_mpfi_add_fr(sollya_mpfi_t rop, sollya_mpfi_t op1, mpfr_t op2);
+ int sollya_mpfi_add_ui(sollya_mpfi_t rop, sollya_mpfi_t op1, unsigned long op2);

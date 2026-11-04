@@ -1,0 +1,46 @@
+# exaconstit solver dispatch, Fri Oct 30 03:46:03 AM CDT 2026, CPU 8, 3 rounds, load 2.33 88.54 143.78
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.047143 applies=+85 ms_per_solve=15.714 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092999 applies=+156 ms_per_solve=31.000 checksum=-3.239167032508e+04
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.047988 applies=+85 ms_per_solve=15.996 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092809 applies=+156 ms_per_solve=30.936 checksum=-3.239167032508e+04
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.047507 applies=+85 ms_per_solve=15.836 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093415 applies=+156 ms_per_solve=31.138 checksum=-3.239167032508e+04
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.091820 applies=+156 ms_per_solve=30.607 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092402 applies=+156 ms_per_solve=30.801 checksum=-3.282770671472e+04
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.091862 applies=+156 ms_per_solve=30.621 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093683 applies=+156 ms_per_solve=31.228 checksum=-3.282770671472e+04
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092066 applies=+156 ms_per_solve=30.689 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093159 applies=+156 ms_per_solve=31.053 checksum=-3.282770671472e+04
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.356358 applies=+138 ms_per_solve=118.786 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.679269 applies=+249 ms_per_solve=226.423 checksum=-3.337217178817e+05
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.356509 applies=+138 ms_per_solve=118.836 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.687571 applies=+249 ms_per_solve=229.190 checksum=-3.337217178817e+05
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.358217 applies=+138 ms_per_solve=119.406 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.678581 applies=+249 ms_per_solve=226.194 checksum=-3.337217178817e+05
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.676998 applies=+249 ms_per_solve=225.666 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.686113 applies=+249 ms_per_solve=228.704 checksum=-2.954718785373e+05
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.681668 applies=+249 ms_per_solve=227.223 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.678931 applies=+249 ms_per_solve=226.310 checksum=-2.954718785373e+05
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.684597 applies=+249 ms_per_solve=228.199 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.675436 applies=+249 ms_per_solve=225.145 checksum=-2.954718785373e+05
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.371232 applies=+192 ms_per_solve=457.077 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.012506 applies=+404 ms_per_solve=1004.169 checksum=-3.255817678531e+06
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.371425 applies=+192 ms_per_solve=457.142 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=2.998953 applies=+404 ms_per_solve=999.651 checksum=-3.255817678531e+06
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.359673 applies=+192 ms_per_solve=453.224 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.036883 applies=+404 ms_per_solve=1012.294 checksum=-3.255817678531e+06
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.036340 applies=+404 ms_per_solve=1012.113 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.015054 applies=+404 ms_per_solve=1005.018 checksum=-3.411832726383e+06
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=2.997184 applies=+404 ms_per_solve=999.061 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.024084 applies=+404 ms_per_solve=1008.028 checksum=-3.411832726383e+06
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.006799 applies=+404 ms_per_solve=1002.266 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=2.998429 applies=+404 ms_per_solve=999.476 checksum=-3.411832726383e+06
+
+== median ms per solve; speedup = base / rw ==
+  elements   ndof sym        rw      base  speedup  applies (rw/base)  checksums
+     6x6x6   1029   1      15.8      31.0    1.96x  +85/+156  differ
+     6x6x6   1029   0      30.6      31.1    1.01x  +156/+156  identical
+  10x10x10   3993   1     118.8     226.4    1.91x  +138/+249  differ
+  10x10x10   3993   0     227.2     226.3    1.00x  +249/+249  identical
+  14x14x14  10125   1     457.1    1004.2    2.20x  +192/+404  differ
+  14x14x14  10125   0    1002.3    1005.0    1.00x  +404/+404  identical

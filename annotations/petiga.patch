@@ -1,0 +1,22 @@
+diff --git a/include/petiga.h b/include/petiga.h
+index e0afab5..f50f9dd 100644
+--- a/include/petiga.h
++++ b/include/petiga.h
+@@ -475,7 +475,7 @@ PETSC_EXTERN PetscErrorCode IGASetVecType(IGA iga,const VecType vectype);
+ PETSC_EXTERN PetscErrorCode IGASetMatType(IGA iga,const MatType mattype);
+ 
+ PETSC_EXTERN PetscErrorCode IGACreateVec(IGA iga,Vec *vec);
+-PETSC_EXTERN PetscErrorCode IGACreateMat(IGA iga,Mat *mat);
++PETSC_EXTERN PetscErrorCode IGACreateMat(IGA iga,__attribute__((noescape)) Mat *mat) __attribute__((tessera_unchanged("iga")));
+ 
+ PETSC_EXTERN PetscErrorCode IGACreateCoordinates(IGA iga,Vec *coords);
+ PETSC_EXTERN PetscErrorCode IGACreateRigidBody(IGA iga,MatNullSpace *nsp);
+@@ -836,7 +836,7 @@ PETSC_EXTERN PetscErrorCode IGAComputeScalar(IGA iga,Vec U,
+ 
+ PETSC_EXTERN PetscErrorCode IGAComputeVector(IGA iga,Vec B);
+ PETSC_EXTERN PetscErrorCode IGAComputeMatrix(IGA iga,Mat A);
+-PETSC_EXTERN PetscErrorCode IGAComputeSystem(IGA iga,Mat A,Vec B);
++PETSC_EXTERN PetscErrorCode IGAComputeSystem(IGA iga,__attribute__((noescape)) Mat A,Vec B) __attribute__((tessera_guarantees("SPD(A)")));
+ 
+ PETSC_EXTERN PetscErrorCode IGAComputeFunction(IGA iga,Vec U,Vec F);
+ PETSC_EXTERN PetscErrorCode IGAComputeJacobian(IGA iga,Vec U,Mat J);

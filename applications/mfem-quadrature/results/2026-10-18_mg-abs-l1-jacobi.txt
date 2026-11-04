@@ -1,0 +1,57 @@
+# started Sun Oct 18 08:07:18 PM CDT 2026, cores 9-16, rounds 3, load: 28.40 29.00 28.09
+round 1 config np1_gl2_p1 arm rcbase wall 7.71 iterations 35 error 3.33105e-06
+round 1 config np1_gl2_p1 arm annotated wall 3.88 iterations 30 error 3.33105e-06
+round 1 config np1_gl2_p2 arm rcbase wall 9.29 iterations 47 error 3.33105e-06
+round 1 config np1_gl2_p2 arm annotated wall 4.74 iterations 45 error 3.33105e-06
+round 1 config np1_gl2_ol2_p4 arm rcbase wall 40.22 iterations 50 error 9.0674e-11
+round 1 config np1_gl2_ol2_p4 arm annotated wall 32.91 iterations 50 error 1.40621e-10
+round 1 config np1_gl2_ol3_p8 arm rcbase wall 61.99 iterations 92 error 7.65822e-11
+round 1 config np1_gl2_ol3_p8 arm annotated wall 52.67 iterations 88 error 3.07883e-11
+round 1 config np1_gl2_p1_kershaw arm rcbase wall 33.21 iterations 185 error 6.23998e-05
+round 1 config np1_gl2_p1_kershaw arm annotated wall 32.41 iterations 185 error 6.23998e-05
+# resumed Sun Oct 18 08:12:19 PM CDT 2026, cores 9-16, rounds 3, load: 25.21 26.37 27.18
+round 1 config np8_gl2_p1 arm rcbase wall 13.36 iterations 39 error 4.16484e-07
+round 1 config np8_gl2_p1 arm annotated wall 7.08 iterations 32 error 4.16484e-07
+round 1 config np8_gl2_p2 arm rcbase wall 17.25 iterations 60 error 4.16484e-07
+round 1 config np8_gl2_p2 arm annotated wall 9.52 iterations 47 error 4.16484e-07
+# load after round 1: 27.55 26.86 27.30
+round 2 config np1_gl2_p1 arm annotated wall 3.80 iterations 30 error 3.33105e-06
+round 2 config np1_gl2_p1 arm rcbase wall 7.36 iterations 35 error 3.33105e-06
+round 2 config np1_gl2_p2 arm annotated wall 4.68 iterations 45 error 3.33105e-06
+round 2 config np1_gl2_p2 arm rcbase wall 8.92 iterations 47 error 3.33105e-06
+round 2 config np1_gl2_ol2_p4 arm annotated wall 31.92 iterations 50 error 1.40621e-10
+round 2 config np1_gl2_ol2_p4 arm rcbase wall 39.54 iterations 50 error 9.0674e-11
+round 2 config np1_gl2_ol3_p8 arm annotated wall 51.24 iterations 88 error 3.07883e-11
+round 2 config np1_gl2_ol3_p8 arm rcbase wall 61.20 iterations 92 error 7.65822e-11
+round 2 config np1_gl2_p1_kershaw arm annotated wall 30.33 iterations 185 error 6.23998e-05
+round 2 config np1_gl2_p1_kershaw arm rcbase wall 29.31 iterations 185 error 6.23998e-05
+round 2 config np8_gl2_p1 arm annotated wall 7.46 iterations 32 error 4.16484e-07
+round 2 config np8_gl2_p1 arm rcbase wall 14.22 iterations 39 error 4.16484e-07
+round 2 config np8_gl2_p2 arm annotated wall 8.65 iterations 47 error 4.16484e-07
+round 2 config np8_gl2_p2 arm rcbase wall 17.64 iterations 60 error 4.16484e-07
+# load after round 2: 27.71 25.86 26.62
+round 3 config np1_gl2_p1 arm rcbase wall 7.09 iterations 35 error 3.33105e-06
+round 3 config np1_gl2_p1 arm annotated wall 3.84 iterations 30 error 3.33105e-06
+round 3 config np1_gl2_p2 arm rcbase wall 9.11 iterations 47 error 3.33105e-06
+round 3 config np1_gl2_p2 arm annotated wall 4.72 iterations 45 error 3.33105e-06
+round 3 config np1_gl2_ol2_p4 arm rcbase wall 39.83 iterations 50 error 9.0674e-11
+round 3 config np1_gl2_ol2_p4 arm annotated wall 32.91 iterations 50 error 1.40621e-10
+round 3 config np1_gl2_ol3_p8 arm rcbase wall 63.33 iterations 92 error 7.65822e-11
+round 3 config np1_gl2_ol3_p8 arm annotated wall 54.01 iterations 88 error 3.07883e-11
+round 3 config np1_gl2_p1_kershaw arm rcbase wall 32.60 iterations 185 error 6.23998e-05
+round 3 config np1_gl2_p1_kershaw arm annotated wall 33.90 iterations 185 error 6.23998e-05
+round 3 config np8_gl2_p1 arm rcbase wall 14.05 iterations 39 error 4.16484e-07
+round 3 config np8_gl2_p1 arm annotated wall 7.94 iterations 32 error 4.16484e-07
+round 3 config np8_gl2_p2 arm rcbase wall 18.58 iterations 60 error 4.16484e-07
+round 3 config np8_gl2_p2 arm annotated wall 8.73 iterations 47 error 4.16484e-07
+# load after round 3: 28.37 25.98 26.32
+
+# medians (s), wall time of the run; speedup = rcbase / annotated
+config                 rcbase    annot  speedup  iterations (rc/annot)  L2 error (rc/annot)
+np1_gl2_p1               7.36     3.84    1.92x     35/30                3.33105e-06/3.33105e-06
+np1_gl2_p2               9.11     4.72    1.93x     47/45                3.33105e-06/3.33105e-06
+np1_gl2_ol2_p4          39.83    32.91    1.21x     50/50                9.0674e-11/1.40621e-10
+np1_gl2_ol3_p8          61.99    52.67    1.18x     92/88                7.65822e-11/3.07883e-11
+np1_gl2_p1_kershaw      32.60    32.41    1.01x    185/185               6.23998e-05/6.23998e-05
+np8_gl2_p1              14.05     7.46    1.88x     39/32                4.16484e-07/4.16484e-07
+np8_gl2_p2              17.64     8.73    2.02x     60/47                4.16484e-07/4.16484e-07

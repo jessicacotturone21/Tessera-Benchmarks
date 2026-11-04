@@ -1,0 +1,12 @@
+macro 1 time fit 0.000435 mpfr 0.108818 mpfi 0.128863
+macro 1 result c0 4.270785866515818e-01
+macro 1 result error_estimate 5.9028312871e-09
+macro 1 result error_bound 6.7467502548e-09
+rcbase 1 time fit 0.000421 mpfr 0.108792 mpfi 0.129507
+rcbase 1 result c0 4.270785866515818e-01
+rcbase 1 result error_estimate 5.9028312871e-09
+rcbase 1 result error_bound 6.7467502548e-09
+tessera 1 time fit 0.000403 mpfr 0.108021 mpfi 0.130158
+tessera 1 result c0 4.270785866515818e-01
+tessera 1 result error_estimate 5.9028306422e-09
+tessera 1 result error_bound 6.7467496098e-09

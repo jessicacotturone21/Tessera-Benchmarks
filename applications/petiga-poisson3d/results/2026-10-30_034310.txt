@@ -1,0 +1,19 @@
+# PetIGA Poisson3D, Fri Oct 30 03:43:10 AM CDT 2026, CPU 8, 3 runs, load 16.92 157.63 173.22
+# elements arm run kspsolve_seconds total_seconds iterations
+96 rcbase 1 1.4842 3.3060 37
+96 tessera 1 0.9816 2.6550 38
+96 rcbase 2 1.5168 3.3480 37
+96 tessera 2 0.9637 2.7100 38
+96 rcbase 3 1.5129 3.3560 37
+96 tessera 3 1.0072 2.7280 38
+128 rcbase 1 5.9139 10.2900 60
+128 tessera 1 2.6642 6.9290 45
+128 rcbase 2 5.8428 10.1900 60
+128 tessera 2 2.7474 6.8120 45
+128 rcbase 3 5.6854 9.9310 60
+128 tessera 3 2.6470 6.5410 45
+
+== median seconds ==
+    n  rcbase ksp  tessera ksp  speedup  rcbase total  tessera total  speedup  iterations
+   96       1.513        0.982    1.54x         3.348          2.710    1.24x  37 -> 38
+  128       5.843        2.664    2.19x        10.190          6.812    1.50x  60 -> 45

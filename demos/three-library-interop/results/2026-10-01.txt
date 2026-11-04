@@ -1,0 +1,40 @@
+rcbase 1 solver gmres ilu iterations 289
+rcbase 1 time pde 0.111380 gram 0.052523 dense_solve 0.001513 mpfr 0.002081
+rcbase 1 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 1 result surrogate_misfit 1.868527930972e-12
+tessera 1 solver cg icc iterations 136
+tessera 1 time pde 0.037414 gram 0.052493 dense_solve 0.001132 mpfr 0.002183
+tessera 1 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 1 result surrogate_misfit 1.875853283940e-12
+rcbase 2 solver gmres ilu iterations 289
+rcbase 2 time pde 0.111030 gram 0.052725 dense_solve 0.001318 mpfr 0.002078
+rcbase 2 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 2 result surrogate_misfit 1.868527930972e-12
+tessera 2 solver cg icc iterations 136
+tessera 2 time pde 0.037419 gram 0.052587 dense_solve 0.001148 mpfr 0.002226
+tessera 2 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 2 result surrogate_misfit 1.875853283940e-12
+rcbase 3 solver gmres ilu iterations 289
+rcbase 3 time pde 0.111071 gram 0.052714 dense_solve 0.001301 mpfr 0.002081
+rcbase 3 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 3 result surrogate_misfit 1.868527930972e-12
+tessera 3 solver cg icc iterations 136
+tessera 3 time pde 0.037396 gram 0.052542 dense_solve 0.001080 mpfr 0.002186
+tessera 3 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 3 result surrogate_misfit 1.875853283940e-12
+rcbase 4 solver gmres ilu iterations 289
+rcbase 4 time pde 0.111249 gram 0.052509 dense_solve 0.001312 mpfr 0.002090
+rcbase 4 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 4 result surrogate_misfit 1.868527930972e-12
+tessera 4 solver cg icc iterations 136
+tessera 4 time pde 0.037372 gram 0.052865 dense_solve 0.001128 mpfr 0.002190
+tessera 4 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 4 result surrogate_misfit 1.875853283940e-12
+rcbase 5 solver gmres ilu iterations 289
+rcbase 5 time pde 0.111114 gram 0.052396 dense_solve 0.001576 mpfr 0.002078
+rcbase 5 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 5 result surrogate_misfit 1.868527930972e-12
+tessera 5 solver cg icc iterations 136
+tessera 5 time pde 0.037369 gram 0.052437 dense_solve 0.001171 mpfr 0.002188
+tessera 5 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 5 result surrogate_misfit 1.875853283940e-12

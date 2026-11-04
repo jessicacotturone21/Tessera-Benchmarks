@@ -1,0 +1,57 @@
+diff --git a/include/petscksp.h b/include/petscksp.h
+index 0e485e0b97c..3b3161ddaa0 100644
+--- a/include/petscksp.h
++++ b/include/petscksp.h
+@@ -97,7 +97,7 @@ PETSC_EXTERN PetscClassId KSPGUESS_CLASSID;
+ PETSC_EXTERN PetscClassId DMKSP_CLASSID;
+ 
+ PETSC_EXTERN PetscErrorCode KSPCreate(MPI_Comm, KSP *);
+-PETSC_EXTERN PetscErrorCode KSPSetType(KSP, KSPType);
++PETSC_EXTERN PetscErrorCode KSPSetType(KSP, KSPType) __attribute__((tessera_op("petsc.ksp_set_type(ksp, type)")));
+ PETSC_EXTERN PetscErrorCode KSPGetType(KSP, KSPType *);
+ PETSC_EXTERN PetscErrorCode KSPSetUp(KSP);
+ PETSC_EXTERN PetscErrorCode KSPSetUpOnBlocks(KSP);
+@@ -629,7 +629,11 @@ PETSC_EXTERN PetscErrorCode KSPMonitorSAWsDestroy(PetscCtxRt);
+ PETSC_EXTERN PetscErrorCode KSPUnwindPreconditioner(KSP, Vec, Vec);
+ PETSC_EXTERN PetscErrorCode KSPInitialResidual(KSP, Vec, Vec, Vec, Vec, Vec);
+ 
+-PETSC_EXTERN PetscErrorCode KSPSetOperators(KSP, Mat, Mat);
++PETSC_EXTERN PetscErrorCode KSPSetOperators(KSP ksp, Mat A, Mat P) __attribute__((tessera_op("petsc.ksp_set_operators(ksp, A, P)")));
++/* Tessera: an operator known to be symmetric positive definite is marked so, which lets PETSc choose a preconditioner for
++   it (PCICC by default), and is solved with KSPCG. KSPSetFromOptions() can still choose another solver if it is called
++   after KSPSetOperators(); called before, the choice it made is replaced. */
++#pragma optimize "if SPD(A), petsc.ksp_set_operators(ksp, A, P) -> petsc.mat_set_option(A, MAT_SPD, PETSC_TRUE); petsc.ksp_set_type(ksp, KSPCG); petsc.ksp_set_operators(ksp, A, P)"
+ PETSC_EXTERN PetscErrorCode KSPGetOperators(KSP, Mat *, Mat *);
+ PETSC_EXTERN PetscErrorCode KSPGetOperatorsSet(KSP, PetscBool *, PetscBool *);
+ PETSC_EXTERN PetscErrorCode KSPSetOptionsPrefix(KSP, const char[]);
+diff --git a/include/petscmat.h b/include/petscmat.h
+index 534acb73680..2045b48c09c 100644
+--- a/include/petscmat.h
++++ b/include/petscmat.h
+@@ -680,7 +680,7 @@ typedef enum {
+ } MatOption;
+ 
+ PETSC_EXTERN const char *const *MatOptions;
+-PETSC_EXTERN PetscErrorCode     MatSetOption(Mat, MatOption, PetscBool);
++PETSC_EXTERN PetscErrorCode     MatSetOption(Mat A, MatOption op, PetscBool flg) __attribute__((tessera_op("petsc.mat_set_option(A, op, flg)"), tessera_unchanged("A")));
+ PETSC_EXTERN PetscErrorCode     MatGetOption(Mat, MatOption, PetscBool *);
+ PETSC_EXTERN PetscErrorCode     MatPropagateSymmetryOptions(Mat, Mat);
+ PETSC_EXTERN PetscErrorCode     MatGetType(Mat, MatType *);
+@@ -743,7 +743,7 @@ PETSC_EXTERN PetscErrorCode MatDenseRestoreColumnVecWrite(Mat, PetscInt, Vec *);
+ PETSC_EXTERN PetscErrorCode MatDenseGetSubMatrix(Mat, PetscInt, PetscInt, PetscInt, PetscInt, Mat *);
+ PETSC_EXTERN PetscErrorCode MatDenseRestoreSubMatrix(Mat, Mat *);
+ 
+-PETSC_EXTERN PetscErrorCode MatMult(Mat, Vec, Vec);
++PETSC_EXTERN PetscErrorCode MatMult(__attribute__((noescape)) Mat A, Vec x, Vec y) __attribute__((tessera_unchanged("A")));
+ PETSC_EXTERN PetscErrorCode MatMultDiagonalBlock(Mat, Vec, Vec);
+ PETSC_EXTERN PetscErrorCode MatMultAdd(Mat, Vec, Vec, Vec);
+ PETSC_EXTERN PetscErrorCode MatMultTranspose(Mat, Vec, Vec);
+@@ -975,7 +975,7 @@ PETSC_EXTERN PetscErrorCode MatRestrict(Mat, Vec, Vec);
+ PETSC_EXTERN PetscErrorCode MatMatInterpolate(Mat, Mat, Mat *);
+ PETSC_EXTERN PetscErrorCode MatMatInterpolateAdd(Mat, Mat, Mat, Mat *);
+ PETSC_EXTERN PetscErrorCode MatMatRestrict(Mat, Mat, Mat *);
+-PETSC_EXTERN PetscErrorCode MatCreateVecs(Mat, Vec *, Vec *);
++PETSC_EXTERN PetscErrorCode MatCreateVecs(__attribute__((noescape)) Mat A, Vec *right, Vec *left) __attribute__((tessera_unchanged("A")));
+ PETSC_DEPRECATED_FUNCTION(3, 6, 0, "MatCreateVecs()", ) static inline PetscErrorCode MatGetVecs(Mat mat, Vec *x, Vec *y)
+ {
+   return MatCreateVecs(mat, x, y);
