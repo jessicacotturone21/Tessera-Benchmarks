@@ -1,7 +1,7 @@
 # Tessera benchmarks
 
-Tessera is a clang plugin that rewrites calls to library functions using facts about the program that the compiler cannot
-work out alone. Typical facts: "this matrix is SPD", "this coefficient is affine", "this vector is sorted". A library
+Tessera is a framework that rewrites calls to library functions using facts about the program that the compiler cannot
+work out alone. Typical facts: "this matrix is SPD", "this coefficient is affine", "this vector is sorted". Ideally, a library
 author annotates the library's header once, with a rule and the annotations it matches. A user states one fact, or the
 library states it for them. The rewrite then picks the library's faster path.
 
