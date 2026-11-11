@@ -2,8 +2,9 @@
 #
 # Times every arm (best of 3, pinned to CPU from env.sh) on symmetric densities,
 # where the rule fires, and non-symmetric ones (the control, where A != B), at
-# 1 BLAS thread and at 8 (pinned to the 8 cores from CPU); then compares K
-# across arms. Writes results/<date>.txt.
+# 1 BLAS thread; with THREADS="1 8", also at 8, pinned to the 8 cores from CPU
+# (only meaningful when those cores are idle). Then compares K across arms.
+# Writes results/<date>.txt.
 #
 # Each run prints the time for all auxiliary blocks ("total": both transforms
 # and the K product) and the time in the K product alone.
@@ -15,7 +16,7 @@ mkdir -p results
 out=results/$(date +%F).txt
 {
 uptime
-for threads in 1 8; do
+for threads in ${THREADS:-1}; do
   export OPENBLAS_NUM_THREADS=$threads OMP_NUM_THREADS=$threads
   cores=$([ $threads = 1 ] && echo $CPU || echo $CPU-$((CPU + 7)))
   sizes=("500 50 100 4" "1000 100 100 2" "2000 100 100 1")
