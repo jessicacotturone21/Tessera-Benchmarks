@@ -54,6 +54,7 @@ machine, so treat small differences (under about 3%) as noise.
 | [three-library-interop](demos/three-library-interop) | PETSc + LAPACK + MPFR rules in one program | 1.79x total (PDE 2.97x, dense solve 1.16x, MPFR 0.95x) |
 | [imagemagick-emboss-sparse](applications/imagemagick-emboss-sparse) | mostly-zero kernel (checked per call): MorphologyApply → MorphologyApplySparse, a variant added to the library | SPEC imagick's emboss 17.7x, byte-identical; dense convolutions 1.0x |
 | [hypre-amg-zero-guess](applications/hypre-amg-zero-guess) | smoother starts from u = 0 (checked per call): l1-Jacobi sweep without A·u | AMG-PCG solve 1.12–1.15x (1.16–1.19x on a quieter machine), same iterations and residuals |
+| [stochastic-heat2d-banded](applications/stochastic-heat2d-banded) | nonzeros within a band (bandwidth checked per call): r8mat_fs (dense Gaussian elimination) → LAPACK dgbsv | Burkardt's stochastic_heat2d 4.5x; manual (bandwidth known, no check) 9.0x, the per-call check is the gap |
 
 **Kernels and parts of programs.** Faster where the rewrite applies; less, or nothing, once the rest of the program
 is counted.

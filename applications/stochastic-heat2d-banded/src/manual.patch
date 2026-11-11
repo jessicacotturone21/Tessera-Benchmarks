@@ -1,0 +1,20 @@
+--- a/stochastic_heat2d.c
++++ b/stochastic_heat2d.c
+@@ -6,6 +6,8 @@
+ 
+ # include "stochastic_heat2d.h"
+ 
++void r8mat_fs_band ( int n, int kl, int ku, double a[], double x[] );
++
+ void boundary ( int nx, int ny, double x[], double y[], 
+   int n, double a[], double u[] );
+ 
+@@ -1093,7 +1095,7 @@
+ /*
+   Solve the linear system.
+ */
+-  r8mat_fs ( n, a, u );
++  r8mat_fs_band ( n, nx, nx, a, u );
+ /*
+   Free memory.
+ */
