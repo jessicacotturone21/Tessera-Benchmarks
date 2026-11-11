@@ -1,0 +1,64 @@
+ 23:07:14 up 447 days,  3:36,  2 users,  load average: 4.96, 5.86, 6.48
+== MCC detector, process() on mcc_ccm_test (900x463, resized to 1944x1000 inside)
+gxx: process: best 151.795 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+rcbase: process: best 152.836 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+tessera: process: best 142.508 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+memo: process: best 141.531 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+manual: process: best 142.493 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+== frames loop, one 5x5 kernel
+gxx: box k=5 64x64 frames=2000: best 23.925 us/frame, checksum 13118775503930085934
+rcbase: box k=5 64x64 frames=2000: best 23.734 us/frame, checksum 13118775503930085934
+tessera: box k=5 64x64 frames=2000: best 10.430 us/frame, checksum 13118775503930085934
+memo: box k=5 64x64 frames=2000: best 10.197 us/frame, checksum 13118775503930085934
+split: box k=5 64x64 frames=2000: best 10.260 us/frame, checksum 13118775503930085934
+gxx: box k=5 1944x1000 frames=20: best 8210.972 us/frame, checksum 11980656044555683899
+rcbase: box k=5 1944x1000 frames=20: best 8230.462 us/frame, checksum 11980656044555683899
+tessera: box k=5 1944x1000 frames=20: best 2956.022 us/frame, checksum 11980656044555683899
+memo: box k=5 1944x1000 frames=20: best 2985.566 us/frame, checksum 11980656044555683899
+split: box k=5 1944x1000 frames=20: best 2953.763 us/frame, checksum 11980656044555683899
+gxx: rank1 k=5 64x64 frames=2000: best 24.258 us/frame, checksum 6664508709565501279
+rcbase: rank1 k=5 64x64 frames=2000: best 24.062 us/frame, checksum 6664508709565501279
+tessera: rank1 k=5 64x64 frames=2000: best 16.350 us/frame, checksum 6664508709565501279
+memo: rank1 k=5 64x64 frames=2000: best 16.077 us/frame, checksum 6664508709565501279
+split: rank1 k=5 64x64 frames=2000: best 15.796 us/frame, checksum 6664508709565501279
+gxx: rank1 k=5 1944x1000 frames=20: best 8135.008 us/frame, checksum 15689834110265498956
+rcbase: rank1 k=5 1944x1000 frames=20: best 8227.256 us/frame, checksum 15689834110265498956
+tessera: rank1 k=5 1944x1000 frames=20: best 4070.501 us/frame, checksum 15689834110265498956
+memo: rank1 k=5 1944x1000 frames=20: best 4085.484 us/frame, checksum 15689834110265498956
+split: rank1 k=5 1944x1000 frames=20: best 4069.626 us/frame, checksum 15689834110265498956
+gxx: general k=5 64x64 frames=2000: best 23.930 us/frame, checksum 3027448355335514031
+rcbase: general k=5 64x64 frames=2000: best 24.266 us/frame, checksum 3027448355335514031
+tessera: general k=5 64x64 frames=2000: best 24.609 us/frame, checksum 3027448355335514031
+memo: general k=5 64x64 frames=2000: best 25.672 us/frame, checksum 3027448355335514031
+split: general k=5 64x64 frames=2000: best 24.814 us/frame, checksum 3027448355335514031
+gxx: general k=5 1944x1000 frames=20: best 8278.740 us/frame, checksum 4334566261194769278
+rcbase: general k=5 1944x1000 frames=20: best 8298.871 us/frame, checksum 4334566261194769278
+tessera: general k=5 1944x1000 frames=20: best 8338.236 us/frame, checksum 4334566261194769278
+memo: general k=5 1944x1000 frames=20: best 8294.386 us/frame, checksum 4334566261194769278
+split: general k=5 1944x1000 frames=20: best 8269.080 us/frame, checksum 4334566261194769278
+== kernel check cost
+== check cost per call (ns)
+k= 3 box     kind 1  analysis     67.4 ns  memo hit    38.5 ns
+k= 3 rank1   kind 2  analysis    107.7 ns  memo hit    41.6 ns
+k= 3 general kind 0  analysis     91.8 ns  memo hit    44.8 ns
+k= 5 box     kind 1  analysis     98.6 ns  memo hit    42.4 ns
+k= 5 rank1   kind 2  analysis    179.9 ns  memo hit    39.8 ns
+k= 5 general kind 0  analysis    115.2 ns  memo hit    42.4 ns
+k= 9 box     kind 1  analysis    224.9 ns  memo hit    46.0 ns
+k= 9 rank1   kind 2  analysis    407.4 ns  memo hit    49.1 ns
+k= 9 general kind 0  analysis    158.8 ns  memo hit    42.6 ns
+k=15 box     kind 1  analysis    510.1 ns  memo hit    48.2 ns
+k=15 rank1   kind 2  analysis    930.7 ns  memo hit    51.6 ns
+k=15 general kind 0  analysis    225.3 ns  memo hit    55.9 ns
+k=31 box     kind 1  analysis   1964.1 ns  memo hit    89.1 ns
+k=31 rank1   kind 0  analysis    435.6 ns  memo hit    93.0 ns
+k=31 general kind 0  analysis    412.4 ns  memo hit    84.2 ns
+== filtering an 8-bit image with a 5x5 box (us per call)
+   8x8    filter2D     3.708  boxFilter     1.592  helper per-call     1.699  helper memo     1.626
+  16x16   filter2D     3.982  boxFilter     2.249  helper per-call     2.355  helper memo     2.278
+  32x32   filter2D     7.260  boxFilter     3.151  helper per-call     3.255  helper memo     3.177
+  64x64   filter2D    18.635  boxFilter     5.119  helper per-call     5.233  helper memo     5.163
+ 128x128  filter2D    59.249  boxFilter    10.988  helper per-call    11.200  helper memo    11.152
+ 512x512  filter2D   827.911  boxFilter    86.261  helper per-call    86.447  helper memo    87.059
+1944x1000 filter2D  5837.946  boxFilter   643.882  helper per-call   652.673  helper memo   631.003
+ 23:08:14 up 447 days,  3:37,  2 users,  load average: 4.30, 5.52, 6.33

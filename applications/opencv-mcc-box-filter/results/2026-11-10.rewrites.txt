@@ -1,0 +1,17 @@
+  wiener_filter.cpp, rcbase:
+          2 _ZN2cv8filter2DERKNS_11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  wiener_filter.cpp, tessera:
+          2 _ZL22tl_filter2d_structuredRKN2cv11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  wiener_filter.cpp, memo:
+          2 _ZL22tl_filter2d_structuredRKN2cv11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  frames.cpp, rcbase:
+          1 _ZN2cv8filter2DERKNS_11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  frames.cpp, tessera:
+          1 _ZL22tl_filter2d_structuredRKN2cv11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  frames.cpp, memo:
+          1 _ZL22tl_filter2d_structuredRKN2cv11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdi
+  frames.cpp, split:
+          1 _ZL16tl_filter2d_withRKN2cv11_InputArrayERKNS_12_OutputArrayEiS2_NS_6Point_IiEEdiP14tl_kernel_desc
+          1 _ZL17tl_kernel_analyzeRKN2cv11_InputArrayE
+  frames.cpp, split: tl_kernel_analyze in the same block as tl_filter2d_with (= not hoisted):
+    yes, not hoisted
