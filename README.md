@@ -54,6 +54,7 @@ machine, so treat small differences (under about 3%) as noise.
 | [three-library-interop](demos/three-library-interop) | PETSc + LAPACK + MPFR rules in one program | 1.79x total (PDE 2.97x, dense solve 1.16x, MPFR 0.95x) |
 | [imagemagick-emboss-sparse](applications/imagemagick-emboss-sparse) | mostly-zero kernel (checked per call): MorphologyApply → MorphologyApplySparse, a variant added to the library | SPEC imagick's emboss 17.7x, byte-identical; dense convolutions 1.0x |
 | [hypre-amg-zero-guess](applications/hypre-amg-zero-guess) | smoother starts from u = 0 (checked per call): l1-Jacobi sweep without A·u | AMG-PCG solve 1.12–1.15x (1.16–1.19x on a quieter machine), same iterations and residuals |
+| [stochastic-heat2d-banded](applications/stochastic-heat2d-banded) | nonzeros within a band (bandwidth checked per call): r8mat_fs (dense Gaussian elimination) → LAPACK dgbsv | Burkardt's stochastic_heat2d 4.5x; manual (bandwidth known, no check) 9.0x, the per-call check is the gap |
 
 **Kernels and parts of programs.** Faster where the rewrite applies; less, or nothing, once the rest of the program
 is counted.
@@ -71,6 +72,8 @@ is counted.
 | [sorted-vector-lookup](demos/sorted-vector-lookup) | sorted(this): linear contains → binary search, 13–1760x per lookup | an algorithm change on a toy library: an illustration, not a speedup claim |
 | [opencv-levmarq-cholesky](kernels/opencv-levmarq-cholesky) | JᵀJ + λD is SPD (symmetry checked, Cholesky with SVD fallback): cv::solve SVD → Cholesky in OpenCV's Levenberg-Marquardt | cv::LevMarq end to end: 1.2–1.3x (6 unknowns), 4.7–5.1x (20), 13–16x (50), 16–30x (160–400) |
 | [psi4-exchange-syrk](kernels/psi4-exchange-syrk) | same operand twice (checked per call): C_DGEMM(A, Aᵀ) → dsyrk in Psi4's exchange build | the K product 1.77–1.87x, the exchange step 1.15–1.20x (one thread); no gain at 8 threads |
+| [graphviz-neato-uniform-bfs](applications/graphviz-neato-uniform-bfs) | one edge length (checked; the check hoisted out of the all-pairs loop): dijkstra_f → BFS, shortest paths 2.5–13x per call, 4.7–13x hoisted (= manual) | neato 1.00–1.02x (the stress layout dominates); identical layouts; the hoist needs one `restrict` in stress.c |
+| [opencv-mcc-box-filter](applications/opencv-mcc-box-filter) | constant or rank-1 kernel (checked per call, or memoized on the kernel's bytes): filter2D → boxFilter / sepFilter2D, frames loop 2.3–2.8x (box), 1.5–2.0x (rank 1), 1.0x (general) | OpenCV's MCC detector 1.07x; hoisting the check is blocked by cv::InputArray |
 
 **Negative results, kept on purpose.** These are the ExaConstit element kernel
 ([exaconstit-symmetric-btcb](kernels/exaconstit-symmetric-btcb)), MFEM's RAP "fusion" ([mfem-dense-matrix](kernels/mfem-dense-matrix)),

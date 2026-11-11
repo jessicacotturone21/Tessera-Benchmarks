@@ -1,0 +1,13 @@
+  built build/sh_gxx
+  built build/sh_rcbase   stochastic_heat2d calls: 1 boundary 1 exit 1 fprintf 1 fputc 2 free 1 fwrite 3 malloc
+  built build/sh_tessera  stochastic_heat2d calls: 1 boundary 1 free 2 malloc 1 tl_r8mat_fs_banded
+  built build/sh_split    stochastic_heat2d calls: 1 boundary 1 free 2 malloc 1 tl_bandwidth 1 tl_solve_in_band
+  built build/sh_manual   stochastic_heat2d calls: 1 boundary 1 free 2 malloc 1 r8mat_fs_band
+  built build/rhs_rcbase        main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8mat_fs 1 r8vec_linspace_new 2 strtol
+  built build/rhs_tessera       main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8vec_linspace_new 2 strtol 1 tl_r8mat_fs_banded
+  built build/rhs_manual        main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8mat_fs_band 1 r8vec_linspace_new 2 strtol
+  built build/rhs_hoist         main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8vec_linspace_new 2 strtol 1 tl_bandwidth 1 tl_solve_in_band
+  built build/rhs_rcbase_change main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8mat_fs 1 r8vec_linspace_new 2 strtol
+  built build/rhs_hoist_change  main calls: 1 calloc 2 clock_gettime 1 interior 2 malloc 1 printf 1 r8vec_linspace_new 2 strtol 1 tl_bandwidth 1 tl_solve_in_band
+  rhs_hoist: tl_bandwidth hoisted
+  rhs_hoist_change: tl_bandwidth in-loop

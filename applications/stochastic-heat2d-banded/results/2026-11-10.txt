@@ -1,0 +1,34 @@
+ 23:15:27 up 447 days,  3:44,  2 users,  load average: 4.70, 4.31, 5.38
+== stochastic_heat2d_prb, whole program, best of 3 (s)
+gxx      1.452
+rcbase   1.471
+tessera  0.327
+split    0.330
+manual   0.163
+== outputs against gxx
+rcbase: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+tessera: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+split: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+manual: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+solutions compared: 442 (194922 values), max |u| 5.92
+rcbase   max |u - u_gxx| 4.20e-12  (relative to max |u|: 7.10e-13)
+tessera  max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+split    max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+manual   max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+== derived: one matrix, many right-hand sides; best of 3 per-solve time (us)
+rcbase   nx 11 n 121 solves 2000 time 0.184421 s per-solve 92.2 us checksum 123640.99001169467
+tessera  nx 11 n 121 solves 2000 time 0.106288 s per-solve 53.1 us checksum 123640.99001169592
+hoist    nx 11 n 121 solves 2000 time 0.096035 s per-solve 48.0 us checksum 123640.99001169592
+manual   nx 11 n 121 solves 2000 time 0.097263 s per-solve 48.6 us checksum 123640.99001169592
+rcbase   nx 21 n 441 solves 441 time 0.977609 s per-solve 2216.8 us checksum 59378.464465632016
+tessera  nx 21 n 441 solves 441 time 0.159414 s per-solve 361.5 us checksum 59378.464465629098
+hoist    nx 21 n 441 solves 441 time 0.128096 s per-solve 290.5 us checksum 59378.464465629098
+manual   nx 21 n 441 solves 441 time 0.127973 s per-solve 290.2 us checksum 59378.464465629098
+rcbase   nx 41 n 1681 solves 40 time 4.891691 s per-solve 122292.3 us checksum 17053.739813100634
+tessera  nx 41 n 1681 solves 40 time 0.150947 s per-solve 3773.7 us checksum 17053.739813092328
+hoist    nx 41 n 1681 solves 40 time 0.122844 s per-solve 3071.1 us checksum 17053.739813092328
+manual   nx 41 n 1681 solves 40 time 0.112073 s per-solve 2801.8 us checksum 17053.739813092328
+== control: the loop writes outside the band (nx 21, 100 solves)
+rcbase_change  nx 21 n 441 solves 100 time 0.221117 s per-solve 2211.2 us checksum 11577.401439727295
+hoist_change   nx 21 n 441 solves 100 time 0.229229 s per-solve 2292.3 us checksum 11577.401439727295
+hoist          nx 21 n 441 solves 100 time 0.029888 s per-solve 298.9 us checksum 11582.784739726731

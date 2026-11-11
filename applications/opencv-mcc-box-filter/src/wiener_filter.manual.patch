@@ -1,0 +1,16 @@
+--- wiener_filter.cpp
++++ wiener_filter.cpp
+@@ -63,11 +63,11 @@
+     p_kernel = Mat(nRows, nCols, CV_32F, Scalar(1.0 / (double)(nRows * nCols)));
+ 
+     //Local mean of input
+-    filter2D(src, p_tmpMat1, -1, p_kernel, Point(nCols / 2, nRows / 2)); //localMean
++    boxFilter(src, p_tmpMat1, -1, Size(nCols, nRows), Point(nCols / 2, nRows / 2)); //localMean (rewrite by hand)
+ 
+     //Local variance of input
+     p_tmpMat2 = src.mul(src);
+-    filter2D(p_tmpMat2, p_tmpMat3, -1, p_kernel, Point(nCols / 2, nRows / 2));
++    boxFilter(p_tmpMat2, p_tmpMat3, -1, Size(nCols, nRows), Point(nCols / 2, nRows / 2)); // (rewrite by hand)
+ 
+     //Subtract off local_mean^2 from local variance
+     p_tmpMat4 = p_tmpMat1.mul(p_tmpMat1); //localMean^2

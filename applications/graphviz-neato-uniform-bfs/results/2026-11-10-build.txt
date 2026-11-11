@@ -1,0 +1,22 @@
+build.sh evidence (2026-11-10)
+  rcbase                    dijkstra_f calls 5, helper calls 0
+  tessera                   dijkstra_f calls 0, helper calls 5
+  tessera-hoist             dijkstra_f calls 0, helper calls 1
+  tessera-hoist-norestrict  dijkstra_f calls 0, helper calls 1
+  tessera-hoist: first in the APSP function is tl.uniform_length
+  tessera-hoist-norestrict: first in the APSP function is affine.for
+--- tessera-hoist: compute_weighted_apsp_packed after tessera-hoist-invariant (loops and tessera calls)
+            %31 = tessera.call @tl.uniform_length(%arg0, %arg1) : (!llvm.ptr, i32) -> f32
+            %32 = affine.for %arg2 = 0 to %7 iter_args(%arg3 = %c0_i64) -> (i64) {
+              tessera.call @tl.sssp_given_length(%31, %37, %arg0, %arg1, %27) : (f32, i32, !llvm.ptr, i32, !llvm.ptr) -> ()
+--- tessera-hoist-norestrict: compute_weighted_apsp_packed after tessera-hoist-invariant (loops and tessera calls)
+            %31 = affine.for %arg2 = 0 to %7 iter_args(%arg3 = %c0_i64) -> (i64) {
+              %44 = tessera.call @tl.uniform_length(%arg0, %arg1) : (!llvm.ptr, i32) -> f32
+              tessera.call @tl.sssp_given_length(%44, %36, %arg0, %arg1, %27) : (f32, i32, !llvm.ptr, i32, !llvm.ptr) -> ()
+--- pipeline (tessera passes) for tessera-hoist:
+4:lift-tessera-annotations
+54:llvm-to-tessera
+57:tessera-propagate-properties
+58:tessera-apply-pdl
+59:tessera-lower-guards
+60:tessera-to-llvm

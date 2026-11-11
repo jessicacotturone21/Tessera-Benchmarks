@@ -1,0 +1,11 @@
+--- a/lib/neatogen/stress.c
++++ b/lib/neatogen/stress.c
+@@ -640,7 +640,7 @@
+ /* compute_weighted_apsp_packed:
+  * Edge lengths can be any float > 0
+  */
+-static float *compute_weighted_apsp_packed(vtx_data * graph, int n)
++static float *compute_weighted_apsp_packed(vtx_data *restrict graph, int n)
+ {
+     int i, j, count;
+     float *Dij = gv_calloc(n * (n + 1) / 2, sizeof(float));
