@@ -1,0 +1,47 @@
+ 23:15:24 up 447 days,  3:44,  2 users,  load average: 4.70, 4.31, 5.38
+Graphviz 6752fbc59ad8994f4498702d5162a147b49fc5c7; CPU 9
+b100-len1.5    gxx                       total  11.74 s  shortest paths  0.27 s  output vs rcbase: DIFFERS vs gxx: same
+b100-len1.5    rcbase                    total  11.18 s  shortest paths  0.28 s  output vs rcbase: same    vs gxx: same
+b100-len1.5    tessera                   total  11.05 s  shortest paths  0.11 s  output vs rcbase: same    vs gxx: same
+b100-len1.5    tessera-hoist             total  10.98 s  shortest paths  0.06 s  output vs rcbase: same    vs gxx: same
+b100-len1.5    tessera-hoist-norestrict  total  11.14 s  shortest paths  0.11 s  output vs rcbase: same    vs gxx: same
+b100-len1.5    manual                    total  11.68 s  shortest paths  0.07 s  output vs rcbase: same    vs gxx: same
+b103-len1.5    gxx                       total   4.97 s  shortest paths  0.11 s  output vs rcbase: DIFFERS vs gxx: same
+b103-len1.5    rcbase                    total   4.68 s  shortest paths  0.11 s  output vs rcbase: same    vs gxx: same
+b103-len1.5    tessera                   total   4.62 s  shortest paths  0.03 s  output vs rcbase: same    vs gxx: same
+b103-len1.5    tessera-hoist             total   4.66 s  shortest paths  0.02 s  output vs rcbase: same    vs gxx: same
+b103-len1.5    tessera-hoist-norestrict  total   4.71 s  shortest paths  0.03 s  output vs rcbase: same    vs gxx: same
+b103-len1.5    manual                    total   4.99 s  shortest paths  0.02 s  output vs rcbase: same    vs gxx: same
+root-len1.5    gxx                       total   4.21 s  shortest paths  0.13 s  output vs rcbase: DIFFERS vs gxx: same
+root-len1.5    rcbase                    total   4.01 s  shortest paths  0.13 s  output vs rcbase: same    vs gxx: same
+root-len1.5    tessera                   total   3.92 s  shortest paths  0.01 s  output vs rcbase: same    vs gxx: same
+root-len1.5    tessera-hoist             total   3.93 s  shortest paths  0.01 s  output vs rcbase: same    vs gxx: same
+root-len1.5    tessera-hoist-norestrict  total   3.90 s  shortest paths  0.02 s  output vs rcbase: same    vs gxx: same
+root-len1.5    manual                    total   4.16 s  shortest paths  0.01 s  output vs rcbase: same    vs gxx: same
+ER             gxx                       total   0.00 s  shortest paths  0.00 s  output vs rcbase: DIFFERS vs gxx: same
+ER             rcbase                    total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+ER             tessera                   total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+ER             tessera-hoist             total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+ER             tessera-hoist-norestrict  total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+ER             manual                    total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+Heawood        gxx                       total   0.00 s  shortest paths  0.00 s  output vs rcbase: DIFFERS vs gxx: same
+Heawood        rcbase                    total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+Heawood        tessera                   total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+Heawood        tessera-hoist             total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+Heawood        tessera-hoist-norestrict  total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+Heawood        manual                    total   0.00 s  shortest paths  0.00 s  output vs rcbase: same    vs gxx: same
+b100-nolen     gxx                       total  11.83 s  shortest paths  0.12 s  output vs rcbase: DIFFERS vs gxx: same
+b100-nolen     rcbase                    total  11.31 s  shortest paths  0.12 s  output vs rcbase: same    vs gxx: same
+b100-nolen     tessera                   total  11.30 s  shortest paths  0.12 s  output vs rcbase: same    vs gxx: same
+b100-nolen     tessera-hoist             total  11.32 s  shortest paths  0.12 s  output vs rcbase: same    vs gxx: same
+b100-nolen     tessera-hoist-norestrict  total  11.40 s  shortest paths  0.12 s  output vs rcbase: same    vs gxx: same
+b100-nolen     manual                    total  12.07 s  shortest paths  0.12 s  output vs rcbase: same    vs gxx: same
+
+check cost (src/apsp_micro.c; seconds for all sources, best of 3; w = 1.5):
+b100.gv    n=1463 m=11612 sources=1463 uniform dijkstra 0.2789  per-call 0.1134  amortized 0.0568  bfs-only 0.0568  check-only 0.0491 s (33.6 us/check)  distances identical
+b100.gv    n=1463 m=11612 sources=1463 mixed   dijkstra 0.2772  per-call 0.3328  amortized 0.2772  bfs-only 0.0569  check-only 0.0493 s (33.7 us/check)  distances identical
+b103.gv    n=944 m=4876 sources=944 uniform dijkstra 0.1070  per-call 0.0319  amortized 0.0163  bfs-only 0.0163  check-only 0.0124 s (13.1 us/check)  distances identical
+b103.gv    n=944 m=4876 sources=944 mixed   dijkstra 0.1068  per-call 0.1225  amortized 0.1068  bfs-only 0.0164  check-only 0.0126 s (13.3 us/check)  distances identical
+root.gv    n=1054 m=2166 sources=1054 uniform dijkstra 0.1315  per-call 0.0122  amortized 0.0060  bfs-only 0.0060  check-only 0.0062 s (5.9 us/check)  distances identical
+root.gv    n=1054 m=2166 sources=1054 mixed   dijkstra 0.1316  per-call 0.1382  amortized 0.1315  bfs-only 0.0060  check-only 0.0062 s (5.9 us/check)  distances identical
+ 23:25:07 up 447 days,  3:54,  2 users,  load average: 3.10, 3.39, 4.39

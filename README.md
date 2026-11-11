@@ -72,6 +72,7 @@ is counted.
 | [sorted-vector-lookup](demos/sorted-vector-lookup) | sorted(this): linear contains → binary search, 13–1760x per lookup | an algorithm change on a toy library: an illustration, not a speedup claim |
 | [opencv-levmarq-cholesky](kernels/opencv-levmarq-cholesky) | JᵀJ + λD is SPD (symmetry checked, Cholesky with SVD fallback): cv::solve SVD → Cholesky in OpenCV's Levenberg-Marquardt | cv::LevMarq end to end: 1.2–1.3x (6 unknowns), 4.7–5.1x (20), 13–16x (50), 16–30x (160–400) |
 | [psi4-exchange-syrk](kernels/psi4-exchange-syrk) | same operand twice (checked per call): C_DGEMM(A, Aᵀ) → dsyrk in Psi4's exchange build | the K product 1.77–1.87x, the exchange step 1.15–1.20x (one thread); no gain at 8 threads |
+| [graphviz-neato-uniform-bfs](applications/graphviz-neato-uniform-bfs) | one edge length (checked; the check hoisted out of the all-pairs loop): dijkstra_f → BFS, shortest paths 2.5–13x per call, 4.7–13x hoisted (= manual) | neato 1.00–1.02x (the stress layout dominates); identical layouts; the hoist needs one `restrict` in stress.c |
 
 **Negative results, kept on purpose.** These are the ExaConstit element kernel
 ([exaconstit-symmetric-btcb](kernels/exaconstit-symmetric-btcb)), MFEM's RAP "fusion" ([mfem-dense-matrix](kernels/mfem-dense-matrix)),
