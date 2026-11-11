@@ -1,0 +1,11 @@
+--- a/magick/effect.c
++++ b/magick/effect.c
+@@ -1411,7 +1411,7 @@
+     kernel_info->values[i]*=gamma;
+   emboss_image=AccelerateConvolveImageChannel(image,DefaultChannels,kernel_info,    exception);
+   if (emboss_image == (Image *) NULL)
+-    emboss_image=MorphologyApply(image,DefaultChannels,ConvolveMorphology,1,
++    emboss_image=MorphologyApplySparse(image,DefaultChannels,ConvolveMorphology,1,
+       kernel_info,UndefinedCompositeOp,0.0,exception);
+   kernel_info=DestroyKernelInfo(kernel_info);
+   if (emboss_image != (Image *) NULL)
