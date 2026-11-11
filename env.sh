@@ -42,6 +42,14 @@ LIBMESH_INSTALL="${LIBMESH_INSTALL:-$ROOT/tessera-bench-deps/libmesh-install}"
 # ExaConstit and its dependencies, built by its install scripts; its MFEM's
 # headers are annotated.
 EXA_BUILDS="${EXA_BUILDS:-$ROOT/exaconstit/exaconstit_builds}"
+# Built by the setup.sh of the benchmark that uses each, at a pinned commit:
+# OpenCV 5.x (kernels/opencv-levmarq-cholesky), ImageMagick 6 with the sparse
+# convolution variant (applications/imagemagick-emboss-sparse), and LLNL's AMG
+# proxy app, sequential (applications/hypre-amg-zero-guess).
+OPENCV_SRC="${OPENCV_SRC:-$ROOT/opencv}"
+OPENCV_BUILD="${OPENCV_BUILD:-$ROOT/opencv-build}"
+IMAGEMAGICK6_DIR="${IMAGEMAGICK6_DIR:-$ROOT/ImageMagick6}"
+AMG_DIR="${AMG_DIR:-$ROOT/AMG}"
 
 # --- running -----------------------------------------------------------------
 # The core single-threaded runs are pinned to.
@@ -49,8 +57,10 @@ CPU="${CPU:-8}"
 
 # reactant-clang as every benchmark invokes it. Scripts add -fno-exceptions
 # where the original measurements had it.
+# Set REACTANT_PLUGIN= (empty) for a reactant-clang with the plugin built in.
+REACTANT_PLUGIN="${REACTANT_PLUGIN-$REACTANT_BIN/libClangReactant-24.so}"
 RC=("$REACTANT_BIN/reactant-clang" "-resource-dir=$REACTANT_BIN/reactant-clang-resource"
-    "-fplugin=$REACTANT_BIN/libClangReactant-24.so" -mllvm -reactant-backend=cpu)
+    ${REACTANT_PLUGIN:+"-fplugin=$REACTANT_PLUGIN"} -mllvm -reactant-backend=cpu)
 
 # Fails early, by name, if a dependency is missing.
 require() { [[ -e "$2" ]] || { echo "$1 not found: $2 (set it in env.sh)" >&2; exit 1; }; }
@@ -62,4 +72,31 @@ same_but() {
   local extra
   extra=$(diff "$1" "$2" | grep -E '^[<>]' | grep -vE "^[<>] .*($3)" || true)
   [[ -z $extra ]] || { echo "$1 and $2 differ in more than /$3/:" >&2; echo "$extra" >&2; exit 1; }
+}
+
+# Compiles one file the way demos/sorted-vector-lookup/dump_ir.sh replays it:
+# reactant-clang imports it and reports its pass list, ENZYMEXLA_OPT runs that
+# list on the imported module, MLIR_TRANSLATE turns the result into LLVM IR,
+# and reactant-clang compiles that, without its own pipeline, into <out>.o.
+# Keeps <out>.final.mlir (where a rewrite shows) and <out>.final.err (Tessera's
+# remarks). Flags after `--` are for the last step only.
+#   tessera_replay <out> <source> <compile flags...> -- <object flags...>
+tessera_replay() {
+  local out=$1 src=$2 compile=() object=()
+  shift 2
+  while (($#)) && [[ $1 != -- ]]; do compile+=("$1"); shift; done
+  (($#)) && shift
+  object=("$@")
+  [[ $out == /* ]] || out=$PWD/$out
+  DEBUG_REACTANT=1 DEBUG_REACTANT_IMPORTED_MLIR_MOD_PATH="$out.imported.mlir" DISABLE_REACTANT=0 \
+    "${RC[@]}" "${compile[@]}" -S -emit-llvm "$src" -o "$out.reactant.ll" > "$out.debug.log" 2>&1 ||
+    { tail -20 "$out.debug.log" >&2; return 1; }
+  sed -n 's/^ passes to run: //p' "$out.debug.log" > "$out.pipeline.txt"
+  "$ENZYMEXLA_OPT" "$out.imported.mlir" --pass-pipeline="builtin.module($(cat "$out.pipeline.txt"))" \
+    -o "$out.final.mlir" 2> "$out.final.err" || { tail -20 "$out.final.err" >&2; return 1; }
+  "$MLIR_TRANSLATE" --mlir-to-llvmir "$out.final.mlir" -o "$out.ll"
+  { grep -m1 '^target datalayout' "$out.reactant.ll"; grep -m1 '^target triple' "$out.reactant.ll"
+    grep -v '^target datalayout\|^target triple' "$out.ll"; } > "$out.fixed.ll"
+  DISABLE_REACTANT=1 "${RC[@]}" "${object[@]}" -c "$out.fixed.ll" -o "$out.o" > "$out.object.log" 2>&1 ||
+    { tail -20 "$out.object.log" >&2; return 1; }
 }

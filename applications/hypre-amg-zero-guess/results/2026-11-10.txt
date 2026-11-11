@@ -1,0 +1,13 @@
+ 21:58:12 up 447 days,  2:27,  2 users,  load average: 9.80, 10.99, 11.05
+problem 1 -n 80 80 80      gxx      solve cpu    3.752 s   iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      rcbase   solve cpu    3.765 s   iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      tessera  solve cpu    3.261 s   iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      manual   solve cpu    3.223 s   iterations 21   residual 4.326492e-09
+problem 1 -n 120 120 120   gxx      solve cpu   12.471 s   iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   rcbase   solve cpu   12.321 s   iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   tessera  solve cpu   10.954 s   iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   manual   solve cpu   10.949 s   iterations 21   residual 8.082382e-09
+problem 2 -n 60 60 60      gxx      solve cpu   20.689 s   iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      rcbase   solve cpu   20.882 s   iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      tessera  solve cpu   18.668 s   iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      manual   solve cpu   19.459 s   iterations 214   residual 3.127893e-15

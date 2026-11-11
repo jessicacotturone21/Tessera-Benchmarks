@@ -1,0 +1,152 @@
+--- a/magick/morphology-private.h
++++ b/magick/morphology-private.h
+@@ -29,6 +29,13 @@
+     const ssize_t,const KernelInfo *,const CompositeOperator,const double,
+     ExceptionInfo *);
+ 
++/* MorphologyApply for a convolution kernel that is mostly zeros: visits only
++   the non-zero entries, in the same order, so the result is the same. */
++extern MagickExport Image
++  *MorphologyApplySparse(const Image *,const ChannelType,const MorphologyMethod,
++    const ssize_t,const KernelInfo *,const CompositeOperator,const double,
++    ExceptionInfo *);
++
+ extern MagickExport void
+   ScaleKernelInfo(KernelInfo *,const double,const GeometryFlags),
+   UnityAddKernelInfo(KernelInfo *,const double),
+--- a/magick/morphology.c
++++ b/magick/morphology.c
+@@ -84,6 +84,12 @@
+ #include "magick/token.h"
+ #include "magick/utility.h"
+ 
++/* Set while MorphologyApplySparse runs on this thread: convolve over the
++   non-zero kernel entries only. Per thread, so concurrent calls on other
++   threads keep the dense loop. */
++static __thread MagickBooleanType
++  sparse_convolve = MagickFalse;
++
+ 
+ /*
+   Other global definitions used by module.
+@@ -2590,6 +2596,31 @@
+   q_view=AcquireAuthenticCacheView(result_image,exception);
+   virt_width=image->columns+kernel->width-1;
+ 
++  /* The kernel's non-zero, non-NaN entries in the order the convolution
++     visits them, and how many entries are not NaN (the alpha-weighted path
++     divides by it). Only when MorphologyApplySparse asked for it. */
++  ssize_t *nz_off=(ssize_t *) NULL;
++  double *nz_val=(double *) NULL;
++  size_t nz_count=0, nan_free=0;
++  if ((sparse_convolve != MagickFalse) && (method == ConvolveMorphology))
++    {
++      const double *kk=&kernel->values[kernel->width*kernel->height-1];
++      ssize_t vv, uu;
++      nz_off=(ssize_t *) AcquireQuantumMemory(kernel->width*kernel->height,sizeof(*nz_off));
++      nz_val=(double *) AcquireQuantumMemory(kernel->width*kernel->height,sizeof(*nz_val));
++      for (vv=0; vv < (ssize_t) kernel->height; vv++)
++        for (uu=0; uu < (ssize_t) kernel->width; uu++, kk--)
++          if (!IsNaN(*kk))
++            {
++              nan_free++;
++              if (*kk != 0.0)
++                {
++                  nz_off[nz_count]=vv*(ssize_t) virt_width+uu;
++                  nz_val[nz_count++]=*kk;
++                }
++            }
++    }
++
+   /* Some methods (including convolve) needs use a reflected kernel.
+    * Adjust 'origin' offsets to loop though kernel as a reflection.
+    */
+@@ -2830,6 +2861,10 @@
+     for (i=0; i < (ssize_t) GetOpenMPMaximumThreads(); i++)
+       changed+=changes[i];
+     changes=(size_t *) RelinquishMagickMemory(changes);
++    if (nz_off != (ssize_t *) NULL)
++      nz_off=(ssize_t *) RelinquishMagickMemory(nz_off);
++    if (nz_val != (double *) NULL)
++      nz_val=(double *) RelinquishMagickMemory(nz_val);
+     return(status ? (ssize_t) changed : 0);
+   }
+ 
+@@ -2975,6 +3010,19 @@
+               { /* No 'Sync' involved.
+                 ** Convolution is simple greyscale channel operation
+                 */
++                if (nz_val != (double *) NULL) {
++                  size_t e;
++                  for (e=0; e < nz_count; e++) {
++                    const double kv=nz_val[e];
++                    const PixelPacket *kp=p+nz_off[e];
++                    result.red     += kv*kp->red;
++                    result.green   += kv*kp->green;
++                    result.blue    += kv*kp->blue;
++                    result.opacity += kv*kp->opacity;
++                    if ( image->colorspace == CMYKColorspace)
++                      result.index += kv*GetPixelIndex(p_indexes+nz_off[e]);
++                  }
++                } else
+                 for (v=0; v < (ssize_t) kernel->height; v++) {
+                   for (u=0; u < (ssize_t) kernel->width; u++, k--) {
+                     if ( IsNaN(*k) ) continue;
+@@ -3015,6 +3063,23 @@
+ 
+                 count=0;
+                 gamma=0.0;
++                if (nz_val != (double *) NULL) {
++                  size_t e;
++                  count=nan_free;
++                  for (e=0; e < nz_count; e++) {
++                    const double kv=nz_val[e];
++                    const PixelPacket *kp=p+nz_off[e];
++                    alpha=QuantumScale*(QuantumRange-kp->opacity);
++                    alpha*=kv;
++                    gamma += alpha;
++                    result.red     += alpha*kp->red;
++                    result.green   += alpha*kp->green;
++                    result.blue    += alpha*kp->blue;
++                    result.opacity += kv*kp->opacity;
++                    if ( image->colorspace == CMYKColorspace)
++                      result.index+=alpha*GetPixelIndex(p_indexes+nz_off[e]);
++                  }
++                } else
+                 for (v=0; v < (ssize_t) kernel->height; v++) {
+                   for (u=0; u < (ssize_t) kernel->width; u++, k--) {
+                     if ( IsNaN(*k) ) continue;
+@@ -3354,6 +3419,10 @@
+   for (i=0; i < (ssize_t) GetOpenMPMaximumThreads(); i++)
+     changed+=changes[i];
+   changes=(size_t *) RelinquishMagickMemory(changes);
++  if (nz_off != (ssize_t *) NULL)
++    nz_off=(ssize_t *) RelinquishMagickMemory(nz_off);
++  if (nz_val != (double *) NULL)
++    nz_val=(double *) RelinquishMagickMemory(nz_val);
+   return(status ? (ssize_t)changed : -1);
+ }
+ 
+@@ -3818,6 +3887,22 @@
+ ** Basically this provides the complex grue between the requested morphology
+ ** method and raw low-level implementation (above).
+ */
++MagickExport Image *MorphologyApplySparse(const Image *image,
++     const ChannelType channel,const MorphologyMethod method,
++     const ssize_t iterations,const KernelInfo *kernel,
++     const CompositeOperator compose,const double bias,
++     ExceptionInfo *exception)
++{
++  Image
++    *result;
++
++  sparse_convolve=MagickTrue;
++  result=MorphologyApply(image,channel,method,iterations,kernel,compose,bias,
++    exception);
++  sparse_convolve=MagickFalse;
++  return(result);
++}
++
+ MagickExport Image *MorphologyApply(const Image *image, const ChannelType
+      channel,const MorphologyMethod method, const ssize_t iterations,
+      const KernelInfo *kernel, const CompositeOperator compose,

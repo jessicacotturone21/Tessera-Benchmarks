@@ -1,0 +1,69 @@
+ 22:11:31 up 447 days,  2:40,  2 users,  load average: 3.21, 3.68, 6.45
+gxx: n=   6 geodesic=0       0.082 ms  iterations 3  sum(x) -0.617125750463
+rcbase: n=   6 geodesic=0       0.078 ms  iterations 3  sum(x) -0.617125750463
+tessera: n=   6 geodesic=0       0.064 ms  iterations 3  sum(x) -0.617125750463
+manual: n=   6 geodesic=0       0.064 ms  iterations 3  sum(x) -0.617125750463
+gxx: n=   6 geodesic=1       0.144 ms  iterations 3  sum(x) -0.617125758976
+rcbase: n=   6 geodesic=1       0.140 ms  iterations 3  sum(x) -0.617125758976
+tessera: n=   6 geodesic=1       0.111 ms  iterations 3  sum(x) -0.617125770929
+manual: n=   6 geodesic=1       0.110 ms  iterations 3  sum(x) -0.617125770929
+gxx: n=  20 geodesic=0       0.562 ms  iterations 3  sum(x) -0.444105460811
+rcbase: n=  20 geodesic=0       0.504 ms  iterations 3  sum(x) -0.444105460811
+tessera: n=  20 geodesic=0       0.108 ms  iterations 3  sum(x) -0.444105460811
+manual: n=  20 geodesic=0       0.108 ms  iterations 3  sum(x) -0.444105460811
+gxx: n=  20 geodesic=1       0.990 ms  iterations 3  sum(x) -0.444105467887
+rcbase: n=  20 geodesic=1       0.988 ms  iterations 3  sum(x) -0.444105467887
+tessera: n=  20 geodesic=1       0.193 ms  iterations 3  sum(x) -0.444105476609
+manual: n=  20 geodesic=1       0.184 ms  iterations 3  sum(x) -0.444105476609
+gxx: n=  50 geodesic=0       3.902 ms  iterations 2  sum(x) -0.651054809919
+rcbase: n=  50 geodesic=0       3.878 ms  iterations 2  sum(x) -0.651054809919
+tessera: n=  50 geodesic=0       0.306 ms  iterations 2  sum(x) -0.651054809919
+manual: n=  50 geodesic=0       0.295 ms  iterations 2  sum(x) -0.651054809919
+gxx: n=  50 geodesic=1       7.573 ms  iterations 2  sum(x) -0.651054808748
+rcbase: n=  50 geodesic=1       7.510 ms  iterations 2  sum(x) -0.651054808748
+tessera: n=  50 geodesic=1       0.464 ms  iterations 2  sum(x) -0.651054809738
+manual: n=  50 geodesic=1       0.443 ms  iterations 2  sum(x) -0.651054809738
+gxx: n= 160 geodesic=0     120.038 ms  iterations 2  sum(x) 0.024778690329
+rcbase: n= 160 geodesic=0     119.875 ms  iterations 2  sum(x) 0.024778690329
+tessera: n= 160 geodesic=0       7.307 ms  iterations 2  sum(x) 0.024778690329
+manual: n= 160 geodesic=0       7.174 ms  iterations 2  sum(x) 0.024778690329
+gxx: n= 160 geodesic=1     235.329 ms  iterations 2  sum(x) 0.024778723222
+rcbase: n= 160 geodesic=1     235.675 ms  iterations 2  sum(x) 0.024778723222
+tessera: n= 160 geodesic=1      10.079 ms  iterations 2  sum(x) 0.024778721341
+manual: n= 160 geodesic=1      10.009 ms  iterations 2  sum(x) 0.024778721341
+gxx: n= 400 geodesic=0    2011.636 ms  iterations 2  sum(x) -0.694668770235
+rcbase: n= 400 geodesic=0    2063.170 ms  iterations 2  sum(x) -0.694668770235
+tessera: n= 400 geodesic=0     120.957 ms  iterations 2  sum(x) -0.694668770235
+manual: n= 400 geodesic=0     116.109 ms  iterations 2  sum(x) -0.694668770235
+gxx: n= 400 geodesic=1    4029.468 ms  iterations 2  sum(x) -0.694668791699
+rcbase: n= 400 geodesic=1    4009.608 ms  iterations 2  sum(x) -0.694668791699
+tessera: n= 400 geodesic=1     135.571 ms  iterations 2  sum(x) -0.694668764364
+manual: n= 400 geodesic=1     129.009 ms  iterations 2  sum(x) -0.694668764364
+== micro, gxx
+== solve with an SPD matrix: DECOMP_SVD vs DECOMP_CHOLESKY
+n=   2  SVD      0.619 us  Cholesky     0.110 us  speedup     5.6x  rel diff 2.3e-16
+n=   4  SVD      1.819 us  Cholesky     0.483 us  speedup     3.8x  rel diff 2.6e-15
+n=   6  SVD      5.365 us  Cholesky     0.595 us  speedup     9.0x  rel diff 9.7e-16
+n=   8  SVD     11.982 us  Cholesky     0.734 us  speedup    16.3x  rel diff 1.5e-15
+n=  12  SVD     36.429 us  Cholesky     1.204 us  speedup    30.3x  rel diff 1.5e-15
+n=  50  SVD   1787.908 us  Cholesky    21.055 us  speedup    84.9x  rel diff 2.8e-15
+n= 160  SVD  56571.230 us  Cholesky   701.900 us  speedup    80.6x  rel diff 7.5e-15
+n= 500  SVD 1921015.956 us  Cholesky 25487.192 us  speedup    75.4x  rel diff 9.9e-15
+== EPnP step: M^T M (12x12) then SVDecomp vs cv::eigen
+M  12x12  SVDecomp    32.45 us  eigen    33.97 us  speedup  0.96x  smallest vector diff 3.0e-15
+M  60x12  SVDecomp    33.68 us  eigen    32.62 us  speedup  1.03x  smallest vector diff 1.2e-15
+M 200x12  SVDecomp    35.76 us  eigen    34.73 us  speedup  1.03x  smallest vector diff 2.7e-15
+== micro, tessera
+== solve with an SPD matrix: DECOMP_SVD vs DECOMP_CHOLESKY
+n=   2  SVD      0.618 us  Cholesky     0.109 us  speedup     5.7x  rel diff 2.3e-16
+n=   4  SVD      1.822 us  Cholesky     0.484 us  speedup     3.8x  rel diff 2.6e-15
+n=   6  SVD      5.397 us  Cholesky     0.587 us  speedup     9.2x  rel diff 9.7e-16
+n=   8  SVD     11.882 us  Cholesky     0.727 us  speedup    16.3x  rel diff 1.5e-15
+n=  12  SVD     36.368 us  Cholesky     1.208 us  speedup    30.1x  rel diff 1.5e-15
+n=  50  SVD   1814.175 us  Cholesky    20.195 us  speedup    89.8x  rel diff 2.8e-15
+n= 160  SVD  57335.873 us  Cholesky   708.827 us  speedup    80.9x  rel diff 7.5e-15
+n= 500  SVD 1938226.093 us  Cholesky 26029.512 us  speedup    74.5x  rel diff 9.9e-15
+== EPnP step: M^T M (12x12) then SVDecomp vs cv::eigen
+M  12x12  SVDecomp    33.01 us  eigen    34.00 us  speedup  0.97x  smallest vector diff 3.0e-15
+M  60x12  SVDecomp    33.93 us  eigen    33.25 us  speedup  1.02x  smallest vector diff 1.2e-15
+M 200x12  SVDecomp    35.18 us  eigen    35.53 us  speedup  0.99x  smallest vector diff 2.7e-15
