@@ -52,6 +52,8 @@ machine, so treat small differences (under about 3%) as noise.
 | [sollya-interval-mul](applications/sollya-interval-mul) | bounded, non-empty intervals: sollya_mpfi_mul → mpfi_mul | supnorm test (check015) 1.17x; the other 9 test scripts 0.99–1.02x |
 | [petiga-poisson3d](applications/petiga-poisson3d) | SPD(A), stated in PetIGA's header | KSPSolve 1.54–2.19x, whole program 1.24–1.50x (96³, 128³) |
 | [three-library-interop](demos/three-library-interop) | PETSc + LAPACK + MPFR rules in one program | 1.79x total (PDE 2.97x, dense solve 1.16x, MPFR 0.95x) |
+| [imagemagick-emboss-sparse](applications/imagemagick-emboss-sparse) | mostly-zero kernel (checked per call): MorphologyApply → MorphologyApplySparse, a variant added to the library | SPEC imagick's emboss 17.7x, byte-identical; dense convolutions 1.0x |
+| [hypre-amg-zero-guess](applications/hypre-amg-zero-guess) | smoother starts from u = 0 (checked per call): l1-Jacobi sweep without A·u | AMG-PCG solve 1.12–1.15x (1.16–1.19x on a quieter machine), same iterations and residuals |
 
 **Kernels and parts of programs.** Faster where the rewrite applies; less, or nothing, once the rest of the program
 is counted.
@@ -67,6 +69,8 @@ is counted.
 | [mpfr-rewrites](kernels/mpfr-rewrites) | mul(x,x) → sqr up to 1.27x; div by 2^k → div_2si 50–500x (gcc -O0 ceilings) | the nested-producer rules do not fire with the current plugin (see its README) |
 | [lapack-inverse-to-solve](kernels/lapack-inverse-to-solve) | inv(A)·b → solve(A, b): 2.5–2.8x headroom, gcc only | not expressible through Tessera yet |
 | [sorted-vector-lookup](demos/sorted-vector-lookup) | sorted(this): linear contains → binary search, 13–1760x per lookup | an algorithm change on a toy library: an illustration, not a speedup claim |
+| [opencv-levmarq-cholesky](kernels/opencv-levmarq-cholesky) | JᵀJ + λD is SPD (symmetry checked, Cholesky with SVD fallback): cv::solve SVD → Cholesky in OpenCV's Levenberg-Marquardt | cv::LevMarq end to end: 1.2–1.3x (6 unknowns), 4.7–5.1x (20), 13–16x (50), 16–30x (160–400) |
+| [psi4-exchange-syrk](kernels/psi4-exchange-syrk) | same operand twice (checked per call): C_DGEMM(A, Aᵀ) → dsyrk in Psi4's exchange build | the K product 1.77–1.87x, the exchange step 1.15–1.20x (one thread); no gain at 8 threads |
 
 **Negative results, kept on purpose.** These are the ExaConstit element kernel
 ([exaconstit-symmetric-btcb](kernels/exaconstit-symmetric-btcb)), MFEM's RAP "fusion" ([mfem-dense-matrix](kernels/mfem-dense-matrix)),

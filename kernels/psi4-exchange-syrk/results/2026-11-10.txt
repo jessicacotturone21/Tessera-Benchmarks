@@ -1,0 +1,32 @@
+ 22:14:00 up 447 days,  2:43,  2 users,  load average: 2.81, 3.40, 5.93
+threads=1 gxx: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=1  total 0.6395 s  K-product 0.1990 s  sum(K) 3.4160633802e+07
+threads=1 rcbase: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=1  total 0.6314 s  K-product 0.1977 s  sum(K) 3.4160633802e+07
+threads=1 tessera: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=1  total 0.5486 s  K-product 0.1115 s  sum(K) 3.4160633802e+07
+threads=1 manual: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=1  total 0.5397 s  K-product 0.1103 s  sum(K) 3.4160633802e+07
+threads=1 gxx: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=0  total 1.0860 s  K-product 0.2040 s  sum(K) 2.0867973388e+05
+threads=1 rcbase: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=0  total 1.1085 s  K-product 0.2055 s  sum(K) 2.0867973388e+05
+threads=1 tessera: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=0  total 1.0896 s  K-product 0.2040 s  sum(K) 2.0867973388e+05
+threads=1 manual: nbf=500 nocc=50 block=100 k=5000 blocks=4 sym=0  total 1.0826 s  K-product 0.2072 s  sum(K) 2.0867973388e+05
+threads=1 gxx: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=1  total 2.0536 s  K-product 0.7033 s  sum(K) 1.3823950205e+08
+threads=1 rcbase: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=1  total 2.0466 s  K-product 0.7049 s  sum(K) 1.3823950205e+08
+threads=1 tessera: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=1  total 1.7568 s  K-product 0.3922 s  sum(K) 1.3823950205e+08
+threads=1 manual: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=1  total 1.7442 s  K-product 0.3852 s  sum(K) 1.3823950205e+08
+threads=1 gxx: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=0  total 3.4971 s  K-product 0.7341 s  sum(K) 1.5804676649e+06
+threads=1 rcbase: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=0  total 3.4805 s  K-product 0.7137 s  sum(K) 1.5804676649e+06
+threads=1 tessera: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=0  total 3.4707 s  K-product 0.7232 s  sum(K) 1.5804676649e+06
+threads=1 manual: nbf=1000 nocc=100 block=100 k=10000 blocks=2 sym=0  total 3.3984 s  K-product 0.7161 s  sum(K) 1.5804676649e+06
+threads=1 gxx: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=1  total 4.0850 s  K-product 1.3689 s  sum(K) 2.7777908209e+08
+threads=1 rcbase: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=1  total 4.0262 s  K-product 1.3302 s  sum(K) 2.7777908209e+08
+threads=1 tessera: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=1  total 3.3484 s  K-product 0.7099 s  sum(K) 2.7777908209e+08
+threads=1 manual: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=1  total 3.2896 s  K-product 0.7050 s  sum(K) 2.7777908209e+08
+threads=1 gxx: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=0  total 6.7670 s  K-product 1.2967 s  sum(K) 2.1906070058e+06
+threads=1 rcbase: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=0  total 6.4443 s  K-product 1.2977 s  sum(K) 2.1906070058e+06
+threads=1 tessera: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=0  total 6.4355 s  K-product 1.2944 s  sum(K) 2.1906070058e+06
+threads=1 manual: nbf=2000 nocc=100 block=100 k=10000 blocks=1 sym=0  total 6.4417 s  K-product 1.2993 s  sum(K) 2.1906070058e+06
+== K across arms (1000 100 100 2), max |difference| from rcbase
+sym=1 tessera  max |K - K_rcbase| 1.16e-10 (max |K| 1.45e+05)
+sym=1 manual   max |K - K_rcbase| 1.16e-10 (max |K| 1.45e+05)
+sym=1 gxx      max |K - K_rcbase| 0.00e+00 (max |K| 1.45e+05)
+sym=0 tessera  max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)
+sym=0 manual   max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)
+sym=0 gxx      max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)
