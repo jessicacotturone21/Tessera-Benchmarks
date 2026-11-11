@@ -1,0 +1,30 @@
+--- a/parcsr_ls/par_cycle.c
++++ b/parcsr_ls/par_cycle.c
+@@ -318,7 +318,26 @@
+                  }
+                  else /* not CF - so use through AMS */
+                  {
+-                    if (num_threads == 1)
++                    /* The rewrite by hand: on the first sweep, u is often the
++                       zero vector the cycle or PCG just set, and then
++                       u += w D^{-1}(f - A u) is u = w D^{-1} f, with no matvec. */
++                    HYPRE_Int zero_guess = 0;
++                    if (j == 0 && jj == 0 && num_threads == 1)
++                    {
++                       HYPRE_Real *ud = hypre_VectorData(hypre_ParVectorLocalVector(Aux_U));
++                       HYPRE_Int nn = hypre_VectorSize(hypre_ParVectorLocalVector(Aux_U)), ii;
++                       zero_guess = 1;
++                       for (ii = 0; ii < nn; ii++) if (ud[ii] != 0.0) { zero_guess = 0; break; }
++                       if (zero_guess)
++                       {
++                          HYPRE_Real *fd = hypre_VectorData(hypre_ParVectorLocalVector(Aux_F));
++                          HYPRE_Real w = relax_weight[level];
++                          for (ii = 0; ii < nn; ii++) ud[ii] += (w*fd[ii]) / l1_norms_level[ii];
++                       }
++                    }
++                    if (zero_guess)
++                       ;
++                    else if (num_threads == 1)
+                        hypre_ParCSRRelax(A_array[level],
+                                        Aux_F,
+                                        1,
