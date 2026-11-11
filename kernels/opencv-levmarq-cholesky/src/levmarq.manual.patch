@@ -1,0 +1,13 @@
+--- a/modules/geometry/src/levmarq.cpp
++++ b/modules/geometry/src/levmarq.cpp
+@@ -690,6 +690,10 @@
+ 
+     virtual bool solveDecomposed(const Mat_<double>& right, Mat_<double>& x) CV_OVERRIDE
+     {
++        // The rewrite by hand: J^T J plus a positive diagonal is SPD, so try Cholesky
++        // first; fall back to the requested method if it isn't.
++        if (solveMethod == DECOMP_SVD && cv::solve(jtj, -right, x, DECOMP_CHOLESKY))
++            return true;
+         return cv::solve(jtj, -right, x, solveMethod);
+     }
+ 
