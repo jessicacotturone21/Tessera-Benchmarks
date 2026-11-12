@@ -1,4 +1,4 @@
-"""Summarize run_march.sh: medians, Tessera speedup per library, -march gain."""
+"""Summarize run.sh examples: medians, Tessera speedup per library, -march gain."""
 import os
 import re
 import statistics as st
@@ -13,18 +13,11 @@ for line in open(res):
     if not m:
         continue
     key, rest = m.groups()[:4], m[5]
-    if m[1] == "quad_bench":
-        t = re.search(r"TIME (.*?) iterations (\d+)", rest)
-        if not t:
-            continue
-        times[key].append(sum(map(float, t[1].split()[1::2])))
-        iters[key] = t[2]
-    else:
-        t = re.search(r"wall (\S+) iterations (\d+)", rest)
-        if not t or not t[1]:
-            continue
-        times[key].append(float(t[1]))
-        iters[key] = t[2]
+    t = re.search(r"wall (\S+) iterations (\d+)", rest)
+    if not t or not t[1]:
+        continue
+    times[key].append(float(t[1]))
+    iters[key] = t[2]
 
 
 def values(path):
@@ -39,10 +32,7 @@ def values(path):
 
 
 def max_diff(bench, config, lib):
-    if bench == "quad_bench":
-        paths = [f"{run}/qb_{config}_{lib}_{arm}.txt" for arm in ("rcbase", "annotated")]
-    else:
-        paths = [f"{run}/{bench}/{config}/{lib}/{arm}/sol.gf" for arm in ("rcbase", "annotated")]
+    paths = [f"{run}/{bench}/{config}/{lib}/{arm}/sol.gf" for arm in ("rcbase", "annotated")]
     u, v = map(values, paths)
     if not u or not v:
         return "n/a"
@@ -50,7 +40,7 @@ def max_diff(bench, config, lib):
 
 
 med = {k: st.median(v) for k, v in times.items()}
-print("\n# medians (s), quad_bench = sum of phases, examples = wall time of the run")
+print("\n# medians (s), wall time of the run")
 print("# speedup = rcbase / annotated; march gain = rcbase noarch / rcbase native")
 print(f"{'bench':10s} {'config':18s} | {'noarch rc':>9s} {'annot':>7s} {'speedup':>7s} |"
       f" {'native rc':>9s} {'annot':>7s} {'speedup':>7s} | {'march':>6s} | iters  max diff (noarch, native)")

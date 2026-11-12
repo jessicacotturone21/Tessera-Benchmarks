@@ -17,7 +17,10 @@ ROOT="${ROOT:-/mnt2/jessicacotturone21}"
 REACTANT_BIN="${REACTANT_BIN:-$ROOT/Reactant/enzyme/bazel-bin}"
 # The MLIR tools, for the benchmarks written directly as tessera MLIR.
 ENZYMEXLA_OPT="${ENZYMEXLA_OPT:-$ROOT/Enzyme-JaX/bazel-bin/enzymexlamlir-opt}"
-MLIR_TRANSLATE="${MLIR_TRANSLATE:-/usr/lib/llvm-18/bin/mlir-translate}"
+# mlir-translate from the LLVM Enzyme-JaX pins, so that it reads what
+# enzymexlamlir-opt writes; in Enzyme-JaX:
+#   bazel build @llvm-project//mlir:mlir-translate
+MLIR_TRANSLATE="${MLIR_TRANSLATE:-$ROOT/Enzyme-JaX/bazel-bin/external/llvm-project/mlir/mlir-translate}"
 FILECHECK="${FILECHECK:-$ROOT/llvm-project/build/bin/FileCheck}"
 
 # --- libraries ---------------------------------------------------------------
@@ -55,12 +58,74 @@ AMG_DIR="${AMG_DIR:-$ROOT/AMG}"
 # The core single-threaded runs are pinned to.
 CPU="${CPU:-8}"
 
+# One timing protocol for every run.sh: RUNS runs of each arm, the arms
+# interleaved within each run (so a change in machine load hits them alike),
+# every raw time kept in the results file, and the median reported with the
+# min and max. Each run waits until the 1-minute load average is below
+# MAX_LOAD: the machine is shared.
+RUNS="${RUNS:-5}"
+MAX_LOAD="${MAX_LOAD:-8}"
+tessera_wait_quiet() {
+  while awk -v m="$MAX_LOAD" '{exit !($1 >= m)}' /proc/loadavg; do sleep 30; done
+}
+# "median [min, max]" of the numbers on stdin (whitespace-separated); "-" if none.
+tessera_median() {
+  tr -s ' \t' '\n\n' | grep -E '^[-+0-9.eE]+$' | sort -g |
+    awk '{a[NR] = $1} END {
+      if (NR == 0) { print "-"; exit }
+      m = NR % 2 ? a[(NR + 1) / 2] : (a[NR / 2] + a[NR / 2 + 1]) / 2
+      printf "%.4g [%.4g, %.4g]\n", m, a[1], a[NR] }'
+}
+# The first lines of every results file: the versions and the protocol.
+tessera_header() {
+  tessera_stamp
+  echo "# protocol: $RUNS runs per arm, arms interleaved, median [min, max]; each run waits for load < $MAX_LOAD"
+}
+
 # reactant-clang as every benchmark invokes it. Scripts add -fno-exceptions
 # where the original measurements had it.
 # Set REACTANT_PLUGIN= (empty) for a reactant-clang with the plugin built in.
 REACTANT_PLUGIN="${REACTANT_PLUGIN-$REACTANT_BIN/libClangReactant-24.so}"
 RC=("$REACTANT_BIN/reactant-clang" "-resource-dir=$REACTANT_BIN/reactant-clang-resource"
     ${REACTANT_PLUGIN:+"-fplugin=$REACTANT_PLUGIN"} -mllvm -reactant-backend=cpu)
+
+# The versions a measurement was made with, as '#' lines for the top of a
+# results file: the benchmark repository, the toolchain (commits, and when each
+# binary was built), every library checkout that exists, and the machine and
+# its load. "+N modified" counts tracked files with local edits, such as the
+# annotations in the library trees (annotations/ has them as patches).
+#   tessera_stamp >> "$RES"
+TESSERA_BENCH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+tessera_stamp() {
+  local name dir n
+  _tessera_rev() {
+    git -C "$2" rev-parse --git-dir > /dev/null 2>&1 || return 0
+    n=$(git -C "$2" status --short --untracked-files=no 2>/dev/null | wc -l)
+    printf '#   %-20s %s %s%s\n' "$1" "$(git -C "$2" rev-parse --short=12 HEAD)" \
+      "$(git -C "$2" branch --show-current 2>/dev/null)" "$( ((n)) && echo " +$n modified")"
+  }
+  echo "# measured: $(date '+%Y-%m-%d %H:%M:%S %Z') on $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) threads"
+  echo "# load: $(cut -d' ' -f1-3 /proc/loadavg); single-thread runs pinned to CPU $CPU"
+  echo "# repositories:"
+  _tessera_rev Tessera-Benchmarks "$TESSERA_BENCH_ROOT"
+  for name in Enzyme-JaX Reactant petsc PetIGA mfem mpfr mpfi fplll sollya gawk libmesh \
+              ExaConstit exaconstit-mfem opencv ImageMagick6 AMG graphviz jburkardt-c; do
+    dir=$ROOT/$name
+    case $name in
+      opencv) dir=$OPENCV_SRC ;; ImageMagick6) dir=$IMAGEMAGICK6_DIR ;; AMG) dir=$AMG_DIR ;;
+      petsc) dir=$PETSC_DIR ;; PetIGA) dir=$PETIGA_DIR ;; mfem) dir=$MFEM_DIR ;; mpfr) dir=$MPFR_DIR ;;
+      mpfi) dir=$MPFI_DIR ;; fplll) dir=$FPLLL_DIR ;; sollya) dir=$SOLLYA_DIR ;; gawk) dir=$GAWK_DIR ;;
+      libmesh) dir=$LIBMESH_SRC ;; ExaConstit) dir=$EXA_BUILDS/ExaConstit ;; exaconstit-mfem) dir=$EXA_BUILDS/mfem ;;
+    esac
+    [[ -d $dir ]] && _tessera_rev "$name" "$dir"
+  done
+  echo "# binaries built:"
+  for name in "${RC[0]}" "$REACTANT_PLUGIN" "$ENZYMEXLA_OPT" "$MLIR_TRANSLATE"; do
+    [[ -n $name && -e $name ]] && printf '#   %-20s %s\n' "$(basename "$name")" "$(date -r "$name" '+%Y-%m-%d %H:%M')"
+  done
+  echo "# gcc $(gcc -dumpfullversion); $(clang-19 --version 2>/dev/null | head -1) (gawk, Sollya: shared files);" \
+       "$(mpirun --version 2>/dev/null | head -1)"
+}
 
 # Fails early, by name, if a dependency is missing.
 require() { [[ -e "$2" ]] || { echo "$1 not found: $2 (set it in env.sh)" >&2; exit 1; }; }
@@ -94,7 +159,7 @@ tessera_replay() {
   sed -n 's/^ passes to run: //p' "$out.debug.log" > "$out.pipeline.txt"
   "$ENZYMEXLA_OPT" "$out.imported.mlir" --pass-pipeline="builtin.module($(cat "$out.pipeline.txt"))" \
     -o "$out.final.mlir" 2> "$out.final.err" || { tail -20 "$out.final.err" >&2; return 1; }
-  "$MLIR_TRANSLATE" --mlir-to-llvmir "$out.final.mlir" -o "$out.ll"
+  "$MLIR_TRANSLATE" --mlir-to-llvmir "$out.final.mlir" -o "$out.ll" || return 1
   { grep -m1 '^target datalayout' "$out.reactant.ll"; grep -m1 '^target triple' "$out.reactant.ll"
     grep -v '^target datalayout\|^target triple' "$out.ll"; } > "$out.fixed.ll"
   DISABLE_REACTANT=1 "${RC[@]}" "${object[@]}" -c "$out.fixed.ll" -o "$out.o" > "$out.object.log" 2>&1 ||

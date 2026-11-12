@@ -40,7 +40,7 @@ public:
   void deduplicate();
 
   // Removes the elements pred is true of, keeping the others in order.
-  VEC_ANNOTATE(tessera_preserves("sorted", "this"))
+  VEC_ANNOTATE(tessera_preserves("sorted(this)"))
   void remove_if(bool (*pred)(int));
 
   void push_back(int x);

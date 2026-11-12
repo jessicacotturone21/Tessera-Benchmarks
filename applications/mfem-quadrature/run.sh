@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 #
-# Times the programs built by build.sh. Four measurements, one per mode:
+# Times the programs built by build.sh. Three measurements, one per mode:
 #
-#   ./run.sh phases [rounds]            quad_bench, gxx/rcbase/annotated, each
-#                                       phase timed (assembly, RHS, solve)
-#   ./run.sh examples [rounds]          quad_bench, ex1, ex26, ex14: rcbase vs
+#   ./run.sh examples [rounds]          ex1, ex26, ex14: rcbase vs
 #                                       annotated, against MFEM built with and
 #                                       without -march=native; wall time
 #   ./run.sh abs-l1-jacobi [rounds]     miniapps/diag-smoothers, 1 and 8 ranks
@@ -13,7 +11,7 @@
 # rounds defaults to 3. Arms are interleaved within each round. Single-rank
 # runs are pinned to CPU $CPU, 8-rank runs to CPUS8 (default 9-16). Results go
 # to results/<date>_<mode>.txt. The runs are long (examples: hours), so every
-# mode but phases is resumable: rerun with RES=<that results file> and the
+# mode is resumable: rerun with RES=<that results file> and the
 # measurements already in it are skipped. To outlive the session:
 #   setsid nohup ./run.sh examples > build/run_examples.out 2>&1 < /dev/null &
 #
@@ -25,8 +23,8 @@ source "$HERE/../../env.sh"
 cd "$HERE"
 
 MODE="${1:-}"
-case "$MODE" in phases|examples|abs-l1-jacobi|mg-abs-l1-jacobi) ;;
-  *) echo "usage: $0 phases|examples|abs-l1-jacobi|mg-abs-l1-jacobi [rounds]" >&2; exit 1 ;; esac
+case "$MODE" in examples|abs-l1-jacobi|mg-abs-l1-jacobi) ;;
+  *) echo "usage: $0 examples|abs-l1-jacobi|mg-abs-l1-jacobi [rounds]" >&2; exit 1 ;; esac
 ROUNDS="${2:-3}"
 CPUS8="${CPUS8:-9-16}"
 MAX_LOAD="${MAX_LOAD:-8}"
@@ -42,40 +40,7 @@ load() { cut -d' ' -f1-3 /proc/loadavg; }
 
 case "$MODE" in
 
-phases)
-  # name | order | options
-  CONFIGS=(
-    "pa_p1|1|-pa -r 3 -src 0" "pa_p2|2|-pa -r 3 -src 0" "pa_p3|3|-pa -r 3 -src 0" "pa_p4|4|-pa -r 3 -src 0"
-    "pa_p3_src1|3|-pa -r 3 -src 1"
-    "sparse_p1|1|-no-pa -r 2 -src 0" "sparse_p2|2|-no-pa -r 2 -src 0"
-    "sparse_p3|3|-no-pa -r 2 -src 0" "sparse_p4|4|-no-pa -r 2 -src 0"
-  )
-  echo "# quad_bench phases, $what $(date), CPU $CPU, rounds $ROUNDS, load $(load)" | tee -a "$RES"
-  for round in $(seq 1 "$ROUNDS"); do
-    for cfg in "${CONFIGS[@]}"; do
-      IFS='|' read -r name p opts <<< "$cfg"
-      for arm in gxx rcbase annotated; do
-        # Round 1 also writes each solution vector, so the summary can report
-        # the largest pointwise difference between rcbase and annotated.
-        dump=(); [[ $round == 1 ]] && dump=(-dump "$RUN/${name}_${arm}.txt")
-        line=$(taskset -c "$CPU" "$B/quad_bench_$arm" -p "$p" $opts "${dump[@]}" 2>&1 \
-               | grep -E "^points|^TIME|^CHECK" | tr '\n' ' ')
-        echo "round $round config $name arm $arm $line" | tee -a "$RES"
-      done
-    done
-  done
-  echo "# load at end: $(load)" | tee -a "$RES"
-  python3 -I "$HERE/summarize_phases.py" "$RES" "$RUN" | tee -a "$RES"
-  ;;
-
 examples)
-  QB=(
-    "pa_p1|-p 1 -pa -r 3 -src 0" "pa_p2|-p 2 -pa -r 3 -src 0"
-    "pa_p3|-p 3 -pa -r 3 -src 0" "pa_p4|-p 4 -pa -r 3 -src 0"
-    "pa_p3_src1|-p 3 -pa -r 3 -src 1"
-    "sparse_p1|-p 1 -no-pa -r 2 -src 0" "sparse_p2|-p 2 -no-pa -r 2 -src 0"
-    "sparse_p3|-p 3 -no-pa -r 2 -src 0" "sparse_p4|-p 4 -no-pa -r 2 -src 0"
-  )
   EX1=(
     "fichera_pa_p1|-m $DATA/fichera.mesh -o 1 -pa" "fichera_pa_p2|-m $DATA/fichera.mesh -o 2 -pa"
     "fichera_pa_p3|-m $DATA/fichera.mesh -o 3 -pa" "fichera_pa_p4|-m $DATA/fichera.mesh -o 4 -pa"
@@ -91,9 +56,9 @@ examples)
     "fichera_pa_p3|-m $DATA/fichera.mesh -r 3 -o 3 -pa" "fichera_pa_p4|-m $DATA/fichera.mesh -r 3 -o 4 -pa"
     "beam_pa_p3|-m $DATA/beam-hex.mesh -r 3 -o 3 -pa"   "fichera_sparse_p2|-m $DATA/fichera.mesh -r 3 -o 2"
   )
-  BENCHES="${BENCHES:-quad_bench ex1 ex26 ex14}"
+  BENCHES="${BENCHES:-ex1 ex26 ex14}"
   # Whether a measurement is already in the results file.
-  have() { grep -q "^round $1 bench $2 config $3 lib $4 arm $5 \(TIME\|wall [0-9]\)" "$RES" 2>/dev/null; }
+  have() { grep -q "^round $1 bench $2 config $3 lib $4 arm $5 wall [0-9]" "$RES" 2>/dev/null; }
   exe() { [[ $2 == native ]] && echo "$B/$1_$3" || echo "$B/$1_$3_noarch"; }
   # Runs one program in its own directory; prints wall time and iterations.
   timed() {
@@ -102,19 +67,10 @@ examples)
     local out; out=$(cd "$dir" && /usr/bin/time -f "WALL %e" taskset -c "$CPU" "$@" -no-vis 2>&1)
     echo "wall $(grep -o 'WALL [0-9.]*' <<< "$out" | cut -d' ' -f2) iterations $(grep -c 'Iteration :' <<< "$out")"
   }
+  tessera_stamp | tee -a "$RES"
   echo "# examples, $what $(date), CPU $CPU, rounds $ROUNDS, benches $BENCHES, load $(load)" | tee -a "$RES"
   for round in $(seq 1 "$ROUNDS"); do
     ran=0
-    [[ " $BENCHES " == *" quad_bench "* ]] && qb=("${QB[@]}") || qb=()
-    for cfg in ${qb[@]+"${qb[@]}"}; do
-      IFS='|' read -r name opts <<< "$cfg"
-      for lib in native noarch; do for arm in rcbase annotated; do
-        have $round quad_bench $name $lib $arm && continue; ran=1
-        dump=(); [[ $round == 1 ]] && dump=(-dump "$RUN/qb_${name}_${lib}_${arm}.txt")
-        line=$(taskset -c "$CPU" "$(exe quad_bench $lib $arm)" $opts "${dump[@]}" 2>&1 | grep -E "^TIME" | tr '\n' ' ')
-        echo "round $round bench quad_bench config $name lib $lib arm $arm $line" | tee -a "$RES"
-      done; done
-    done
     for prog in $BENCHES; do
       case $prog in ex1) cfgs=("${EX1[@]}") ;; ex26) cfgs=("${EX26[@]}") ;; ex14) cfgs=("${EX14[@]}") ;; *) continue ;; esac
       for cfg in "${cfgs[@]}"; do
@@ -157,6 +113,7 @@ abs-l1-jacobi|mg-abs-l1-jacobi)
     )
   fi
   have() { grep -q "^round $1 config $2 arm $3 wall [0-9]" "$RES" 2>/dev/null; }
+  tessera_stamp | tee -a "$RES"
   echo "# $MODE, $what $(date), CPU $CPU / $CPUS8, rounds $ROUNDS, load $(load)" | tee -a "$RES"
   for round in $(seq 1 "$ROUNDS"); do
     for cfg in "${CFGS[@]}"; do

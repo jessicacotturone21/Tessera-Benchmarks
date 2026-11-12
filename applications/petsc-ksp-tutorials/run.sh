@@ -18,7 +18,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 EXAMPLES=("$@")
 [[ ${#EXAMPLES[@]} -gt 0 ]] || EXAMPLES=(ex2 ex54 ex55 ex56)
@@ -35,7 +35,7 @@ for ex in "${EXAMPLES[@]}"; do [[ -x build/${ex}_tessera ]] || { echo "run ./bui
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# KSP tutorials, $(date), CPU $CPU, $RUNS runs, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# KSP tutorials, $(date), CPU $CPU, $RUNS runs, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 echo "# example n arm run seconds iterations" | tee -a "$RAW"
 run() {
   OMP_NUM_THREADS=1 taskset -c "$CPU" "$(bin "$1" "$2")" $(sizeargs "$1" "$3") $(opts "$2") \
@@ -47,6 +47,7 @@ run() {
 for ex in "${EXAMPLES[@]}"; do
   for n in ${SIZES[$ex]}; do
     for ((r = 1; r <= RUNS; r++)); do
+      tessera_wait_quiet
       for arm in "${ARMS[@]}"; do
         echo "$ex $n $arm $r $(run "$ex" "$arm" "$n")" | tee -a "$RAW"
       done

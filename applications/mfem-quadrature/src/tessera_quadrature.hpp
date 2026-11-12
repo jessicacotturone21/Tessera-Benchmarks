@@ -1,56 +1,38 @@
-// Tessera rules: exact quadrature with the fewest points, from declared facts.
+// Tessera rules: exact quadrature with the fewest points.
 //
 // Passed as -include tessera_quadrature.hpp in every arm; everything here is
 // gated on TESSERA_ENABLE_ANNOTATIONS, so only the annotated arm sees it.
-// Every op a rule matches, queries or calls is one of MFEM's own functions,
-// annotated where MFEM declares it (gated on MFEM_ENABLE_TESSERA_ANNOTATIONS):
-//
-//   matched   BilinearForm::AddDomainIntegrator, LinearForm::AddDomainIntegrator
-//   queried   BilinearForm::FESpace, LinearForm::FESpace,
-//             FiniteElementSpace::FEColl, FiniteElementSpace::GetMesh,
-//             FiniteElementCollection::GetOrder,
-//             Mesh::GetTypicalElementGeometry, Mesh::GetNumGeometries,
-//             Mesh::IsAffine
-//   called    IntegrationRules::Get, Integrator::SetIntegrationRule
-//
-// and the rules name MFEM's own global `mfem::IntRules` and its constant
-// `mfem::Geometry::CUBE`, which the plugin resolves when it reads them.
 //
 // ---------------------------------------------------------------------------
-// THE FACTS (stated by the application, on a statement; see quad_bench.tessera.cpp)
+// THE RULES
 // ---------------------------------------------------------------------------
 //
-//   affine_coefficients(f)   the next domain integrator added to bilinear
-//                            form f is a MassIntegrator or DiffusionIntegrator
-//                            whose coefficient is an affine function of x --
-//                            total degree <= 1, constants included -- with no
-//                            integration rule of its own
-//   constant_sources(b)      the next domain integrator added to linear form b
-//                            is a DomainLFIntegrator whose source is constant,
-//                            with no integration rule of its own
-//   affine_sources(b)        ... whose source is an affine function of x
+// Each rule matches MFEM's AddDomainIntegrator (annotated in fem/bilinearform.hpp
+// and fem/linearform.hpp) and needs two things before it sets a smaller rule
+// on the integrator being added:
 //
-// Each is a fact about one integrator, stated on the form because MFEM code
-// adds an integrator it never names: a.AddDomainIntegrator(new ...). So each
-// is stated right before the add it is about, and only where it is true of
-// that add. The add ends it: AddDomainIntegrator doesn't preserve it, since
-// the integrator after it may be anything. SetAssemblyLevel, which adds none,
-// does (annotations/mfem.patch).
+//   a fact about the integrator, stated by MFEM's constructor that built it
+//   (fem/bilininteg.hpp, fem/lininteg.hpp; annotations/mfem.patch):
 //
-// Affine, not "degree 1 in each coordinate": an affine map keeps an affine
-// function affine, but makes xy, which is degree 1 in x and in y, degree 2.
+//     affine_coefficient(i)  MassIntegrator / DiffusionIntegrator i has an
+//                            affine coefficient -- here, a constant -- and no
+//                            integration rule of its own: built from a
+//                            ConstantCoefficient, or with no coefficient
+//                            (MFEM uses 1) and no rule (ir == 0)
+//     constant_source(i)     DomainLFIntegrator i has a constant source and
+//                            no rule of its own: built from a
+//                            ConstantCoefficient
 //
-// None can be checked by the program: a FunctionCoefficient is arbitrary
-// code. The integrator kind and "no rule of its own" are part of each fact
-// because a rule cannot test them (a C++ type, and a pointer compared with
-// null).
+//   C++ overload resolution picks the ConstantCoefficient constructor at
+//   compile time, so a program that passes a constant states nothing. An
+//   integrator built from a FunctionCoefficient gets no fact, and its add is
+//   left alone. None of this can be checked at run time: a FunctionCoefficient
+//   is arbitrary code.
 //
-// The rest of each condition -- a single element geometry, that it is the
-// hexahedron, and that every element is the image of the reference element
-// under an affine map (a trilinear hex, MFEM's usual "linear" mesh, need not
-// be) -- is checked at run time by the guard Tessera emits, by calling MFEM's
-// own queries. The order p is read at run time too, and the rule
-// computes the quadrature order from it.
+//   a check of the mesh, run when the program reaches the add (quad.affine_hexes
+//   below): every element is a hexahedron, and the image of the reference cube
+//   under an affine map. A trilinear hex, MFEM's usual "linear" mesh, need not
+//   be; Mesh::IsAffine (added by annotations/mfem.patch) tests it.
 //
 // ---------------------------------------------------------------------------
 // WHY THE REWRITES ARE EXACT
@@ -64,11 +46,11 @@
 //        2p + OrderW() = 2p + 2 for mass (fem/bilininteg.cpp:1465) and
 //        2p + dim - 1 for diffusion (fem/bilininteg.cpp:1359): n = p + 2 in
 //        3D. Both pad for the rational Jacobian of a general trilinear hex.
-//   domain source of degree k:                    integrand degree <= p + k
-//     -> order p + k. MFEM's default is 2p (fem/lininteg.cpp:152).
+//   domain source, constant:                       integrand degree <= p
+//     -> order p. MFEM's default is 2p (fem/lininteg.cpp:152).
 //
-// The order is computed in the rule from the space's order p, so one rule
-// per call covers every p.
+// The order is computed from the space's order p when the program runs, so
+// one rule covers every p.
 #ifndef MFEM_TESSERA_QUADRATURE_HPP
 #define MFEM_TESSERA_QUADRATURE_HPP
 
@@ -76,28 +58,43 @@
 
 #include "mfem.hpp"
 
-// MFEM pre-builds its geometry kernels (fem/qinterp/det.cpp, grad_by_nodes.cpp)
-// only for some numbers of points; the smaller rules land on others at p = 1,
-// 2 and 4-8, where MFEM runs its generic kernel instead. That slows only the
-// setup of partial assembly, a small part of a run, and gives the same
-// answer. MFEM's own default rule misses them as well, at p = 1 and 3-8.
+// Mass and diffusion with an affine coefficient: order 2p + 1.
+#pragma optimize "if affine_coefficient(i) && quad.affine_hexes(f) != 0, mfem.add_domain_integrator(f, i) -> quad.use_exact_rule(i, f); mfem.add_domain_integrator(f, i)"
 
-// Bilinear forms: mass and diffusion, affine coefficient -> order 2p + 1.
-#pragma optimize "if affine_coefficients(f) && mfem.mesh_typical_geometry(mfem.fes_mesh(mfem.form_fespace(f))) == mfem::Geometry::CUBE && mfem.mesh_num_geometries(mfem.fes_mesh(mfem.form_fespace(f)), 3) == 1 && mfem.mesh_is_affine(mfem.fes_mesh(mfem.form_fespace(f))) != 0, mfem.add_domain_integrator(f, i) -> mfem.set_integration_rule(i, mfem.int_rules_get(mfem::IntRules, mfem::Geometry::CUBE, 2 * mfem.fec_order(mfem.fes_fec(mfem.form_fespace(f))) + 1)); mfem.add_domain_integrator(f, i)"
+// A constant source: order p.
+#pragma optimize "if constant_source(i) && quad.affine_hexes_lf(b) != 0, mfem.add_domain_lf_integrator(b, i) -> quad.use_exact_lf_rule(i, b); mfem.add_domain_lf_integrator(b, i)"
 
-// Linear forms: affine source -> order p + 1.
-#pragma optimize "if affine_sources(b) && mfem.mesh_typical_geometry(mfem.fes_mesh(mfem.lform_fespace(b))) == mfem::Geometry::CUBE && mfem.mesh_num_geometries(mfem.fes_mesh(mfem.lform_fespace(b)), 3) == 1 && mfem.mesh_is_affine(mfem.fes_mesh(mfem.lform_fespace(b))) != 0, mfem.add_domain_lf_integrator(b, i) -> mfem.set_integration_rule(i, mfem.int_rules_get(mfem::IntRules, mfem::Geometry::CUBE, mfem.fec_order(mfem.fes_fec(mfem.lform_fespace(b))) + 1)); mfem.add_domain_lf_integrator(b, i)"
+// ---------------------------------------------------------------------------
+// The helpers the rules name. They only call MFEM's own functions.
+// ---------------------------------------------------------------------------
 
-// Linear forms: constant source -> order p.
-#pragma optimize "if constant_sources(b) && mfem.mesh_typical_geometry(mfem.fes_mesh(mfem.lform_fespace(b))) == mfem::Geometry::CUBE && mfem.mesh_num_geometries(mfem.fes_mesh(mfem.lform_fespace(b)), 3) == 1 && mfem.mesh_is_affine(mfem.fes_mesh(mfem.lform_fespace(b))) != 0, mfem.add_domain_lf_integrator(b, i) -> mfem.set_integration_rule(i, mfem.int_rules_get(mfem::IntRules, mfem::Geometry::CUBE, mfem.fec_order(mfem.fes_fec(mfem.lform_fespace(b))))); mfem.add_domain_lf_integrator(b, i)"
+// Every element is a hexahedron and an affine image of the reference cube.
+static bool tq_affine_hexes(const mfem::FiniteElementSpace &fes) {
+  mfem::Mesh &mesh = *fes.GetMesh();
+  return mesh.GetNumGeometries(3) == 1 &&
+         mesh.GetTypicalElementGeometry() == mfem::Geometry::CUBE &&
+         mesh.IsAffine();
+}
 
-// A fact stated on a statement, about an object in scope or the object a
-// pointer in scope points to. Empty in the other arms.
-#define TESSERA_GUARANTEES(...) __attribute__((tessera_guarantees(__VA_ARGS__)))
+__attribute__((pure_tessera_op("quad.affine_hexes(f)"), noinline)) static bool
+tq_affine_hexes_bf(mfem::BilinearForm *f) { return tq_affine_hexes(*f->FESpace()); }
 
-#else
+__attribute__((pure_tessera_op("quad.affine_hexes_lf(b)"), noinline)) static bool
+tq_affine_hexes_lf(mfem::LinearForm *b) { return tq_affine_hexes(*b->FESpace()); }
 
-#define TESSERA_GUARANTEES(...)
+// The Gauss rule of order 2p + 1 on the cube, p the order of f's space.
+__attribute__((tessera_op("quad.use_exact_rule(i, f)"), noinline)) static void
+tq_use_exact_rule(mfem::BilinearFormIntegrator *i, mfem::BilinearForm *f) {
+  const int p = f->FESpace()->FEColl()->GetOrder();
+  i->SetIntegrationRule(mfem::IntRules.Get(mfem::Geometry::CUBE, 2 * p + 1));
+}
+
+// The Gauss rule of order p on the cube, p the order of b's space.
+__attribute__((tessera_op("quad.use_exact_lf_rule(i, b)"), noinline)) static void
+tq_use_exact_lf_rule(mfem::LinearFormIntegrator *i, mfem::LinearForm *b) {
+  const int p = b->FESpace()->FEColl()->GetOrder();
+  i->SetIntegrationRule(mfem::IntRules.Get(mfem::Geometry::CUBE, p));
+}
 
 #endif // TESSERA_ENABLE_ANNOTATIONS
 

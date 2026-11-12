@@ -131,7 +131,7 @@ rank.
   `if SPD(A), petsc.ksp_set_operators(ksp, A, P) -> petsc.ksp_set_operators_spdflag(ksp, A, P)`. The
   wrapper sets MAT_SPD and **MAT_SPD_ETERNAL** on A and P. It does not change the KSP type, because Ratel
   already picks CG for the outer solve. The fact can also enter through
-  `tessera_preserves("SPD","C","op")` on `MatCeedAssembleCOO`/`RatelMatSetValuesCOO`, so that the assembled
+  `tessera_guarantees("SPD(C) if SPD(op)")` on `MatCeedAssembleCOO`/`RatelMatSetValuesCOO`, so that the assembled
   coarse matrix inherits SPD from the libCEED operator.
 - **Fact**: the Jacobian of the chosen hyperelastic material is SPD near equilibrium (Ratel tracks this as
   `ratel->is_spd`, derived from the material model; commit `a8483bfa` "Add support for materials and BCs to

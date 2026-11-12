@@ -28,7 +28,7 @@
 #if defined(OPENCV_FILTER_TESSERA) || defined(OPENCV_FILTER_TESSERA_SPLIT)
 namespace cv {
 __attribute__((tessera_op("cv.filter2D(src, dst, ddepth, kernel, anchor, delta, borderType)"),
-               tessera_readonly("src", "kernel"))) void
+               tessera_unchanged("src", "kernel"))) void
 filter2D(InputArray src, OutputArray dst, int ddepth, InputArray kernel, Point anchor, double delta,
          int borderType);
 } // namespace cv
@@ -133,7 +133,7 @@ static const tl_kernel_desc *tl_kernel_lookup(const cv::Mat &K, tl_kernel_desc *
 
 #ifdef OPENCV_FILTER_TESSERA
 __attribute__((tessera_op("tl.filter2d_structured(src, dst, ddepth, kernel, anchor, delta, borderType)"),
-               tessera_readonly("src", "kernel"), noinline)) static void
+               tessera_unchanged("src", "kernel"), noinline)) static void
 tl_filter2d_structured(cv::InputArray src, cv::OutputArray dst, int ddepth, cv::InputArray kernel, cv::Point anchor,
                        double delta, int borderType) {
 #ifdef OPENCV_FILTER_TESSERA_MEMO
@@ -158,7 +158,7 @@ tl_kernel_analyze(cv::InputArray kernel) {
   return tl_kernel_analyze_impl(kernel.getMat());
 }
 __attribute__((tessera_op("tl.filter2d_with(src, dst, ddepth, kernel, anchor, delta, borderType, d)"),
-               tessera_readonly("src", "kernel", "d"), noinline)) static void
+               tessera_unchanged("src", "kernel", "d"), noinline)) static void
 tl_filter2d_with(cv::InputArray src, cv::OutputArray dst, int ddepth, cv::InputArray kernel, cv::Point anchor,
                  double delta, int borderType, tl_kernel_desc *d) {
   tl_filter2d_with_impl(src, dst, ddepth, kernel, anchor, delta, borderType, d);

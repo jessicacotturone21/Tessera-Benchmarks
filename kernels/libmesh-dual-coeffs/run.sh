@@ -18,7 +18,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE/build"
 
-ROUNDS="${1:-5}"
+ROUNDS="${1:-$RUNS}"
 SECONDS_PER="${2:-0.5}"
 ARMS=(gxx rcbase annotated manual)
 
@@ -42,7 +42,9 @@ echo
 echo "== timing: $ROUNDS rounds, ${SECONDS_PER}s per element type per run =="
 mkdir -p ../results
 RAW="../results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for ((r = 1; r <= ROUNDS; r++)); do
+  tessera_wait_quiet
   for arm in "${ARMS[@]}"; do
     run "$arm" "$SECONDS_PER" | awk -v a="$arm" -v r="$r" 'NR > 1 { print $1, $2, a, r, $4 }' | tee -a "$RAW" > /dev/null
   done
@@ -55,6 +57,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 t = collections.defaultdict(list); n = {}
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     elem, size, arm, _, ns = line.split()
     t[(elem, arm)].append(float(ns)); n[elem] = int(size)
 print(f"{'elem':<6} {'n':>3} {'gxx':>9} {'rcbase':>9} {'annotated':>9} {'manual':>9}  {'rcbase/annot':>12} {'manual/annot':>12}")

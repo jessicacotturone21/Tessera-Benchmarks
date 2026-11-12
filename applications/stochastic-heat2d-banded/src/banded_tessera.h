@@ -20,10 +20,7 @@
    - -DBANDED_SPLIT: r8mat_fs -> w = tl.bandwidth(n, a); tl.solve_in_band(...).
      tl.bandwidth is a pure op (it only reads a and returns a number), so
      tessera-hoist-invariant can move it out of a loop that solves repeatedly
-     with a matrix the loop does not change, and the check is paid once.
-
-   The header uses tessera_readonly, not tessera_unchanged: the clang plugin in
-   our reactant-clang predates tessera_unchanged. */
+     with a matrix the loop does not change, and the check is paid once. */
 #ifndef BANDED_TESSERA_H
 #define BANDED_TESSERA_H
 #ifdef BANDED_TESSERA
@@ -31,17 +28,16 @@
 #include <string.h>
 #include "blas_names.h"
 
-__attribute__((tessera_op("lin.dense_solve(n, a, x)"), tessera_readonly("a"), annotate("tessera_noescape=a,x")))
-void r8mat_fs(int n, double a[], double x[]);
+__attribute__((tessera_op("lin.dense_solve(n, a, x)"), tessera_unchanged("a")))
+void r8mat_fs(int n, __attribute__((noescape)) double a[], __attribute__((noescape)) double x[]);
 
 /* interior() fills the matrix and right-hand side it is given and keeps no
    pointer to them (true of the program's code), so a matrix it filled is still
    reached only through the caller's pointer: needed for tl.bandwidth to move
-   out of a loop that writes other memory. A declaration with no other Tessera
-   attribute names its parameters for the noescape list. */
-__attribute__((annotate("tessera_params=omega,nx,ny,x,y,f,n,a,rhs"), annotate("tessera_noescape=omega,x,y,a,rhs")))
-void interior(double omega[], int nx, int ny, double x[], double y[], double f(double x, double y), int n, double a[],
-              double rhs[]);
+   out of a loop that writes other memory. */
+void interior(__attribute__((noescape)) double omega[], int nx, int ny, __attribute__((noescape)) double x[],
+              __attribute__((noescape)) double y[], double f(double x, double y), int n,
+              __attribute__((noescape)) double a[], __attribute__((noescape)) double rhs[]);
 
 extern void BLAS_FN(dgbsv)(const int *n, const int *kl, const int *ku, const int *nrhs, double *ab, const int *ldab,
                            int *ipiv, double *b, const int *ldb, int *info);
@@ -54,8 +50,8 @@ static void (*volatile tl_r8mat_fs_original)(int, double[], double[]) = r8mat_fs
    report it). Reads every entry once, without branches, so that the compiler
    vectorizes the loop: a scan that stops at the first non-zero entry from
    either end reads fewer entries but was twice as slow. */
-__attribute__((pure_tessera_op("tl.bandwidth(n, a)"), annotate("tessera_noescape=a"), noinline))
-static long long tl_bandwidth(int n, const double *a) {
+__attribute__((pure_tessera_op("tl.bandwidth(n, a)"), noinline))
+static long long tl_bandwidth(int n, __attribute__((noescape)) const double *a) {
   long long kl = 0, ku = 0;
   for (int j = 0; j < n; ++j) {
     const double *col = a + (size_t)j * n;
@@ -74,9 +70,9 @@ static long long tl_bandwidth(int n, const double *a) {
 
 /* Solves a * x = rhs with dgbsv, given a's bandwidths w from tl_bandwidth, if
    the band is narrow; otherwise, or if dgbsv fails, with the original. */
-__attribute__((tessera_op("tl.solve_in_band(n, w, a, x)"), tessera_readonly("a"), annotate("tessera_noescape=a,x"),
-               noinline))
-static void tl_solve_in_band(int n, long long w, double a[], double x[]) {
+__attribute__((tessera_op("tl.solve_in_band(n, w, a, x)"), tessera_unchanged("a"), noinline))
+static void tl_solve_in_band(int n, long long w, __attribute__((noescape)) double a[],
+                             __attribute__((noescape)) double x[]) {
   if (w >= 0) {
     int kl = (int)(w >> 32), ku = (int)(w & 0xffffffff);
     if (kl + ku < n / 4) {
@@ -104,9 +100,10 @@ static void tl_solve_in_band(int n, long long w, double a[], double x[]) {
 #ifdef BANDED_SPLIT
 #pragma optimize "lin.dense_solve(n, a, x) -> w = tl.bandwidth(n, a); tl.solve_in_band(n, w, a, x)"
 #else
-__attribute__((tessera_op("tl.r8mat_fs_banded(n, a, x)"), tessera_readonly("a"), annotate("tessera_noescape=a,x"),
-               noinline))
-static void tl_r8mat_fs_banded(int n, double a[], double x[]) { tl_solve_in_band(n, tl_bandwidth(n, a), a, x); }
+__attribute__((tessera_op("tl.r8mat_fs_banded(n, a, x)"), tessera_unchanged("a"), noinline))
+static void tl_r8mat_fs_banded(int n, __attribute__((noescape)) double a[], __attribute__((noescape)) double x[]) {
+  tl_solve_in_band(n, tl_bandwidth(n, a), a, x);
+}
 #pragma optimize "lin.dense_solve(n, a, x) -> tl.r8mat_fs_banded(n, a, x)"
 #endif
 #endif

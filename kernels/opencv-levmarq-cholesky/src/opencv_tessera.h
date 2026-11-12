@@ -13,7 +13,7 @@
 #ifdef OPENCV_TESSERA
 namespace cv {
 __attribute__((tessera_op("cv.solve(A, b, x, flags)"),
-               tessera_readonly("A", "b"))) bool
+               tessera_unchanged("A", "b"))) bool
 solve(InputArray A, InputArray b, OutputArray x, int flags);
 } // namespace cv
 
@@ -23,7 +23,7 @@ static bool (*volatile tl_cv_solve)(cv::InputArray, cv::InputArray,
                                     cv::OutputArray, int) = &cv::solve;
 
 __attribute__((tessera_op("tl.solve_spd_first(A, b, x, flags)"),
-               tessera_readonly("A", "b"), noinline)) static bool
+               tessera_unchanged("A", "b"), noinline)) static bool
 tl_solve_spd_first(cv::InputArray A, cv::InputArray b, cv::OutputArray x,
                    int flags) {
   if (flags == cv::DECOMP_SVD && A.type() == CV_64F) {

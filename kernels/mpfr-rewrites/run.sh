@@ -13,7 +13,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-ROUNDS="${1:-3}"
+ROUNDS="${1:-$RUNS}"
 shift || true
 BENCHES=("$@")
 [[ ${#BENCHES[@]} -gt 0 ]] || BENCHES=($(cd src && ls *_bench.c | sed 's/\.c$//'))
@@ -21,9 +21,10 @@ for b in "${BENCHES[@]}"; do [[ -x build/${b}_annotated ]] || { echo "run ./buil
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# MPFR microbenchmarks, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# MPFR microbenchmarks, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for b in "${BENCHES[@]}"; do
   for ((r = 1; r <= ROUNDS; r++)); do
+    tessera_wait_quiet
     for arm in gxx rcbase annotated; do
       taskset -c "$CPU" "build/${b}_$arm" | sed "s/^/$b $arm $r /" | tee -a "$RAW"
     done
@@ -35,6 +36,8 @@ python3 - "$RAW" <<'EOF' | tee -a "$RAW"
 import re, sys, statistics, collections
 t, vals = collections.defaultdict(list), collections.defaultdict(set)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     m = re.match(r"(\S+) (\S+) \d+ prec=(\d+) (.*)", line)
     if not m:
         continue

@@ -1,52 +1,70 @@
-# MFEM: exact quadrature with the fewest points, from declared facts
+# MFEM: exact quadrature with the fewest points
 
 MFEM's default integration rules pad the order so that they are accurate on general trilinear hexes, whose Jacobian is
-rational. On an affine mesh with polynomial data, fewer Gauss points integrate the forms exactly. The program states
-what it knows about its data, and the rules in `src/tessera_quadrature.hpp` set the smallest exact rule on each
-integrator before MFEM adds it.
+rational. On an affine mesh with constant coefficients, fewer Gauss points integrate the forms exactly. MFEM's own
+header says when an integrator's coefficient is constant, and the two rules in `src/tessera_quadrature.hpp` then set
+the smallest exact rule on it before MFEM adds it. MFEM's examples and miniapps are compiled as MFEM ships them.
 
-| fact (stated by the application) | means | rewrite |
-|---|---|---|
-| `affine_coefficients(a)` | the next domain integrator added to form `a` is a mass or diffusion integrator whose coefficient has degree ≤ 1, with no rule of its own | order 2p + 1 (p + 1 points per direction) instead of MFEM's 2p + 2 / 2p + dim − 1 |
-| `constant_sources(b)` | the next domain integrator added to `b` is a DomainLFIntegrator with a constant source | order p instead of 2p |
-| `affine_sources(b)` | ... sources of degree ≤ 1 | order p + 1 |
+```c++
+#pragma optimize "if affine_coefficient(i) && quad.affine_hexes(f) != 0, mfem.add_domain_integrator(f, i) -> quad.use_exact_rule(i, f); mfem.add_domain_integrator(f, i)"
+#pragma optimize "if constant_source(i) && quad.affine_hexes_lf(b) != 0, mfem.add_domain_lf_integrator(b, i) -> quad.use_exact_lf_rule(i, b); mfem.add_domain_lf_integrator(b, i)"
+```
 
-The rest of each condition is checked at run time by the guard Tessera emits, through MFEM's own queries:
+Each rule needs one fact and one check:
 
-- the mesh has a single element geometry, and it is the hexahedron;
-- every element is an affine image of the reference element (`Mesh::IsAffine`, added by `../../annotations/mfem.patch`).
+| | stated or checked by | holds when | rewrite |
+|---|---|---|---|
+| `affine_coefficient(i)` | MFEM, on the integrator, at compile time | `MassIntegrator`/`DiffusionIntegrator` built from a `ConstantCoefficient`, or with no coefficient and no rule (`ir == 0`) | order 2p + 1 (p + 1 points per direction) instead of MFEM's 2p + 2 / 2p + dim − 1 |
+| `constant_source(i)` | MFEM, on the integrator, at compile time | `DomainLFIntegrator` built from a `ConstantCoefficient` | order p instead of 2p |
+| `quad.affine_hexes(f)` | the rule's helper, at run time | every element is a hexahedron, and an affine image of the reference cube | |
+
+The facts are on new inline `ConstantCoefficient&` constructor overloads, which delegate to MFEM's existing
+constructors (`../../annotations/mfem.patch`). C++ picks them whenever the coefficient's type is `ConstantCoefficient`,
+so the program states nothing. An integrator built from a `FunctionCoefficient` has no fact, and its add is left alone.
+
+The mesh check and the new rule are three small helpers in `src/tessera_quadrature.hpp` that call MFEM's own
+functions: `Mesh::GetNumGeometries`, `Mesh::GetTypicalElementGeometry`, `Mesh::IsAffine` (added by the patch: a
+trilinear hex, MFEM's usual "linear" mesh, need not be affine), and `IntegrationRules::Get`.
 
 Gauss–Legendre with n points per direction is exact to degree 2n − 1. That makes every rewrite exact: the solutions
-agree to solver tolerance, and the iteration counts match.
+agree to solver tolerance, and in the examples the iteration counts match. mg-abs-l1-jacobi's counts differ (47 vs 45
+at p = 2) with the same L² error to every printed digit: its smoother is |A|·1, computed by `AbsMult` from the partially
+assembled operator's values at the quadrature points, and a sum of absolute values there depends on the points even
+though A does not.
 
 ## Programs and arms
 
-| program | what | fact lines |
-|---|---|---|
-| `quad_bench` | written for this: −div(κ∇u) + κu = f on a sheared cube, CG + Jacobi, per-phase timers | 4 |
-| `ex1`, `ex14`, `ex26` | MFEM's examples (Poisson; DG diffusion; multigrid Poisson) | 2 each |
-| `mg-abs-l1-jacobi` | MFEM's `miniapps/diag-smoothers` (MPI), the facts in its `ds-common` | 2 |
-| `abs-l1-jacobi` | the other diag-smoothers miniapp: no fact (below) | 0 |
+| program | what |
+|---|---|
+| `ex1`, `ex14`, `ex26` | MFEM's examples (Poisson; DG diffusion; multigrid Poisson) |
+| `mg-abs-l1-jacobi`, `abs-l1-jacobi` | MFEM's `miniapps/diag-smoothers` (MPI), with their shared `ds-common` |
 
-Each is in `src/` twice. `<prog>.cpp` is the program as MFEM ships it (gxx and rcbase arms). `<prog>.tessera.cpp` is
-the same file plus the fact lines, `TESSERA_GUARANTEES("affine_coefficients(a)");` (annotated arm). `build.sh` checks
-that the two copies differ only in those lines.
+Each is `src/<prog>.cpp`, the program as MFEM ships it, in every arm; the arms differ only in the `-D` defines that turn
+the annotations on. No program has a line added.
 
-Each fact is about the next integrator added to the form, and is stated right before that add, only where it is true
-of it. In `ds-common` that is inside the `mass` and `diffusion` cases of the miniapp's integrator switch, not the
-Maxwell one. `abs-l1-jacobi` adds whichever integrator the switch picked in one call after it, so no line before that
-call is true for every `-i`, and stating one would take changing the program. It has no `.tessera.cpp`, and its arms
-build the same source.
+A fact is on one integrator, from the call that built it, and reaches the add through whatever code is in between.
+Where several integrators reach one add, the fact holds there only if every one of them has it:
+
+- `ds-common` (`mg-abs-l1-jacobi`'s forms): the compiler merges the `mass` and `diffusion` cases of the miniapp's switch
+  into one add. Both integrators have the fact, so that add is rewritten. The Maxwell case adds a `CurlCurlIntegrator`
+  (no fact), and its add is left alone. The right-hand sides use `FunctionCoefficient`s, so they keep MFEM's rule.
+- `abs-l1-jacobi`: the one add after the switch receives a mass, diffusion or Maxwell (`SumIntegrator`) integrator. The
+  last has no fact, so the add is left alone for every `-i`, and both arms run the same code. It is in `run.sh` as a
+  control.
 
 ```
-./build.sh [program ...]
-./run.sh phases | examples | abs-l1-jacobi | mg-abs-l1-jacobi [rounds]
+./build.sh [program ...]     # builds every arm; counts the rewritten adds in each object
+./run.sh examples | abs-l1-jacobi | mg-abs-l1-jacobi [rounds]
 ```
 
 `examples` runs every serial program against MFEM built with `-march=native` and against `$MFEM_NOARCH_DIR` (built
 without it), from the same objects. The long modes are resumable; see the top of `run.sh`.
 
-## Results (2026-10-18)
+## Results (2026-10-18, earlier version)
+
+Measured before the facts moved into MFEM's header, when each program stated them in its own lines
+(`TESSERA_GUARANTEES("affine_coefficients(a)")` before each add). The rewrites, and so the rules each integrator ends
+up with, are the same; the numbers are to be rerun with the current build.
 
 MFEM's examples, wall time of the whole run, `results/2026-10-18_examples.txt` (native MFEM; noarch is within a few
 percent of it):
@@ -57,26 +75,17 @@ percent of it):
 | ex1 | fichera, p = 2–3, sparse | 1.12–1.19x | |
 | ex26 | multigrid, 4 configurations | 1.33–1.41x | |
 | ex14 | fichera/beam, p = 1–4 | 1.06–1.14x | |
-| quad_bench | PA p = 1–4 | 1.25–1.94x | |
-| quad_bench | sparse p = 1–4 | 1.19–2.20x | |
 
 Miniapp, wall time, 1 and 8 ranks (`results/2026-10-18_mg-abs-l1-jacobi.txt`): mg-abs-l1-jacobi 1.18–2.02x. On the
-**Kershaw** mesh, which is not affine, the guard fails and both arms run MFEM's rule: 1.01x. That is the guard's cost
+**Kershaw** mesh, which is not affine, the check fails and both arms run MFEM's rule: 1.01x. That is the check's cost
 and the control. (`results/2026-10-18_abs-l1-jacobi.txt`, 1.17–2.30x, was measured with a fact stated before
-abs-l1-jacobi's one add, which is false under `-i maxwell`; it is withdrawn. The runs used the default diffusion
-integrator, so mg-abs-l1-jacobi's facts, now inside the cases, apply to the same code.)
-
-Where the time goes, `results/2026-10-18_phases.txt`, quad_bench (rcbase / annotated per phase):
-
-| config | assemble form | assemble RHS | solve | total |
-|---|---|---|---|---|
-| PA p = 2 | 2.06x | 3.05x | 2.62x | 2.60x |
-| PA p = 4 | 1.64x | 4.23x | 1.23x | 1.23x |
-| sparse p = 3 | 1.73x | 6.73x | 1.02x | 1.21x |
-| sparse p = 4 | 1.61x | 4.26x | 1.00x | 1.18x |
+abs-l1-jacobi's one add, which is false under `-i maxwell`; it is withdrawn.)
 
 With partial assembly every CG iteration applies the operator at the quadrature points, so fewer points speed up the
-solve itself. With a sparse matrix, only assembly is faster, so the whole run gains 1.2–1.3x.
+solve itself. With a sparse matrix only assembly is faster, which is why ex1 gains less without `-pa`.
+
+The 2026-10-18 results files also hold `quad_bench`, a program written for this benchmark with per-phase timers and
+facts stated about its own `FunctionCoefficient`s. It has been removed: every program here is now MFEM's.
 
 Not included (no results were taken): ex23 and miniapps/solvers/lor_solvers, and the hand-written `_hand` variants of
 ex23/ex26/lor_solvers. They are in the attic snapshot.

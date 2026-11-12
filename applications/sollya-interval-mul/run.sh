@@ -21,7 +21,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE/build"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 T="$SOLLYA_DIR/tests-tool"
 ARMS=(clang rcbase tessera)
@@ -55,8 +55,10 @@ echo
 echo "== timing: $RUNS runs =="
 mkdir -p ../results
 RAW="../results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for w in "${WORKLOADS[@]}"; do
   for ((r = 1; r <= RUNS; r++)); do
+    tessera_wait_quiet
     # Alternate the arms so any drift in machine load hits all alike.
     for arm in "${ARMS[@]}"; do
       t=$( { GNUTERM=unknown /usr/bin/time -f %e taskset -c "$CPU" ./sollya-$arm < "$T/$w.sollya" >/dev/null || true; } 2>&1 | tail -1 )
@@ -72,6 +74,8 @@ python3 - "$RAW" "$WHAT_LIST" <<'EOF'
 import sys, statistics, collections
 t = collections.defaultdict(list)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     w, arm, _, s = line.split()
     t[(w, arm)].append(float(s))
 what = dict(l.split("=", 1) for l in sys.argv[2].splitlines() if l)

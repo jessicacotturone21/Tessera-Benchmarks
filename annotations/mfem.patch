@@ -1,29 +1,8 @@
 diff --git a/fem/bilinearform.hpp b/fem/bilinearform.hpp
-index b713908380..73b6a4bbf8 100644
+index b713908380..e82a9d90e3 100644
 --- a/fem/bilinearform.hpp
 +++ b/fem/bilinearform.hpp
-@@ -165,6 +165,10 @@ private:
- public:
-    /// Creates bilinear form associated with FE space @a *f.
-    /** The pointer @a f is not owned by the newly constructed object. */
-+   /// Annotated for Tessera: it keeps @a f, but nothing keeps the form.
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_noescape("this")))
-+#endif
-    BilinearForm(FiniteElementSpace *f);
- 
-    /** @brief Create a BilinearForm on the FiniteElementSpace @a f, using the
-@@ -192,6 +196,9 @@ public:
-        - AssemblyLevel::NONE
- 
-        If used, this method must be called before assembly. */
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_preserves("affine_coefficients", "this")))
-+#endif
-    void SetAssemblyLevel(AssemblyLevel assembly_level);
- 
-    /** @brief Force the sparse matrix column indices to be sorted when using
-@@ -405,6 +412,12 @@ public:
+@@ -405,6 +405,12 @@ public:
     }
  
     /// Adds new Domain Integrator. Assumes ownership of @a bfi.
@@ -36,95 +15,63 @@ index b713908380..73b6a4bbf8 100644
     void AddDomainIntegrator(BilinearFormIntegrator *bfi);
  
     /// Adds new Domain Integrator restricted to certain elements specified by
-@@ -706,6 +719,9 @@ public:
-    MFEM_DEPRECATED FiniteElementSpace *GetFES() { return fes; }
+diff --git a/fem/bilininteg.hpp b/fem/bilininteg.hpp
+index eb8a22eb58..875fad6d82 100644
+--- a/fem/bilininteg.hpp
++++ b/fem/bilininteg.hpp
+@@ -2279,11 +2279,23 @@ private:
  
-    /// Return the FE space associated with the BilinearForm.
+ public:
+    /// Construct a diffusion integrator with coefficient Q = 1
 +#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.form_fespace(this)")))
++   __attribute__((tessera_guarantees("affine_coefficient(this) if ir == 0")))
 +#endif
-    FiniteElementSpace *FESpace() { return fes; }
+    DiffusionIntegrator(const IntegrationRule *ir = nullptr);
  
-    /// Read-only access to the associated FiniteElementSpace.
-diff --git a/fem/fe_coll.hpp b/fem/fe_coll.hpp
-index cb91b107fe..8e8327b984 100644
---- a/fem/fe_coll.hpp
-+++ b/fem/fe_coll.hpp
-@@ -241,6 +241,9 @@ public:
-    /** @brief Return the order (polynomial degree) of the FE collection,
-        corresponding to the order/degree returned by FiniteElement::GetOrder()
-        of the highest-dimensional FiniteElement%s defined by the collection. */
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.fec_order(this)")))
-+#endif
-    int GetOrder() const { return base_p; }
- 
-    /// Instantiate a new collection of the same type with a different order.
-diff --git a/fem/fespace.hpp b/fem/fespace.hpp
-index c459175c55..cb8fa12581 100644
---- a/fem/fespace.hpp
-+++ b/fem/fespace.hpp
-@@ -635,6 +635,9 @@ public:
-    FiniteElementSpace& operator=(const FiniteElementSpace&) = delete;
- 
-    /// Returns the mesh
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.fes_mesh(this)")))
-+#endif
-    inline Mesh *GetMesh() const { return mesh; }
- 
-    const NURBSExtension *GetNURBSext() const { return NURBSext; }
-@@ -850,6 +853,9 @@ public:
-    /// Return the ordering method.
-    inline Ordering::Type GetOrdering() const { return ordering; }
+    /// Construct a diffusion integrator with a scalar coefficient q
+    DiffusionIntegrator(Coefficient &q, const IntegrationRule *ir = nullptr);
  
 +#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.fes_fec(this)")))
++   /// For Tessera: the same integrator, built from a constant coefficient
++   /// with MFEM's own integration rule. Its argument type says what the
++   /// rules in applications/mfem-quadrature need to know.
++   __attribute__((tessera_guarantees("affine_coefficient(this)")))
++   DiffusionIntegrator(ConstantCoefficient &q)
++      : DiffusionIntegrator(static_cast<Coefficient &>(q)) { }
 +#endif
-    const FiniteElementCollection *FEColl() const { return fec; }
++
+    /// Construct a diffusion integrator with a vector coefficient q
+    DiffusionIntegrator(VectorCoefficient &q, const IntegrationRule *ir = nullptr);
  
-    /// Number of all scalar vertex dofs
-diff --git a/fem/integrator.hpp b/fem/integrator.hpp
-index 365df7bc6b..f7c0a6decf 100644
---- a/fem/integrator.hpp
-+++ b/fem/integrator.hpp
-@@ -43,6 +43,9 @@ public:
+@@ -2427,11 +2439,23 @@ public:
+    struct Kernels { Kernels(); };
  
-        @see SetIntRule(const IntegrationRule*)
-    */
+ public:
 +#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.set_integration_rule(this, ir)")))
++   __attribute__((tessera_guarantees("affine_coefficient(this) if ir == 0")))
 +#endif
-    void SetIntegrationRule(const IntegrationRule &ir) { SetIntRule(&ir); }
+    MassIntegrator(const IntegrationRule *ir = nullptr);
  
-    /** @brief Sets an integration rule for use on NURBS patches.
-diff --git a/fem/intrules.hpp b/fem/intrules.hpp
-index 385f1cc263..26623abfb2 100644
---- a/fem/intrules.hpp
-+++ b/fem/intrules.hpp
-@@ -486,6 +486,9 @@ public:
-                              int type = Quadrature1D::GaussLegendre);
+    /// Construct a mass integrator with coefficient q
+    MassIntegrator(Coefficient &q, const IntegrationRule *ir = NULL);
  
-    /// Returns an integration rule for given GeomType and Order.
 +#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.int_rules_get(this, GeomType, Order)")))
++   /// For Tessera: the same integrator, built from a constant coefficient
++   /// with MFEM's own integration rule. Its argument type says what the
++   /// rules in applications/mfem-quadrature need to know.
++   __attribute__((tessera_guarantees("affine_coefficient(this)")))
++   MassIntegrator(ConstantCoefficient &q)
++      : MassIntegrator(static_cast<Coefficient &>(q)) { }
 +#endif
-    const IntegrationRule &Get(int GeomType, int Order);
- 
-    void Set(int GeomType, int Order, IntegrationRule &IntRule);
++
+    /** Given a particular Finite Element computes the element mass matrix
+        elmat. */
+    void AssembleElementMatrix(const FiniteElement &el,
 diff --git a/fem/linearform.hpp b/fem/linearform.hpp
-index 1e93565c69..8354aa4de5 100644
+index 1e93565c69..8661309758 100644
 --- a/fem/linearform.hpp
 +++ b/fem/linearform.hpp
-@@ -126,11 +126,18 @@ public:
-    MFEM_DEPRECATED FiniteElementSpace *GetFES() { return fes; }
- 
-    /// Read+write access to the associated FiniteElementSpace.
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.lform_fespace(this)")))
-+#endif
-    FiniteElementSpace *FESpace() { return fes; }
-    /// Read-only access to the associated FiniteElementSpace.
+@@ -131,6 +131,10 @@ public:
     const FiniteElementSpace *FESpace() const { return fes; }
  
     /// Adds new Domain Integrator. Assumes ownership of @a lfi.
@@ -135,6 +82,26 @@ index 1e93565c69..8354aa4de5 100644
     void AddDomainIntegrator(LinearFormIntegrator *lfi);
     /// Adds new Domain Integrator restricted to certain elements specified by
     /// the @a elem_attr_marker.
+diff --git a/fem/lininteg.hpp b/fem/lininteg.hpp
+index 12b52777aa..da0b704e90 100644
+--- a/fem/lininteg.hpp
++++ b/fem/lininteg.hpp
+@@ -115,6 +115,15 @@ public:
+    /// for simple elliptic problems a = 2, b = -2 is OK
+    DomainLFIntegrator(Coefficient &QF, int a = 2, int b = 0);
+ 
++#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
++   /// For Tessera: the same integrator, built from a constant coefficient
++   /// with MFEM's own integration rule. Its argument type says what the
++   /// rules in applications/mfem-quadrature need to know.
++   __attribute__((tessera_guarantees("constant_source(this)")))
++   DomainLFIntegrator(ConstantCoefficient &QF)
++      : DomainLFIntegrator(static_cast<Coefficient &>(QF)) { }
++#endif
++
+    /// Constructs a domain integrator with a given Coefficient
+    DomainLFIntegrator(Coefficient &QF, const IntegrationRule *ir);
+ 
 diff --git a/linalg/densemat.hpp b/linalg/densemat.hpp
 index 13ffdcd453..9f2ce8e17e 100644
 --- a/linalg/densemat.hpp
@@ -330,35 +297,17 @@ index f7d092beef..867dc29300 100644
  void Mesh::GetExteriorFaceMarker(Array<int> & face_marker) const
  {
 diff --git a/mesh/mesh.hpp b/mesh/mesh.hpp
-index 42b7d2f958..a2592c8a39 100644
+index 42b7d2f958..57d306eab3 100644
 --- a/mesh/mesh.hpp
 +++ b/mesh/mesh.hpp
-@@ -1349,6 +1349,9 @@ public:
-    /** @brief Return the number of geometries of the given dimension present in
-        the mesh. */
-    /** For a parallel mesh only the local geometries are counted. */
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.mesh_num_geometries(this, dim)")))
-+#endif
-    int GetNumGeometries(int dim) const;
- 
-    /// Return all element geometries of the given dimension present in the mesh.
-@@ -1553,8 +1556,20 @@ public:
- 
-        This method can be used to replace calls like GetElementGeometry(0) in
+@@ -1555,6 +1555,12 @@ public:
         order to handle empty local meshes better. */
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.mesh_typical_geometry(this)")))
-+#endif
     Geometry::Type GetTypicalElementGeometry() const;
  
 +   /** @brief Return true if every element is the image of its reference
 +       element under an affine map, so that its Jacobian is constant. */
 +   /** A mesh with Nodes of order above 1, or NURBS, is reported as not
 +       affine. For a parallel mesh only the local elements are checked. */
-+#ifdef MFEM_ENABLE_TESSERA_ANNOTATIONS
-+   __attribute__((tessera_op("mfem.mesh_is_affine(this)")))
-+#endif
 +   bool IsAffine() const;
 +
     Geometry::Type GetBdrElementGeometry(int i) const

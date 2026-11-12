@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 SIZES=("$@")
 [[ ${#SIZES[@]} -gt 0 ]] || SIZES=(1000 10000 100000 1000000)
@@ -23,7 +23,9 @@ for arm in "${ARMS[@]}"; do [[ -x build/lookup_$arm ]] || { echo "run ./build.sh
 echo "== timing: $RUNS runs of n = ${SIZES[*]}, $QUERIES lookups each =="
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for n in "${SIZES[@]}"; do
+  tessera_wait_quiet
   for arm in "${ARMS[@]}"; do
     taskset -c "$CPU" "build/lookup_$arm" "$n" "$QUERIES" "$RUNS" |
       sed "s/^/$arm /" | tee -a "$RAW"   # arm n seconds_per_lookup hits
@@ -36,6 +38,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 t, hits = collections.defaultdict(list), collections.defaultdict(set)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     arm, n, s, h = line.split()
     t[(int(n), arm)].append(float(s) * 1e9)
     hits[int(n)].add(h)

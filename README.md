@@ -47,7 +47,7 @@ machine, so treat small differences (under about 3%) as noise.
 |---|---|---|
 | [petsc-bench-kspsolve](applications/petsc-bench-kspsolve) | SPD(A): KSPSetOperators → + MAT_SPD, KSPCG | KSPSolve 1.6–2.1x over nothing declared, 1.4–1.9x over PETSc's file as shipped (hand-set MAT_SPD), n = 64–160 |
 | [petsc-ksp-tutorials](applications/petsc-ksp-tutorials) | same rule, PETSc's ex2/ex54/ex55/ex56 | ex2 2.6–6.7x, ex54 3.1–8.2x, ex55 4.0–12.3x; ex56 0.9–1.1x (CG needs more iterations) |
-| [mfem-quadrature](applications/mfem-quadrature) | affine coefficients / constant sources → fewest exact Gauss points | MFEM ex1 1.1–2.7x, ex26 1.3–1.4x, ex14 1.1–1.3x, mg-abs-l1-jacobi 1.2–2.0x (wall time); same solutions |
+| [mfem-quadrature](applications/mfem-quadrature) | constant coefficient / source, stated by MFEM's integrator constructors → fewest exact Gauss points; MFEM's programs unmodified | MFEM ex1 1.1–2.7x, ex26 1.3–1.4x, ex14 1.1–1.3x, mg-abs-l1-jacobi 1.2–2.0x (wall time); same solutions |
 | [gawk-pow-to-sqrt](applications/gawk-pow-to-sqrt) | value guard y == 0.5: mpfr_pow → mpfr_sqrt | gawk -M: 7x / 11x / 26x at 53/256/1024 bits; 1.0x when the guard fails |
 | [sollya-interval-mul](applications/sollya-interval-mul) | bounded, non-empty intervals: sollya_mpfi_mul → mpfi_mul | supnorm test (check015) 1.17x; the other 9 test scripts 0.99–1.02x |
 | [petiga-poisson3d](applications/petiga-poisson3d) | SPD(A), stated in PetIGA's header | KSPSolve 1.54–2.19x, whole program 1.24–1.50x (96³, 128³) |

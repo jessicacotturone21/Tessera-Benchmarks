@@ -22,7 +22,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE/build"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 PRECS=("$@")
 [[ ${#PRECS[@]} -gt 0 ]] || PRECS=(53 256 1024)
@@ -46,9 +46,11 @@ echo
 echo "== timing: $RUNS runs =="
 mkdir -p ../results
 RAW="../results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for p in "${PRECS[@]}"; do
   for w in "${WORKLOADS[@]}"; do
     for ((r = 1; r <= RUNS; r++)); do
+      tessera_wait_quiet
       # Alternate the arms so any drift in machine load hits both alike.
       for arm in "${ARMS[@]}"; do
         t=$( { /usr/bin/time -f %e taskset -c "$CPU" ./gawk-$arm -M -v PREC=$p "${PROG[$w]}" >/dev/null; } 2>&1 )
@@ -64,6 +66,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 t = collections.defaultdict(list)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     p, w, arm, _, s = line.split()
     t[(int(p), w, arm)].append(float(s))
 print(f"{'PREC':>5} {'workload':<8} {'rcbase':>8} {'tessera':>8} {'speedup':>8}")

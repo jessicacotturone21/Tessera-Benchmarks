@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# Times every arm (best of 3, pinned to CPU from env.sh, 1 BLAS thread) and
-# compares their outputs; writes results/<date>.txt.
+# Times every arm (pinned to CPU from env.sh, 1 BLAS thread; RUNS runs per
+# arm, arms interleaved, median [min, max], as in env.sh) and compares their
+# outputs; writes results/<date>_<time>.txt.
 #
 # 1. Burkardt's stochastic_heat2d test program as shipped: test01 (one solve)
 #    and test02 (441 solves, a 21 x 21 sweep of two diffusivity coefficients),
@@ -20,21 +21,25 @@ source "$HERE/../../env.sh"
 cd "$HERE"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 mkdir -p results
-out=results/$(date +%F).txt
+out=results/$(date +%F_%H%M%S).txt
+WHOLE=(gxx rcbase tessera split manual)
+RHS=(rcbase tessera hoist manual)
 {
-uptime
-echo "== stochastic_heat2d_prb, whole program, best of 3 (s)"
-for arm in gxx rcbase tessera split manual; do
-  mkdir -p "build/run_$arm"
-  best=""
-  for r in 1 2 3; do
+tessera_header
+echo "== stochastic_heat2d_prb, whole program (s)"
+declare -A T=()
+for arm in "${WHOLE[@]}"; do mkdir -p "build/run_$arm"; done
+for ((r = 1; r <= RUNS; r++)); do
+  tessera_wait_quiet
+  for arm in "${WHOLE[@]}"; do
     t0=$(date +%s.%N)
     (cd "build/run_$arm" && taskset -c "$CPU" "../sh_$arm" > stdout.txt)
     t=$(echo "$(date +%s.%N) - $t0" | bc)
-    if [[ -z $best ]] || (( $(echo "$t < $best" | bc) )); then best=$t; fi
+    T[$arm]+="$t "
+    echo "raw run $r $arm $t"
   done
-  printf '%-8s %.3f\n' "$arm" "$best"
 done
+for arm in "${WHOLE[@]}"; do printf '%-8s %s\n' "$arm" "$(tessera_median <<< "${T[$arm]}")"; done
 echo "== outputs against gxx"
 for arm in rcbase tessera split manual; do
   printed=$(diff <(grep -E 'Mean value|U_Mean_Max' build/run_gxx/stdout.txt) \
@@ -59,16 +64,21 @@ for arm in ('rcbase', 'tessera', 'split', 'manual'):
     d = max(abs(a - b) for a, b in zip(ref, u))
     print('%-8s max |u - u_gxx| %.2e  (relative to max |u|: %.2e)' % (arm, d, d / m))
 PY
-echo "== derived: one matrix, many right-hand sides; best of 3 per-solve time (us)"
+echo "== derived: one matrix, many right-hand sides; per-solve time (us)"
 for size in "11 2000" "21 441" "41 40"; do
-  for arm in rcbase tessera hoist manual; do
-    best=""
-    for r in 1 2 3; do
+  declare -A T=() LINE=()
+  for ((r = 1; r <= RUNS; r++)); do
+    tessera_wait_quiet
+    for arm in "${RHS[@]}"; do
       line=$(taskset -c "$CPU" "build/rhs_$arm" $size)
       t=$(echo "$line" | sed 's/.*per-solve \([0-9.]*\) us.*/\1/')
-      if [[ -z $best ]] || (( $(echo "$t < $best" | bc) )); then best=$t; keep=$line; fi
+      T[$arm]+="$t "
+      LINE[$arm]=$line
+      echo "raw size $size run $r $arm $t"
     done
-    printf '%-8s %s\n' "$arm" "$keep"
+  done
+  for arm in "${RHS[@]}"; do
+    printf 'size %-8s %-8s per-solve %s us   (last run: %s)\n' "$size" "$arm" "$(tessera_median <<< "${T[$arm]}")" "${LINE[$arm]}"
   done
 done
 echo "== control: the loop writes outside the band (nx 21, 100 solves)"

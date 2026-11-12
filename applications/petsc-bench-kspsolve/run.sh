@@ -15,7 +15,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 SIZES=("$@")
 [[ ${#SIZES[@]} -gt 0 ]] || SIZES=(64 100 128 160)
@@ -27,7 +27,7 @@ for arm in stripped manual tessera; do [[ -x build/bench_$arm ]] || { echo "run 
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# bench_kspsolve, $(date), CPU $CPU, $RUNS runs, n = ${SIZES[*]}, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# bench_kspsolve, $(date), CPU $CPU, $RUNS runs, n = ${SIZES[*]}, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 echo "# n arm run seconds iterations error_norm" | tee -a "$RAW"
 run() {
   OMP_NUM_THREADS=1 taskset -c "$CPU" "$(bin "$1")" -n "$2" $(opts "$1") 2>/dev/null |
@@ -36,6 +36,7 @@ run() {
 # Alternate the binaries so any drift in machine load hits all of them alike.
 for n in "${SIZES[@]}"; do
   for ((r = 1; r <= RUNS; r++)); do
+    tessera_wait_quiet
     for arm in "${ARMS[@]}"; do
       echo "$n $arm $r $(run "$arm" "$n")" | tee -a "$RAW"
     done

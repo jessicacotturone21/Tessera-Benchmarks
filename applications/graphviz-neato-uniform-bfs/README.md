@@ -14,7 +14,7 @@ integer distances and marks unreachable vertices differently. So the helper has 
 
 `src/graph_bfs_tessera.h`, injected with `-include`:
 
-- `dijkstra_f` is the tessera op `gv.dijkstra_f(vertex, graph, n, dist)`. It is `tessera_readonly("graph")` and
+- `dijkstra_f` is the tessera op `gv.dijkstra_f(vertex, graph, n, dist)`. It is `tessera_unchanged("graph")` and
   noescape on the graph.
 - `-DTESSERA_GRAPH_BFS=1` (**per call**): `gv.dijkstra_f -> tl.sssp_checked`. Each call checks every length
   (O(vertices + edges)), then runs BFS or, if the lengths differ, the original through a volatile pointer.

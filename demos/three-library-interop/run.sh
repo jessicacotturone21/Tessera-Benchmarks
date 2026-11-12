@@ -11,7 +11,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 ARGS=("$@")
 ARMS=(rcbase tessera)
@@ -20,7 +20,9 @@ for arm in "${ARMS[@]}"; do [[ -x build/interop_$arm ]] || { echo "run ./build.s
 echo "== timing: $RUNS runs (${ARGS[*]:-defaults}) =="
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for ((r = 1; r <= RUNS; r++)); do
+  tessera_wait_quiet
   # Alternate the arms so any drift in machine load hits both alike.
   for arm in "${ARMS[@]}"; do
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" "build/interop_$arm" ${ARGS[@]+"${ARGS[@]}"} 2>/dev/null |
@@ -34,6 +36,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 times, info = collections.defaultdict(list), collections.defaultdict(dict)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     arm, _, kind, *rest = line.split()
     if kind == "time":
         for name, val in zip(rest[::2], rest[1::2]):

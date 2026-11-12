@@ -35,7 +35,7 @@ hoist_replay() {
   grep -q tessera-hoist-invariant "$out.pipeline.hoist.txt" || { echo "cannot add the hoisting pass" >&2; return 1; }
   "$ENZYMEXLA_OPT" "$out.imported.mlir" --pass-pipeline="builtin.module($(cat "$out.pipeline.hoist.txt"))" \
     -o "$out.final.mlir" 2> "$out.final.err" || { tail -20 "$out.final.err" >&2; return 1; }
-  "$MLIR_TRANSLATE" --mlir-to-llvmir "$out.final.mlir" -o "$out.ll"
+  "$MLIR_TRANSLATE" --mlir-to-llvmir "$out.final.mlir" -o "$out.ll" || return 1
   { grep -m1 '^target datalayout' "$out.reactant.ll"; grep -m1 '^target triple' "$out.reactant.ll"
     grep -v '^target datalayout\|^target triple' "$out.ll"; } > "$out.fixed.ll"
   DISABLE_REACTANT=1 "${RC[@]}" -O2 -march=native -c "$out.fixed.ll" -o "$out.o" > "$out.object.log" 2>&1 ||

@@ -21,7 +21,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-ROUNDS="${1:-5}"
+ROUNDS="${1:-$RUNS}"
 SECONDS_PER="${2:-1.0}"
 shift $(( $# < 2 ? $# : 2 ))
 SIZES=("$@")
@@ -32,6 +32,7 @@ run() { local arm=$1; shift; OMP_NUM_THREADS=1 taskset -c "$CPU" "$HERE/build/ex
 
 mkdir -p "$HERE/results"
 RAW="$HERE/results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for n in "${SIZES[@]}"; do
   ./make_options.sh "$n" > /dev/null
   pushd "build/run/N$n" > /dev/null
@@ -57,6 +58,7 @@ EOF
 
   echo "== N=$n timing: $ROUNDS rounds, ${SECONDS_PER}s per measurement =="
   for ((r = 1; r <= ROUNDS; r++)); do
+    tessera_wait_quiet
     for arm in "${ARMS[@]}"; do
       run "$arm" options.toml "$SECONDS_PER" | tail -1 | awk -v a="$arm" -v r="$r" -v n="$n" '{ print n, a, r, $3, $4 }' >> "$RAW"
     done
@@ -71,6 +73,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 t = collections.defaultdict(list)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     n, arm, _, d, s = line.split()
     t[(n, arm, "d")].append(float(d)); t[(n, arm, "s")].append(float(s))
 sizes = sorted({k[0] for k in t}, key=int)

@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-5}"
+RUNS="${1:-$RUNS}"
 shift || true
 SIZES=("$@")
 [[ ${#SIZES[@]} -gt 0 ]] || SIZES=(500 1000 2000)
@@ -22,7 +22,9 @@ for arm in "${ARMS[@]}"; do [[ -x build/ridge_$arm ]] || { echo "run ./build.sh 
 echo "== timing: $RUNS runs of n = ${SIZES[*]} =="
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
+tessera_header > "$RAW"
 for n in "${SIZES[@]}"; do
+  tessera_wait_quiet
   for arm in "${ARMS[@]}"; do
     out=$(OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" "build/ridge_$arm" "$n" "$RUNS")
     echo "$out" | grep -v residual | sed "s/^/$arm /" | tee -a "$RAW"   # arm n form_s solve_s
@@ -36,6 +38,8 @@ python3 - "$RAW" <<'EOF'
 import sys, statistics, collections
 form, solve = collections.defaultdict(list), collections.defaultdict(list)
 for line in open(sys.argv[1]):
+    if line.startswith("#"):
+        continue
     arm, n, f, s = line.split()
     form[(int(n), arm)].append(float(f)); solve[(int(n), arm)].append(float(s))
 med = lambda d, k: statistics.median(d[k])

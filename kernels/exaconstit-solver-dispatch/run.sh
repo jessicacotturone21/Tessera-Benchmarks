@@ -16,7 +16,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-ROUNDS="${1:-3}"
+ROUNDS="${1:-$RUNS}"
 shift || true
 SIZES=("$@")
 [[ ${#SIZES[@]} -gt 0 ]] || SIZES=(6 10 14)
@@ -27,10 +27,11 @@ for sym in 1 0; do EXA_ARM=rw build/exaconstit_solve_rw 6 "$sym" --verify | grep
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# exaconstit solver dispatch, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# exaconstit solver dispatch, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for n in "${SIZES[@]}"; do
   for sym in 1 0; do
     for ((r = 1; r <= ROUNDS; r++)); do
+      tessera_wait_quiet
       for arm in rw base; do
         EXA_ARM=$arm taskset -c "$CPU" "build/exaconstit_solve_$arm" "$n" "$sym" 3 | tee -a "$RAW"
       done

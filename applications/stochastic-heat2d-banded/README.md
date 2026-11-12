@@ -111,7 +111,6 @@ n      rcbase      tessera   hoist     manual    check (tessera - hoist)
 - The default pipeline that reactant-clang reports has no
   `tessera-hoist-invariant`. `build.sh` inserts it after `tessera-apply-pdl`
   for the `rhs_hoist*` arms.
-- The header uses `tessera_readonly`, not `tessera_unchanged`.
 - Toolchain:
   - reactant-clang from Reactant `932c166` (tessera/preserving-properties);
   - Enzyme-JAX `059e8b5e6` (arpitj/tessera-propagation-fixes);

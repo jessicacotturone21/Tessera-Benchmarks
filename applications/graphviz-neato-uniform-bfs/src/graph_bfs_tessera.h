@@ -16,10 +16,7 @@
 //                 tessera-hoist-invariant can move it out of a loop that leaves
 //                 the graph unchanged; the search then only reads its result.
 //
-// tessera_readonly is the older spelling of tessera_unchanged; the clang
-// plugin in our reactant-clang build predates the rename. Our build also drops
-// Clang's own noescape, so "keeps no pointer to the graph" is spelled as an
-// annotation.
+// Each op is noescape on the graph: it keeps no pointer to it once it returns.
 #ifndef GRAPH_BFS_TESSERA_H
 #define GRAPH_BFS_TESSERA_H
 #if TESSERA_GRAPH_BFS
@@ -31,9 +28,8 @@
 // Graphviz's Dijkstra (lib/neatogen/dijkstra.c): distances from vertex into
 // dist[0..n-1], FLT_MAX where unreachable. Reads the graph, writes dist.
 __attribute__((tessera_op("gv.dijkstra_f(vertex, graph, n, dist)"),
-               tessera_readonly("graph"),
-               annotate("tessera_noescape=graph"))) void
-dijkstra_f(int vertex, vtx_data *graph, int n, float *dist);
+               tessera_unchanged("graph"))) void
+dijkstra_f(int vertex, __attribute__((noescape)) vtx_data *graph, int n, float *dist);
 
 #if TESSERA_GRAPH_BFS == 2
 #pragma optimize "gv.dijkstra_f(vertex, graph, n, dist) -> w = tl.uniform_length(graph, n); tl.sssp_given_length(w, vertex, graph, n, dist)"
@@ -104,9 +100,8 @@ static void tl_bfs_f(int vertex, vtx_data *graph, int n, float w,
 
 // Per call: check, then BFS or the original.
 __attribute__((tessera_op("tl.sssp_checked(vertex, graph, n, dist)"),
-               tessera_readonly("graph"),
-               annotate("tessera_noescape=graph"), noinline)) static void
-tl_sssp_checked(int vertex, vtx_data *graph, int n, float *dist) {
+               tessera_unchanged("graph"), noinline)) static void
+tl_sssp_checked(int vertex, __attribute__((noescape)) vtx_data *graph, int n, float *dist) {
   float w = tl_uniform_length(graph, n);
   if (w > 0)
     tl_bfs_f(vertex, graph, n, w, dist);
@@ -116,9 +111,8 @@ tl_sssp_checked(int vertex, vtx_data *graph, int n, float *dist) {
 
 // With the check's result w (0: lengths differ): BFS or the original.
 __attribute__((tessera_op("tl.sssp_given_length(w, vertex, graph, n, dist)"),
-               tessera_readonly("graph"),
-               annotate("tessera_noescape=graph"), noinline)) static void
-tl_sssp_given_length(float w, int vertex, vtx_data *graph, int n,
+               tessera_unchanged("graph"), noinline)) static void
+tl_sssp_given_length(float w, int vertex, __attribute__((noescape)) vtx_data *graph, int n,
                      float *dist) {
   if (w > 0)
     tl_bfs_f(vertex, graph, n, w, dist);

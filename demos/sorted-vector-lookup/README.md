@@ -11,9 +11,8 @@ the rule rewrites.
 
 Other calls keep the fact if the header says so. `get_element()` and `size()` only read the vector, so they are
 `tessera_unchanged("this")` (formerly `tessera_keeps` and `tessera_readonly`, both still accepted). `remove_if()`
-changes it but keeps it sorted, so it is `tessera_preserves("sorted", "this")`.
-`tessera_preserves` keeps a fact on `this` only for a `void` member: on one that returns a value, it says the returned
-value has the property, and the call ends the fact on `this`.
+changes it but keeps it sorted, so it is `tessera_preserves("sorted(this)")`, short for
+`tessera_guarantees("sorted(this) if sorted(this)")`.
 
 | arm | how |
 |---|---|

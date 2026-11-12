@@ -17,7 +17,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-ROUNDS="${1:-3}"
+ROUNDS="${1:-$RUNS}"
 shift || true
 DOFS=("$@")
 [[ ${#DOFS[@]} -gt 0 ]] || DOFS=(8 27)
@@ -30,10 +30,11 @@ for d in "${DOFS[@]}"; do EXA_ARM=rw build/exaconstit_btcb_rw 64 "$d" 1 --verify
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# exaconstit B^T C B, $(date), CPU $CPU, $ROUNDS rounds, $NSITES sites, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# exaconstit B^T C B, $(date), CPU $CPU, $ROUNDS rounds, $NSITES sites, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for d in "${DOFS[@]}"; do
   for sym in 1 0; do
     for ((r = 1; r <= ROUNDS; r++)); do
+      tessera_wait_quiet
       for arm in rw base; do
         EXA_ARM=$arm taskset -c "$CPU" "build/exaconstit_btcb_$arm" "$NSITES" "$d" "$sym" | tee -a "$RAW"
       done

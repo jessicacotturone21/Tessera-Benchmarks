@@ -21,7 +21,7 @@ with `delta == 0`, goes to `boxFilter(normalize=true)`; one that is exactly rank
 `ky[i] * kx[j]` exactly, with `kx` a row of the kernel and `ky` the ratios down a column) goes to `sepFilter2D(kx, ky)`;
 any other kernel goes to the original `filter2D`, through a volatile pointer. Anchor, border, delta and output
 depth are passed through unchanged. OpenCV's source is not edited: the header is injected with `-include` and
-switched on by a `-D` define. It uses `tessera_readonly` (our plugin predates `tessera_unchanged`).
+switched on by a `-D` define.
 
 | arm | how |
 |---|---|

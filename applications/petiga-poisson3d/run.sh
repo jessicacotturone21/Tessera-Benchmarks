@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-RUNS="${1:-3}"
+RUNS="${1:-$RUNS}"
 shift || true
 SIZES=("$@")
 [[ ${#SIZES[@]} -gt 0 ]] || SIZES=(96 128)
@@ -21,7 +21,7 @@ for arm in "${ARMS[@]}"; do [[ -x build/poisson3d_$arm ]] || { echo "run ./build
 
 mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
-echo "# PetIGA Poisson3D, $(date), CPU $CPU, $RUNS runs, load $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$RAW"
+{ tessera_header; echo "# PetIGA Poisson3D, $(date), CPU $CPU, $RUNS runs, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 echo "# elements arm run kspsolve_seconds total_seconds iterations" | tee -a "$RAW"
 run() {
   OMP_NUM_THREADS=1 taskset -c "$CPU" "build/poisson3d_$1" -iga_elements "$2" -iga_degree 1 \
@@ -31,6 +31,7 @@ run() {
 # Alternate the arms so any drift in machine load hits both alike.
 for n in "${SIZES[@]}"; do
   for ((r = 1; r <= RUNS; r++)); do
+    tessera_wait_quiet
     for arm in "${ARMS[@]}"; do
       echo "$n $arm $r $(run "$arm" "$n")" | tee -a "$RAW"
     done
