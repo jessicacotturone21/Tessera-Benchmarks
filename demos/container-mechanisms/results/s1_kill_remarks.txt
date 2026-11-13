@@ -1,0 +1,2 @@
+<unknown>:0: remark: optimization rule 'if sorted(this), vec.contains(this, x) -> vec.binary_search(this, x)' was not applied here: could not show sorted(this)
+<unknown>:0: remark: optimization rule 'if sorted(this), vec.sort(this) -> vec.noop(this)' was not applied here: could not show sorted(this)

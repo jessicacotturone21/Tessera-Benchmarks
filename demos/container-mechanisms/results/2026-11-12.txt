@@ -1,0 +1,87 @@
+# measured: 2026-11-12 18:09:03 PST on Intel Xeon Processor (Cascadelake), 24 threads
+# load: 10.98 9.30 7.10; single-thread runs pinned to CPU 10
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 arpitj/algorithmic-rewrites
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+# binaries built:
+#   reactant-clang       2026-10-27 00:00
+#   enzymexlamlir-opt    2026-11-09 09:56
+#   mlir-translate       2026-11-04 14:02
+# gcc 11.4.0;  (gawk, Sollya: shared files); 
+#   Reactant (/home/arjaiswal/tessera-h2h/reactant-tessera) 932c166e7c1d arpitj/tessera-plugin-unchanged-noescape
+#   Enzyme-JAX (/home/arjaiswal/tessera-h2h/Enzyme-JAX-tip) 059e8b5e6f55 arpitj/tessera-propagation-fixes, +1 modified, HEAD dated 2026-11-09 23:05:45 -0800
+# protocol: whole-program wall time, best of 3 runs per arm, arms interleaved, taskset -c 10, outputs compared across arms
+# uptime before:  18:09:04 up 448 days, 22:38,  2 users,  load average: 10.98, 9.30, 7.10
+# raw: program size arm seconds...; then the table (best of each arm)
+# s1_sorted_lookup         1000 100000     rcbase   0.0270 0.0276 0.0275
+# s1_sorted_lookup         1000 100000     tessera  0.0064 0.0058 0.0058
+# s1_sorted_lookup         1000 100000     plain    0.0426 0.0443 0.0420
+# s1_sorted_lookup         100000 10000    rcbase   0.2379 0.2829 0.2292
+# s1_sorted_lookup         100000 10000    tessera  0.0120 0.0117 0.0118
+# s1_sorted_lookup         100000 10000    plain    0.3748 0.4543 0.4107
+# s1_sorted_lookup         1000000 1000    rcbase   0.3294 0.3103 0.3236
+# s1_sorted_lookup         1000000 1000    tessera  0.0945 0.0965 0.0988
+# s1_sorted_lookup         1000000 1000    plain    0.4546 0.4541 0.4623
+# s1_sorted_lookup_kill    100000 10000    rcbase   0.2252 0.2286 0.2333
+# s1_sorted_lookup_kill    100000 10000    tessera  0.2376 0.2307 0.2306
+# s1_sorted_lookup_kill    100000 10000    plain    0.3851 0.3715 0.3717
+# s1b_hoisted_check        1000 100000     rcbase   0.0273 0.0265 0.0264
+# s1b_hoisted_check        1000 100000     tessera  0.0066 0.0064 0.0064
+# s1b_hoisted_check        1000 100000     plain    0.0400 0.0397 0.0427
+# s1b_hoisted_check        100000 10000    rcbase   0.2270 0.2252 0.2370
+# s1b_hoisted_check        100000 10000    tessera  0.0099 0.0045 0.0054
+# s1b_hoisted_check        100000 10000    plain    0.3696 0.3832 0.4135
+# s1b_hoisted_check        1000000 1000    rcbase   0.2346 0.2683 0.2581
+# s1b_hoisted_check        1000000 1000    tessera  0.0118 0.0111 0.0122
+# s1b_hoisted_check        1000000 1000    plain    0.3773 0.3804 0.3816
+# s1b_hoisted_check_kill   1000 100000     rcbase   1.0006 0.9300 0.9936
+# s1b_hoisted_check_kill   1000 100000     tessera  3.4907 3.4043 3.4421
+# s1b_hoisted_check_kill   1000 100000     plain    1.5817 1.6699 1.5519
+# s1b_hoisted_check_kill   100000 2000     rcbase   0.0494 0.0574 0.0505
+# s1b_hoisted_check_kill   100000 2000     tessera  0.1381 0.1384 0.1370
+# s1b_hoisted_check_kill   100000 2000     plain    0.1086 0.0772 0.0761
+# s3_set_algebra           20000           rcbase   0.1836 0.1868 0.1934
+# s3_set_algebra           20000           tessera  0.0069 0.0068 0.0072
+# s3_set_algebra           20000           plain    0.1582 0.1519 0.2047
+# s3_set_algebra           50000           rcbase   1.1602 1.2286 1.1426
+# s3_set_algebra           50000           tessera  0.0128 0.0129 0.0130
+# s3_set_algebra           50000           plain    0.9311 0.9586 0.9259
+# s3_set_algebra_kill      20000           rcbase   0.1843 0.1855 0.1908
+# s3_set_algebra_kill      20000           tessera  0.1943 0.1856 0.1847
+# s3_set_algebra_kill      20000           plain    0.1566 0.1549 0.1528
+# s6_heap                  1000000         rcbase   0.1232 0.1218 0.1327
+# s6_heap                  1000000         tessera  0.0336 0.0332 0.0339
+# s6_heap                  1000000         plain    0.1174 0.1316 0.1185
+# s6_heap                  10000000        rcbase   1.3460 1.3422 1.5172
+# s6_heap                  10000000        tessera  0.3461 0.3589 0.4044
+# s6_heap                  10000000        plain    1.2907 1.3509 1.3554
+# s7_hash_index            10000 10000     rcbase   0.5728 0.4796 0.4798
+# s7_hash_index            10000 10000     tessera  0.0035 0.0035 0.0040
+# s7_hash_index            10000 10000     plain    0.4882 0.4921 0.5113
+# s7_hash_index            100000 1000     rcbase   0.7917 0.7990 0.7850
+# s7_hash_index            100000 1000     tessera  0.0060 0.0066 0.0062
+# s7_hash_index            100000 1000     plain    0.8145 0.8835 0.7936
+# s7_hash_index_kill       10000 1000      rcbase   0.0554 0.0557 0.0564
+# s7_hash_index_kill       10000 1000      tessera  0.0543 0.0566 0.0689
+# s7_hash_index_kill       10000 1000      plain    0.0562 0.0665 0.0717
+program                  size             rcbase s tessera s  speedup   plain s  plain/tes  output
+s1_sorted_lookup         1000 100000        0.0270    0.0058    4.65x    0.0420      7.22x  same
+s1_sorted_lookup         100000 10000       0.2292    0.0117   19.64x    0.3748     32.12x  same
+s1_sorted_lookup         1000000 1000       0.3103    0.0945    3.28x    0.4541      4.80x  same
+s1_sorted_lookup_kill    100000 10000       0.2252    0.2306    0.98x    0.3715      1.61x  same
+s1b_hoisted_check        1000 100000        0.0264    0.0064    4.11x    0.0397      6.19x  same
+s1b_hoisted_check        100000 10000       0.2252    0.0045   49.53x    0.3696     81.27x  same
+s1b_hoisted_check        1000000 1000       0.2346    0.0111   21.05x    0.3773     33.85x  same
+s1b_hoisted_check_kill   1000 100000        0.9300    3.4043    0.27x    1.5519      0.46x  same
+s1b_hoisted_check_kill   100000 2000        0.0494    0.1370    0.36x    0.0761      0.56x  same
+s3_set_algebra           20000              0.1836    0.0068   26.94x    0.1519     22.30x  same
+s3_set_algebra           50000              1.1426    0.0128   88.95x    0.9259     72.09x  same
+s3_set_algebra_kill      20000              0.1843    0.1847    1.00x    0.1528      0.83x  same
+s6_heap                  1000000            0.1218    0.0332    3.67x    0.1174      3.53x  same
+s6_heap                  10000000           1.3422    0.3461    3.88x    1.2907      3.73x  same
+s7_hash_index            10000 10000        0.4796    0.0035  137.92x    0.4882    140.38x  same
+s7_hash_index            100000 1000        0.7850    0.0060  131.86x    0.7936    133.30x  same
+s7_hash_index_kill       10000 1000         0.0554    0.0543    1.02x    0.0562      1.03x  same
+# uptime after:  18:10:02 up 448 days, 22:39,  2 users,  load average: 10.99, 9.63, 7.35

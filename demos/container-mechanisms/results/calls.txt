@@ -1,0 +1,39 @@
+# Tessera calls in main after tessera-apply-pdl (tessera arm: + tessera-hoist-invariant),
+# as op@loop-depth (0 = outside every loop); then the library calls left in main in the
+# final IR (build/<prog>_<arm>.final.mlir), with counts.
+s1_sorted_lookup_tessera         ok   vec.push_back@1 vec.sort_if_needed@0 vec.binary_search@1
+                                      final: IntVec::push_back x1, IntVec::sort_if_needed x1, IntVec::binary_search x1
+s1_sorted_lookup_rcbase          ok   vec.push_back@1 vec.sort@0 vec.contains@1
+                                      final: IntVec::push_back x1, IntVec::sort x1, IntVec::contains x1
+s1_sorted_lookup_kill_tessera    ok   vec.push_back@1 vec.sort_if_needed@0 vec.push_back@0 vec.is_sorted@0 vec.contains_if@1
+                                      final: IntVec::push_back x2, IntVec::sort_if_needed x1, IntVec::is_sorted x1, IntVec::contains_if x1
+s1_sorted_lookup_kill_rcbase     ok   vec.push_back@1 vec.sort@0 vec.push_back@0 vec.contains@1
+                                      final: IntVec::push_back x2, IntVec::sort x1, IntVec::contains x1
+s1b_hoisted_check_tessera        ok   vec.is_sorted@0 vec.contains_if@1
+                                      final: IntVec::is_sorted x1, IntVec::contains_if x1
+s1b_hoisted_check_rcbase         ok   vec.contains@1
+                                      final: IntVec::contains x1
+s1b_hoisted_check_kill_tessera   ok   vec.push_back@1 vec.is_sorted@1 vec.contains_if@1
+                                      final: IntVec::push_back x1, IntVec::is_sorted x1, IntVec::contains_if x1
+s1b_hoisted_check_kill_rcbase    ok   vec.push_back@1 vec.contains@1
+                                      final: IntVec::push_back x1, IntVec::contains x1
+s3_set_algebra_tessera           ok   vec.push_back@1 vec.push_back@1 vec.sort_if_needed@0 vec.sort_if_needed@0 set.intersect_sorted@0 vec.binary_search@1 vec.size@0
+                                      final: IntVec::push_back x2, IntVec::sort_if_needed x2, set_intersect_sorted x1, IntVec::binary_search x1, IntVec::size x1
+s3_set_algebra_rcbase            ok   vec.push_back@1 vec.push_back@1 vec.sort@0 vec.sort@0 set.intersect@0 vec.contains@1 vec.size@0
+                                      final: IntVec::push_back x2, IntVec::sort x2, set_intersect x1, IntVec::contains x1, IntVec::size x1
+s3_set_algebra_kill_tessera      ok   vec.push_back@1 vec.push_back@1 vec.sort_if_needed@0 vec.sort_if_needed@0 vec.push_back@0 set.intersect@0 vec.is_sorted@0 vec.contains_if@1 vec.size@0
+                                      final: IntVec::push_back x3, IntVec::sort_if_needed x2, set_intersect x1, IntVec::is_sorted x1, IntVec::contains_if x1, IntVec::size x1
+s3_set_algebra_kill_rcbase       ok   vec.push_back@1 vec.push_back@1 vec.sort@0 vec.sort@0 vec.push_back@0 set.intersect@0 vec.contains@1 vec.size@0
+                                      final: IntVec::push_back x3, IntVec::sort x2, set_intersect x1, IntVec::contains x1, IntVec::size x1
+s6_heap_tessera                  ok   heap.push_back@1 heap.make@0 heap.front@0 heap.push_back@0 heap.max@0 heap.make@0 heap.push@1 heap.front@1
+                                      final: IntHeap::push_back x2, IntHeap::make x2, IntHeap::front x2, IntHeap::max x1, IntHeap::push x1
+s6_heap_rcbase                   ok   heap.push_back@1 heap.make@0 heap.max@0 heap.push_back@0 heap.max@0 heap.make@0 heap.push@1 heap.max@1
+                                      final: IntHeap::push_back x2, IntHeap::make x2, IntHeap::max x3, IntHeap::push x1
+s7_hash_index_tessera            ok   vec.push_back@1 vec.build_index@0 idx.lookup@1 c.free@0
+                                      final: IntVec::push_back x1, IntVec::build_index x1, index_lookup x1, free x1
+s7_hash_index_rcbase             ok   vec.push_back@1 vec.build_index@1 idx.lookup@1 c.free@1
+                                      final: IntVec::push_back x1, IntVec::build_index x1, index_lookup x1, free x1
+s7_hash_index_kill_tessera       ok   vec.push_back@1 vec.push_back@1 vec.build_index@1 idx.lookup@1 c.free@1
+                                      final: IntVec::push_back x2, IntVec::build_index x1, index_lookup x1, free x1
+s7_hash_index_kill_rcbase        ok   vec.push_back@1 vec.push_back@1 vec.build_index@1 idx.lookup@1 c.free@1
+                                      final: IntVec::push_back x2, IntVec::build_index x1, index_lookup x1, free x1
