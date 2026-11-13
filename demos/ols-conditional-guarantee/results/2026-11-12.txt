@@ -1,0 +1,110 @@
+# measured: 2026-11-12 18:42:32 PST on Intel Xeon Processor (Cascadelake), 1 threads
+# load: 2.93 3.24 5.73; single-thread runs pinned to CPU 11
+# repositories:
+#   Tessera-Benchmarks   5baf7810e0d4 arpitj/algorithmic-rewrites
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+# binaries built:
+#   reactant-clang       2026-10-27 00:00
+#   enzymexlamlir-opt    2026-11-09 09:56
+#   mlir-translate       2026-11-04 14:02
+# gcc 11.4.0;  (gawk, Sollya: shared files); 
+# protocol: 3 runs per arm, arms interleaved, median [min, max]; each run waits for load < 8
+# uptime at start:  18:42:32 up 448 days, 23:11,  2 users,  load average: 2.93, 3.24, 5.73
+# each run: ols_<arm> ols n m 7 (prints the median of 7 timings of ols()); OPENBLAS_NUM_THREADS=1, taskset -c 11
+# raw: size run arm median_s err
+raw 500x250 1 rcbase 2.473392e-03 6.805e-17
+raw 500x250 1 stated 1.456849e-03 6.810e-17
+raw 500x250 1 derived 1.392618e-03 6.810e-17
+raw 500x250 1 neg_nofact 1.689814e-03 6.407e-17
+raw 500x250 1 neg_norestrict 1.885943e-03 6.407e-17
+raw 500x250 1 neg_noescape 2.222650e-03 6.407e-17
+raw 500x250 2 rcbase 2.399392e-03 6.805e-17
+raw 500x250 2 stated 1.461409e-03 6.810e-17
+raw 500x250 2 derived 1.554698e-03 6.810e-17
+raw 500x250 2 neg_nofact 1.651771e-03 6.407e-17
+raw 500x250 2 neg_norestrict 1.796119e-03 6.407e-17
+raw 500x250 2 neg_noescape 1.815334e-03 6.407e-17
+raw 500x250 3 rcbase 2.232842e-03 6.805e-17
+raw 500x250 3 stated 1.572005e-03 6.810e-17
+raw 500x250 3 derived 1.726769e-03 6.810e-17
+raw 500x250 3 neg_nofact 1.692407e-03 6.407e-17
+raw 500x250 3 neg_norestrict 1.606151e-03 6.407e-17
+raw 500x250 3 neg_noescape 1.740776e-03 6.407e-17
+raw 1000x500 1 rcbase 1.390795e-02 6.008e-17
+raw 1000x500 1 stated 7.791899e-03 5.990e-17
+raw 1000x500 1 derived 8.283079e-03 5.990e-17
+raw 1000x500 1 neg_nofact 1.024368e-02 6.073e-17
+raw 1000x500 1 neg_norestrict 1.095392e-02 6.073e-17
+raw 1000x500 1 neg_noescape 1.074664e-02 6.073e-17
+raw 1000x500 2 rcbase 1.681619e-02 6.008e-17
+raw 1000x500 2 stated 1.076078e-02 5.990e-17
+raw 1000x500 2 derived 9.080715e-03 5.990e-17
+raw 1000x500 2 neg_nofact 1.127223e-02 6.073e-17
+raw 1000x500 2 neg_norestrict 1.279674e-02 6.073e-17
+raw 1000x500 2 neg_noescape 1.156097e-02 6.073e-17
+raw 1000x500 3 rcbase 1.510078e-02 6.008e-17
+raw 1000x500 3 stated 9.099156e-03 5.990e-17
+raw 1000x500 3 derived 8.554682e-03 5.990e-17
+raw 1000x500 3 neg_nofact 1.043483e-02 6.073e-17
+raw 1000x500 3 neg_norestrict 1.000603e-02 6.073e-17
+raw 1000x500 3 neg_noescape 1.077773e-02 6.073e-17
+raw 2000x1000 1 rcbase 1.135306e-01 6.141e-17
+raw 2000x1000 1 stated 6.335632e-02 6.147e-17
+raw 2000x1000 1 derived 6.497686e-02 6.147e-17
+raw 2000x1000 1 neg_nofact 7.563570e-02 6.260e-17
+raw 2000x1000 1 neg_norestrict 7.888199e-02 6.260e-17
+raw 2000x1000 1 neg_noescape 7.717358e-02 6.260e-17
+raw 2000x1000 2 rcbase 1.153817e-01 6.141e-17
+raw 2000x1000 2 stated 6.421874e-02 6.147e-17
+raw 2000x1000 2 derived 6.448674e-02 6.147e-17
+raw 2000x1000 2 neg_nofact 7.488980e-02 6.260e-17
+raw 2000x1000 2 neg_norestrict 7.211997e-02 6.260e-17
+raw 2000x1000 2 neg_noescape 7.632878e-02 6.260e-17
+raw 2000x1000 3 rcbase 1.107885e-01 6.141e-17
+raw 2000x1000 3 stated 6.084140e-02 6.147e-17
+raw 2000x1000 3 derived 6.213593e-02 6.147e-17
+raw 2000x1000 3 neg_nofact 7.892588e-02 6.260e-17
+raw 2000x1000 3 neg_norestrict 8.154649e-02 6.260e-17
+raw 2000x1000 3 neg_noescape 7.827890e-02 6.260e-17
+raw 4000x2000 1 rcbase 8.081449e-01 5.956e-17
+raw 4000x2000 1 stated 4.345213e-01 5.947e-17
+raw 4000x2000 1 derived 4.463966e-01 5.947e-17
+raw 4000x2000 1 neg_nofact 5.632216e-01 5.956e-17
+raw 4000x2000 1 neg_norestrict 5.528616e-01 5.956e-17
+raw 4000x2000 1 neg_noescape 5.609627e-01 5.956e-17
+raw 4000x2000 2 rcbase 8.063923e-01 5.956e-17
+raw 4000x2000 2 stated 4.461580e-01 5.947e-17
+raw 4000x2000 2 derived 4.411053e-01 5.947e-17
+raw 4000x2000 2 neg_nofact 5.811576e-01 5.956e-17
+raw 4000x2000 2 neg_norestrict 5.564124e-01 5.956e-17
+raw 4000x2000 2 neg_noescape 5.514656e-01 5.956e-17
+raw 4000x2000 3 rcbase 7.885882e-01 5.956e-17
+raw 4000x2000 3 stated 4.469186e-01 5.947e-17
+raw 4000x2000 3 derived 4.490030e-01 5.947e-17
+raw 4000x2000 3 neg_nofact 5.720052e-01 5.956e-17
+raw 4000x2000 3 neg_norestrict 5.464007e-01 5.956e-17
+raw 4000x2000 3 neg_noescape 5.988244e-01 5.956e-17
+# uptime at end:  18:47:52 up 448 days, 23:17,  2 users,  load average: 3.57, 3.64, 5.19
+
+== best of 3 runs (each the median of 7 timings of ols()), seconds; speedup = rcbase / arm
+      size         rcbase         stated        derived     neg_nofact neg_norestrict   neg_noescape   stated x  derived x  neg_nofact x
+   500x250       0.002233       0.001457       0.001393       0.001652       0.001606       0.001741      1.53x      1.60x         1.35x
+  1000x500       0.013908       0.007792       0.008283       0.010244       0.010006       0.010747      1.78x      1.68x         1.36x
+ 2000x1000       0.110788       0.060841       0.062136       0.074890       0.072120       0.076329      1.82x      1.78x         1.48x
+ 4000x2000       0.788588       0.434521       0.441105       0.563222       0.546401       0.551466      1.81x      1.79x         1.40x
+
+== median of 3 runs (each the median of 7 timings of ols()), seconds; speedup = rcbase / arm
+      size         rcbase         stated        derived     neg_nofact neg_norestrict   neg_noescape   stated x  derived x  neg_nofact x
+   500x250       0.002399       0.001461       0.001555       0.001690       0.001796       0.001815      1.64x      1.54x         1.42x
+  1000x500       0.015101       0.009099       0.008555       0.010435       0.010954       0.010778      1.66x      1.77x         1.45x
+ 2000x1000       0.113531       0.063356       0.064487       0.075636       0.078882       0.077174      1.79x      1.76x         1.50x
+ 4000x2000       0.806392       0.446158       0.446397       0.572005       0.552862       0.560963      1.81x      1.81x         1.41x
+
+== relative residual of the solution (the same in every run of an arm)
+      size         rcbase         stated        derived     neg_nofact neg_norestrict   neg_noescape
+   500x250      6.805e-17      6.810e-17      6.810e-17      6.407e-17      6.407e-17      6.407e-17
+  1000x500      6.008e-17      5.990e-17      5.990e-17      6.073e-17      6.073e-17      6.073e-17
+ 2000x1000      6.141e-17      6.147e-17      6.147e-17      6.260e-17      6.260e-17      6.260e-17
+ 4000x2000      5.956e-17      5.947e-17      5.947e-17      5.956e-17      5.956e-17      5.956e-17

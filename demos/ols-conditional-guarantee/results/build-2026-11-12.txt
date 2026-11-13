@@ -1,0 +1,14 @@
+# built: 2026-11-12 18:05:09 PST
+#   reactant-clang       2026-10-27 00:00  /home/arjaiswal/tessera-h2h/reactant-tessera/enzyme/bazel-bin/reactant-clang
+#   enzymexlamlir-opt    2026-11-09 09:56  /home/arjaiswal/tessera-h2h/reactant-tessera/enzyme/bazel-bin/external/enzyme_ad/enzymexlamlir-opt
+#   mlir-translate       2026-11-04 14:02  /home/arjaiswal/tessera-h2h/conditional-ols/out/mlir-translate
+# the calls in ols() after the Tessera passes (build/ols_<arm>.final.mlir)
+  rcbase          ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_LAPACKE_dgesv
+  stated          ok (dposv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_cblas_dsyrk 1 scipy_LAPACKE_dposv 1 tl_symmetrize
+  derived         ok (dposv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_cblas_dsyrk 1 scipy_LAPACKE_dposv 1 tl_symmetrize
+  neg_nofact      ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_cblas_dsyrk 1 scipy_LAPACKE_dgesv 1 tl_symmetrize
+  neg_norestrict  ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_cblas_dsyrk 1 scipy_LAPACKE_dgesv 1 tl_symmetrize
+  neg_noescape    ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_cblas_dsyrk 1 scipy_LAPACKE_dgesv 1 tl_symmetrize
+  neg_beta1       ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_LAPACKE_dgesv
+  neg_xxt         ok (dgesv)                   ols() calls: 1 scipy_cblas_dgemm 1 scipy_cblas_dgemv 1 scipy_LAPACKE_dgesv
+  expected: stated, derived dposv; rcbase and every neg_* dgesv
