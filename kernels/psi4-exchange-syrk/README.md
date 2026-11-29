@@ -29,25 +29,28 @@ adds it to every element of C with `alpha` and `beta`, so C is not assumed symme
 OPENBLAS_LIB=scipy_openblas ./build.sh   # against a scipy-openblas wheel's library
 ```
 
-## Results (2026-11-10, results/2026-11-10.txt)
+## Results (2026-11-13, results/2026-11-13_020240.txt, `THREADS="1 8"`)
 
-One BLAS thread, best of 3. "K product" is the `C_DGEMM` the rule rewrites; "total" also includes the two
-transforms that form T1 (and T2).
+Pinned to CPU 64 (8 threads: the eight cores of its chiplet, 64-71), median of 5. "K product" is the `C_DGEMM` the
+rule rewrites; "total" also includes the two transforms that form T1 (and T2).
 
-| nbf | k = nocc · block | density | K product rcbase → tessera (s) | speedup | total speedup |
-|---|---|---|---|---|---|
-| 500 | 5,000 | symmetric | 0.198 → 0.112 | 1.77x | 1.15x |
-| 1000 | 10,000 | symmetric | 0.705 → 0.392 | 1.80x | 1.16x |
-| 2000 | 10,000 | symmetric | 1.330 → 0.710 | 1.87x | 1.20x |
-| 500 / 1000 / 2000 | | non-symmetric (control) | unchanged | 0.99–1.01x | 1.00–1.02x |
+| threads | nbf | k = nocc · block | K product rcbase → tessera (s) | speedup | total rcbase → tessera (s) | total speedup |
+|---|---|---|---|---|---|---|
+| 1 | 500 | 5,000 | 0.140 → 0.080 | 1.74x | 0.337 → 0.277 | 1.22x |
+| 1 | 1000 | 10,000 | 0.546 → 0.294 | 1.86x | 1.233 → 0.982 | 1.26x |
+| 1 | 2000 | 10,000 | 1.099 → 0.582 | 1.89x | 2.473 → 1.951 | 1.27x |
+| 8 | 1000 | 10,000 | 0.081 → 0.063 | 1.28x | 0.249 → 0.231 | 1.08x |
+| 8 | 2000 | 10,000 | 0.164 → 0.118 | 1.38x | 0.486 → 0.441 | 1.10x |
+| 1 and 8 | all | | non-symmetric (control) | 1.00x | | 1.00x |
 
-- tessera matches manual within 2%. K differs from rcbase's by at most 1.2e-10 on entries up to 1.5e5 (dsyrk sums
-  in a different order); the control's K is bit-identical.
-- `results/2026-11-10.interrupted.txt` has an earlier run whose 8-thread part ran on busy cores and is not usable.
-  In an earlier, quieter test the K product at 8 threads was 0.89–0.95x: with OpenBLAS, multithreaded `dsyrk` did
-  not beat `dgemm` at these sizes, so the rule as written pays off single-threaded only.
+- tessera matches manual within 1% with one thread and within 1.3% with eight; gxx matches rcbase within 1%. K differs
+  from rcbase's by at most 8.7e-11 on entries up to 1.45e5 (dsyrk sums in a different order); the control's K is
+  bit-identical.
+- **Eight threads gain too, less.** The earlier note (an 8-thread test on the 2026-11-10 VM gave 0.89-0.95x for the
+  product) does not hold on this machine.
+- The 1-thread numbers agree with the 2026-11-12 run (`results/2026-11-12_044747.txt`: 1.73-1.89x, 1.21-1.26x).
 
 ## Caveats
 
 - A reproduction, not Psi4: no Schwarz screening, one density, the same (Q|mn) block for every auxiliary block.
-- The whole exchange step gains 1.15–1.20x because the transforms that form T1 are not rewritten.
+- The whole exchange step gains 1.21–1.26x because the transforms that form T1 are not rewritten.

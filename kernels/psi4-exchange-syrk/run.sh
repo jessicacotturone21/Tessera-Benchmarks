@@ -3,8 +3,8 @@
 # Times every arm (pinned to CPU from env.sh; RUNS runs per arm, arms
 # interleaved, median [min, max], as in env.sh) on symmetric densities, where
 # the rule fires, and non-symmetric ones (the control, where A != B), at 1 BLAS
-# thread; with THREADS="1 8", also at 8, pinned to the 8 cores from CPU (only
-# meaningful when those cores are idle). Then compares K across arms.
+# thread; with THREADS="1 8", also at 8, pinned to CPUS8 (env.sh: the 8 cores
+# of CPU's chiplet). Then compares K across arms.
 # Writes results/<date>_<time>.txt.
 #
 # Each run prints the time for all auxiliary blocks ("total": both transforms
@@ -20,7 +20,7 @@ ARMS=(gxx rcbase tessera manual)
 tessera_header
 for threads in ${THREADS:-1}; do
   export OPENBLAS_NUM_THREADS=$threads OMP_NUM_THREADS=$threads
-  cores=$([ $threads = 1 ] && echo $CPU || echo $CPU-$((CPU + 7)))
+  cores=$([ $threads = 1 ] && echo $CPU || echo $CPUS8)
   sizes=("500 50 100 4" "1000 100 100 2" "2000 100 100 1")
   [ $threads = 8 ] && sizes=("1000 100 100 2" "2000 100 100 1")
   for s in "${sizes[@]}"; do

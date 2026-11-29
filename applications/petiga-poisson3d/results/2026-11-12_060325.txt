@@ -1,0 +1,66 @@
+# measured: 2026-11-12 06:03:25 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 6.56 6.36 6.56; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# PetIGA Poisson3D, Thu Nov 12 06:03:25 AM CST 2026, CPU 64, 5 runs, load 6.56 6.36 6.56
+# elements arm run kspsolve_seconds total_seconds iterations
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 6.56 6.36 6.56
+96 rcbase 1 1.4940 3.3440 37
+96 tessera 1 0.9703 2.6440 38
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.47 6.35 6.56
+96 rcbase 2 1.4878 3.3260 37
+96 tessera 2 0.9785 2.6670 38
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 6.47 6.35 6.55
+96 rcbase 3 1.4836 3.3240 37
+96 tessera 3 0.9817 2.6740 38
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 6.40 6.34 6.55
+96 rcbase 4 1.4900 3.3440 37
+96 tessera 4 1.0117 2.7250 38
+# chiplet 64-71,160-167 busy: max 6%, mean 0.7% (waited 0s); load 6.42 6.34 6.55
+96 rcbase 5 1.4917 3.3250 37
+96 tessera 5 0.9795 2.6720 38
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.66 6.40 6.56
+128 rcbase 1 5.8701 10.2700 60
+128 tessera 1 2.7262 6.7810 45
+# chiplet 64-71,160-167 busy: max 8%, mean 1.2% (waited 0s); load 6.55 6.39 6.55
+128 rcbase 2 5.8677 10.2600 60
+128 tessera 2 2.7246 6.9020 45
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.47 6.38 6.55
+128 rcbase 3 5.8667 10.2300 60
+128 tessera 3 2.7289 6.8280 45
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 192s); load 5.45 5.94 6.33
+128 rcbase 4 5.8123 10.1300 60
+128 tessera 4 2.7210 6.7410 45
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 32s); load 5.47 5.88 6.29
+128 rcbase 5 5.8658 10.1800 60
+128 tessera 5 2.6965 6.6900 45
+
+== median seconds ==
+    n  rcbase ksp  tessera ksp  speedup  rcbase total  tessera total  speedup  iterations
+   96       1.490        0.980    1.52x         3.326          2.672    1.24x  37 -> 38
+  128       5.867        2.725    2.15x        10.230          6.781    1.51x  60 -> 45

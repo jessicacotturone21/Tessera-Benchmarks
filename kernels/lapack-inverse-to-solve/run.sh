@@ -18,7 +18,7 @@ mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
 { tessera_header; echo "# lapack_inv_solve_simple, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for ((r = 1; r <= ROUNDS; r++)); do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   echo "== round $r ==" | tee -a "$RAW"
   OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" build/lapack_inv_solve_simple_gxx | tee -a "$RAW"
 done

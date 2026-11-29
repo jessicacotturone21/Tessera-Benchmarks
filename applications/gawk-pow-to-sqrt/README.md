@@ -25,13 +25,15 @@ guard fails, so it measures the check's cost). `run.sh` first checks that the ou
 
 ## Results
 
-`results/2026-09-30.txt`, wall time of the whole gawk run, medians of 5:
+`results/2026-11-12_050639.txt` (2026-11-12), pinned to CPU 64, wall time of the whole gawk run, medians of 5:
 
 | PREC | half: rcbase → tessera | speedup | quarter (guard fails) |
 |---|---|---|---|
-| 53 | 0.35 s → 0.05 s | 7.0x | 0.97x |
-| 256 | 0.91 s → 0.08 s | 11.4x | 0.99x |
-| 1024 | 3.15 s → 0.12 s | 26x | 1.00x |
+| 53 | 0.34 s → 0.05 s | 6.8x | 0.97x |
+| 256 | 0.90 s → 0.08 s | 11.3x | 0.98x |
+| 1024 | 3.06 s → 0.12 s | 25.5x | 0.99x |
+
+Both arms print the same result at every precision.
 
 The awk program is a loop written to exercise `^`. The speedup is for the whole process, but the workload is chosen
 to be dominated by the rewritten call.

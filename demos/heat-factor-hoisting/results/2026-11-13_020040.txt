@@ -1,0 +1,171 @@
+# measured: 2026-11-13 02:00:40 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 0.88 0.90 1.26; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +51 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+#   Reactant             25e6791c0ffc (/mnt2/jessicacotturone21/Reactant)
+#   Enzyme-JaX           21add01a1390 +0 modified (/mnt2/jessicacotturone21/Enzyme-JaX)
+# OpenBLAS: /mnt2/jessicacotturone21/opt/openblas/lib, -lopenblas, OPENBLAS_NUM_THREADS=1
+# protocol: 5 runs per arm, arms interleaved, median [min, max], taskset -c 64; each run waits until every CPU of the chiplet (64-71,160-167) is under 50% busy
+# uptime before:  02:00:40 up 3 days, 13:24, 41 users,  load average: 0.88, 0.90, 1.26
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 0.88 0.90 1.26
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 0.89 0.91 1.26
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 0.82 0.89 1.25
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 0.82 0.89 1.25
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.00 0.93 1.26
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 1.00 0.93 1.26
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.16 0.96 1.27
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.22 0.98 1.28
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.11 0.96 1.27
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.02 0.95 1.26
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.02 0.95 1.26
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.16 0.98 1.27
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.18 1.00 1.27
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 1.29 1.03 1.27
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.33 1.05 1.28
+# uptime after:  02:02:40 up 3 days, 13:26, 41 users,  load average: 1.41, 1.08, 1.28
+
+median [min, max] of each (every raw time is at the end):
+program        n steps      rcbase s                       tessera s                       speedup        checksum rcbase       checksum tessera   rel diff
+base           500 100        0.2227     [0.2201, 0.2255]     0.0212     [0.0203, 0.0215]   10.51x  6.139414192867050e+04  6.139414192866206e+04   1.37e-13
+base           1000 50        0.7390     [0.7338, 0.7417]     0.0510     [0.0500, 0.0518]   14.48x  2.495549879534798e+05  2.495549879531630e+05   1.27e-12
+base           2000 20        2.0531     [2.0447, 2.0610]     0.1862     [0.1850, 0.1915]   11.03x  9.999846432004197e+05  9.999846431997467e+05   6.73e-13
+change_a       500 100        0.2231     [0.2216, 0.2248]     0.2500     [0.2494, 0.2614]    0.89x  6.139413548569702e+04  6.139413548568857e+04   1.38e-13
+change_a       1000 50        0.7369     [0.7347, 0.7464]     0.6739     [0.6709, 0.6784]    1.09x  2.495549877753397e+05  2.495549877750227e+05   1.27e-12
+change_a       2000 20        2.0543     [2.0516, 2.0665]     1.6792     [1.6725, 1.6891]    1.22x  9.999846432001084e+05  9.999846431994354e+05   6.73e-13
+two_matrices   500 100        0.2230     [0.2213, 0.2261]     0.2508     [0.2486, 0.2518]    0.89x  5.960360003648708e+04  5.960360003648011e+04   1.17e-13
+two_matrices   1000 50        0.7407     [0.7392, 0.7456]     0.6743     [0.6721, 0.6808]    1.10x  2.480393795253136e+05  2.480393795251635e+05   6.05e-13
+two_matrices   2000 20        2.0599     [2.0567, 2.0697]     1.6774     [1.6724, 1.6804]    1.23x  9.998008648456488e+05  9.998008648445638e+05   1.09e-12
+max relative checksum difference, rcbase vs tessera: 1.27e-12
+gxx 500 100: 0.2257 s (rcbase / gxx 0.99), checksum same as rcbase
+gxx 1000 50: 0.7487 s (rcbase / gxx 0.99), checksum same as rcbase
+gxx 2000 20: 2.0511 s (rcbase / gxx 1.00), checksum same as rcbase
+
+raw heat_gxx run 1 heat n=500 steps=100 time_s=0.219358 checksum=6.139414192867050e+04
+raw heat_rcbase run 1 heat n=500 steps=100 time_s=0.220064 checksum=6.139414192867050e+04
+raw heat_tessera run 1 heat n=500 steps=100 time_s=0.021335 checksum=6.139414192866206e+04
+raw heat_change_a_rcbase run 1 heat n=500 steps=100 time_s=0.223077 checksum=6.139413548569702e+04
+raw heat_change_a_tessera run 1 heat n=500 steps=100 time_s=0.249446 checksum=6.139413548568857e+04
+raw heat_two_matrices_rcbase run 1 heat n=500 steps=100 time_s=0.221350 checksum=5.960360003648708e+04
+raw heat_two_matrices_tessera run 1 heat n=500 steps=100 time_s=0.250827 checksum=5.960360003648011e+04
+raw heat_gxx run 2 heat n=500 steps=100 time_s=0.225682 checksum=6.139414192867050e+04
+raw heat_rcbase run 2 heat n=500 steps=100 time_s=0.225511 checksum=6.139414192867050e+04
+raw heat_tessera run 2 heat n=500 steps=100 time_s=0.021202 checksum=6.139414192866206e+04
+raw heat_change_a_rcbase run 2 heat n=500 steps=100 time_s=0.221613 checksum=6.139413548569702e+04
+raw heat_change_a_tessera run 2 heat n=500 steps=100 time_s=0.252457 checksum=6.139413548568857e+04
+raw heat_two_matrices_rcbase run 2 heat n=500 steps=100 time_s=0.222510 checksum=5.960360003648708e+04
+raw heat_two_matrices_tessera run 2 heat n=500 steps=100 time_s=0.250956 checksum=5.960360003648011e+04
+raw heat_gxx run 3 heat n=500 steps=100 time_s=0.224453 checksum=6.139414192867050e+04
+raw heat_rcbase run 3 heat n=500 steps=100 time_s=0.225128 checksum=6.139414192867050e+04
+raw heat_tessera run 3 heat n=500 steps=100 time_s=0.020573 checksum=6.139414192866206e+04
+raw heat_change_a_rcbase run 3 heat n=500 steps=100 time_s=0.224820 checksum=6.139413548569702e+04
+raw heat_change_a_tessera run 3 heat n=500 steps=100 time_s=0.261414 checksum=6.139413548568857e+04
+raw heat_two_matrices_rcbase run 3 heat n=500 steps=100 time_s=0.226137 checksum=5.960360003648708e+04
+raw heat_two_matrices_tessera run 3 heat n=500 steps=100 time_s=0.251795 checksum=5.960360003648011e+04
+raw heat_gxx run 4 heat n=500 steps=100 time_s=0.230899 checksum=6.139414192867050e+04
+raw heat_rcbase run 4 heat n=500 steps=100 time_s=0.222730 checksum=6.139414192867050e+04
+raw heat_tessera run 4 heat n=500 steps=100 time_s=0.020316 checksum=6.139414192866206e+04
+raw heat_change_a_rcbase run 4 heat n=500 steps=100 time_s=0.222996 checksum=6.139413548569702e+04
+raw heat_change_a_tessera run 4 heat n=500 steps=100 time_s=0.249993 checksum=6.139413548568857e+04
+raw heat_two_matrices_rcbase run 4 heat n=500 steps=100 time_s=0.225346 checksum=5.960360003648708e+04
+raw heat_two_matrices_tessera run 4 heat n=500 steps=100 time_s=0.249135 checksum=5.960360003648011e+04
+raw heat_gxx run 5 heat n=500 steps=100 time_s=0.226127 checksum=6.139414192867050e+04
+raw heat_rcbase run 5 heat n=500 steps=100 time_s=0.222575 checksum=6.139414192867050e+04
+raw heat_tessera run 5 heat n=500 steps=100 time_s=0.021467 checksum=6.139414192866206e+04
+raw heat_change_a_rcbase run 5 heat n=500 steps=100 time_s=0.224537 checksum=6.139413548569702e+04
+raw heat_change_a_tessera run 5 heat n=500 steps=100 time_s=0.249392 checksum=6.139413548568857e+04
+raw heat_two_matrices_rcbase run 5 heat n=500 steps=100 time_s=0.223047 checksum=5.960360003648708e+04
+raw heat_two_matrices_tessera run 5 heat n=500 steps=100 time_s=0.248632 checksum=5.960360003648011e+04
+raw heat_gxx run 1 heat n=1000 steps=50 time_s=0.751570 checksum=2.495549879534798e+05
+raw heat_rcbase run 1 heat n=1000 steps=50 time_s=0.740652 checksum=2.495549879534798e+05
+raw heat_tessera run 1 heat n=1000 steps=50 time_s=0.051120 checksum=2.495549879531630e+05
+raw heat_change_a_rcbase run 1 heat n=1000 steps=50 time_s=0.746408 checksum=2.495549877753397e+05
+raw heat_change_a_tessera run 1 heat n=1000 steps=50 time_s=0.673900 checksum=2.495549877750227e+05
+raw heat_two_matrices_rcbase run 1 heat n=1000 steps=50 time_s=0.745576 checksum=2.480393795253136e+05
+raw heat_two_matrices_tessera run 1 heat n=1000 steps=50 time_s=0.680849 checksum=2.480393795251635e+05
+raw heat_gxx run 2 heat n=1000 steps=50 time_s=0.740698 checksum=2.495549879534798e+05
+raw heat_rcbase run 2 heat n=1000 steps=50 time_s=0.741703 checksum=2.495549879534798e+05
+raw heat_tessera run 2 heat n=1000 steps=50 time_s=0.051033 checksum=2.495549879531630e+05
+raw heat_change_a_rcbase run 2 heat n=1000 steps=50 time_s=0.736887 checksum=2.495549877753397e+05
+raw heat_change_a_tessera run 2 heat n=1000 steps=50 time_s=0.678377 checksum=2.495549877750227e+05
+raw heat_two_matrices_rcbase run 2 heat n=1000 steps=50 time_s=0.739223 checksum=2.480393795253136e+05
+raw heat_two_matrices_tessera run 2 heat n=1000 steps=50 time_s=0.674322 checksum=2.480393795251635e+05
+raw heat_gxx run 3 heat n=1000 steps=50 time_s=0.731641 checksum=2.495549879534798e+05
+raw heat_rcbase run 3 heat n=1000 steps=50 time_s=0.736180 checksum=2.495549879534798e+05
+raw heat_tessera run 3 heat n=1000 steps=50 time_s=0.050063 checksum=2.495549879531630e+05
+raw heat_change_a_rcbase run 3 heat n=1000 steps=50 time_s=0.734660 checksum=2.495549877753397e+05
+raw heat_change_a_tessera run 3 heat n=1000 steps=50 time_s=0.672777 checksum=2.495549877750227e+05
+raw heat_two_matrices_rcbase run 3 heat n=1000 steps=50 time_s=0.740722 checksum=2.480393795253136e+05
+raw heat_two_matrices_tessera run 3 heat n=1000 steps=50 time_s=0.677776 checksum=2.480393795251635e+05
+raw heat_gxx run 4 heat n=1000 steps=50 time_s=0.748693 checksum=2.495549879534798e+05
+raw heat_rcbase run 4 heat n=1000 steps=50 time_s=0.733827 checksum=2.495549879534798e+05
+raw heat_tessera run 4 heat n=1000 steps=50 time_s=0.051753 checksum=2.495549879531630e+05
+raw heat_change_a_rcbase run 4 heat n=1000 steps=50 time_s=0.741785 checksum=2.495549877753397e+05
+raw heat_change_a_tessera run 4 heat n=1000 steps=50 time_s=0.670907 checksum=2.495549877750227e+05
+raw heat_two_matrices_rcbase run 4 heat n=1000 steps=50 time_s=0.739817 checksum=2.480393795253136e+05
+raw heat_two_matrices_tessera run 4 heat n=1000 steps=50 time_s=0.672095 checksum=2.480393795251635e+05
+raw heat_gxx run 5 heat n=1000 steps=50 time_s=0.758790 checksum=2.495549879534798e+05
+raw heat_rcbase run 5 heat n=1000 steps=50 time_s=0.738964 checksum=2.495549879534798e+05
+raw heat_tessera run 5 heat n=1000 steps=50 time_s=0.049983 checksum=2.495549879531630e+05
+raw heat_change_a_rcbase run 5 heat n=1000 steps=50 time_s=0.735553 checksum=2.495549877753397e+05
+raw heat_change_a_tessera run 5 heat n=1000 steps=50 time_s=0.676234 checksum=2.495549877750227e+05
+raw heat_two_matrices_rcbase run 5 heat n=1000 steps=50 time_s=0.741496 checksum=2.480393795253136e+05
+raw heat_two_matrices_tessera run 5 heat n=1000 steps=50 time_s=0.672430 checksum=2.480393795251635e+05
+raw heat_gxx run 1 heat n=2000 steps=20 time_s=2.040948 checksum=9.999846432004197e+05
+raw heat_rcbase run 1 heat n=2000 steps=20 time_s=2.044656 checksum=9.999846432004197e+05
+raw heat_tessera run 1 heat n=2000 steps=20 time_s=0.191496 checksum=9.999846431997467e+05
+raw heat_change_a_rcbase run 1 heat n=2000 steps=20 time_s=2.052575 checksum=9.999846432001084e+05
+raw heat_change_a_tessera run 1 heat n=2000 steps=20 time_s=1.672528 checksum=9.999846431994354e+05
+raw heat_two_matrices_rcbase run 1 heat n=2000 steps=20 time_s=2.059928 checksum=9.998008648456488e+05
+raw heat_two_matrices_tessera run 1 heat n=2000 steps=20 time_s=1.677410 checksum=9.998008648445638e+05
+raw heat_gxx run 2 heat n=2000 steps=20 time_s=2.055450 checksum=9.999846432004197e+05
+raw heat_rcbase run 2 heat n=2000 steps=20 time_s=2.052978 checksum=9.999846432004197e+05
+raw heat_tessera run 2 heat n=2000 steps=20 time_s=0.185709 checksum=9.999846431997467e+05
+raw heat_change_a_rcbase run 2 heat n=2000 steps=20 time_s=2.057782 checksum=9.999846432001084e+05
+raw heat_change_a_tessera run 2 heat n=2000 steps=20 time_s=1.689116 checksum=9.999846431994354e+05
+raw heat_two_matrices_rcbase run 2 heat n=2000 steps=20 time_s=2.058971 checksum=9.998008648456488e+05
+raw heat_two_matrices_tessera run 2 heat n=2000 steps=20 time_s=1.679214 checksum=9.998008648445638e+05
+raw heat_gxx run 3 heat n=2000 steps=20 time_s=2.051109 checksum=9.999846432004197e+05
+raw heat_rcbase run 3 heat n=2000 steps=20 time_s=2.054008 checksum=9.999846432004197e+05
+raw heat_tessera run 3 heat n=2000 steps=20 time_s=0.184993 checksum=9.999846431997467e+05
+raw heat_change_a_rcbase run 3 heat n=2000 steps=20 time_s=2.051628 checksum=9.999846432001084e+05
+raw heat_change_a_tessera run 3 heat n=2000 steps=20 time_s=1.681065 checksum=9.999846431994354e+05
+raw heat_two_matrices_rcbase run 3 heat n=2000 steps=20 time_s=2.056675 checksum=9.998008648456488e+05
+raw heat_two_matrices_tessera run 3 heat n=2000 steps=20 time_s=1.672350 checksum=9.998008648445638e+05
+raw heat_gxx run 4 heat n=2000 steps=20 time_s=2.042056 checksum=9.999846432004197e+05
+raw heat_rcbase run 4 heat n=2000 steps=20 time_s=2.053146 checksum=9.999846432004197e+05
+raw heat_tessera run 4 heat n=2000 steps=20 time_s=0.186201 checksum=9.999846431997467e+05
+raw heat_change_a_rcbase run 4 heat n=2000 steps=20 time_s=2.054254 checksum=9.999846432001084e+05
+raw heat_change_a_tessera run 4 heat n=2000 steps=20 time_s=1.679201 checksum=9.999846431994354e+05
+raw heat_two_matrices_rcbase run 4 heat n=2000 steps=20 time_s=2.060545 checksum=9.998008648456488e+05
+raw heat_two_matrices_tessera run 4 heat n=2000 steps=20 time_s=1.674689 checksum=9.998008648445638e+05
+raw heat_gxx run 5 heat n=2000 steps=20 time_s=2.058651 checksum=9.999846432004197e+05
+raw heat_rcbase run 5 heat n=2000 steps=20 time_s=2.060994 checksum=9.999846432004197e+05
+raw heat_tessera run 5 heat n=2000 steps=20 time_s=0.187417 checksum=9.999846431997467e+05
+raw heat_change_a_rcbase run 5 heat n=2000 steps=20 time_s=2.066524 checksum=9.999846432001084e+05
+raw heat_change_a_tessera run 5 heat n=2000 steps=20 time_s=1.678022 checksum=9.999846431994354e+05
+raw heat_two_matrices_rcbase run 5 heat n=2000 steps=20 time_s=2.069715 checksum=9.998008648456488e+05
+raw heat_two_matrices_tessera run 5 heat n=2000 steps=20 time_s=1.680430 checksum=9.998008648445638e+05

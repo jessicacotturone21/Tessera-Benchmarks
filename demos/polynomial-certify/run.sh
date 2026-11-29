@@ -22,7 +22,7 @@ mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
 tessera_header > "$RAW"
 for ((r = 1; r <= RUNS; r++)); do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   # Alternate the arms so any drift in machine load hits all alike.
   for arm in "${ARMS[@]}"; do
     OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" "build/certify_$arm" ${ARGS[@]+"${ARGS[@]}"} |

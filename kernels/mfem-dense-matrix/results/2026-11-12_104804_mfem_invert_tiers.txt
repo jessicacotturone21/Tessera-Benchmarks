@@ -1,0 +1,50 @@
+# measured: 2026-11-12 10:48:04 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 15.11 16.51 14.12; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# mfem_invert_tiers, Thu Nov 12 10:48:04 AM CST 2026, CPU 64, load 15.11 16.51 14.12
+# chiplet 64-71,160-167 busy: max 2%, mean 0.5% (waited 0s); load 15.11 16.51 14.12
+== gxx ==
+    n  Invert (ns) stackLU (ns)     ratio   max|diff|   tier
+    2         55.7        244.6     0.23x    0.00e+00   closed-form handles this
+    3         60.3        261.0     0.23x    1.73e-18   closed-form handles this
+    4         89.8        284.7     0.32x    8.67e-19   stack-LU tier
+    5        131.5        349.9     0.38x    1.39e-17   stack-LU tier
+    6        187.4        427.3     0.44x    1.39e-17   stack-LU tier
+    8        346.1        554.8     0.62x    1.39e-17   stack-LU tier
+   10        570.7        822.8     0.69x    6.94e-18   stack-LU tier
+   12        895.8       1056.1     0.85x    1.39e-17   stack-LU tier
+   15       1650.9       1863.7     0.89x    1.39e-17   stack-LU tier
+   16       1948.1       2004.6     0.97x    1.39e-17   falls back to Invert
+   20       3552.7       2976.3     1.19x    1.04e-17   falls back to Invert
+   24       5899.8       4334.8     1.36x    1.39e-17   falls back to Invert
+   32      13561.2       8161.1     1.66x    1.04e-17   falls back to Invert
+   48      42201.1      20789.2     2.03x    6.94e-18   falls back to Invert
+   64      97574.0      42395.5     2.30x    1.73e-17   falls back to Invert
+   96     443991.3     124856.4     3.56x    6.07e-18   falls back to Invert
+  128    4754092.5     319313.3    14.89x    6.94e-18   falls back to Invert

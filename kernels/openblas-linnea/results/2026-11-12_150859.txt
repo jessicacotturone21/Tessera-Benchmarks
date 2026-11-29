@@ -1,0 +1,1339 @@
+# measured: 2026-11-12 15:08:59 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 3.71 6.04 7.55; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +50 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# OpenBLAS: OpenBLAS 0.3.34.0.0 (scipy-openblas32 wheel, /mnt2/jessicacotturone21/tessera-bench-deps/scipy-openblas32-0.3.34.0.0/scipy_openblas32), core SkylakeX
+# 7 timed reps per process (median of them is the run's time); RUNS = 5 processes per arm
+## 1 thread(s), pinned to CPUs 64; waits for 64-71,160-167
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 3.65 5.99 7.53
+raw threads=1 run 1 base ols n=500 m=250 median_s=1.330644e-03 err=4.701e-17 times_s=2.222014e-03,1.522445e-03,1.330644e-03,1.319958e-03,1.375883e-03,1.293679e-03,1.296472e-03
+raw threads=1 run 1 norules ols n=500 m=250 median_s=1.371887e-03 err=4.701e-17 times_s=2.066529e-03,1.523596e-03,1.371887e-03,1.380921e-03,1.368141e-03,1.364275e-03,1.364035e-03
+raw threads=1 run 1 nofacts ols n=500 m=250 median_s=9.144140e-04 err=4.701e-17 times_s=1.827517e-03,1.069740e-03,9.313490e-04,9.144140e-04,9.143740e-04,9.121510e-04,9.128720e-04
+raw threads=1 run 1 tessera ols n=500 m=250 median_s=7.582080e-04 err=4.852e-17 times_s=1.681175e-03,8.922810e-04,7.548230e-04,7.581580e-04,7.586680e-04,7.582080e-04,7.533910e-04
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 3.65 5.99 7.53
+raw threads=1 run 2 base ols n=500 m=250 median_s=1.381492e-03 err=-1.000e+00 times_s=2.224688e-03,1.526461e-03,1.378917e-03,1.383574e-03,1.370625e-03,1.378787e-03,1.381492e-03
+raw threads=1 run 2 norules ols n=500 m=250 median_s=1.376824e-03 err=-1.000e+00 times_s=2.068121e-03,1.537758e-03,1.372448e-03,1.376824e-03,1.374431e-03,1.386729e-03,1.368772e-03
+raw threads=1 run 2 nofacts ols n=500 m=250 median_s=9.261120e-04 err=-1.000e+00 times_s=1.842779e-03,1.059313e-03,9.255710e-04,9.128420e-04,9.251510e-04,9.262820e-04,9.261120e-04
+raw threads=1 run 2 tessera ols n=500 m=250 median_s=7.585480e-04 err=-1.000e+00 times_s=1.681646e-03,8.969680e-04,7.563650e-04,7.627950e-04,7.585480e-04,7.577170e-04,7.548830e-04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 3.65 5.99 7.53
+raw threads=1 run 3 base ols n=500 m=250 median_s=1.378507e-03 err=-1.000e+00 times_s=2.210697e-03,1.510677e-03,1.383134e-03,1.369162e-03,1.367631e-03,1.378507e-03,1.369373e-03
+raw threads=1 run 3 norules ols n=500 m=250 median_s=1.377616e-03 err=-1.000e+00 times_s=2.065497e-03,1.509035e-03,1.374220e-03,1.377616e-03,1.368131e-03,1.363855e-03,1.415663e-03
+raw threads=1 run 3 nofacts ols n=500 m=250 median_s=9.163470e-04 err=-1.000e+00 times_s=1.876260e-03,1.067406e-03,9.210340e-04,9.147150e-04,9.163470e-04,9.143150e-04,9.133920e-04
+raw threads=1 run 3 tessera ols n=500 m=250 median_s=7.602510e-04 err=-1.000e+00 times_s=1.685301e-03,8.935330e-04,7.602510e-04,7.978070e-04,7.587790e-04,7.544720e-04,7.574570e-04
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 3.60 5.94 7.50
+raw threads=1 run 4 base ols n=500 m=250 median_s=1.383093e-03 err=-1.000e+00 times_s=2.206931e-03,1.536677e-03,1.383093e-03,1.374742e-03,1.369663e-03,1.369353e-03,1.387501e-03
+raw threads=1 run 4 norules ols n=500 m=250 median_s=1.374661e-03 err=-1.000e+00 times_s=2.110926e-03,1.520652e-03,1.392738e-03,1.369263e-03,1.367320e-03,1.374661e-03,1.367761e-03
+raw threads=1 run 4 nofacts ols n=500 m=250 median_s=9.273840e-04 err=-1.000e+00 times_s=1.873006e-03,1.071091e-03,9.181400e-04,9.287360e-04,9.134430e-04,9.273840e-04,9.143650e-04
+raw threads=1 run 4 tessera ols n=500 m=250 median_s=7.643770e-04 err=-1.000e+00 times_s=1.676989e-03,8.898170e-04,7.597400e-04,7.535810e-04,7.964260e-04,7.643770e-04,7.564950e-04
+# chiplet 64-71,160-167 busy: max 5%, mean 0.6% (waited 32s); load 3.59 5.68 7.36
+raw threads=1 run 5 base ols n=500 m=250 median_s=1.391917e-03 err=-1.000e+00 times_s=2.247963e-03,1.526671e-03,1.391917e-03,1.378026e-03,1.372067e-03,1.373820e-03,1.396684e-03
+raw threads=1 run 5 norules ols n=500 m=250 median_s=1.378567e-03 err=-1.000e+00 times_s=2.078948e-03,1.516916e-03,1.390435e-03,1.376594e-03,1.371326e-03,1.378567e-03,1.370585e-03
+raw threads=1 run 5 nofacts ols n=500 m=250 median_s=9.168879e-04 err=-1.000e+00 times_s=1.877332e-03,1.105563e-03,9.168879e-04,9.137030e-04,9.165370e-04,9.121410e-04,9.244190e-04
+raw threads=1 run 5 tessera ols n=500 m=250 median_s=7.643970e-04 err=-1.000e+00 times_s=1.676629e-03,8.969980e-04,7.643970e-04,7.955240e-04,7.549830e-04,7.594900e-04,7.585580e-04
+threads=1  ols 500 250      base     0.001381 [0.001331, 0.001392] s err 4.701e-17
+threads=1  ols 500 250      norules  0.001377 [0.001372, 0.001379] s err 4.701e-17
+threads=1  ols 500 250      nofacts  0.0009169 [0.0009144, 0.0009274] s err 4.701e-17
+threads=1  ols 500 250      tessera  0.0007603 [0.0007582, 0.0007644] s err 4.852e-17
+threads=1  ols 500 250      norules  speedup 1.00x
+threads=1  ols 500 250      nofacts  speedup 1.51x
+threads=1  ols 500 250      tessera  speedup 1.82x
+# chiplet 64-71,160-167 busy: max 18%, mean 1.3% (waited 0s); load 3.59 5.68 7.36
+raw threads=1 run 1 base ols n=1000 m=500 median_s=9.698221e-03 err=6.017e-17 times_s=1.316528e-02,1.044678e-02,9.646143e-03,9.633453e-03,9.693846e-03,9.698221e-03,9.702228e-03
+raw threads=1 run 1 norules ols n=1000 m=500 median_s=9.855660e-03 err=6.017e-17 times_s=1.231556e-02,1.051025e-02,9.855660e-03,9.841949e-03,9.823792e-03,9.772164e-03,9.874008e-03
+raw threads=1 run 1 nofacts ols n=1000 m=500 median_s=6.113886e-03 err=6.143e-17 times_s=8.984512e-03,6.788767e-03,6.121577e-03,6.113886e-03,6.098262e-03,6.057280e-03,5.929496e-03
+raw threads=1 run 1 tessera ols n=1000 m=500 median_s=5.118168e-03 err=5.857e-17 times_s=7.958458e-03,5.670594e-03,5.104177e-03,5.120662e-03,5.100592e-03,5.113211e-03,5.118168e-03
+# chiplet 64-71,160-167 busy: max 28%, mean 5.8% (waited 0s); load 3.62 5.65 7.34
+raw threads=1 run 2 base ols n=1000 m=500 median_s=9.971967e-03 err=-1.000e+00 times_s=1.256158e-02,1.046078e-02,9.931635e-03,9.920649e-03,9.920508e-03,9.994741e-03,9.971967e-03
+raw threads=1 run 2 norules ols n=1000 m=500 median_s=9.833076e-03 err=-1.000e+00 times_s=1.240019e-02,1.044811e-02,9.823952e-03,9.833076e-03,9.835379e-03,9.821859e-03,9.797432e-03
+raw threads=1 run 2 nofacts ols n=1000 m=500 median_s=6.117041e-03 err=-1.000e+00 times_s=8.558106e-03,6.693633e-03,6.123961e-03,6.117041e-03,6.086303e-03,6.075187e-03,6.078121e-03
+raw threads=1 run 2 tessera ols n=1000 m=500 median_s=5.107332e-03 err=-1.000e+00 times_s=7.647687e-03,5.630313e-03,5.107332e-03,5.115574e-03,5.102475e-03,5.090516e-03,5.091718e-03
+# chiplet 64-71,160-167 busy: max 12%, mean 4.2% (waited 0s); load 3.62 5.65 7.34
+raw threads=1 run 3 base ols n=1000 m=500 median_s=9.818404e-03 err=-1.000e+00 times_s=1.245939e-02,1.043205e-02,9.819125e-03,9.813416e-03,9.798173e-03,9.818404e-03,9.805404e-03
+raw threads=1 run 3 norules ols n=1000 m=500 median_s=9.856311e-03 err=-1.000e+00 times_s=1.213679e-02,1.041991e-02,9.874118e-03,9.856311e-03,9.811764e-03,9.807887e-03,9.805293e-03
+raw threads=1 run 3 nofacts ols n=1000 m=500 median_s=6.086695e-03 err=-1.000e+00 times_s=8.517173e-03,6.652571e-03,6.103890e-03,6.086695e-03,6.074866e-03,6.079143e-03,6.064701e-03
+raw threads=1 run 3 tessera ols n=1000 m=500 median_s=5.613648e-03 err=-1.000e+00 times_s=7.614066e-03,6.140616e-03,5.677795e-03,5.613648e-03,5.609312e-03,5.402309e-03,5.402829e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 3.1% (waited 0s); load 3.62 5.65 7.34
+raw threads=1 run 4 base ols n=1000 m=500 median_s=9.846567e-03 err=-1.000e+00 times_s=1.250116e-02,1.040841e-02,9.857814e-03,9.835850e-03,9.814848e-03,9.815309e-03,9.846567e-03
+raw threads=1 run 4 norules ols n=1000 m=500 median_s=9.850783e-03 err=-1.000e+00 times_s=1.203386e-02,1.046214e-02,9.846196e-03,9.879677e-03,9.850783e-03,9.816711e-03,9.818183e-03
+raw threads=1 run 4 nofacts ols n=1000 m=500 median_s=6.479649e-03 err=-1.000e+00 times_s=9.292557e-03,7.288765e-03,6.647934e-03,6.479649e-03,6.435272e-03,6.411056e-03,6.474631e-03
+raw threads=1 run 4 tessera ols n=1000 m=500 median_s=5.412013e-03 err=-1.000e+00 times_s=8.082025e-03,5.994314e-03,5.446345e-03,5.391032e-03,5.412013e-03,5.386374e-03,5.392804e-03
+# chiplet 64-71,160-167 busy: max 40%, mean 6.7% (waited 0s); load 3.73 5.64 7.33
+raw threads=1 run 5 base ols n=1000 m=500 median_s=9.843031e-03 err=-1.000e+00 times_s=1.259967e-02,1.042607e-02,9.834268e-03,9.827858e-03,9.816391e-03,9.880187e-03,9.843031e-03
+raw threads=1 run 5 norules ols n=1000 m=500 median_s=9.856742e-03 err=-1.000e+00 times_s=1.207212e-02,1.040886e-02,9.857683e-03,9.824182e-03,9.839406e-03,9.819916e-03,9.856742e-03
+raw threads=1 run 5 nofacts ols n=1000 m=500 median_s=6.095448e-03 err=-1.000e+00 times_s=8.529542e-03,6.687834e-03,6.139615e-03,6.075257e-03,6.095448e-03,6.079403e-03,6.061176e-03
+raw threads=1 run 5 tessera ols n=1000 m=500 median_s=5.057647e-03 err=-1.000e+00 times_s=7.571653e-03,5.582521e-03,5.095714e-03,5.057647e-03,5.031758e-03,5.036064e-03,5.057185e-03
+threads=1  ols 1000 500     base     0.009843 [0.009698, 0.009972] s err 6.017e-17
+threads=1  ols 1000 500     norules  0.009856 [0.009833, 0.009857] s err 6.017e-17
+threads=1  ols 1000 500     nofacts  0.006114 [0.006087, 0.00648] s err 6.143e-17
+threads=1  ols 1000 500     tessera  0.005118 [0.005058, 0.005614] s err 5.857e-17
+threads=1  ols 1000 500     norules  speedup 1.00x
+threads=1  ols 1000 500     nofacts  speedup 1.61x
+threads=1  ols 1000 500     tessera  speedup 1.92x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 3.73 5.64 7.33
+raw threads=1 run 1 base ols n=2000 m=1000 median_s=7.382799e-02 err=6.065e-17 times_s=8.312755e-02,7.635669e-02,7.373741e-02,7.375177e-02,7.366119e-02,7.382799e-02,7.409214e-02
+raw threads=1 run 1 norules ols n=2000 m=1000 median_s=7.421861e-02 err=6.065e-17 times_s=8.169118e-02,7.637119e-02,7.409100e-02,7.410961e-02,7.429817e-02,7.421861e-02,7.414872e-02
+raw threads=1 run 1 nofacts ols n=2000 m=1000 median_s=4.492271e-02 err=6.340e-17 times_s=5.296102e-02,4.710720e-02,4.476678e-02,4.507187e-02,4.492271e-02,4.469560e-02,4.477196e-02
+raw threads=1 run 1 tessera ols n=2000 m=1000 median_s=3.767011e-02 err=6.282e-17 times_s=4.511448e-02,3.961600e-02,3.774781e-02,3.746756e-02,3.767011e-02,3.755009e-02,3.749386e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 3.76 5.61 7.31
+raw threads=1 run 2 base ols n=2000 m=1000 median_s=7.398009e-02 err=-1.000e+00 times_s=8.194888e-02,7.647890e-02,7.472969e-02,7.379879e-02,7.370844e-02,7.398009e-02,7.393314e-02
+raw threads=1 run 2 norules ols n=2000 m=1000 median_s=7.427706e-02 err=-1.000e+00 times_s=8.185645e-02,7.676582e-02,7.410549e-02,7.422600e-02,7.426402e-02,7.427706e-02,7.428923e-02
+raw threads=1 run 2 nofacts ols n=2000 m=1000 median_s=4.531018e-02 err=-1.000e+00 times_s=5.380989e-02,4.766655e-02,4.531018e-02,4.525024e-02,4.495665e-02,4.521669e-02,4.538499e-02
+raw threads=1 run 2 tessera ols n=2000 m=1000 median_s=3.756878e-02 err=-1.000e+00 times_s=4.560176e-02,3.962978e-02,3.746250e-02,3.755164e-02,3.756878e-02,3.776565e-02,3.750395e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 3.78 5.59 7.29
+raw threads=1 run 3 base ols n=2000 m=1000 median_s=7.390265e-02 err=-1.000e+00 times_s=8.199824e-02,7.645094e-02,7.361969e-02,7.378022e-02,7.390265e-02,7.364894e-02,7.405387e-02
+raw threads=1 run 3 norules ols n=2000 m=1000 median_s=7.415730e-02 err=-1.000e+00 times_s=8.288112e-02,7.674877e-02,7.417362e-02,7.403602e-02,7.407154e-02,7.403792e-02,7.415730e-02
+raw threads=1 run 3 nofacts ols n=2000 m=1000 median_s=4.493673e-02 err=-1.000e+00 times_s=5.373787e-02,4.759382e-02,4.495240e-02,4.493673e-02,4.482699e-02,4.472517e-02,4.475895e-02
+raw threads=1 run 3 tessera ols n=2000 m=1000 median_s=3.855670e-02 err=-1.000e+00 times_s=4.538465e-02,3.987516e-02,3.764523e-02,3.760396e-02,3.869534e-02,3.855670e-02,3.825856e-02
+# chiplet 64-71,160-167 busy: max 11%, mean 2.6% (waited 0s); load 3.87 5.58 7.28
+raw threads=1 run 4 base ols n=2000 m=1000 median_s=7.443233e-02 err=-1.000e+00 times_s=8.244728e-02,7.668012e-02,7.394375e-02,7.429343e-02,7.424929e-02,7.446165e-02,7.443233e-02
+raw threads=1 run 4 norules ols n=2000 m=1000 median_s=7.456077e-02 err=-1.000e+00 times_s=8.358349e-02,7.713576e-02,7.463779e-02,7.444872e-02,7.454592e-02,7.456077e-02,7.446686e-02
+raw threads=1 run 4 nofacts ols n=2000 m=1000 median_s=4.521927e-02 err=-1.000e+00 times_s=5.382134e-02,4.758309e-02,4.507446e-02,4.524117e-02,4.519409e-02,4.521927e-02,4.512593e-02
+raw threads=1 run 4 tessera ols n=2000 m=1000 median_s=3.795866e-02 err=-1.000e+00 times_s=4.558679e-02,4.003541e-02,3.776413e-02,3.796999e-02,3.795866e-02,3.770329e-02,3.795250e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.5% (waited 0s); load 3.80 5.53 7.25
+raw threads=1 run 5 base ols n=2000 m=1000 median_s=7.470001e-02 err=-1.000e+00 times_s=8.224966e-02,7.689011e-02,7.440403e-02,7.440518e-02,7.470001e-02,7.465456e-02,7.495305e-02
+raw threads=1 run 5 norules ols n=2000 m=1000 median_s=7.528407e-02 err=-1.000e+00 times_s=8.316236e-02,7.669126e-02,7.432345e-02,7.422019e-02,7.528407e-02,7.563968e-02,7.505866e-02
+raw threads=1 run 5 nofacts ols n=2000 m=1000 median_s=4.558277e-02 err=-1.000e+00 times_s=5.314940e-02,4.826226e-02,4.543312e-02,4.539457e-02,4.565145e-02,4.558277e-02,4.555278e-02
+raw threads=1 run 5 tessera ols n=2000 m=1000 median_s=3.836080e-02 err=-1.000e+00 times_s=4.549965e-02,4.022335e-02,3.834562e-02,3.829387e-02,3.829564e-02,3.836080e-02,3.836843e-02
+threads=1  ols 2000 1000    base     0.07398 [0.07383, 0.0747] s    err 6.065e-17
+threads=1  ols 2000 1000    norules  0.07428 [0.07416, 0.07528] s   err 6.065e-17
+threads=1  ols 2000 1000    nofacts  0.04522 [0.04492, 0.04558] s   err 6.340e-17
+threads=1  ols 2000 1000    tessera  0.03796 [0.03757, 0.03856] s   err 6.282e-17
+threads=1  ols 2000 1000    norules  speedup 1.00x
+threads=1  ols 2000 1000    nofacts  speedup 1.64x
+threads=1  ols 2000 1000    tessera  speedup 1.95x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 3.80 5.53 7.25
+raw threads=1 run 1 base ols n=4000 m=2000 median_s=5.747601e-01 err=6.119e-17 times_s=5.921763e-01,5.754934e-01,5.747601e-01,5.858135e-01,5.724490e-01,5.696889e-01,5.725154e-01
+raw threads=1 run 1 norules ols n=4000 m=2000 median_s=5.643702e-01 err=6.119e-17 times_s=5.993007e-01,5.704963e-01,5.632484e-01,5.636943e-01,5.638973e-01,5.643702e-01,5.644426e-01
+raw threads=1 run 1 nofacts ols n=4000 m=2000 median_s=3.380171e-01 err=6.119e-17 times_s=3.616968e-01,3.461387e-01,3.398496e-01,3.372486e-01,3.372547e-01,3.376502e-01,3.380171e-01
+raw threads=1 run 1 tessera ols n=4000 m=2000 median_s=2.912423e-01 err=5.978e-17 times_s=3.132816e-01,2.972419e-01,2.909028e-01,2.912338e-01,2.914274e-01,2.912423e-01,2.910544e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.65 5.55 7.20
+raw threads=1 run 2 base ols n=4000 m=2000 median_s=5.625734e-01 err=-1.000e+00 times_s=5.855181e-01,5.697856e-01,5.625734e-01,5.622984e-01,5.620550e-01,5.626499e-01,5.624825e-01
+raw threads=1 run 2 norules ols n=4000 m=2000 median_s=5.621988e-01 err=-1.000e+00 times_s=5.881314e-01,5.706495e-01,5.619396e-01,5.618964e-01,5.624894e-01,5.619443e-01,5.621988e-01
+raw threads=1 run 2 nofacts ols n=4000 m=2000 median_s=3.362629e-01 err=-1.000e+00 times_s=3.618388e-01,3.446686e-01,3.361648e-01,3.361921e-01,3.360569e-01,3.363858e-01,3.362629e-01
+raw threads=1 run 2 tessera ols n=4000 m=2000 median_s=2.911197e-01 err=-1.000e+00 times_s=3.125182e-01,2.966191e-01,2.908232e-01,2.916816e-01,2.911197e-01,2.910492e-01,2.907930e-01
+# chiplet 64-71,160-167 busy: max 1%, mean 0.4% (waited 0s); load 4.48 5.47 7.15
+raw threads=1 run 3 base ols n=4000 m=2000 median_s=5.619351e-01 err=-1.000e+00 times_s=5.849099e-01,5.698780e-01,5.619123e-01,5.615942e-01,5.619351e-01,5.622879e-01,5.619209e-01
+raw threads=1 run 3 norules ols n=4000 m=2000 median_s=5.621207e-01 err=-1.000e+00 times_s=5.873728e-01,5.698335e-01,5.611264e-01,5.642783e-01,5.609734e-01,5.621207e-01,5.607792e-01
+raw threads=1 run 3 nofacts ols n=4000 m=2000 median_s=3.352937e-01 err=-1.000e+00 times_s=3.616875e-01,3.443342e-01,3.350798e-01,3.352937e-01,3.353528e-01,3.352270e-01,3.352069e-01
+raw threads=1 run 3 tessera ols n=4000 m=2000 median_s=2.913759e-01 err=-1.000e+00 times_s=3.124298e-01,2.978442e-01,2.907187e-01,2.913759e-01,2.914913e-01,2.913669e-01,2.907460e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 4.30 5.38 7.09
+raw threads=1 run 4 base ols n=4000 m=2000 median_s=5.612842e-01 err=-1.000e+00 times_s=5.809226e-01,5.673906e-01,5.589193e-01,5.597041e-01,5.637084e-01,5.612842e-01,5.607221e-01
+raw threads=1 run 4 norules ols n=4000 m=2000 median_s=7.108089e-01 err=-1.000e+00 times_s=5.889010e-01,5.750152e-01,6.744078e-01,7.108089e-01,7.152730e-01,7.870487e-01,7.641369e-01
+raw threads=1 run 4 nofacts ols n=4000 m=2000 median_s=4.296145e-01 err=-1.000e+00 times_s=4.788096e-01,4.785883e-01,4.516301e-01,4.296145e-01,4.061414e-01,3.916981e-01,3.785556e-01
+raw threads=1 run 4 tessera ols n=4000 m=2000 median_s=3.226015e-01 err=-1.000e+00 times_s=3.415874e-01,3.285759e-01,3.244759e-01,3.226015e-01,3.206584e-01,3.113134e-01,3.113095e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 96s); load 9.00 7.44 7.70
+raw threads=1 run 5 base ols n=4000 m=2000 median_s=5.608743e-01 err=-1.000e+00 times_s=5.894579e-01,5.732517e-01,5.605754e-01,5.594661e-01,5.593891e-01,5.608743e-01,5.609376e-01
+raw threads=1 run 5 norules ols n=4000 m=2000 median_s=5.615374e-01 err=-1.000e+00 times_s=5.878351e-01,5.704417e-01,5.610161e-01,5.617656e-01,5.615374e-01,5.602277e-01,5.601180e-01
+raw threads=1 run 5 nofacts ols n=4000 m=2000 median_s=3.354608e-01 err=-1.000e+00 times_s=3.599572e-01,3.439238e-01,3.347146e-01,3.354608e-01,3.346877e-01,3.353602e-01,3.356892e-01
+raw threads=1 run 5 tessera ols n=4000 m=2000 median_s=2.908312e-01 err=-1.000e+00 times_s=3.118901e-01,2.952658e-01,2.914115e-01,2.908312e-01,2.898844e-01,2.900247e-01,2.897907e-01
+threads=1  ols 4000 2000    base     0.5619 [0.5609, 0.5748] s      err 6.119e-17
+threads=1  ols 4000 2000    norules  0.5622 [0.5615, 0.7108] s      err 6.119e-17
+threads=1  ols 4000 2000    nofacts  0.3363 [0.3353, 0.4296] s      err 6.119e-17
+threads=1  ols 4000 2000    tessera  0.2912 [0.2908, 0.3226] s      err 5.978e-17
+threads=1  ols 4000 2000    norules  speedup 1.00x
+threads=1  ols 4000 2000    nofacts  speedup 1.67x
+threads=1  ols 4000 2000    tessera  speedup 1.93x
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 7.81 7.25 7.63
+raw threads=1 run 1 base gls n=500 m=125 median_s=4.591531e-03 err=7.572e-17 times_s=7.280071e-03,5.381978e-03,4.591531e-03,4.592282e-03,4.566082e-03,4.560514e-03,4.547254e-03
+raw threads=1 run 1 norules gls n=500 m=125 median_s=4.449326e-03 err=7.572e-17 times_s=6.871703e-03,5.046219e-03,4.612303e-03,4.405549e-03,4.449326e-03,4.444459e-03,4.433582e-03
+raw threads=1 run 1 nofacts gls n=500 m=125 median_s=4.573453e-03 err=7.572e-17 times_s=6.955900e-03,5.314115e-03,4.586254e-03,4.573453e-03,4.549157e-03,4.559463e-03,4.477088e-03
+raw threads=1 run 1 tessera gls n=500 m=125 median_s=3.413017e-03 err=7.588e-17 times_s=5.808253e-03,4.041599e-03,3.413017e-03,3.398064e-03,3.427038e-03,3.378255e-03,3.398615e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 7.51 7.20 7.61
+raw threads=1 run 2 base gls n=500 m=125 median_s=4.456257e-03 err=-1.000e+00 times_s=7.372922e-03,5.085820e-03,4.522647e-03,4.386140e-03,4.409936e-03,4.456257e-03,4.419821e-03
+raw threads=1 run 2 norules gls n=500 m=125 median_s=4.463517e-03 err=-1.000e+00 times_s=6.845533e-03,5.235026e-03,4.428374e-03,4.432710e-03,4.463517e-03,4.436586e-03,4.491560e-03
+raw threads=1 run 2 nofacts gls n=500 m=125 median_s=4.507654e-03 err=-1.000e+00 times_s=6.862459e-03,5.103897e-03,4.586273e-03,4.410818e-03,4.507654e-03,4.448905e-03,4.436036e-03
+raw threads=1 run 2 tessera gls n=500 m=125 median_s=3.406587e-03 err=-1.000e+00 times_s=5.612967e-03,4.259499e-03,3.383121e-03,3.507540e-03,3.317303e-03,3.354989e-03,3.406587e-03
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 7.51 7.20 7.61
+raw threads=1 run 3 base gls n=500 m=125 median_s=4.430918e-03 err=-1.000e+00 times_s=7.069273e-03,5.025808e-03,4.405069e-03,4.430918e-03,4.399651e-03,4.428965e-03,4.469576e-03
+raw threads=1 run 3 norules gls n=500 m=125 median_s=4.479371e-03 err=-1.000e+00 times_s=6.870732e-03,5.196246e-03,4.479371e-03,4.548476e-03,4.435164e-03,4.418019e-03,4.430037e-03
+raw threads=1 run 3 nofacts gls n=500 m=125 median_s=4.466201e-03 err=-1.000e+00 times_s=6.969221e-03,5.034272e-03,4.528676e-03,4.425920e-03,4.466201e-03,4.432210e-03,4.426672e-03
+raw threads=1 run 3 tessera gls n=500 m=125 median_s=3.400999e-03 err=-1.000e+00 times_s=5.651226e-03,4.015689e-03,3.353687e-03,3.365305e-03,3.444785e-03,3.400999e-03,3.356311e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 7.14 7.13 7.59
+raw threads=1 run 4 base gls n=500 m=125 median_s=4.447733e-03 err=-1.000e+00 times_s=7.165998e-03,5.033681e-03,4.449987e-03,4.447733e-03,4.403477e-03,4.419741e-03,4.445650e-03
+raw threads=1 run 4 norules gls n=500 m=125 median_s=4.468345e-03 err=-1.000e+00 times_s=6.862189e-03,5.082795e-03,4.436907e-03,4.522066e-03,4.404678e-03,4.468345e-03,4.430778e-03
+raw threads=1 run 4 nofacts gls n=500 m=125 median_s=4.561536e-03 err=-1.000e+00 times_s=6.876090e-03,5.102044e-03,4.561536e-03,4.593544e-03,4.474134e-03,4.427773e-03,4.443066e-03
+raw threads=1 run 4 tessera gls n=500 m=125 median_s=3.506859e-03 err=-1.000e+00 times_s=5.615221e-03,4.089251e-03,3.506859e-03,3.394399e-03,3.364714e-03,3.576654e-03,3.348590e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 7.14 7.13 7.59
+raw threads=1 run 5 base gls n=500 m=125 median_s=4.426281e-03 err=-1.000e+00 times_s=7.132869e-03,5.110937e-03,4.386601e-03,4.486392e-03,4.379941e-03,4.426281e-03,4.413271e-03
+raw threads=1 run 5 norules gls n=500 m=125 median_s=4.471700e-03 err=-1.000e+00 times_s=6.700063e-03,5.162776e-03,4.528356e-03,4.415394e-03,4.438129e-03,4.471700e-03,4.422415e-03
+raw threads=1 run 5 nofacts gls n=500 m=125 median_s=4.530589e-03 err=-1.000e+00 times_s=6.891503e-03,5.130897e-03,4.420883e-03,4.524941e-03,4.509366e-03,4.561927e-03,4.530589e-03
+raw threads=1 run 5 tessera gls n=500 m=125 median_s=3.459417e-03 err=-1.000e+00 times_s=5.730226e-03,4.158495e-03,3.333877e-03,3.471526e-03,3.459417e-03,3.452998e-03,3.417784e-03
+threads=1  gls 500 125      base     0.004448 [0.004426, 0.004592] s err 7.572e-17
+threads=1  gls 500 125      norules  0.004468 [0.004449, 0.004479] s err 7.572e-17
+threads=1  gls 500 125      nofacts  0.004531 [0.004466, 0.004573] s err 7.572e-17
+threads=1  gls 500 125      tessera  0.003413 [0.003401, 0.003507] s err 7.588e-17
+threads=1  gls 500 125      norules  speedup 1.00x
+threads=1  gls 500 125      nofacts  speedup 0.98x
+threads=1  gls 500 125      tessera  speedup 1.30x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.81 7.06 7.56
+raw threads=1 run 1 base gls n=1000 m=250 median_s=2.867719e-02 err=9.410e-17 times_s=4.014207e-02,3.154677e-02,2.857034e-02,2.862189e-02,2.867719e-02,2.878571e-02,2.853176e-02
+raw threads=1 run 1 norules gls n=1000 m=250 median_s=2.868431e-02 err=9.410e-17 times_s=3.852264e-02,3.179433e-02,2.883284e-02,2.866510e-02,2.868431e-02,2.856864e-02,2.867959e-02
+raw threads=1 run 1 nofacts gls n=1000 m=250 median_s=2.895116e-02 err=9.410e-17 times_s=3.879769e-02,3.144196e-02,2.879622e-02,2.859910e-02,2.868576e-02,2.895116e-02,2.914293e-02
+raw threads=1 run 1 tessera gls n=1000 m=250 median_s=2.124431e-02 err=9.826e-17 times_s=3.064176e-02,2.332900e-02,2.101180e-02,2.096969e-02,2.120781e-02,2.162065e-02,2.124431e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 1.0% (waited 0s); load 6.30 6.94 7.52
+raw threads=1 run 2 base gls n=1000 m=250 median_s=2.939650e-02 err=-1.000e+00 times_s=3.938082e-02,3.148283e-02,2.939650e-02,2.950368e-02,2.868465e-02,2.860983e-02,2.867249e-02
+raw threads=1 run 2 norules gls n=1000 m=250 median_s=2.866851e-02 err=-1.000e+00 times_s=3.849946e-02,3.139306e-02,2.895432e-02,2.862544e-02,2.852663e-02,2.866851e-02,2.855886e-02
+raw threads=1 run 2 nofacts gls n=1000 m=250 median_s=2.900488e-02 err=-1.000e+00 times_s=3.900103e-02,3.148662e-02,2.898497e-02,2.913259e-02,2.880234e-02,2.885609e-02,2.900488e-02
+raw threads=1 run 2 tessera gls n=1000 m=250 median_s=2.102559e-02 err=-1.000e+00 times_s=3.062559e-02,2.347667e-02,2.087591e-02,2.094182e-02,2.112319e-02,2.102559e-02,2.090604e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.03 6.87 7.49
+raw threads=1 run 3 base gls n=1000 m=250 median_s=2.885328e-02 err=-1.000e+00 times_s=3.976815e-02,3.199627e-02,2.850629e-02,2.868658e-02,2.894039e-02,2.859792e-02,2.885328e-02
+raw threads=1 run 3 norules gls n=1000 m=250 median_s=2.925199e-02 err=-1.000e+00 times_s=3.995424e-02,3.125343e-02,2.866795e-02,2.870686e-02,2.857309e-02,2.925199e-02,2.931844e-02
+raw threads=1 run 3 nofacts gls n=1000 m=250 median_s=2.873467e-02 err=-1.000e+00 times_s=3.848733e-02,3.123877e-02,2.875655e-02,2.868743e-02,2.858440e-02,2.873467e-02,2.858816e-02
+raw threads=1 run 3 tessera gls n=1000 m=250 median_s=2.106407e-02 err=-1.000e+00 times_s=3.063501e-02,2.351067e-02,2.136162e-02,2.106407e-02,2.102900e-02,2.100089e-02,2.096479e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.87 6.83 7.47
+raw threads=1 run 4 base gls n=1000 m=250 median_s=2.912857e-02 err=-1.000e+00 times_s=3.895250e-02,3.175356e-02,2.857854e-02,2.873827e-02,2.912857e-02,2.944733e-02,2.907263e-02
+raw threads=1 run 4 norules gls n=1000 m=250 median_s=2.928430e-02 err=-1.000e+00 times_s=3.934457e-02,3.296556e-02,2.971428e-02,2.918568e-02,2.916681e-02,2.913146e-02,2.928430e-02
+raw threads=1 run 4 nofacts gls n=1000 m=250 median_s=2.876261e-02 err=-1.000e+00 times_s=3.894194e-02,3.152512e-02,2.876261e-02,2.871648e-02,2.882591e-02,2.869976e-02,2.865477e-02
+raw threads=1 run 4 tessera gls n=1000 m=250 median_s=2.119963e-02 err=-1.000e+00 times_s=3.082471e-02,2.356966e-02,2.106771e-02,2.106894e-02,2.114666e-02,2.171794e-02,2.119963e-02
+# chiplet 64-71,160-167 busy: max 8%, mean 0.7% (waited 0s); load 5.35 6.68 7.42
+raw threads=1 run 5 base gls n=1000 m=250 median_s=2.877972e-02 err=-1.000e+00 times_s=3.837839e-02,3.106676e-02,2.859812e-02,2.877972e-02,2.887221e-02,2.856488e-02,2.853904e-02
+raw threads=1 run 5 norules gls n=1000 m=250 median_s=2.922352e-02 err=-1.000e+00 times_s=3.833933e-02,3.137874e-02,2.869381e-02,2.895595e-02,2.896213e-02,2.925045e-02,2.922352e-02
+raw threads=1 run 5 nofacts gls n=1000 m=250 median_s=2.901480e-02 err=-1.000e+00 times_s=3.955776e-02,3.159687e-02,2.877136e-02,2.872389e-02,2.886207e-02,2.901480e-02,2.944364e-02
+raw threads=1 run 5 tessera gls n=1000 m=250 median_s=2.121445e-02 err=-1.000e+00 times_s=3.101738e-02,2.339625e-02,2.123359e-02,2.121445e-02,2.111431e-02,2.099002e-02,2.100226e-02
+threads=1  gls 1000 250     base     0.02885 [0.02868, 0.0294] s    err 9.410e-17
+threads=1  gls 1000 250     norules  0.02922 [0.02867, 0.02928] s   err 9.410e-17
+threads=1  gls 1000 250     nofacts  0.02895 [0.02873, 0.02901] s   err 9.410e-17
+threads=1  gls 1000 250     tessera  0.0212 [0.02103, 0.02124] s    err 9.826e-17
+threads=1  gls 1000 250     norules  speedup 0.99x
+threads=1  gls 1000 250     nofacts  speedup 1.00x
+threads=1  gls 1000 250     tessera  speedup 1.36x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.16 6.62 7.40
+raw threads=1 run 1 base gls n=2000 m=500 median_s=1.983004e-01 err=8.702e-17 times_s=2.317604e-01,2.082763e-01,1.980027e-01,2.006046e-01,1.978009e-01,1.983004e-01,1.981800e-01
+raw threads=1 run 1 norules gls n=2000 m=500 median_s=1.995423e-01 err=8.702e-17 times_s=2.322259e-01,2.095478e-01,1.991977e-01,1.987955e-01,1.977823e-01,1.995423e-01,2.002487e-01
+raw threads=1 run 1 nofacts gls n=2000 m=500 median_s=2.006968e-01 err=8.702e-17 times_s=2.319031e-01,2.096744e-01,2.003908e-01,2.014756e-01,2.006968e-01,2.000933e-01,1.987807e-01
+raw threads=1 run 1 tessera gls n=2000 m=500 median_s=1.496733e-01 err=9.013e-17 times_s=1.822462e-01,1.592210e-01,1.500328e-01,1.492951e-01,1.496733e-01,1.493618e-01,1.495516e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 4.49 6.21 7.22
+raw threads=1 run 2 base gls n=2000 m=500 median_s=1.973941e-01 err=-1.000e+00 times_s=2.285500e-01,2.066642e-01,1.965892e-01,1.973941e-01,1.970899e-01,1.988917e-01,1.972940e-01
+raw threads=1 run 2 norules gls n=2000 m=500 median_s=1.973956e-01 err=-1.000e+00 times_s=2.282423e-01,2.061082e-01,1.965417e-01,1.963936e-01,1.986020e-01,1.973956e-01,1.967249e-01
+raw threads=1 run 2 nofacts gls n=2000 m=500 median_s=1.972523e-01 err=-1.000e+00 times_s=2.283964e-01,2.075433e-01,1.972523e-01,1.962818e-01,1.965043e-01,1.977030e-01,1.968060e-01
+raw threads=1 run 2 tessera gls n=2000 m=500 median_s=1.496494e-01 err=-1.000e+00 times_s=1.768062e-01,1.560380e-01,1.482861e-01,1.516736e-01,1.496494e-01,1.486056e-01,1.480480e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.35 6.00 7.11
+raw threads=1 run 3 base gls n=2000 m=500 median_s=1.971874e-01 err=-1.000e+00 times_s=2.342605e-01,2.062555e-01,1.959841e-01,1.970553e-01,1.962049e-01,1.971874e-01,1.973606e-01
+raw threads=1 run 3 norules gls n=2000 m=500 median_s=1.980275e-01 err=-1.000e+00 times_s=2.293381e-01,2.061283e-01,1.956917e-01,1.968001e-01,1.979211e-01,1.980275e-01,1.988474e-01
+raw threads=1 run 3 nofacts gls n=2000 m=500 median_s=1.974943e-01 err=-1.000e+00 times_s=2.306976e-01,2.072422e-01,1.974943e-01,1.964426e-01,1.988373e-01,1.972875e-01,1.973248e-01
+raw threads=1 run 3 tessera gls n=2000 m=500 median_s=1.528788e-01 err=-1.000e+00 times_s=1.753234e-01,1.565233e-01,1.528788e-01,1.542419e-01,1.483714e-01,1.483944e-01,1.490526e-01
+# chiplet 64-71,160-167 busy: max 8%, mean 0.6% (waited 0s); load 3.93 5.68 6.95
+raw threads=1 run 4 base gls n=2000 m=500 median_s=1.973460e-01 err=-1.000e+00 times_s=2.408853e-01,2.068711e-01,1.961214e-01,1.969502e-01,1.975551e-01,1.973460e-01,1.961360e-01
+raw threads=1 run 4 norules gls n=2000 m=500 median_s=2.005946e-01 err=-1.000e+00 times_s=2.279580e-01,2.070166e-01,1.978571e-01,1.970102e-01,1.977153e-01,2.005946e-01,2.036704e-01
+raw threads=1 run 4 nofacts gls n=2000 m=500 median_s=1.971591e-01 err=-1.000e+00 times_s=2.288437e-01,2.178199e-01,1.977941e-01,1.965940e-01,1.966385e-01,1.966943e-01,1.971591e-01
+raw threads=1 run 4 tessera gls n=2000 m=500 median_s=1.526429e-01 err=-1.000e+00 times_s=1.807136e-01,1.601717e-01,1.524556e-01,1.526429e-01,1.525461e-01,1.522766e-01,1.532828e-01
+# chiplet 64-71,160-167 busy: max 22%, mean 5.5% (waited 0s); load 5.19 5.72 6.91
+raw threads=1 run 5 base gls n=2000 m=500 median_s=2.014179e-01 err=-1.000e+00 times_s=2.380119e-01,2.117548e-01,2.008757e-01,2.014179e-01,2.014019e-01,2.013274e-01,2.015165e-01
+raw threads=1 run 5 norules gls n=2000 m=500 median_s=1.984103e-01 err=-1.000e+00 times_s=2.357613e-01,2.082426e-01,1.975216e-01,1.975537e-01,1.983288e-01,1.984103e-01,1.987120e-01
+raw threads=1 run 5 nofacts gls n=2000 m=500 median_s=2.007713e-01 err=-1.000e+00 times_s=2.362340e-01,2.110501e-01,2.003225e-01,2.007713e-01,2.010289e-01,2.002930e-01,2.001732e-01
+raw threads=1 run 5 tessera gls n=2000 m=500 median_s=1.507471e-01 err=-1.000e+00 times_s=1.821577e-01,1.603963e-01,1.507471e-01,1.512725e-01,1.505821e-01,1.504751e-01,1.504110e-01
+threads=1  gls 2000 500     base     0.1974 [0.1972, 0.2014] s      err 8.702e-17
+threads=1  gls 2000 500     norules  0.1984 [0.1974, 0.2006] s      err 8.702e-17
+threads=1  gls 2000 500     nofacts  0.1975 [0.1972, 0.2008] s      err 8.702e-17
+threads=1  gls 2000 500     tessera  0.1507 [0.1496, 0.1529] s      err 9.013e-17
+threads=1  gls 2000 500     norules  speedup 0.99x
+threads=1  gls 2000 500     nofacts  speedup 1.00x
+threads=1  gls 2000 500     tessera  speedup 1.31x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.77 5.83 6.89
+raw threads=1 run 1 base gls n=3000 m=750 median_s=6.394853e-01 err=9.475e-17 times_s=6.836212e-01,6.397802e-01,6.372189e-01,6.382166e-01,6.394853e-01,6.389045e-01,6.397281e-01
+raw threads=1 run 1 norules gls n=3000 m=750 median_s=6.325810e-01 err=9.475e-17 times_s=6.773664e-01,6.358799e-01,6.325401e-01,6.338696e-01,6.322348e-01,6.325810e-01,6.322633e-01
+raw threads=1 run 1 nofacts gls n=3000 m=750 median_s=6.862252e-01 err=9.475e-17 times_s=6.862252e-01,8.382844e-01,8.563326e-01,7.094923e-01,6.796784e-01,6.829171e-01,6.803007e-01
+raw threads=1 run 1 tessera gls n=3000 m=750 median_s=4.909360e-01 err=9.015e-17 times_s=5.297195e-01,4.909360e-01,4.900656e-01,4.886205e-01,4.981718e-01,4.957387e-01,4.906515e-01
+# chiplet 64-71,160-167 busy: max 31%, mean 4.8% (waited 0s); load 17.15 8.67 7.65
+raw threads=1 run 2 base gls n=3000 m=750 median_s=6.527627e-01 err=-1.000e+00 times_s=7.462584e-01,6.617721e-01,6.560962e-01,6.527627e-01,6.489875e-01,6.488536e-01,6.473649e-01
+raw threads=1 run 2 norules gls n=3000 m=750 median_s=6.523295e-01 err=-1.000e+00 times_s=6.967937e-01,6.524123e-01,6.496087e-01,6.523295e-01,6.515726e-01,6.522577e-01,6.523720e-01
+raw threads=1 run 2 nofacts gls n=3000 m=750 median_s=6.695468e-01 err=-1.000e+00 times_s=7.187221e-01,6.701376e-01,6.661561e-01,6.675523e-01,6.687633e-01,6.695468e-01,6.700733e-01
+raw threads=1 run 2 tessera gls n=3000 m=750 median_s=4.985901e-01 err=-1.000e+00 times_s=5.451472e-01,5.008998e-01,4.972862e-01,4.978137e-01,4.985901e-01,4.979154e-01,4.991322e-01
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 10.70 9.32 8.04
+raw threads=1 run 3 base gls n=3000 m=750 median_s=6.582241e-01 err=-1.000e+00 times_s=7.075716e-01,6.610943e-01,6.582241e-01,6.574238e-01,6.582889e-01,6.574820e-01,6.578585e-01
+raw threads=1 run 3 norules gls n=3000 m=750 median_s=6.550805e-01 err=-1.000e+00 times_s=7.034703e-01,6.573646e-01,6.537892e-01,6.538601e-01,6.550805e-01,6.545261e-01,6.551500e-01
+raw threads=1 run 3 nofacts gls n=3000 m=750 median_s=6.540263e-01 err=-1.000e+00 times_s=7.022220e-01,6.556216e-01,6.531618e-01,6.528997e-01,6.535826e-01,6.541482e-01,6.540263e-01
+raw threads=1 run 3 tessera gls n=3000 m=750 median_s=4.906853e-01 err=-1.000e+00 times_s=5.386316e-01,4.943450e-01,4.905281e-01,4.904357e-01,4.905083e-01,4.912547e-01,4.906853e-01
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.37 8.57 7.94
+raw threads=1 run 4 base gls n=3000 m=750 median_s=6.486973e-01 err=-1.000e+00 times_s=6.983497e-01,6.506339e-01,6.477640e-01,6.485136e-01,6.485551e-01,6.486973e-01,6.496698e-01
+raw threads=1 run 4 norules gls n=3000 m=750 median_s=6.395368e-01 err=-1.000e+00 times_s=6.839866e-01,6.405551e-01,6.378800e-01,6.373800e-01,6.395368e-01,6.408664e-01,6.378132e-01
+raw threads=1 run 4 nofacts gls n=3000 m=750 median_s=6.385578e-01 err=-1.000e+00 times_s=6.846492e-01,6.446433e-01,6.380285e-01,6.385578e-01,6.399668e-01,6.374809e-01,6.376212e-01
+raw threads=1 run 4 tessera gls n=3000 m=750 median_s=4.813076e-01 err=-1.000e+00 times_s=5.243588e-01,4.824422e-01,4.809764e-01,4.813076e-01,4.795441e-01,4.807296e-01,4.818885e-01
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.77 7.22 7.53
+raw threads=1 run 5 base gls n=3000 m=750 median_s=6.516100e-01 err=-1.000e+00 times_s=7.013692e-01,6.542995e-01,6.511075e-01,6.509853e-01,6.505999e-01,6.519292e-01,6.516100e-01
+raw threads=1 run 5 norules gls n=3000 m=750 median_s=6.591333e-01 err=-1.000e+00 times_s=7.099195e-01,6.632217e-01,6.562598e-01,6.579858e-01,6.598589e-01,6.591333e-01,6.555335e-01
+raw threads=1 run 5 nofacts gls n=3000 m=750 median_s=6.523984e-01 err=-1.000e+00 times_s=6.996818e-01,6.542843e-01,6.505007e-01,6.509285e-01,6.523984e-01,6.521404e-01,6.528900e-01
+raw threads=1 run 5 tessera gls n=3000 m=750 median_s=4.984378e-01 err=-1.000e+00 times_s=5.476930e-01,5.024173e-01,4.981477e-01,4.984378e-01,4.989740e-01,4.983048e-01,4.980629e-01
+threads=1  gls 3000 750     base     0.6516 [0.6395, 0.6582] s      err 9.475e-17
+threads=1  gls 3000 750     norules  0.6523 [0.6326, 0.6591] s      err 9.475e-17
+threads=1  gls 3000 750     nofacts  0.654 [0.6386, 0.6862] s       err 9.475e-17
+threads=1  gls 3000 750     tessera  0.4909 [0.4813, 0.4986] s      err 9.015e-17
+threads=1  gls 3000 750     norules  speedup 1.00x
+threads=1  gls 3000 750     nofacts  speedup 1.00x
+threads=1  gls 3000 750     tessera  speedup 1.33x
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.73 7.63 7.65
+raw threads=1 run 1 base opt n=500 m=250 median_s=3.333487e-03 err=7.708e-16 times_s=4.842593e-03,3.458337e-03,3.325715e-03,3.309462e-03,3.333487e-03,3.351485e-03,3.326978e-03
+raw threads=1 run 1 norules opt n=500 m=250 median_s=3.373147e-03 err=7.708e-16 times_s=4.624142e-03,3.502103e-03,3.351054e-03,3.373147e-03,3.385897e-03,3.368771e-03,3.364234e-03
+raw threads=1 run 1 nofacts opt n=500 m=250 median_s=3.375872e-03 err=7.708e-16 times_s=4.640867e-03,3.528223e-03,3.363573e-03,3.386598e-03,3.362171e-03,3.375872e-03,3.353538e-03
+raw threads=1 run 1 tessera opt n=500 m=250 median_s=1.300188e-03 err=7.680e-16 times_s=2.273302e-03,1.431217e-03,1.291616e-03,1.293499e-03,1.291656e-03,1.358467e-03,1.300188e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 7.73 7.63 7.65
+raw threads=1 run 2 base opt n=500 m=250 median_s=3.380519e-03 err=-1.000e+00 times_s=4.825036e-03,3.488733e-03,3.317584e-03,3.339156e-03,3.380519e-03,3.382111e-03,3.331975e-03
+raw threads=1 run 2 norules opt n=500 m=250 median_s=3.389242e-03 err=-1.000e+00 times_s=4.581988e-03,3.498327e-03,3.360108e-03,3.336973e-03,3.389242e-03,3.346487e-03,3.391586e-03
+raw threads=1 run 2 nofacts opt n=500 m=250 median_s=3.372907e-03 err=-1.000e+00 times_s=4.627136e-03,3.512118e-03,3.369172e-03,3.346267e-03,3.355501e-03,3.372907e-03,3.373709e-03
+raw threads=1 run 2 tessera opt n=500 m=250 median_s=1.304425e-03 err=-1.000e+00 times_s=2.235435e-03,1.437888e-03,1.297635e-03,1.292527e-03,1.304425e-03,1.294340e-03,1.309393e-03
+# chiplet 64-71,160-167 busy: max 5%, mean 0.6% (waited 0s); load 7.51 7.58 7.63
+raw threads=1 run 3 base opt n=500 m=250 median_s=3.374580e-03 err=-1.000e+00 times_s=4.823223e-03,3.429573e-03,3.333858e-03,3.377704e-03,3.350624e-03,3.374580e-03,3.364254e-03
+raw threads=1 run 3 norules opt n=500 m=250 median_s=3.343843e-03 err=-1.000e+00 times_s=4.564762e-03,3.521713e-03,3.343843e-03,3.336993e-03,3.362171e-03,3.341901e-03,3.337433e-03
+raw threads=1 run 3 nofacts opt n=500 m=250 median_s=3.350684e-03 err=-1.000e+00 times_s=4.586695e-03,3.517406e-03,3.343553e-03,3.336863e-03,3.386688e-03,3.350684e-03,3.336141e-03
+raw threads=1 run 3 tessera opt n=500 m=250 median_s=1.302082e-03 err=-1.000e+00 times_s=2.285591e-03,1.423726e-03,1.287229e-03,1.295492e-03,1.302082e-03,1.304575e-03,1.299348e-03
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.51 7.58 7.63
+raw threads=1 run 4 base opt n=500 m=250 median_s=3.299136e-03 err=-1.000e+00 times_s=4.814581e-03,3.455702e-03,3.289281e-03,3.338685e-03,3.293237e-03,3.290412e-03,3.299136e-03
+raw threads=1 run 4 norules opt n=500 m=250 median_s=3.297923e-03 err=-1.000e+00 times_s=4.547726e-03,3.467240e-03,3.290092e-03,3.344034e-03,3.288770e-03,3.297923e-03,3.294910e-03
+raw threads=1 run 4 nofacts opt n=500 m=250 median_s=3.325535e-03 err=-1.000e+00 times_s=4.576650e-03,3.474091e-03,3.325535e-03,3.299727e-03,3.328740e-03,3.310513e-03,3.314389e-03
+raw threads=1 run 4 tessera opt n=500 m=250 median_s=1.272237e-03 err=-1.000e+00 times_s=2.204358e-03,1.417166e-03,1.268851e-03,1.268491e-03,1.292066e-03,1.269863e-03,1.272237e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 7.31 7.54 7.62
+raw threads=1 run 5 base opt n=500 m=250 median_s=3.326086e-03 err=-1.000e+00 times_s=4.817595e-03,3.436954e-03,3.318775e-03,3.285395e-03,3.295270e-03,3.339427e-03,3.326086e-03
+raw threads=1 run 5 norules opt n=500 m=250 median_s=3.302841e-03 err=-1.000e+00 times_s=4.549429e-03,3.437955e-03,3.302351e-03,3.282029e-03,3.301028e-03,3.315911e-03,3.302841e-03
+raw threads=1 run 5 nofacts opt n=500 m=250 median_s=3.307949e-03 err=-1.000e+00 times_s=4.525903e-03,3.482844e-03,3.282610e-03,3.315100e-03,3.307949e-03,3.293137e-03,3.283752e-03
+raw threads=1 run 5 tessera opt n=500 m=250 median_s=1.276743e-03 err=-1.000e+00 times_s=2.219701e-03,1.420551e-03,1.273879e-03,1.276743e-03,1.271896e-03,1.291526e-03,1.271936e-03
+threads=1  opt 500 250      base     0.003333 [0.003299, 0.003381] s err 7.708e-16
+threads=1  opt 500 250      norules  0.003344 [0.003298, 0.003389] s err 7.708e-16
+threads=1  opt 500 250      nofacts  0.003351 [0.003308, 0.003376] s err 7.708e-16
+threads=1  opt 500 250      tessera  0.0013 [0.001272, 0.001304] s  err 7.680e-16
+threads=1  opt 500 250      norules  speedup 1.00x
+threads=1  opt 500 250      nofacts  speedup 0.99x
+threads=1  opt 500 250      tessera  speedup 2.56x
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.31 7.54 7.62
+raw threads=1 run 1 base opt n=1000 m=500 median_s=2.441535e-02 err=1.121e-15 times_s=2.941493e-02,2.479025e-02,2.441535e-02,2.436063e-02,2.439969e-02,2.430216e-02,2.441566e-02
+raw threads=1 run 1 norules opt n=1000 m=500 median_s=2.445324e-02 err=1.121e-15 times_s=2.895619e-02,2.490641e-02,2.445324e-02,2.424011e-02,2.446323e-02,2.440656e-02,2.438626e-02
+raw threads=1 run 1 nofacts opt n=1000 m=500 median_s=2.448964e-02 err=1.121e-15 times_s=2.907767e-02,2.498491e-02,2.448964e-02,2.441962e-02,2.447547e-02,2.440777e-02,2.451731e-02
+raw threads=1 run 1 tessera opt n=1000 m=500 median_s=9.209465e-03 err=1.071e-15 times_s=1.263582e-02,9.723594e-03,9.172999e-03,9.209465e-03,9.165008e-03,9.222765e-03,9.191808e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 7.20 7.52 7.61
+raw threads=1 run 2 base opt n=1000 m=500 median_s=2.426137e-02 err=-1.000e+00 times_s=2.939353e-02,2.490917e-02,2.439608e-02,2.422347e-02,2.416821e-02,2.426137e-02,2.423137e-02
+raw threads=1 run 2 norules opt n=1000 m=500 median_s=2.444543e-02 err=-1.000e+00 times_s=2.907069e-02,2.485165e-02,2.434911e-02,2.444543e-02,2.444283e-02,2.436722e-02,2.453786e-02
+raw threads=1 run 2 nofacts opt n=1000 m=500 median_s=2.441276e-02 err=-1.000e+00 times_s=2.907318e-02,2.503472e-02,2.444693e-02,2.439022e-02,2.439600e-02,2.441276e-02,2.434907e-02
+raw threads=1 run 2 tessera opt n=1000 m=500 median_s=9.210667e-03 err=-1.000e+00 times_s=1.258518e-02,9.657683e-03,9.190817e-03,9.188503e-03,9.210667e-03,9.165198e-03,9.212350e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 0.6% (waited 0s); load 7.20 7.52 7.61
+raw threads=1 run 3 base opt n=1000 m=500 median_s=2.436819e-02 err=-1.000e+00 times_s=2.966440e-02,2.476116e-02,2.436819e-02,2.435518e-02,2.437158e-02,2.432341e-02,2.427929e-02
+raw threads=1 run 3 norules opt n=1000 m=500 median_s=2.440900e-02 err=-1.000e+00 times_s=2.915707e-02,2.492527e-02,2.430804e-02,2.433078e-02,2.447713e-02,2.430410e-02,2.440900e-02
+raw threads=1 run 3 nofacts opt n=1000 m=500 median_s=2.443881e-02 err=-1.000e+00 times_s=2.894100e-02,2.500458e-02,2.447083e-02,2.441660e-02,2.443881e-02,2.438537e-02,2.441933e-02
+raw threads=1 run 3 tessera opt n=1000 m=500 median_s=9.204738e-03 err=-1.000e+00 times_s=1.260281e-02,9.678906e-03,9.204738e-03,9.179559e-03,9.204908e-03,9.204157e-03,9.161823e-03
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.03 7.47 7.60
+raw threads=1 run 4 base opt n=1000 m=500 median_s=2.473664e-02 err=-1.000e+00 times_s=2.947930e-02,2.517039e-02,2.475186e-02,2.462246e-02,2.473664e-02,2.464837e-02,2.462792e-02
+raw threads=1 run 4 norules opt n=1000 m=500 median_s=2.470393e-02 err=-1.000e+00 times_s=2.920557e-02,2.518426e-02,2.466356e-02,2.462654e-02,2.476228e-02,2.463326e-02,2.470393e-02
+raw threads=1 run 4 nofacts opt n=1000 m=500 median_s=2.470102e-02 err=-1.000e+00 times_s=2.986801e-02,2.523522e-02,2.460877e-02,2.463718e-02,2.479776e-02,2.470102e-02,2.468820e-02
+raw threads=1 run 4 tessera opt n=1000 m=500 median_s=9.298590e-03 err=-1.000e+00 times_s=1.271822e-02,9.779188e-03,9.240322e-03,9.274784e-03,9.298590e-03,9.252450e-03,9.311619e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 7.03 7.47 7.60
+raw threads=1 run 5 base opt n=1000 m=500 median_s=2.468880e-02 err=-1.000e+00 times_s=2.950262e-02,2.514167e-02,2.471826e-02,2.463673e-02,2.468880e-02,2.463820e-02,2.465094e-02
+raw threads=1 run 5 norules opt n=1000 m=500 median_s=2.475541e-02 err=-1.000e+00 times_s=2.933664e-02,2.526637e-02,2.463687e-02,2.468383e-02,2.475541e-02,2.476498e-02,2.469557e-02
+raw threads=1 run 5 nofacts opt n=1000 m=500 median_s=2.476534e-02 err=-1.000e+00 times_s=2.931830e-02,2.533695e-02,2.480157e-02,2.475190e-02,2.476144e-02,2.476534e-02,2.464825e-02
+raw threads=1 run 5 tessera opt n=1000 m=500 median_s=9.304589e-03 err=-1.000e+00 times_s=1.264690e-02,9.767881e-03,9.304589e-03,9.329807e-03,9.270417e-03,9.267844e-03,9.267613e-03
+threads=1  opt 1000 500     base     0.02442 [0.02426, 0.02474] s   err 1.121e-15
+threads=1  opt 1000 500     norules  0.02445 [0.02441, 0.02476] s   err 1.121e-15
+threads=1  opt 1000 500     nofacts  0.02449 [0.02441, 0.02477] s   err 1.121e-15
+threads=1  opt 1000 500     tessera  0.009211 [0.009205, 0.009305] s err 1.071e-15
+threads=1  opt 1000 500     norules  speedup 1.00x
+threads=1  opt 1000 500     nofacts  speedup 1.00x
+threads=1  opt 1000 500     tessera  speedup 2.65x
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.86 7.43 7.58
+raw threads=1 run 1 base opt n=2000 m=1000 median_s=1.905902e-01 err=1.474e-15 times_s=2.066909e-01,1.927477e-01,1.905902e-01,1.904884e-01,1.904593e-01,1.904854e-01,1.907748e-01
+raw threads=1 run 1 norules opt n=2000 m=1000 median_s=1.916939e-01 err=1.474e-15 times_s=2.089204e-01,1.939787e-01,1.918244e-01,1.915913e-01,1.916939e-01,1.916123e-01,1.913557e-01
+raw threads=1 run 1 nofacts opt n=2000 m=1000 median_s=1.912318e-01 err=1.474e-15 times_s=2.083922e-01,1.939203e-01,1.912318e-01,1.912441e-01,1.907891e-01,1.909967e-01,1.909486e-01
+raw threads=1 run 1 tessera opt n=2000 m=1000 median_s=7.090498e-02 err=1.487e-15 times_s=8.386830e-02,7.337204e-02,7.085637e-02,7.100042e-02,7.076765e-02,7.079822e-02,7.090498e-02
+# chiplet 64-71,160-167 busy: max 5%, mean 0.6% (waited 0s); load 6.73 7.38 7.56
+raw threads=1 run 2 base opt n=2000 m=1000 median_s=1.913542e-01 err=-1.000e+00 times_s=2.090911e-01,1.945878e-01,1.913542e-01,1.911116e-01,1.910850e-01,1.915441e-01,1.911814e-01
+raw threads=1 run 2 norules opt n=2000 m=1000 median_s=1.911372e-01 err=-1.000e+00 times_s=2.077702e-01,1.935453e-01,1.911063e-01,1.910904e-01,1.914402e-01,1.911372e-01,1.911351e-01
+raw threads=1 run 2 nofacts opt n=2000 m=1000 median_s=1.913842e-01 err=-1.000e+00 times_s=2.078324e-01,1.943603e-01,1.913343e-01,1.913842e-01,1.914609e-01,1.913432e-01,1.913631e-01
+raw threads=1 run 2 tessera opt n=2000 m=1000 median_s=7.062905e-02 err=-1.000e+00 times_s=8.409838e-02,7.291956e-02,7.107436e-02,7.055965e-02,7.062643e-02,7.058697e-02,7.062905e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.53 7.32 7.54
+raw threads=1 run 3 base opt n=2000 m=1000 median_s=1.900486e-01 err=-1.000e+00 times_s=2.056342e-01,1.919688e-01,1.896832e-01,1.897496e-01,1.899785e-01,1.900886e-01,1.900486e-01
+raw threads=1 run 3 norules opt n=2000 m=1000 median_s=1.905728e-01 err=-1.000e+00 times_s=2.071038e-01,1.932551e-01,1.904961e-01,1.905728e-01,1.904994e-01,1.905663e-01,1.907981e-01
+raw threads=1 run 3 nofacts opt n=2000 m=1000 median_s=1.905876e-01 err=-1.000e+00 times_s=2.071734e-01,1.926911e-01,1.905876e-01,1.902929e-01,1.903492e-01,1.906573e-01,1.905181e-01
+raw threads=1 run 3 tessera opt n=2000 m=1000 median_s=7.043231e-02 err=-1.000e+00 times_s=8.332482e-02,7.288090e-02,7.038576e-02,7.043231e-02,7.041869e-02,7.051373e-02,7.041984e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.41 7.28 7.53
+raw threads=1 run 4 base opt n=2000 m=1000 median_s=1.896354e-01 err=-1.000e+00 times_s=2.056999e-01,1.920601e-01,1.895239e-01,1.896354e-01,1.894998e-01,1.898609e-01,1.896240e-01
+raw threads=1 run 4 norules opt n=2000 m=1000 median_s=1.903484e-01 err=-1.000e+00 times_s=2.068283e-01,1.924931e-01,1.898895e-01,1.900434e-01,1.903484e-01,1.901992e-01,1.907579e-01
+raw threads=1 run 4 nofacts opt n=2000 m=1000 median_s=1.901014e-01 err=-1.000e+00 times_s=2.069378e-01,1.927566e-01,1.899715e-01,1.901014e-01,1.900142e-01,1.900889e-01,1.901898e-01
+raw threads=1 run 4 tessera opt n=2000 m=1000 median_s=7.024995e-02 err=-1.000e+00 times_s=8.269094e-02,7.236229e-02,7.053994e-02,7.024995e-02,7.004797e-02,7.015030e-02,7.018198e-02
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.29 7.25 7.51
+raw threads=1 run 5 base opt n=2000 m=1000 median_s=1.899286e-01 err=-1.000e+00 times_s=2.054011e-01,1.913533e-01,1.891392e-01,1.895119e-01,1.893216e-01,1.899286e-01,1.900218e-01
+raw threads=1 run 5 norules opt n=2000 m=1000 median_s=1.903444e-01 err=-1.000e+00 times_s=2.070979e-01,1.928525e-01,1.901479e-01,1.901996e-01,1.904637e-01,1.903444e-01,1.901771e-01
+raw threads=1 run 5 nofacts opt n=2000 m=1000 median_s=1.897985e-01 err=-1.000e+00 times_s=2.042191e-01,1.905713e-01,1.884162e-01,1.890203e-01,1.897985e-01,1.896705e-01,1.898832e-01
+raw threads=1 run 5 tessera opt n=2000 m=1000 median_s=7.028726e-02 err=-1.000e+00 times_s=8.300400e-02,7.208953e-02,6.996580e-02,7.018463e-02,7.028726e-02,7.038693e-02,6.994606e-02
+threads=1  opt 2000 1000    base     0.19 [0.1896, 0.1914] s        err 1.474e-15
+threads=1  opt 2000 1000    norules  0.1906 [0.1903, 0.1917] s      err 1.474e-15
+threads=1  opt 2000 1000    nofacts  0.1906 [0.1898, 0.1914] s      err 1.474e-15
+threads=1  opt 2000 1000    tessera  0.07043 [0.07025, 0.0709] s    err 1.487e-15
+threads=1  opt 2000 1000    norules  speedup 1.00x
+threads=1  opt 2000 1000    nofacts  speedup 1.00x
+threads=1  opt 2000 1000    tessera  speedup 2.70x
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.17 7.19 7.49
+raw threads=1 run 1 base opt n=4000 m=2000 median_s=1.459740e+00 err=2.188e-15 times_s=1.508427e+00,1.461764e+00,1.461450e+00,1.459740e+00,1.440426e+00,1.438325e+00,1.441701e+00
+raw threads=1 run 1 norules opt n=4000 m=2000 median_s=1.457595e+00 err=2.188e-15 times_s=1.518040e+00,1.467928e+00,1.456298e+00,1.457595e+00,1.461794e+00,1.457083e+00,1.456875e+00
+raw threads=1 run 1 nofacts opt n=4000 m=2000 median_s=1.439688e+00 err=2.188e-15 times_s=1.482636e+00,1.439688e+00,1.431105e+00,1.418815e+00,1.424688e+00,1.448463e+00,1.450488e+00
+raw threads=1 run 1 tessera opt n=4000 m=2000 median_s=5.321099e-01 err=2.193e-15 times_s=5.783354e-01,5.396540e-01,5.349954e-01,5.293247e-01,5.259758e-01,5.255293e-01,5.321099e-01
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.79 6.36 7.14
+raw threads=1 run 2 base opt n=4000 m=2000 median_s=1.418425e+00 err=-1.000e+00 times_s=1.479718e+00,1.418425e+00,1.411921e+00,1.427881e+00,1.411357e+00,1.417920e+00,1.432123e+00
+raw threads=1 run 2 norules opt n=4000 m=2000 median_s=1.429237e+00 err=-1.000e+00 times_s=1.482303e+00,1.440515e+00,1.419866e+00,1.421558e+00,1.449322e+00,1.429237e+00,1.424840e+00
+raw threads=1 run 2 nofacts opt n=4000 m=2000 median_s=1.424314e+00 err=-1.000e+00 times_s=1.486569e+00,1.426810e+00,1.411817e+00,1.419819e+00,1.431334e+00,1.424314e+00,1.416769e+00
+raw threads=1 run 2 tessera opt n=4000 m=2000 median_s=5.238129e-01 err=-1.000e+00 times_s=5.676772e-01,5.303585e-01,5.232422e-01,5.231686e-01,5.241226e-01,5.238129e-01,5.228656e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 4.14 6.02 7.00
+raw threads=1 run 3 base opt n=4000 m=2000 median_s=1.411113e+00 err=-1.000e+00 times_s=1.484443e+00,1.415478e+00,1.406971e+00,1.408731e+00,1.416282e+00,1.411113e+00,1.408179e+00
+raw threads=1 run 3 norules opt n=4000 m=2000 median_s=1.407056e+00 err=-1.000e+00 times_s=1.473101e+00,1.417180e+00,1.403063e+00,1.401700e+00,1.416603e+00,1.407056e+00,1.402669e+00
+raw threads=1 run 3 nofacts opt n=4000 m=2000 median_s=1.402902e+00 err=-1.000e+00 times_s=1.469861e+00,1.420075e+00,1.401671e+00,1.401940e+00,1.407699e+00,1.402771e+00,1.402902e+00
+raw threads=1 run 3 tessera opt n=4000 m=2000 median_s=5.223123e-01 err=-1.000e+00 times_s=5.636279e-01,5.263097e-01,5.223123e-01,5.190918e-01,5.241049e-01,5.186847e-01,5.185740e-01
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.62 5.95 6.94
+raw threads=1 run 4 base opt n=4000 m=2000 median_s=1.408194e+00 err=-1.000e+00 times_s=1.458180e+00,1.411365e+00,1.396343e+00,1.400612e+00,1.403640e+00,1.408194e+00,1.437941e+00
+raw threads=1 run 4 norules opt n=4000 m=2000 median_s=1.456210e+00 err=-1.000e+00 times_s=1.520562e+00,1.466810e+00,1.456579e+00,1.456210e+00,1.453873e+00,1.451034e+00,1.446005e+00
+raw threads=1 run 4 nofacts opt n=4000 m=2000 median_s=1.436501e+00 err=-1.000e+00 times_s=1.505358e+00,1.447360e+00,1.436501e+00,1.436632e+00,1.436344e+00,1.429422e+00,1.432210e+00
+raw threads=1 run 4 tessera opt n=4000 m=2000 median_s=5.269651e-01 err=-1.000e+00 times_s=5.713577e-01,5.307162e-01,5.264664e-01,5.264832e-01,5.269651e-01,5.275698e-01,5.258943e-01
+# chiplet 64-71,160-167 busy: max 33%, mean 2.6% (waited 0s); load 5.44 6.01 6.93
+raw threads=1 run 5 base opt n=4000 m=2000 median_s=1.419663e+00 err=-1.000e+00 times_s=1.487557e+00,1.430655e+00,1.415679e+00,1.419663e+00,1.410253e+00,1.419246e+00,1.422007e+00
+raw threads=1 run 5 norules opt n=4000 m=2000 median_s=1.456647e+00 err=-1.000e+00 times_s=1.473898e+00,1.432192e+00,1.453235e+00,1.456112e+00,1.457694e+00,1.456647e+00,1.458836e+00
+raw threads=1 run 5 nofacts opt n=4000 m=2000 median_s=1.450150e+00 err=-1.000e+00 times_s=1.522895e+00,1.467057e+00,1.450150e+00,1.451057e+00,1.432666e+00,1.426984e+00,1.439317e+00
+raw threads=1 run 5 tessera opt n=4000 m=2000 median_s=5.326823e-01 err=-1.000e+00 times_s=5.770953e-01,5.376151e-01,5.315640e-01,5.326416e-01,5.328077e-01,5.326823e-01,5.320265e-01
+threads=1  opt 4000 2000    base     1.418 [1.408, 1.46] s          err 2.188e-15
+threads=1  opt 4000 2000    norules  1.456 [1.407, 1.458] s         err 2.188e-15
+threads=1  opt 4000 2000    nofacts  1.437 [1.403, 1.45] s          err 2.188e-15
+threads=1  opt 4000 2000    tessera  0.527 [0.5223, 0.5327] s       err 2.193e-15
+threads=1  opt 4000 2000    norules  speedup 0.97x
+threads=1  opt 4000 2000    nofacts  speedup 0.99x
+threads=1  opt 4000 2000    tessera  speedup 2.69x
+# chiplet 64-71,160-167 busy: max 16%, mean 1.7% (waited 0s); load 10.35 7.55 7.42
+raw threads=1 run 1 base tri n=500 m=250 median_s=7.926602e-03 err=2.846e-17 times_s=1.102190e-02,8.859735e-03,7.858088e-03,7.810967e-03,7.926602e-03,7.928796e-03,7.846370e-03
+raw threads=1 run 1 norules tri n=500 m=250 median_s=8.172475e-03 err=2.846e-17 times_s=1.081893e-02,9.008089e-03,8.097701e-03,8.437786e-03,8.172475e-03,7.838369e-03,7.892690e-03
+raw threads=1 run 1 nofacts tri n=500 m=250 median_s=7.979112e-03 err=2.846e-17 times_s=1.083763e-02,8.978865e-03,7.979112e-03,8.041786e-03,7.969167e-03,7.927083e-03,7.894543e-03
+raw threads=1 run 1 tessera tri n=500 m=250 median_s=3.173896e-03 err=2.846e-17 times_s=6.024422e-03,4.029221e-03,3.157771e-03,3.189199e-03,3.157070e-03,3.159163e-03,3.173896e-03
+# chiplet 64-71,160-167 busy: max 12%, mean 1.2% (waited 64s); load 8.44 7.52 7.42
+raw threads=1 run 2 base tri n=500 m=250 median_s=8.072613e-03 err=-1.000e+00 times_s=1.113093e-02,9.046438e-03,8.072613e-03,7.984360e-03,7.843926e-03,8.103300e-03,8.042648e-03
+raw threads=1 run 2 norules tri n=500 m=250 median_s=7.905700e-03 err=-1.000e+00 times_s=1.119682e-02,8.972786e-03,7.844488e-03,7.727581e-03,7.905700e-03,7.997730e-03,7.886341e-03
+raw threads=1 run 2 nofacts tri n=500 m=250 median_s=7.901234e-03 err=-1.000e+00 times_s=1.087261e-02,8.635676e-03,7.813641e-03,7.906261e-03,7.901234e-03,7.799870e-03,7.791117e-03
+raw threads=1 run 2 tessera tri n=500 m=250 median_s=3.162649e-03 err=-1.000e+00 times_s=5.907335e-03,4.076602e-03,3.137100e-03,3.163800e-03,3.153184e-03,3.162649e-03,3.161417e-03
+# chiplet 64-71,160-167 busy: max 12%, mean 1.4% (waited 0s); load 8.44 7.52 7.42
+raw threads=1 run 3 base tri n=500 m=250 median_s=8.110681e-03 err=-1.000e+00 times_s=1.106473e-02,9.011014e-03,8.064491e-03,8.118472e-03,8.110681e-03,8.101196e-03,8.107235e-03
+raw threads=1 run 3 norules tri n=500 m=250 median_s=7.828994e-03 err=-1.000e+00 times_s=1.099104e-02,8.964393e-03,8.104492e-03,7.727040e-03,7.766239e-03,7.828994e-03,7.751597e-03
+raw threads=1 run 3 nofacts tri n=500 m=250 median_s=7.849205e-03 err=-1.000e+00 times_s=1.038195e-02,8.682256e-03,7.849205e-03,7.761932e-03,7.807021e-03,7.890197e-03,7.845540e-03
+raw threads=1 run 3 tessera tri n=500 m=250 median_s=3.124631e-03 err=-1.000e+00 times_s=5.674933e-03,4.022941e-03,3.124631e-03,3.141356e-03,2.973923e-03,3.031270e-03,3.081245e-03
+# chiplet 64-71,160-167 busy: max 9%, mean 0.8% (waited 0s); load 8.32 7.52 7.42
+raw threads=1 run 4 base tri n=500 m=250 median_s=7.958691e-03 err=-1.000e+00 times_s=1.103159e-02,8.613291e-03,7.860582e-03,8.067065e-03,7.958691e-03,7.690514e-03,7.733860e-03
+raw threads=1 run 4 norules tri n=500 m=250 median_s=7.803175e-03 err=-1.000e+00 times_s=1.076577e-02,8.607202e-03,7.762263e-03,7.775353e-03,7.801713e-03,7.815985e-03,7.803175e-03
+raw threads=1 run 4 nofacts tri n=500 m=250 median_s=8.088647e-03 err=-1.000e+00 times_s=1.072228e-02,8.874988e-03,8.088647e-03,7.856265e-03,7.809865e-03,8.005552e-03,8.119534e-03
+raw threads=1 run 4 tessera tri n=500 m=250 median_s=3.045080e-03 err=-1.000e+00 times_s=5.661973e-03,3.921979e-03,2.996216e-03,3.027694e-03,3.045080e-03,3.118632e-03,3.030459e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 0.7% (waited 0s); load 8.32 7.52 7.42
+raw threads=1 run 5 base tri n=500 m=250 median_s=7.753811e-03 err=-1.000e+00 times_s=1.099473e-02,8.684640e-03,7.717285e-03,7.679508e-03,7.739178e-03,7.753811e-03,7.860693e-03
+raw threads=1 run 5 norules tri n=500 m=250 median_s=7.787942e-03 err=-1.000e+00 times_s=1.063865e-02,8.582115e-03,7.742513e-03,7.749924e-03,7.801132e-03,7.750456e-03,7.787942e-03
+raw threads=1 run 5 nofacts tri n=500 m=250 median_s=7.925580e-03 err=-1.000e+00 times_s=1.051059e-02,8.607433e-03,7.767991e-03,7.796084e-03,7.925580e-03,7.995386e-03,7.825278e-03
+raw threads=1 run 5 tessera tri n=500 m=250 median_s=3.029667e-03 err=-1.000e+00 times_s=5.599238e-03,3.900576e-03,3.005120e-03,3.005812e-03,3.029667e-03,3.043058e-03,3.026743e-03
+threads=1  tri 500 250      base     0.007959 [0.007754, 0.008111] s err 2.846e-17
+threads=1  tri 500 250      norules  0.007829 [0.007788, 0.008172] s err 2.846e-17
+threads=1  tri 500 250      nofacts  0.007926 [0.007849, 0.008089] s err 2.846e-17
+threads=1  tri 500 250      tessera  0.003125 [0.00303, 0.003174] s err 2.846e-17
+threads=1  tri 500 250      norules  speedup 1.02x
+threads=1  tri 500 250      nofacts  speedup 1.00x
+threads=1  tri 500 250      tessera  speedup 2.55x
+# chiplet 64-71,160-167 busy: max 6%, mean 0.5% (waited 0s); load 7.81 7.42 7.39
+raw threads=1 run 1 base tri n=1000 m=500 median_s=5.244788e-02 err=7.399e-16 times_s=6.091192e-02,5.481884e-02,5.244788e-02,5.221173e-02,5.203537e-02,5.229869e-02,5.268815e-02
+raw threads=1 run 1 norules tri n=1000 m=500 median_s=5.324745e-02 err=7.399e-16 times_s=6.125019e-02,5.560068e-02,5.200118e-02,5.335428e-02,5.282217e-02,5.232205e-02,5.324745e-02
+raw threads=1 run 1 nofacts tri n=1000 m=500 median_s=5.358294e-02 err=7.399e-16 times_s=6.123584e-02,5.550308e-02,5.302406e-02,5.442423e-02,5.310743e-02,5.358294e-02,5.236415e-02
+raw threads=1 run 1 tessera tri n=1000 m=500 median_s=2.001007e-02 err=7.399e-16 times_s=2.898746e-02,2.331933e-02,1.990302e-02,2.005323e-02,1.992769e-02,2.001007e-02,1.999763e-02
+# chiplet 64-71,160-167 busy: max 0%, mean 0.2% (waited 0s); load 7.35 7.33 7.36
+raw threads=1 run 2 base tri n=1000 m=500 median_s=5.236343e-02 err=-1.000e+00 times_s=6.095731e-02,5.520448e-02,5.246397e-02,5.236343e-02,5.204974e-02,5.201705e-02,5.191579e-02
+raw threads=1 run 2 norules tri n=1000 m=500 median_s=5.293175e-02 err=-1.000e+00 times_s=6.089772e-02,5.555344e-02,5.293175e-02,5.248266e-02,5.300399e-02,5.197245e-02,5.199435e-02
+raw threads=1 run 2 nofacts tri n=1000 m=500 median_s=5.260832e-02 err=-1.000e+00 times_s=6.059958e-02,5.559824e-02,5.231424e-02,5.275780e-02,5.206803e-02,5.260832e-02,5.242950e-02
+raw threads=1 run 2 tessera tri n=1000 m=500 median_s=2.022279e-02 err=-1.000e+00 times_s=2.862748e-02,2.330115e-02,1.988580e-02,2.013347e-02,1.998106e-02,2.022279e-02,2.030709e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 0.7% (waited 0s); load 7.00 7.26 7.34
+raw threads=1 run 3 base tri n=1000 m=500 median_s=5.197689e-02 err=-1.000e+00 times_s=6.353473e-02,5.522284e-02,5.155618e-02,5.185648e-02,5.178909e-02,5.197689e-02,5.206090e-02
+raw threads=1 run 3 norules tri n=1000 m=500 median_s=5.273062e-02 err=-1.000e+00 times_s=6.071339e-02,5.564860e-02,5.237119e-02,5.240956e-02,5.273062e-02,5.329745e-02,5.271038e-02
+raw threads=1 run 3 nofacts tri n=1000 m=500 median_s=5.343648e-02 err=-1.000e+00 times_s=6.094496e-02,5.548954e-02,5.343648e-02,5.366886e-02,5.286292e-02,5.282001e-02,5.254031e-02
+raw threads=1 run 3 tessera tri n=1000 m=500 median_s=1.997779e-02 err=-1.000e+00 times_s=2.898657e-02,2.306907e-02,1.987787e-02,1.991335e-02,1.998161e-02,1.997779e-02,1.985216e-02
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.00 7.26 7.34
+raw threads=1 run 4 base tri n=1000 m=500 median_s=5.291582e-02 err=-1.000e+00 times_s=6.188860e-02,5.708631e-02,5.291582e-02,5.293426e-02,5.206653e-02,5.272730e-02,5.227924e-02
+raw threads=1 run 4 norules tri n=1000 m=500 median_s=5.408342e-02 err=-1.000e+00 times_s=6.128330e-02,5.627550e-02,5.375544e-02,5.408342e-02,5.472109e-02,5.397221e-02,5.404634e-02
+raw threads=1 run 4 nofacts tri n=1000 m=500 median_s=5.259418e-02 err=-1.000e+00 times_s=6.284082e-02,5.658571e-02,5.254707e-02,5.245338e-02,5.257178e-02,5.263722e-02,5.259418e-02
+raw threads=1 run 4 tessera tri n=1000 m=500 median_s=2.036997e-02 err=-1.000e+00 times_s=2.877265e-02,2.360724e-02,2.011375e-02,2.032545e-02,2.036997e-02,2.034841e-02,2.043064e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.60 7.17 7.31
+raw threads=1 run 5 base tri n=1000 m=500 median_s=5.279316e-02 err=-1.000e+00 times_s=6.131142e-02,5.615310e-02,5.198748e-02,5.194260e-02,5.279725e-02,5.185796e-02,5.279316e-02
+raw threads=1 run 5 norules tri n=1000 m=500 median_s=5.272718e-02 err=-1.000e+00 times_s=6.102989e-02,5.558784e-02,5.234433e-02,5.272718e-02,5.285158e-02,5.270475e-02,5.226335e-02
+raw threads=1 run 5 nofacts tri n=1000 m=500 median_s=5.231104e-02 err=-1.000e+00 times_s=6.144808e-02,5.587196e-02,5.231104e-02,5.223303e-02,5.221121e-02,5.228738e-02,5.242372e-02
+raw threads=1 run 5 tessera tri n=1000 m=500 median_s=2.003440e-02 err=-1.000e+00 times_s=2.885807e-02,2.332542e-02,1.992294e-02,1.995892e-02,2.006592e-02,2.003440e-02,2.002436e-02
+threads=1  tri 1000 500     base     0.05245 [0.05198, 0.05292] s   err 7.399e-16
+threads=1  tri 1000 500     norules  0.05293 [0.05273, 0.05408] s   err 7.399e-16
+threads=1  tri 1000 500     nofacts  0.05261 [0.05231, 0.05358] s   err 7.399e-16
+threads=1  tri 1000 500     tessera  0.02003 [0.01998, 0.02037] s   err 7.399e-16
+threads=1  tri 1000 500     norules  speedup 0.99x
+threads=1  tri 1000 500     nofacts  speedup 1.00x
+threads=1  tri 1000 500     tessera  speedup 2.62x
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 6.31 7.10 7.28
+raw threads=1 run 1 base tri n=2000 m=1000 median_s=3.603439e-01 err=1.276e-15 times_s=3.890145e-01,3.724447e-01,3.583400e-01,3.603439e-01,3.598118e-01,3.601489e-01,3.604372e-01
+raw threads=1 run 1 norules tri n=2000 m=1000 median_s=3.620853e-01 err=1.276e-15 times_s=3.930459e-01,3.754275e-01,3.620853e-01,3.619207e-01,3.619116e-01,3.626304e-01,3.615807e-01
+raw threads=1 run 1 nofacts tri n=2000 m=1000 median_s=3.612349e-01 err=1.276e-15 times_s=3.923449e-01,3.753446e-01,3.605930e-01,3.612349e-01,3.607108e-01,3.603181e-01,3.617140e-01
+raw threads=1 run 1 tessera tri n=2000 m=1000 median_s=1.398988e-01 err=1.276e-15 times_s=1.684870e-01,1.517029e-01,1.400770e-01,1.398988e-01,1.398655e-01,1.398229e-01,1.398361e-01
+# chiplet 64-71,160-167 busy: max 11%, mean 4.4% (waited 0s); load 5.59 6.89 7.21
+raw threads=1 run 2 base tri n=2000 m=1000 median_s=3.626557e-01 err=-1.000e+00 times_s=3.918969e-01,3.771634e-01,3.621097e-01,3.637634e-01,3.626557e-01,3.625843e-01,3.624782e-01
+raw threads=1 run 2 norules tri n=2000 m=1000 median_s=3.638422e-01 err=-1.000e+00 times_s=3.951735e-01,3.763183e-01,3.638422e-01,3.675359e-01,3.625126e-01,3.630921e-01,3.632005e-01
+raw threads=1 run 2 nofacts tri n=2000 m=1000 median_s=3.646327e-01 err=-1.000e+00 times_s=3.944426e-01,3.791672e-01,3.646327e-01,3.646003e-01,3.637864e-01,3.637854e-01,3.657844e-01
+raw threads=1 run 2 tessera tri n=2000 m=1000 median_s=1.392702e-01 err=-1.000e+00 times_s=1.669708e-01,1.514408e-01,1.392044e-01,1.392702e-01,1.394561e-01,1.390935e-01,1.391249e-01
+# chiplet 64-71,160-167 busy: max 6%, mean 0.8% (waited 160s); load 2.85 5.06 6.45
+raw threads=1 run 3 base tri n=2000 m=1000 median_s=3.613202e-01 err=-1.000e+00 times_s=3.963808e-01,3.758594e-01,3.592268e-01,3.592237e-01,3.613202e-01,3.621490e-01,3.605059e-01
+raw threads=1 run 3 norules tri n=2000 m=1000 median_s=3.624269e-01 err=-1.000e+00 times_s=3.913911e-01,3.755809e-01,3.614073e-01,3.616776e-01,3.624269e-01,3.666593e-01,3.615262e-01
+raw threads=1 run 3 nofacts tri n=2000 m=1000 median_s=3.626934e-01 err=-1.000e+00 times_s=3.976397e-01,3.757695e-01,3.624318e-01,3.628396e-01,3.617973e-01,3.625140e-01,3.626934e-01
+raw threads=1 run 3 tessera tri n=2000 m=1000 median_s=1.396736e-01 err=-1.000e+00 times_s=1.661243e-01,1.505446e-01,1.396151e-01,1.397233e-01,1.396736e-01,1.392604e-01,1.391379e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 2.87 4.96 6.39
+raw threads=1 run 4 base tri n=2000 m=1000 median_s=3.610154e-01 err=-1.000e+00 times_s=3.903843e-01,3.743212e-01,3.610154e-01,3.616947e-01,3.609951e-01,3.606134e-01,3.607824e-01
+raw threads=1 run 4 norules tri n=2000 m=1000 median_s=3.630510e-01 err=-1.000e+00 times_s=3.917721e-01,3.748344e-01,3.668222e-01,3.600662e-01,3.600184e-01,3.613275e-01,3.630510e-01
+raw threads=1 run 4 nofacts tri n=2000 m=1000 median_s=3.610602e-01 err=-1.000e+00 times_s=3.911787e-01,3.734501e-01,3.609911e-01,3.612316e-01,3.595826e-01,3.610602e-01,3.608763e-01
+raw threads=1 run 4 tessera tri n=2000 m=1000 median_s=1.389168e-01 err=-1.000e+00 times_s=1.666013e-01,1.503966e-01,1.383944e-01,1.384146e-01,1.389168e-01,1.398912e-01,1.382406e-01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 2.89 4.90 6.35
+raw threads=1 run 5 base tri n=2000 m=1000 median_s=3.619404e-01 err=-1.000e+00 times_s=3.881064e-01,3.715541e-01,3.585178e-01,3.585472e-01,3.589731e-01,3.619404e-01,3.646183e-01
+raw threads=1 run 5 norules tri n=2000 m=1000 median_s=3.603841e-01 err=-1.000e+00 times_s=3.902166e-01,3.737791e-01,3.600220e-01,3.600272e-01,3.652292e-01,3.592549e-01,3.603841e-01
+raw threads=1 run 5 nofacts tri n=2000 m=1000 median_s=3.635585e-01 err=-1.000e+00 times_s=3.905927e-01,3.721979e-01,3.646501e-01,3.635585e-01,3.592564e-01,3.607444e-01,3.629120e-01
+raw threads=1 run 5 tessera tri n=2000 m=1000 median_s=1.384402e-01 err=-1.000e+00 times_s=1.661409e-01,1.497859e-01,1.385333e-01,1.382420e-01,1.384133e-01,1.381006e-01,1.384402e-01
+threads=1  tri 2000 1000    base     0.3613 [0.3603, 0.3627] s      err 1.276e-15
+threads=1  tri 2000 1000    norules  0.3624 [0.3604, 0.3638] s      err 1.276e-15
+threads=1  tri 2000 1000    nofacts  0.3627 [0.3611, 0.3646] s      err 1.276e-15
+threads=1  tri 2000 1000    tessera  0.1393 [0.1384, 0.1399] s      err 1.276e-15
+threads=1  tri 2000 1000    norules  speedup 1.00x
+threads=1  tri 2000 1000    nofacts  speedup 1.00x
+threads=1  tri 2000 1000    tessera  speedup 2.59x
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 2.98 4.85 6.32
+raw threads=1 run 1 base tri n=4000 m=2000 median_s=2.696216e+00 err=1.959e-15 times_s=2.725901e+00,2.673863e+00,2.690308e+00,2.692089e+00,2.698571e+00,2.696216e+00,2.696567e+00
+raw threads=1 run 1 norules tri n=4000 m=2000 median_s=2.715876e+00 err=1.959e-15 times_s=2.782204e+00,2.720520e+00,2.703238e+00,2.690915e+00,2.719371e+00,2.700140e+00,2.715876e+00
+raw threads=1 run 1 nofacts tri n=4000 m=2000 median_s=2.691416e+00 err=1.959e-15 times_s=2.751444e+00,2.686005e+00,2.692170e+00,2.686676e+00,2.691416e+00,2.687330e+00,2.693203e+00
+raw threads=1 run 1 tessera tri n=4000 m=2000 median_s=1.054738e+00 err=1.958e-15 times_s=1.109652e+00,1.054640e+00,1.055135e+00,1.054738e+00,1.053941e+00,1.054904e+00,1.053720e+00
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 9.75 6.67 6.62
+raw threads=1 run 2 base tri n=4000 m=2000 median_s=2.902627e+00 err=-1.000e+00 times_s=3.029178e+00,3.349730e+00,2.973685e+00,2.902627e+00,2.836461e+00,2.820805e+00,2.799255e+00
+raw threads=1 run 2 norules tri n=4000 m=2000 median_s=2.867822e+00 err=-1.000e+00 times_s=2.835666e+00,2.834841e+00,2.943740e+00,2.867822e+00,2.862403e+00,2.871459e+00,2.891638e+00
+raw threads=1 run 2 nofacts tri n=4000 m=2000 median_s=2.908242e+00 err=-1.000e+00 times_s=2.939525e+00,2.909783e+00,2.902566e+00,2.892689e+00,2.902045e+00,2.908242e+00,2.929328e+00
+raw threads=1 run 2 tessera tri n=4000 m=2000 median_s=1.133503e+00 err=-1.000e+00 times_s=1.210397e+00,1.142830e+00,1.133503e+00,1.116343e+00,1.121595e+00,1.121587e+00,1.136475e+00
+# chiplet 64-71,160-167 busy: max 2%, mean 0.6% (waited 160s); load 7.35 8.80 7.63
+raw threads=1 run 3 base tri n=4000 m=2000 median_s=2.698857e+00 err=-1.000e+00 times_s=2.738594e+00,2.693959e+00,2.698857e+00,2.699445e+00,2.696167e+00,2.688453e+00,2.698986e+00
+raw threads=1 run 3 norules tri n=4000 m=2000 median_s=2.690476e+00 err=-1.000e+00 times_s=2.741411e+00,2.683599e+00,2.695695e+00,2.685281e+00,2.686073e+00,2.699063e+00,2.690476e+00
+raw threads=1 run 3 nofacts tri n=4000 m=2000 median_s=2.686080e+00 err=-1.000e+00 times_s=2.741866e+00,2.686080e+00,2.686431e+00,2.682906e+00,2.682769e+00,2.679181e+00,2.690538e+00
+raw threads=1 run 3 tessera tri n=4000 m=2000 median_s=1.045230e+00 err=-1.000e+00 times_s=1.094557e+00,1.046066e+00,1.045230e+00,1.052874e+00,1.044955e+00,1.044236e+00,1.045087e+00
+# chiplet 64-71,160-167 busy: max 6%, mean 0.7% (waited 0s); load 3.42 7.36 7.21
+raw threads=1 run 4 base tri n=4000 m=2000 median_s=2.673250e+00 err=-1.000e+00 times_s=2.711308e+00,2.671305e+00,2.675821e+00,2.671898e+00,2.666990e+00,2.673250e+00,2.689748e+00
+raw threads=1 run 4 norules tri n=4000 m=2000 median_s=2.675478e+00 err=-1.000e+00 times_s=2.720154e+00,2.669602e+00,2.664502e+00,2.686239e+00,2.675904e+00,2.675478e+00,2.665361e+00
+raw threads=1 run 4 nofacts tri n=4000 m=2000 median_s=2.671511e+00 err=-1.000e+00 times_s=2.733180e+00,2.672042e+00,2.667851e+00,2.678852e+00,2.661246e+00,2.671511e+00,2.663835e+00
+raw threads=1 run 4 tessera tri n=4000 m=2000 median_s=1.046062e+00 err=-1.000e+00 times_s=1.095376e+00,1.047932e+00,1.040862e+00,1.043230e+00,1.039154e+00,1.046062e+00,1.052342e+00
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 2.74 6.29 6.84
+raw threads=1 run 5 base tri n=4000 m=2000 median_s=2.716654e+00 err=-1.000e+00 times_s=2.734630e+00,2.770332e+00,2.760810e+00,2.716654e+00,2.712713e+00,2.708629e+00,2.703846e+00
+raw threads=1 run 5 norules tri n=4000 m=2000 median_s=2.686935e+00 err=-1.000e+00 times_s=2.747056e+00,2.701166e+00,2.684457e+00,2.684352e+00,2.690212e+00,2.679894e+00,2.686935e+00
+raw threads=1 run 5 nofacts tri n=4000 m=2000 median_s=2.678423e+00 err=-1.000e+00 times_s=2.731929e+00,2.678423e+00,2.678009e+00,2.679652e+00,2.688154e+00,2.677005e+00,2.675088e+00
+raw threads=1 run 5 tessera tri n=4000 m=2000 median_s=1.045047e+00 err=-1.000e+00 times_s=1.093894e+00,1.045391e+00,1.045047e+00,1.047587e+00,1.042218e+00,1.044309e+00,1.044680e+00
+threads=1  tri 4000 2000    base     2.699 [2.673, 2.903] s         err 1.959e-15
+threads=1  tri 4000 2000    norules  2.69 [2.675, 2.868] s          err 1.959e-15
+threads=1  tri 4000 2000    nofacts  2.686 [2.672, 2.908] s         err 1.959e-15
+threads=1  tri 4000 2000    tessera  1.046 [1.045, 1.134] s         err 1.958e-15
+threads=1  tri 4000 2000    norules  speedup 1.00x
+threads=1  tri 4000 2000    nofacts  speedup 1.00x
+threads=1  tri 4000 2000    tessera  speedup 2.58x
+# chiplet 64-71,160-167 busy: max 5%, mean 1.2% (waited 0s); load 2.92 5.71 6.60
+raw threads=1 run 1 base diag n=500 m=250 median_s=5.833009e-03 err=3.287e-18 times_s=8.079949e-03,6.650536e-03,5.844075e-03,5.807109e-03,5.795892e-03,5.807510e-03,5.833009e-03
+raw threads=1 run 1 norules diag n=500 m=250 median_s=5.848983e-03 err=3.287e-18 times_s=8.384701e-03,6.916288e-03,5.701880e-03,5.848983e-03,5.787800e-03,5.807050e-03,5.880350e-03
+raw threads=1 run 1 nofacts diag n=500 m=250 median_s=5.844576e-03 err=3.287e-18 times_s=8.236877e-03,6.540078e-03,5.818267e-03,5.863314e-03,5.844576e-03,5.841521e-03,5.833920e-03
+raw threads=1 run 1 tessera diag n=500 m=250 median_s=8.344703e-05 err=1.981e-18 times_s=3.993740e-04,8.344703e-05,8.348597e-05,8.344703e-05,8.033100e-05,8.305599e-05,7.895997e-05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 64s); load 6.85 6.43 6.80
+raw threads=1 run 2 base diag n=500 m=250 median_s=6.101646e-03 err=-1.000e+00 times_s=9.117941e-03,6.958633e-03,6.102787e-03,6.101646e-03,5.930436e-03,5.981493e-03,5.920311e-03
+raw threads=1 run 2 norules diag n=500 m=250 median_s=6.073724e-03 err=-1.000e+00 times_s=8.303989e-03,6.842076e-03,6.087294e-03,6.073724e-03,5.940902e-03,5.960412e-03,5.976827e-03
+raw threads=1 run 2 nofacts diag n=500 m=250 median_s=6.042866e-03 err=-1.000e+00 times_s=8.267684e-03,6.926674e-03,6.229839e-03,5.976966e-03,6.042866e-03,5.916966e-03,5.967141e-03
+raw threads=1 run 2 tessera diag n=500 m=250 median_s=8.945499e-05 err=-1.000e+00 times_s=3.836810e-04,9.520503e-05,9.509397e-05,8.797296e-05,8.945499e-05,8.341600e-05,8.331594e-05
+# chiplet 64-71,160-167 busy: max 23%, mean 1.8% (waited 0s); load 6.85 6.43 6.80
+raw threads=1 run 3 base diag n=500 m=250 median_s=5.941843e-03 err=-1.000e+00 times_s=8.786038e-03,6.949009e-03,6.027563e-03,5.941022e-03,5.872889e-03,5.941843e-03,5.925118e-03
+raw threads=1 run 3 norules diag n=500 m=250 median_s=6.095727e-03 err=-1.000e+00 times_s=8.273653e-03,6.925232e-03,6.087564e-03,6.051199e-03,6.095727e-03,6.131200e-03,6.050699e-03
+raw threads=1 run 3 nofacts diag n=500 m=250 median_s=6.079301e-03 err=-1.000e+00 times_s=8.348857e-03,7.000757e-03,6.101725e-03,6.079301e-03,5.915193e-03,5.920562e-03,5.933351e-03
+raw threads=1 run 3 tessera diag n=500 m=250 median_s=9.211898e-05 err=-1.000e+00 times_s=3.897100e-04,9.450299e-05,9.484403e-05,9.211898e-05,9.012601e-05,8.812302e-05,8.748297e-05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.63 6.39 6.78
+raw threads=1 run 4 base diag n=500 m=250 median_s=6.134976e-03 err=-1.000e+00 times_s=8.733418e-03,6.955287e-03,6.171161e-03,6.119803e-03,6.134976e-03,6.098741e-03,5.759147e-03
+raw threads=1 run 4 norules diag n=500 m=250 median_s=5.900241e-03 err=-1.000e+00 times_s=8.376709e-03,6.962819e-03,6.036197e-03,5.900241e-03,5.892019e-03,5.851937e-03,5.836664e-03
+raw threads=1 run 4 nofacts diag n=500 m=250 median_s=6.161266e-03 err=-1.000e+00 times_s=8.386203e-03,6.996620e-03,6.119242e-03,6.161266e-03,6.048024e-03,5.930746e-03,6.199083e-03
+raw threads=1 run 4 tessera diag n=500 m=250 median_s=9.406201e-05 err=-1.000e+00 times_s=4.174420e-04,9.400299e-05,9.416300e-05,9.404198e-05,9.406201e-05,9.609602e-05,8.550001e-05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 6.63 6.39 6.78
+raw threads=1 run 5 base diag n=500 m=250 median_s=5.919881e-03 err=-1.000e+00 times_s=8.754170e-03,6.845571e-03,5.973091e-03,5.813769e-03,5.845748e-03,5.823745e-03,5.919881e-03
+raw threads=1 run 5 norules diag n=500 m=250 median_s=6.155006e-03 err=-1.000e+00 times_s=8.648861e-03,6.936319e-03,6.190290e-03,6.155006e-03,6.100333e-03,6.071620e-03,6.124520e-03
+raw threads=1 run 5 nofacts diag n=500 m=250 median_s=6.070478e-03 err=-1.000e+00 times_s=8.275596e-03,6.909598e-03,6.096288e-03,6.070478e-03,6.013853e-03,5.931498e-03,5.883846e-03
+raw threads=1 run 5 tessera diag n=500 m=250 median_s=9.410200e-05 err=-1.000e+00 times_s=3.801750e-04,9.101804e-05,9.457296e-05,9.410200e-05,9.421300e-05,8.935505e-05,8.316600e-05
+threads=1  diag 500 250     base     0.005942 [0.005833, 0.006135] s err 3.287e-18
+threads=1  diag 500 250     norules  0.006074 [0.005849, 0.006155] s err 3.287e-18
+threads=1  diag 500 250     nofacts  0.00607 [0.005845, 0.006161] s err 3.287e-18
+threads=1  diag 500 250     tessera  9.212e-05 [8.345e-05, 9.41e-05] s err 1.981e-18
+threads=1  diag 500 250     norules  speedup 0.98x
+threads=1  diag 500 250     nofacts  speedup 0.98x
+threads=1  diag 500 250     tessera  speedup 64.50x
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 6.50 6.37 6.77
+raw threads=1 run 1 base diag n=1000 m=500 median_s=3.694803e-02 err=2.294e-18 times_s=4.690815e-02,4.092442e-02,3.666525e-02,3.694803e-02,3.742567e-02,3.661609e-02,3.642615e-02
+raw threads=1 run 1 norules diag n=1000 m=500 median_s=3.741516e-02 err=2.294e-18 times_s=4.657142e-02,4.041414e-02,3.786187e-02,3.633137e-02,3.741516e-02,3.658376e-02,3.665694e-02
+raw threads=1 run 1 nofacts diag n=1000 m=500 median_s=3.708465e-02 err=2.294e-18 times_s=4.464988e-02,4.041063e-02,3.722171e-02,3.675249e-02,3.669626e-02,3.688320e-02,3.708465e-02
+raw threads=1 run 1 tessera diag n=1000 m=500 median_s=3.542070e-04 err=1.428e-18 times_s=1.680544e-03,3.601350e-04,3.542070e-04,3.455530e-04,3.543170e-04,3.446120e-04,3.513120e-04
+# chiplet 64-71,160-167 busy: max 7%, mean 1.0% (waited 0s); load 6.50 6.37 6.77
+raw threads=1 run 2 base diag n=1000 m=500 median_s=3.704762e-02 err=-1.000e+00 times_s=4.648399e-02,4.016936e-02,3.709138e-02,3.704762e-02,3.656547e-02,3.680617e-02,3.698425e-02
+raw threads=1 run 2 norules diag n=1000 m=500 median_s=3.741111e-02 err=-1.000e+00 times_s=4.527602e-02,4.011741e-02,3.651426e-02,3.670192e-02,3.785306e-02,3.704361e-02,3.741111e-02
+raw threads=1 run 2 nofacts diag n=1000 m=500 median_s=3.690111e-02 err=-1.000e+00 times_s=4.470449e-02,4.010605e-02,3.679604e-02,3.753397e-02,3.690111e-02,3.685399e-02,3.684923e-02
+raw threads=1 run 2 tessera diag n=1000 m=500 median_s=3.524840e-04 err=-1.000e+00 times_s=1.714285e-03,3.635810e-04,3.565700e-04,3.488880e-04,3.504510e-04,3.479070e-04,3.524840e-04
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 6.37 6.34 6.76
+raw threads=1 run 3 base diag n=1000 m=500 median_s=3.688452e-02 err=-1.000e+00 times_s=4.541293e-02,3.993190e-02,3.688452e-02,3.639661e-02,3.672019e-02,3.652249e-02,3.710542e-02
+raw threads=1 run 3 norules diag n=1000 m=500 median_s=3.738267e-02 err=-1.000e+00 times_s=4.590004e-02,4.135955e-02,3.754863e-02,3.649602e-02,3.656899e-02,3.650253e-02,3.738267e-02
+raw threads=1 run 3 nofacts diag n=1000 m=500 median_s=3.799669e-02 err=-1.000e+00 times_s=4.566956e-02,4.106424e-02,3.799669e-02,3.803347e-02,3.776690e-02,3.745476e-02,3.772470e-02
+raw threads=1 run 3 tessera diag n=1000 m=500 median_s=3.505510e-04 err=-1.000e+00 times_s=1.712311e-03,3.992340e-04,3.505510e-04,3.493080e-04,3.471660e-04,3.536550e-04,3.474860e-04
+# chiplet 64-71,160-167 busy: max 5%, mean 0.7% (waited 0s); load 6.37 6.34 6.76
+raw threads=1 run 4 base diag n=1000 m=500 median_s=3.719577e-02 err=-1.000e+00 times_s=4.585693e-02,4.061128e-02,3.844264e-02,3.691695e-02,3.719577e-02,3.684147e-02,3.683901e-02
+raw threads=1 run 4 norules diag n=1000 m=500 median_s=3.702928e-02 err=-1.000e+00 times_s=4.570787e-02,4.105933e-02,3.702928e-02,3.717926e-02,3.698237e-02,3.701591e-02,3.699864e-02
+raw threads=1 run 4 nofacts diag n=1000 m=500 median_s=3.783720e-02 err=-1.000e+00 times_s=4.605871e-02,4.034227e-02,3.707841e-02,3.710107e-02,3.794955e-02,3.783720e-02,3.712940e-02
+raw threads=1 run 4 tessera diag n=1000 m=500 median_s=3.338260e-04 err=-1.000e+00 times_s=1.699823e-03,3.614870e-04,3.440810e-04,3.298100e-04,3.303000e-04,3.338260e-04,3.299200e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 6.34 6.34 6.76
+raw threads=1 run 5 base diag n=1000 m=500 median_s=3.790375e-02 err=-1.000e+00 times_s=4.600793e-02,4.043087e-02,3.716265e-02,3.800040e-02,3.790375e-02,3.780705e-02,3.681152e-02
+raw threads=1 run 5 norules diag n=1000 m=500 median_s=3.714347e-02 err=-1.000e+00 times_s=4.612865e-02,4.033113e-02,3.704297e-02,3.697960e-02,3.714347e-02,3.724853e-02,3.691007e-02
+raw threads=1 run 5 nofacts diag n=1000 m=500 median_s=3.754892e-02 err=-1.000e+00 times_s=4.638972e-02,4.138246e-02,3.751935e-02,3.754892e-02,3.685112e-02,3.673598e-02,3.791503e-02
+raw threads=1 run 5 tessera diag n=1000 m=500 median_s=3.396940e-04 err=-1.000e+00 times_s=1.776830e-03,3.396940e-04,3.345060e-04,3.180620e-04,3.307210e-04,3.456130e-04,3.406960e-04
+threads=1  diag 1000 500    base     0.03705 [0.03688, 0.0379] s    err 2.294e-18
+threads=1  diag 1000 500    norules  0.03738 [0.03703, 0.03742] s   err 2.294e-18
+threads=1  diag 1000 500    nofacts  0.03755 [0.0369, 0.038] s      err 2.294e-18
+threads=1  diag 1000 500    tessera  0.0003506 [0.0003338, 0.0003542] s err 1.428e-18
+threads=1  diag 1000 500    norules  speedup 0.99x
+threads=1  diag 1000 500    nofacts  speedup 0.99x
+threads=1  diag 1000 500    tessera  speedup 105.68x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.5% (waited 0s); load 6.08 6.28 6.74
+raw threads=1 run 1 base diag n=2000 m=1000 median_s=2.444404e-01 err=1.614e-18 times_s=2.726463e-01,2.587550e-01,2.442432e-01,2.444404e-01,2.452294e-01,2.443944e-01,2.444234e-01
+raw threads=1 run 1 norules diag n=2000 m=1000 median_s=2.466278e-01 err=1.614e-18 times_s=2.733967e-01,2.608782e-01,2.483317e-01,2.462255e-01,2.457874e-01,2.461270e-01,2.466278e-01
+raw threads=1 run 1 nofacts diag n=2000 m=1000 median_s=2.432253e-01 err=1.614e-18 times_s=2.788201e-01,2.577867e-01,2.433211e-01,2.432253e-01,2.430254e-01,2.431738e-01,2.429889e-01
+raw threads=1 run 1 tessera diag n=2000 m=1000 median_s=1.564769e-03 err=1.015e-18 times_s=7.063031e-03,1.634084e-03,1.585109e-03,1.546852e-03,1.564769e-03,1.542665e-03,1.540371e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 5.38 6.12 6.68
+raw threads=1 run 2 base diag n=2000 m=1000 median_s=2.407986e-01 err=-1.000e+00 times_s=2.701526e-01,2.614387e-01,2.393747e-01,2.403350e-01,2.399963e-01,2.407986e-01,2.409651e-01
+raw threads=1 run 2 norules diag n=2000 m=1000 median_s=2.436965e-01 err=-1.000e+00 times_s=2.683616e-01,2.558946e-01,2.426440e-01,2.420038e-01,2.424247e-01,2.436965e-01,2.445105e-01
+raw threads=1 run 2 nofacts diag n=2000 m=1000 median_s=2.536888e-01 err=-1.000e+00 times_s=2.820999e-01,2.720656e-01,2.567138e-01,2.536888e-01,2.526786e-01,2.525013e-01,2.523240e-01
+raw threads=1 run 2 tessera diag n=2000 m=1000 median_s=1.592170e-03 err=-1.000e+00 times_s=7.137984e-03,1.692412e-03,1.607312e-03,1.592170e-03,1.581303e-03,1.573462e-03,1.586742e-03
+# chiplet 64-71,160-167 busy: max 5%, mean 0.8% (waited 0s); load 5.09 6.03 6.64
+raw threads=1 run 3 base diag n=2000 m=1000 median_s=2.479368e-01 err=-1.000e+00 times_s=2.694531e-01,2.573524e-01,2.461290e-01,2.482583e-01,2.476213e-01,2.479368e-01,2.460271e-01
+raw threads=1 run 3 norules diag n=2000 m=1000 median_s=2.505281e-01 err=-1.000e+00 times_s=2.787073e-01,2.650712e-01,2.505377e-01,2.505281e-01,2.472695e-01,2.494502e-01,2.488690e-01
+raw threads=1 run 3 nofacts diag n=2000 m=1000 median_s=2.474861e-01 err=-1.000e+00 times_s=2.813171e-01,2.653938e-01,2.474861e-01,2.460675e-01,2.478589e-01,2.429338e-01,2.458569e-01
+raw threads=1 run 3 tessera diag n=2000 m=1000 median_s=1.598499e-03 err=-1.000e+00 times_s=7.095350e-03,1.727815e-03,1.607654e-03,1.593061e-03,1.598499e-03,1.583577e-03,1.594944e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 5.01 6.00 6.63
+raw threads=1 run 4 base diag n=2000 m=1000 median_s=2.440050e-01 err=-1.000e+00 times_s=2.714227e-01,2.567117e-01,2.422776e-01,2.440050e-01,2.445007e-01,2.422014e-01,2.426591e-01
+raw threads=1 run 4 norules diag n=2000 m=1000 median_s=2.456941e-01 err=-1.000e+00 times_s=2.739588e-01,2.614714e-01,2.427269e-01,2.456941e-01,2.473703e-01,2.414741e-01,2.439962e-01
+raw threads=1 run 4 nofacts diag n=2000 m=1000 median_s=2.416107e-01 err=-1.000e+00 times_s=2.689002e-01,2.556928e-01,2.411418e-01,2.413561e-01,2.416107e-01,2.415781e-01,2.461295e-01
+raw threads=1 run 4 tessera diag n=2000 m=1000 median_s=1.547082e-03 err=-1.000e+00 times_s=7.143432e-03,1.641184e-03,1.664239e-03,1.538719e-03,1.545629e-03,1.534303e-03,1.547082e-03
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 4.77 5.92 6.60
+raw threads=1 run 5 base diag n=2000 m=1000 median_s=2.465728e-01 err=-1.000e+00 times_s=2.665312e-01,2.604003e-01,2.508512e-01,2.428967e-01,2.465728e-01,2.453223e-01,2.426896e-01
+raw threads=1 run 5 norules diag n=2000 m=1000 median_s=2.465536e-01 err=-1.000e+00 times_s=2.809404e-01,2.658944e-01,2.471390e-01,2.417797e-01,2.427105e-01,2.465536e-01,2.444014e-01
+raw threads=1 run 5 nofacts diag n=2000 m=1000 median_s=2.420473e-01 err=-1.000e+00 times_s=2.710445e-01,2.620330e-01,2.415064e-01,2.413748e-01,2.418911e-01,2.421533e-01,2.420473e-01
+raw threads=1 run 5 tessera diag n=2000 m=1000 median_s=1.513290e-03 err=-1.000e+00 times_s=6.880024e-03,1.633052e-03,1.520642e-03,1.513290e-03,1.490306e-03,1.492669e-03,1.494041e-03
+threads=1  diag 2000 1000   base     0.2444 [0.2408, 0.2479] s      err 1.614e-18
+threads=1  diag 2000 1000   norules  0.2466 [0.2437, 0.2505] s      err 1.614e-18
+threads=1  diag 2000 1000   nofacts  0.2432 [0.2416, 0.2537] s      err 1.614e-18
+threads=1  diag 2000 1000   tessera  0.001565 [0.001513, 0.001598] s err 1.015e-18
+threads=1  diag 2000 1000   norules  speedup 0.99x
+threads=1  diag 2000 1000   nofacts  speedup 1.00x
+threads=1  diag 2000 1000   tessera  speedup 156.22x
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.55 5.85 6.57
+raw threads=1 run 1 base diag n=4000 m=2000 median_s=1.786331e+00 err=1.152e-18 times_s=1.792303e+00,1.765792e+00,1.793405e+00,1.765868e+00,1.766487e+00,1.796762e+00,1.786331e+00
+raw threads=1 run 1 norules diag n=4000 m=2000 median_s=1.842505e+00 err=1.152e-18 times_s=1.827917e+00,1.842505e+00,1.841721e+00,1.843404e+00,1.848481e+00,1.846423e+00,1.842254e+00
+raw threads=1 run 1 nofacts diag n=4000 m=2000 median_s=1.837840e+00 err=1.152e-18 times_s=1.857943e+00,1.811809e+00,1.820330e+00,1.837840e+00,1.837209e+00,1.838559e+00,1.861771e+00
+raw threads=1 run 1 tessera diag n=4000 m=2000 median_s=7.347833e-03 err=7.135e-19 times_s=3.000947e-02,7.409196e-03,7.347833e-03,7.334933e-03,7.295764e-03,7.435175e-03,7.313741e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.87 5.34 6.18
+raw threads=1 run 2 base diag n=4000 m=2000 median_s=1.786151e+00 err=-1.000e+00 times_s=1.818297e+00,1.803820e+00,1.769088e+00,1.786151e+00,1.776044e+00,1.774477e+00,1.801056e+00
+raw threads=1 run 2 norules diag n=4000 m=2000 median_s=1.791255e+00 err=-1.000e+00 times_s=1.808642e+00,1.791255e+00,1.795201e+00,1.785715e+00,1.808132e+00,1.772630e+00,1.769697e+00
+raw threads=1 run 2 nofacts diag n=4000 m=2000 median_s=1.778643e+00 err=-1.000e+00 times_s=1.813921e+00,1.790981e+00,1.773601e+00,1.782374e+00,1.776184e+00,1.762832e+00,1.778643e+00
+raw threads=1 run 2 tessera diag n=4000 m=2000 median_s=7.362997e-03 err=-1.000e+00 times_s=2.962628e-02,7.405200e-03,7.358009e-03,7.320842e-03,7.383037e-03,7.362997e-03,7.324548e-03
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 4.36 5.15 6.08
+raw threads=1 run 3 base diag n=4000 m=2000 median_s=1.795895e+00 err=-1.000e+00 times_s=1.828531e+00,1.795138e+00,1.790831e+00,1.799110e+00,1.802342e+00,1.795895e+00,1.794198e+00
+raw threads=1 run 3 norules diag n=4000 m=2000 median_s=1.786037e+00 err=-1.000e+00 times_s=1.802169e+00,1.774739e+00,1.770971e+00,1.769146e+00,1.788470e+00,1.786037e+00,1.795060e+00
+raw threads=1 run 3 nofacts diag n=4000 m=2000 median_s=1.783868e+00 err=-1.000e+00 times_s=1.843129e+00,1.803844e+00,1.783868e+00,1.773386e+00,1.772910e+00,1.767968e+00,1.788135e+00
+raw threads=1 run 3 tessera diag n=4000 m=2000 median_s=7.441185e-03 err=-1.000e+00 times_s=3.024681e-02,7.460234e-03,7.441185e-03,7.433253e-03,7.425741e-03,7.510059e-03,7.400673e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 0.6% (waited 0s); load 3.87 4.94 5.97
+raw threads=1 run 4 base diag n=4000 m=2000 median_s=1.791645e+00 err=-1.000e+00 times_s=1.816562e+00,1.784295e+00,1.783495e+00,1.794628e+00,1.791645e+00,1.788691e+00,1.792953e+00
+raw threads=1 run 4 norules diag n=4000 m=2000 median_s=1.768471e+00 err=-1.000e+00 times_s=1.816554e+00,1.781799e+00,1.767056e+00,1.776509e+00,1.768329e+00,1.763388e+00,1.768471e+00
+raw threads=1 run 4 nofacts diag n=4000 m=2000 median_s=1.769281e+00 err=-1.000e+00 times_s=1.805157e+00,1.758964e+00,1.769281e+00,1.769810e+00,1.767126e+00,1.784535e+00,1.754764e+00
+raw threads=1 run 4 tessera diag n=4000 m=2000 median_s=7.343477e-03 err=-1.000e+00 times_s=2.942575e-02,7.404800e-03,7.335816e-03,7.343477e-03,7.320933e-03,7.310156e-03,7.351689e-03
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 3.43 4.71 5.85
+raw threads=1 run 5 base diag n=4000 m=2000 median_s=1.766386e+00 err=-1.000e+00 times_s=1.790387e+00,1.744990e+00,1.778671e+00,1.777559e+00,1.763529e+00,1.766386e+00,1.756023e+00
+raw threads=1 run 5 norules diag n=4000 m=2000 median_s=1.758833e+00 err=-1.000e+00 times_s=1.800590e+00,1.789738e+00,1.755937e+00,1.758100e+00,1.772075e+00,1.758833e+00,1.756962e+00
+raw threads=1 run 5 nofacts diag n=4000 m=2000 median_s=1.765886e+00 err=-1.000e+00 times_s=1.802658e+00,1.756310e+00,1.758449e+00,1.767948e+00,1.756386e+00,1.770392e+00,1.765886e+00
+raw threads=1 run 5 tessera diag n=4000 m=2000 median_s=7.886259e-03 err=-1.000e+00 times_s=2.990776e-02,7.908432e-03,7.886259e-03,7.892548e-03,7.702901e-03,7.705354e-03,7.826328e-03
+threads=1  diag 4000 2000   base     1.786 [1.766, 1.796] s         err 1.152e-18
+threads=1  diag 4000 2000   norules  1.786 [1.759, 1.843] s         err 1.152e-18
+threads=1  diag 4000 2000   nofacts  1.779 [1.766, 1.838] s         err 1.152e-18
+threads=1  diag 4000 2000   tessera  0.007363 [0.007343, 0.007886] s err 7.135e-19
+threads=1  diag 4000 2000   norules  speedup 1.00x
+threads=1  diag 4000 2000   nofacts  speedup 1.00x
+threads=1  diag 4000 2000   tessera  speedup 242.61x
+## dgesv vs dposv alone, 1 thread(s): GLS's systems (n, nrhs) = (500, 126), (125, 1); min of 21
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 3.25 4.51 5.74
+gesv n=500 nrhs=126 min_s=3.871e-03
+posv n=500 nrhs=126 min_s=2.925e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 3.15 4.46 5.71
+gesv n=125 nrhs=1 min_s=6.974e-05
+posv n=125 nrhs=1 min_s=4.148e-05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 3.15 4.46 5.71
+gesv n=1000 nrhs=251 min_s=2.482e-02
+posv n=1000 nrhs=251 min_s=1.781e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 3.06 4.42 5.69
+gesv n=250 nrhs=1 min_s=3.234e-04
+posv n=250 nrhs=1 min_s=1.866e-04
+## 16 thread(s), pinned to CPUs 64-79; waits for 64-71,160-167,72-79,168-175
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 3.06 4.42 5.69
+raw threads=16 run 1 base ols n=500 m=250 median_s=1.694896e-03 err=4.554e-17 times_s=2.385451e-03,1.694896e-03,1.706414e-03,1.687084e-03,1.679482e-03,1.689277e-03,1.694946e-03
+raw threads=16 run 1 norules ols n=500 m=250 median_s=1.641285e-03 err=4.554e-17 times_s=2.282725e-03,1.664119e-03,1.660143e-03,1.614955e-03,1.615275e-03,1.628866e-03,1.641285e-03
+raw threads=16 run 1 nofacts ols n=500 m=250 median_s=1.919786e-03 err=4.554e-17 times_s=3.377643e-03,2.047260e-03,1.925464e-03,1.898545e-03,1.908819e-03,1.913507e-03,1.919786e-03
+raw threads=16 run 1 tessera ols n=500 m=250 median_s=1.149641e-03 err=4.851e-17 times_s=2.037875e-03,1.201769e-03,1.149641e-03,1.166175e-03,1.139255e-03,1.137882e-03,1.142470e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 3.06 4.42 5.69
+raw threads=16 run 2 base ols n=500 m=250 median_s=1.671851e-03 err=-1.000e+00 times_s=2.220281e-03,1.665812e-03,1.657569e-03,1.679112e-03,1.679933e-03,1.671851e-03,1.644991e-03
+raw threads=16 run 2 norules ols n=500 m=250 median_s=1.711481e-03 err=-1.000e+00 times_s=2.188553e-03,1.709688e-03,1.711481e-03,1.687284e-03,1.692222e-03,1.748026e-03,1.719834e-03
+raw threads=16 run 2 nofacts ols n=500 m=250 median_s=1.925605e-03 err=-1.000e+00 times_s=2.388930e-01,5.456258e-02,1.899526e-03,1.877262e-03,1.900798e-03,1.925605e-03,1.944524e-03
+raw threads=16 run 2 tessera ols n=500 m=250 median_s=1.178203e-03 err=-1.000e+00 times_s=2.150836e-03,1.257934e-03,1.189962e-03,1.178203e-03,1.161749e-03,1.168289e-03,1.157131e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.1% (waited 0s); load 4.34 4.66 5.77
+raw threads=16 run 3 base ols n=500 m=250 median_s=1.650869e-03 err=-1.000e+00 times_s=2.299481e-03,1.667634e-03,1.660765e-03,1.650869e-03,1.638410e-03,1.644580e-03,1.624529e-03
+raw threads=16 run 3 norules ols n=500 m=250 median_s=1.673193e-03 err=-1.000e+00 times_s=2.309376e-03,1.689367e-03,1.722928e-03,1.641876e-03,1.673193e-03,1.643348e-03,1.663648e-03
+raw threads=16 run 3 nofacts ols n=500 m=250 median_s=1.925585e-03 err=-1.000e+00 times_s=3.082075e-03,2.001520e-03,1.925775e-03,1.925585e-03,1.910182e-03,1.917703e-03,1.920157e-03
+raw threads=16 run 3 tessera ols n=500 m=250 median_s=1.220567e-03 err=-1.000e+00 times_s=2.225299e-03,1.288411e-03,1.220567e-03,1.181649e-03,1.176752e-03,1.232686e-03,1.157833e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 4.34 4.66 5.77
+raw threads=16 run 4 base ols n=500 m=250 median_s=1.636087e-03 err=-1.000e+00 times_s=2.375957e-03,1.636087e-03,1.665652e-03,1.635906e-03,1.647544e-03,1.632411e-03,1.617408e-03
+raw threads=16 run 4 norules ols n=500 m=250 median_s=1.632231e-03 err=-1.000e+00 times_s=2.151907e-03,1.658010e-03,1.642998e-03,1.626622e-03,1.612081e-03,1.606942e-03,1.632231e-03
+raw threads=16 run 4 nofacts ols n=500 m=250 median_s=1.916922e-03 err=-1.000e+00 times_s=3.112482e-03,2.043614e-03,1.898414e-03,1.868258e-03,1.895319e-03,1.955070e-03,1.916922e-03
+raw threads=16 run 4 tessera ols n=500 m=250 median_s=1.176552e-03 err=-1.000e+00 times_s=2.048160e-03,1.203652e-03,1.164102e-03,1.178804e-03,1.176552e-03,1.168969e-03,1.153366e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 4.23 4.64 5.75
+raw threads=16 run 5 base ols n=500 m=250 median_s=1.672222e-03 err=-1.000e+00 times_s=2.327062e-03,1.672222e-03,1.672642e-03,1.659212e-03,1.646242e-03,1.686043e-03,1.661064e-03
+raw threads=16 run 5 norules ols n=500 m=250 median_s=1.697550e-03 err=-1.000e+00 times_s=2.204938e-03,1.722768e-03,1.724471e-03,1.682457e-03,1.679702e-03,1.697550e-03,1.663448e-03
+raw threads=16 run 5 nofacts ols n=500 m=250 median_s=1.913677e-03 err=-1.000e+00 times_s=3.138972e-03,2.106959e-03,1.920157e-03,1.913677e-03,1.912666e-03,1.894508e-03,1.905435e-03
+raw threads=16 run 5 tessera ols n=500 m=250 median_s=1.155039e-03 err=-1.000e+00 times_s=2.081691e-03,1.205145e-03,1.158954e-03,1.152164e-03,1.147337e-03,1.147157e-03,1.155039e-03
+threads=16 ols 500 250      base     0.001672 [0.001636, 0.001695] s err 4.554e-17
+threads=16 ols 500 250      norules  0.001673 [0.001632, 0.001711] s err 4.554e-17
+threads=16 ols 500 250      nofacts  0.00192 [0.001914, 0.001926] s err 4.554e-17
+threads=16 ols 500 250      tessera  0.001177 [0.00115, 0.001221] s err 4.851e-17
+threads=16 ols 500 250      norules  speedup 1.00x
+threads=16 ols 500 250      nofacts  speedup 0.87x
+threads=16 ols 500 250      tessera  speedup 1.42x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.4% (waited 0s); load 4.23 4.64 5.75
+raw threads=16 run 1 base ols n=1000 m=500 median_s=4.499701e-03 err=5.951e-17 times_s=6.150861e-03,4.897574e-03,4.399961e-03,4.485220e-03,4.511190e-03,4.472030e-03,4.499701e-03
+raw threads=16 run 1 norules ols n=1000 m=500 median_s=4.334652e-03 err=5.951e-17 times_s=6.001716e-03,4.837803e-03,4.334652e-03,4.304146e-03,4.383226e-03,4.311306e-03,4.301082e-03
+raw threads=16 run 1 nofacts ols n=1000 m=500 median_s=4.499993e-03 err=6.004e-17 times_s=6.530026e-03,5.115604e-03,4.466262e-03,4.476867e-03,4.428624e-03,4.499993e-03,4.582146e-03
+raw threads=16 run 1 tessera ols n=1000 m=500 median_s=2.658674e-03 err=5.634e-17 times_s=5.391702e-03,3.353888e-03,2.658674e-03,2.641009e-03,2.689731e-03,2.578433e-03,2.505493e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.3% (waited 0s); load 4.05 4.59 5.73
+raw threads=16 run 2 base ols n=1000 m=500 median_s=4.500793e-03 err=-1.000e+00 times_s=6.458047e-03,4.988882e-03,4.529818e-03,4.493753e-03,4.500793e-03,4.475876e-03,4.488755e-03
+raw threads=16 run 2 norules ols n=1000 m=500 median_s=4.458440e-03 err=-1.000e+00 times_s=6.531158e-03,4.957334e-03,4.403406e-03,4.388124e-03,4.394142e-03,4.462405e-03,4.458440e-03
+raw threads=16 run 2 nofacts ols n=1000 m=500 median_s=4.511389e-03 err=-1.000e+00 times_s=6.575544e-03,5.057917e-03,4.523868e-03,4.452380e-03,4.462997e-03,4.483086e-03,4.511389e-03
+raw threads=16 run 2 tessera ols n=1000 m=500 median_s=2.713117e-03 err=-1.000e+00 times_s=5.552546e-03,3.356782e-03,2.713117e-03,2.754120e-03,2.578473e-03,2.575259e-03,2.601017e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.3% (waited 0s); load 4.05 4.59 5.73
+raw threads=16 run 3 base ols n=1000 m=500 median_s=4.324036e-03 err=-1.000e+00 times_s=6.169930e-03,4.804904e-03,4.255272e-03,4.315082e-03,4.358438e-03,4.291267e-03,4.324036e-03
+raw threads=16 run 3 norules ols n=1000 m=500 median_s=4.513914e-03 err=-1.000e+00 times_s=6.184943e-03,4.830904e-03,4.492881e-03,4.513914e-03,4.550499e-03,4.505230e-03,4.513763e-03
+raw threads=16 run 3 nofacts ols n=1000 m=500 median_s=4.538290e-03 err=-1.000e+00 times_s=6.859134e-03,5.135044e-03,4.599353e-03,4.520433e-03,4.538290e-03,4.533153e-03,4.527073e-03
+raw threads=16 run 3 tessera ols n=1000 m=500 median_s=2.723964e-03 err=-1.000e+00 times_s=5.771698e-03,3.427468e-03,2.723964e-03,2.814411e-03,2.678535e-03,2.705485e-03,2.646656e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 39%, mean 1.8% (waited 0s); load 4.29 4.63 5.74
+raw threads=16 run 4 base ols n=1000 m=500 median_s=6.468278e-01 err=-1.000e+00 times_s=5.792368e-01,6.468278e-01,8.610148e-01,8.009930e-01,7.493384e-01,1.144865e-02,4.265517e-03
+raw threads=16 run 4 norules ols n=1000 m=500 median_s=4.581636e-03 err=-1.000e+00 times_s=3.578813e-01,5.270619e-03,4.568066e-03,4.581636e-03,4.571531e-03,4.520523e-03,4.617691e-03
+raw threads=16 run 4 nofacts ols n=1000 m=500 median_s=4.493132e-03 err=-1.000e+00 times_s=8.776126e-03,5.115514e-03,4.475264e-03,4.472481e-03,4.477639e-03,4.535556e-03,4.493132e-03
+raw threads=16 run 4 tessera ols n=1000 m=500 median_s=2.587107e-03 err=-1.000e+00 times_s=1.154926e-01,3.753321e-03,2.594637e-03,2.577893e-03,2.514086e-03,2.587107e-03,2.576360e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 30%, mean 2.6% (waited 32s); load 10.44 6.29 6.26
+raw threads=16 run 5 base ols n=1000 m=500 median_s=4.260430e-03 err=-1.000e+00 times_s=1.204352e-01,4.874459e-03,4.306309e-03,4.260430e-03,4.167910e-03,4.105875e-03,4.157014e-03
+raw threads=16 run 5 norules ols n=1000 m=500 median_s=4.431899e-03 err=-1.000e+00 times_s=6.367477e-01,5.202817e-03,4.457207e-03,4.379681e-03,4.401803e-03,4.431899e-03,4.374642e-03
+raw threads=16 run 5 nofacts ols n=1000 m=500 median_s=4.527534e-03 err=-1.000e+00 times_s=6.796409e-03,5.037496e-03,4.527534e-03,4.504690e-03,4.551721e-03,4.497288e-03,4.517249e-03
+raw threads=16 run 5 tessera ols n=1000 m=500 median_s=2.740078e-03 err=-1.000e+00 times_s=5.414257e-03,3.373858e-03,2.567567e-03,2.569219e-03,2.530411e-03,2.740078e-03,2.786639e-03
+threads=16 ols 1000 500     base     0.0045 [0.00426, 0.6468] s     err 5.951e-17
+threads=16 ols 1000 500     norules  0.004458 [0.004335, 0.004582] s err 5.951e-17
+threads=16 ols 1000 500     nofacts  0.004511 [0.004493, 0.004538] s err 6.004e-17
+threads=16 ols 1000 500     tessera  0.002713 [0.002587, 0.00274] s err 5.634e-17
+threads=16 ols 1000 500     norules  speedup 1.01x
+threads=16 ols 1000 500     nofacts  speedup 1.00x
+threads=16 ols 1000 500     tessera  speedup 1.66x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 8%, mean 0.6% (waited 64s); load 9.19 7.08 6.56
+raw threads=16 run 1 base ols n=2000 m=1000 median_s=1.576823e-02 err=6.154e-17 times_s=2.000233e-02,1.811759e-02,1.570271e-02,1.570227e-02,1.580551e-02,1.576823e-02,1.563076e-02
+raw threads=16 run 1 norules ols n=2000 m=1000 median_s=1.592479e-02 err=6.154e-17 times_s=2.029585e-02,1.874374e-02,1.578183e-02,1.574348e-02,1.592479e-02,1.594279e-02,1.587890e-02
+raw threads=16 run 1 nofacts ols n=2000 m=1000 median_s=1.668977e-02 err=6.154e-17 times_s=3.974474e-01,1.896264e-02,1.665216e-02,1.666975e-02,1.641918e-02,1.669553e-02,1.668977e-02
+raw threads=16 run 1 tessera ols n=2000 m=1000 median_s=1.076950e-02 err=6.185e-17 times_s=1.690414e-02,1.344481e-02,1.073623e-02,1.072736e-02,1.083237e-02,1.076950e-02,1.067362e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.8% (waited 0s); load 9.19 7.08 6.56
+raw threads=16 run 2 base ols n=2000 m=1000 median_s=1.590154e-02 err=-1.000e+00 times_s=1.944226e-02,1.824845e-02,1.584464e-02,1.574110e-02,1.588777e-02,1.590154e-02,1.596897e-02
+raw threads=16 run 2 norules ols n=2000 m=1000 median_s=1.668667e-02 err=-1.000e+00 times_s=2.129670e-02,1.906308e-02,1.666061e-02,1.668667e-02,1.647220e-02,1.670698e-02,1.653858e-02
+raw threads=16 run 2 nofacts ols n=2000 m=1000 median_s=1.674703e-02 err=-1.000e+00 times_s=2.129684e-02,1.922686e-02,1.674703e-02,1.685566e-02,1.671781e-02,1.664564e-02,1.668525e-02
+raw threads=16 run 2 tessera ols n=2000 m=1000 median_s=1.100147e-02 err=-1.000e+00 times_s=1.678843e-02,1.356667e-02,1.085504e-02,1.073504e-02,1.076367e-02,1.100147e-02,1.110997e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 96s); load 6.48 6.94 6.57
+raw threads=16 run 3 base ols n=2000 m=1000 median_s=1.554561e-02 err=-1.000e+00 times_s=1.948283e-02,1.807144e-02,1.554561e-02,1.555651e-02,1.537088e-02,1.546716e-02,1.551818e-02
+raw threads=16 run 3 norules ols n=2000 m=1000 median_s=1.580598e-02 err=-1.000e+00 times_s=2.029003e-02,1.824276e-02,1.572240e-02,1.576084e-02,1.578487e-02,1.580598e-02,1.594073e-02
+raw threads=16 run 3 nofacts ols n=2000 m=1000 median_s=1.663597e-02 err=-1.000e+00 times_s=2.141329e-02,1.897632e-02,1.661772e-02,1.649160e-02,1.712328e-02,1.663597e-02,1.649109e-02
+raw threads=16 run 3 tessera ols n=2000 m=1000 median_s=1.056356e-02 err=-1.000e+00 times_s=1.653138e-02,1.330808e-02,1.058391e-02,1.056356e-02,1.048482e-02,1.044231e-02,1.041190e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.4% (waited 0s); load 6.29 6.89 6.56
+raw threads=16 run 4 base ols n=2000 m=1000 median_s=1.559752e-02 err=-1.000e+00 times_s=1.927784e-02,1.741037e-02,1.559956e-02,1.551032e-02,1.546883e-02,1.559752e-02,1.547316e-02
+raw threads=16 run 4 norules ols n=2000 m=1000 median_s=1.535844e-02 err=-1.000e+00 times_s=2.019609e-02,1.777502e-02,1.540179e-02,1.535844e-02,1.535398e-02,1.531770e-02,1.533530e-02
+raw threads=16 run 4 nofacts ols n=2000 m=1000 median_s=1.695256e-02 err=-1.000e+00 times_s=2.185630e-02,1.912143e-02,1.703009e-02,1.691381e-02,1.679869e-02,1.685995e-02,1.695256e-02
+raw threads=16 run 4 tessera ols n=2000 m=1000 median_s=1.091894e-02 err=-1.000e+00 times_s=1.723498e-02,1.346695e-02,1.092856e-02,1.091894e-02,1.071758e-02,1.063479e-02,1.086529e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 6.29 6.89 6.56
+raw threads=16 run 5 base ols n=2000 m=1000 median_s=1.493184e-02 err=-1.000e+00 times_s=8.131917e-01,1.701213e-02,1.436238e-02,1.493184e-02,1.499909e-02,1.487782e-02,1.448302e-02
+raw threads=16 run 5 norules ols n=2000 m=1000 median_s=1.612737e-02 err=-1.000e+00 times_s=1.897811e-02,1.875084e-02,1.598044e-02,1.622641e-02,1.598098e-02,1.612737e-02,1.588928e-02
+raw threads=16 run 5 nofacts ols n=2000 m=1000 median_s=1.709851e-02 err=-1.000e+00 times_s=2.217651e-02,1.856261e-02,1.709851e-02,1.696119e-02,1.703828e-02,1.712597e-02,1.707773e-02
+raw threads=16 run 5 tessera ols n=2000 m=1000 median_s=1.091672e-02 err=-1.000e+00 times_s=1.651269e-02,1.359890e-02,1.098975e-02,1.090437e-02,1.088719e-02,1.091672e-02,1.085184e-02
+threads=16 ols 2000 1000    base     0.0156 [0.01493, 0.0159] s     err 6.154e-17
+threads=16 ols 2000 1000    norules  0.01592 [0.01536, 0.01669] s   err 6.154e-17
+threads=16 ols 2000 1000    nofacts  0.01675 [0.01664, 0.0171] s    err 6.154e-17
+threads=16 ols 2000 1000    tessera  0.01092 [0.01056, 0.011] s     err 6.185e-17
+threads=16 ols 2000 1000    norules  speedup 0.98x
+threads=16 ols 2000 1000    nofacts  speedup 0.93x
+threads=16 ols 2000 1000    tessera  speedup 1.43x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 44%, mean 1.5% (waited 0s); load 6.18 6.86 6.55
+raw threads=16 run 1 base ols n=4000 m=2000 median_s=7.447496e-02 err=6.095e-17 times_s=8.816702e-02,8.244684e-02,7.335598e-02,7.422836e-02,7.449184e-02,7.447496e-02,7.356172e-02
+raw threads=16 run 1 norules ols n=4000 m=2000 median_s=7.531144e-02 err=6.095e-17 times_s=9.010627e-02,8.280589e-02,7.415530e-02,7.429430e-02,7.460406e-02,7.531144e-02,7.588881e-02
+raw threads=16 run 1 nofacts ols n=4000 m=2000 median_s=6.852816e-02 err=6.095e-17 times_s=8.594102e-02,7.723788e-02,6.813547e-02,6.852816e-02,6.891865e-02,6.709720e-02,6.839944e-02
+raw threads=16 run 1 tessera ols n=4000 m=2000 median_s=5.088454e-02 err=5.979e-17 times_s=6.627889e-02,5.721139e-02,5.093502e-02,5.075762e-02,5.088105e-02,5.088454e-02,5.007113e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 32s); load 5.58 6.61 6.48
+raw threads=16 run 2 base ols n=4000 m=2000 median_s=7.290869e-02 err=-1.000e+00 times_s=8.900219e-02,8.155358e-02,7.276952e-02,7.210707e-02,7.290869e-02,7.341188e-02,7.258508e-02
+raw threads=16 run 2 norules ols n=4000 m=2000 median_s=7.342278e-02 err=-1.000e+00 times_s=8.905108e-02,8.230631e-02,7.287106e-02,7.342754e-02,7.342278e-02,7.232901e-02,7.273389e-02
+raw threads=16 run 2 nofacts ols n=4000 m=2000 median_s=6.804153e-02 err=-1.000e+00 times_s=8.767840e-02,7.785418e-02,6.775990e-02,6.759130e-02,6.789178e-02,6.804153e-02,6.845104e-02
+raw threads=16 run 2 tessera ols n=4000 m=2000 median_s=5.108136e-02 err=-1.000e+00 times_s=6.611978e-02,5.746530e-02,5.088395e-02,5.100617e-02,5.095461e-02,5.110961e-02,5.108136e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 5.46 6.57 6.47
+raw threads=16 run 3 base ols n=4000 m=2000 median_s=7.322831e-02 err=-1.000e+00 times_s=8.853098e-02,8.186061e-02,7.282850e-02,7.371201e-02,7.277906e-02,7.322831e-02,7.256105e-02
+raw threads=16 run 3 norules ols n=4000 m=2000 median_s=7.328670e-02 err=-1.000e+00 times_s=8.896603e-02,8.321234e-02,7.328670e-02,7.287121e-02,7.310017e-02,7.353221e-02,7.295214e-02
+raw threads=16 run 3 nofacts ols n=4000 m=2000 median_s=6.857952e-02 err=-1.000e+00 times_s=8.788333e-02,7.755183e-02,6.814491e-02,6.840792e-02,6.788936e-02,6.857952e-02,6.860733e-02
+raw threads=16 run 3 tessera ols n=4000 m=2000 median_s=5.247911e-02 err=-1.000e+00 times_s=6.741635e-02,5.862079e-02,5.247911e-02,5.207499e-02,5.215016e-02,5.243490e-02,5.263970e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.2% (waited 0s); load 5.26 6.51 6.45
+raw threads=16 run 4 base ols n=4000 m=2000 median_s=7.388050e-02 err=-1.000e+00 times_s=8.875575e-02,8.131025e-02,7.240618e-02,7.388050e-02,7.485396e-02,7.280685e-02,7.290204e-02
+raw threads=16 run 4 norules ols n=4000 m=2000 median_s=7.391125e-02 err=-1.000e+00 times_s=8.969121e-02,8.496660e-02,7.379930e-02,7.391125e-02,7.360216e-02,7.498582e-02,7.387121e-02
+raw threads=16 run 4 nofacts ols n=4000 m=2000 median_s=6.938302e-02 err=-1.000e+00 times_s=8.752469e-02,7.733259e-02,6.959088e-02,6.910984e-02,6.811865e-02,6.938302e-02,6.887002e-02
+raw threads=16 run 4 tessera ols n=4000 m=2000 median_s=5.160021e-02 err=-1.000e+00 times_s=6.725209e-02,5.842682e-02,5.142116e-02,5.151351e-02,5.138118e-02,5.160021e-02,5.181996e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.6% (waited 0s); load 5.26 6.51 6.45
+raw threads=16 run 5 base ols n=4000 m=2000 median_s=7.297343e-02 err=-1.000e+00 times_s=8.734370e-02,8.177136e-02,7.272458e-02,7.238538e-02,7.256185e-02,7.297343e-02,7.367864e-02
+raw threads=16 run 5 norules ols n=4000 m=2000 median_s=7.415948e-02 err=-1.000e+00 times_s=8.984115e-02,8.291676e-02,7.426409e-02,7.415948e-02,7.410376e-02,7.245113e-02,7.248926e-02
+raw threads=16 run 5 nofacts ols n=4000 m=2000 median_s=6.857788e-02 err=-1.000e+00 times_s=8.564533e-02,7.768880e-02,6.827171e-02,6.994422e-02,6.852018e-02,6.857788e-02,6.796090e-02
+raw threads=16 run 5 tessera ols n=4000 m=2000 median_s=5.101509e-02 err=-1.000e+00 times_s=6.624702e-02,5.775327e-02,5.093983e-02,5.096868e-02,5.101664e-02,5.101509e-02,5.099847e-02
+threads=16 ols 4000 2000    base     0.07323 [0.07291, 0.07447] s   err 6.095e-17
+threads=16 ols 4000 2000    norules  0.07391 [0.07329, 0.07531] s   err 6.095e-17
+threads=16 ols 4000 2000    nofacts  0.06858 [0.06804, 0.06938] s   err 6.095e-17
+threads=16 ols 4000 2000    tessera  0.05108 [0.05088, 0.05248] s   err 5.979e-17
+threads=16 ols 4000 2000    norules  speedup 0.99x
+threads=16 ols 4000 2000    nofacts  speedup 1.07x
+threads=16 ols 4000 2000    tessera  speedup 1.43x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.3% (waited 0s); load 6.36 6.72 6.52
+raw threads=16 run 1 base gls n=500 m=125 median_s=5.024337e-03 err=7.200e-17 times_s=7.484000e-03,5.614359e-03,5.052890e-03,5.004577e-03,5.018597e-03,5.024337e-03,4.952107e-03
+raw threads=16 run 1 norules gls n=500 m=125 median_s=4.856693e-03 err=7.200e-17 times_s=7.752517e-03,5.486847e-03,4.820147e-03,4.876803e-03,4.856693e-03,4.794198e-03,4.778074e-03
+raw threads=16 run 1 nofacts gls n=500 m=125 median_s=4.828310e-03 err=7.200e-17 times_s=8.015425e-03,5.695352e-03,5.007481e-03,4.828310e-03,4.796431e-03,4.802451e-03,4.800518e-03
+raw threads=16 run 1 tessera gls n=500 m=125 median_s=2.112238e-03 err=8.423e-17 times_s=6.051181e-03,3.163930e-03,2.119278e-03,2.088282e-03,2.112238e-03,2.085177e-03,2.086239e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 6.17 6.67 6.50
+raw threads=16 run 2 base gls n=500 m=125 median_s=4.977346e-03 err=-1.000e+00 times_s=8.291652e-03,5.625106e-03,4.951866e-03,4.866889e-03,4.943323e-03,5.009474e-03,4.977346e-03
+raw threads=16 run 2 norules gls n=500 m=125 median_s=4.981401e-03 err=-1.000e+00 times_s=7.933170e-03,5.642202e-03,4.991707e-03,4.910645e-03,4.981401e-03,4.962012e-03,4.970836e-03
+raw threads=16 run 2 nofacts gls n=500 m=125 median_s=5.032759e-03 err=-1.000e+00 times_s=8.038740e-03,5.655092e-03,5.009454e-03,5.032759e-03,5.045769e-03,4.980730e-03,5.009955e-03
+raw threads=16 run 2 tessera gls n=500 m=125 median_s=2.120550e-03 err=-1.000e+00 times_s=6.288650e-03,3.182218e-03,2.120550e-03,2.113119e-03,2.102734e-03,2.118968e-03,2.122884e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 20%, mean 0.9% (waited 0s); load 6.17 6.67 6.50
+raw threads=16 run 3 base gls n=500 m=125 median_s=4.912567e-03 err=-1.000e+00 times_s=5.281689e-01,5.599327e-03,4.883092e-03,4.883253e-03,4.912567e-03,4.924936e-03,4.894540e-03
+raw threads=16 run 3 norules gls n=500 m=125 median_s=5.039109e-03 err=-1.000e+00 times_s=9.117212e-03,5.721262e-03,5.035994e-03,5.039109e-03,5.046530e-03,5.015954e-03,4.921030e-03
+raw threads=16 run 3 nofacts gls n=500 m=125 median_s=5.005898e-03 err=-1.000e+00 times_s=8.974476e-03,5.689454e-03,5.016775e-03,5.005898e-03,4.950445e-03,4.973399e-03,4.980420e-03
+raw threads=16 run 3 tessera gls n=500 m=125 median_s=2.135443e-03 err=-1.000e+00 times_s=6.624519e-03,3.256340e-03,2.144937e-03,2.135443e-03,2.110725e-03,2.082662e-03,2.111536e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 96s); load 6.06 6.57 6.49
+raw threads=16 run 4 base gls n=500 m=125 median_s=4.863894e-03 err=-1.000e+00 times_s=8.221207e-03,5.625817e-03,4.969523e-03,4.863894e-03,4.766186e-03,4.785054e-03,4.781168e-03
+raw threads=16 run 4 norules gls n=500 m=125 median_s=5.015924e-03 err=-1.000e+00 times_s=8.418855e-03,5.601981e-03,4.991778e-03,5.050576e-03,5.001892e-03,5.009313e-03,5.015924e-03
+raw threads=16 run 4 nofacts gls n=500 m=125 median_s=5.003665e-03 err=-1.000e+00 times_s=8.955127e-03,5.620810e-03,5.020941e-03,4.972599e-03,4.979218e-03,5.002794e-03,5.003665e-03
+raw threads=16 run 4 tessera gls n=500 m=125 median_s=2.150676e-03 err=-1.000e+00 times_s=8.952303e-03,3.271283e-03,2.163566e-03,2.150676e-03,2.145377e-03,2.081571e-03,2.077465e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 5.74 6.50 6.47
+raw threads=16 run 5 base gls n=500 m=125 median_s=4.980570e-03 err=-1.000e+00 times_s=8.043918e-03,5.617645e-03,4.999929e-03,4.969053e-03,4.944827e-03,4.980570e-03,4.963444e-03
+raw threads=16 run 5 norules gls n=500 m=125 median_s=4.962012e-03 err=-1.000e+00 times_s=9.101709e-03,5.633269e-03,5.014121e-03,4.957806e-03,4.962012e-03,4.928782e-03,4.931766e-03
+raw threads=16 run 5 nofacts gls n=500 m=125 median_s=5.001381e-03 err=-1.000e+00 times_s=8.716196e-03,5.761984e-03,5.058999e-03,4.986970e-03,5.001381e-03,4.986399e-03,4.977054e-03
+raw threads=16 run 5 tessera gls n=500 m=125 median_s=2.098857e-03 err=-1.000e+00 times_s=6.306518e-03,3.161466e-03,2.113349e-03,2.075833e-03,2.088983e-03,2.098857e-03,2.083294e-03
+threads=16 gls 500 125      base     0.004977 [0.004864, 0.005024] s err 7.200e-17
+threads=16 gls 500 125      norules  0.004981 [0.004857, 0.005039] s err 7.200e-17
+threads=16 gls 500 125      nofacts  0.005004 [0.004828, 0.005033] s err 7.200e-17
+threads=16 gls 500 125      tessera  0.002121 [0.002099, 0.002151] s err 8.423e-17
+threads=16 gls 500 125      norules  speedup 1.00x
+threads=16 gls 500 125      nofacts  speedup 0.99x
+threads=16 gls 500 125      tessera  speedup 2.35x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.3% (waited 0s); load 5.74 6.50 6.47
+raw threads=16 run 1 base gls n=1000 m=250 median_s=1.732466e-02 err=9.354e-17 times_s=2.432395e-02,2.018211e-02,1.732466e-02,1.736195e-02,1.725481e-02,1.731581e-02,1.726011e-02
+raw threads=16 run 1 norules gls n=1000 m=250 median_s=1.717843e-02 err=9.354e-17 times_s=2.514440e-02,1.970616e-02,1.717843e-02,1.723315e-02,1.710111e-02,1.711817e-02,1.704027e-02
+raw threads=16 run 1 nofacts gls n=1000 m=250 median_s=1.730594e-02 err=9.354e-17 times_s=3.995090e-02,1.971437e-02,1.730594e-02,1.688202e-02,1.732309e-02,1.729374e-02,1.720462e-02
+raw threads=16 run 1 tessera gls n=1000 m=250 median_s=8.953445e-03 err=9.290e-17 times_s=1.842156e-02,1.255726e-02,8.954006e-03,8.797629e-03,8.953445e-03,8.833794e-03,8.811500e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 5.40 6.40 6.44
+raw threads=16 run 2 base gls n=1000 m=250 median_s=1.711969e-02 err=-1.000e+00 times_s=2.462832e-02,2.034869e-02,1.727674e-02,1.690102e-02,1.673990e-02,1.711969e-02,1.705249e-02
+raw threads=16 run 2 norules gls n=1000 m=250 median_s=1.707994e-02 err=-1.000e+00 times_s=2.553462e-02,1.967980e-02,1.715575e-02,1.667046e-02,1.700859e-02,1.674093e-02,1.707994e-02
+raw threads=16 run 2 nofacts gls n=1000 m=250 median_s=1.653453e-02 err=-1.000e+00 times_s=2.530498e-02,1.888552e-02,1.623861e-02,1.636184e-02,1.649524e-02,1.653453e-02,1.677575e-02
+raw threads=16 run 2 tessera gls n=1000 m=250 median_s=9.225156e-03 err=-1.000e+00 times_s=1.827086e-02,1.305625e-02,9.202302e-03,9.225156e-03,9.252839e-03,9.202582e-03,8.978813e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 6.57 6.62 6.51
+raw threads=16 run 3 base gls n=1000 m=250 median_s=1.723661e-02 err=-1.000e+00 times_s=2.446039e-02,2.049104e-02,1.729337e-02,1.709634e-02,1.707699e-02,1.721173e-02,1.723661e-02
+raw threads=16 run 3 norules gls n=1000 m=250 median_s=1.690266e-02 err=-1.000e+00 times_s=2.529636e-02,1.911619e-02,1.687700e-02,1.690266e-02,1.695325e-02,1.677853e-02,1.663238e-02
+raw threads=16 run 3 nofacts gls n=1000 m=250 median_s=1.711562e-02 err=-1.000e+00 times_s=2.434409e-02,1.968471e-02,1.710596e-02,1.712882e-02,1.709231e-02,1.710784e-02,1.711562e-02
+raw threads=16 run 3 tessera gls n=1000 m=250 median_s=8.940144e-03 err=-1.000e+00 times_s=1.907090e-02,1.251106e-02,8.940144e-03,9.054007e-03,8.740593e-03,8.813203e-03,8.866102e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.2% (waited 0s); load 6.45 6.60 6.50
+raw threads=16 run 4 base gls n=1000 m=250 median_s=1.703402e-02 err=-1.000e+00 times_s=2.431018e-02,1.961082e-02,1.710399e-02,1.698245e-02,1.702059e-02,1.678313e-02,1.703402e-02
+raw threads=16 run 4 norules gls n=1000 m=250 median_s=1.713802e-02 err=-1.000e+00 times_s=2.399989e-02,1.964488e-02,1.713802e-02,1.716203e-02,1.702015e-02,1.713471e-02,1.710856e-02
+raw threads=16 run 4 nofacts gls n=1000 m=250 median_s=1.706905e-02 err=-1.000e+00 times_s=2.389903e-02,1.962354e-02,1.706905e-02,1.708954e-02,1.686600e-02,1.677482e-02,1.698840e-02
+raw threads=16 run 4 tessera gls n=1000 m=250 median_s=9.025705e-03 err=-1.000e+00 times_s=1.839090e-02,1.247544e-02,9.202021e-03,9.025705e-03,8.946274e-03,8.942399e-03,8.983030e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.4% (waited 0s); load 5.91 6.48 6.46
+raw threads=16 run 5 base gls n=1000 m=250 median_s=1.710961e-02 err=-1.000e+00 times_s=2.366159e-02,1.957608e-02,1.706993e-02,1.704827e-02,1.709029e-02,1.710961e-02,1.715298e-02
+raw threads=16 run 5 norules gls n=1000 m=250 median_s=1.713488e-02 err=-1.000e+00 times_s=2.447960e-02,1.931856e-02,1.723593e-02,1.713488e-02,1.679052e-02,1.649060e-02,1.691306e-02
+raw threads=16 run 5 nofacts gls n=1000 m=250 median_s=1.701952e-02 err=-1.000e+00 times_s=2.497276e-02,1.944275e-02,1.663307e-02,1.669781e-02,1.692020e-02,1.732996e-02,1.701952e-02
+raw threads=16 run 5 tessera gls n=1000 m=250 median_s=8.935268e-03 err=-1.000e+00 times_s=1.874444e-02,1.255225e-02,8.910840e-03,8.897250e-03,9.012284e-03,8.915237e-03,8.935268e-03
+threads=16 gls 1000 250     base     0.01712 [0.01703, 0.01732] s   err 9.354e-17
+threads=16 gls 1000 250     norules  0.01713 [0.0169, 0.01718] s    err 9.354e-17
+threads=16 gls 1000 250     nofacts  0.01707 [0.01653, 0.01731] s   err 9.354e-17
+threads=16 gls 1000 250     tessera  0.008953 [0.008935, 0.009225] s err 9.290e-17
+threads=16 gls 1000 250     norules  speedup 1.00x
+threads=16 gls 1000 250     nofacts  speedup 1.00x
+threads=16 gls 1000 250     tessera  speedup 1.91x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.1% (waited 0s); load 5.76 6.44 6.45
+raw threads=16 run 1 base gls n=2000 m=500 median_s=6.038293e-02 err=8.801e-17 times_s=8.816152e-02,7.164657e-02,6.038293e-02,6.015863e-02,6.172400e-02,5.947506e-02,5.910457e-02
+raw threads=16 run 1 norules gls n=2000 m=500 median_s=6.165045e-02 err=8.801e-17 times_s=5.933536e-01,7.284081e-02,6.135555e-02,6.153516e-02,6.165045e-02,6.191276e-02,6.098182e-02
+raw threads=16 run 1 nofacts gls n=2000 m=500 median_s=5.822582e-02 err=8.801e-17 times_s=3.417854e-01,6.659368e-02,5.694724e-02,5.843047e-02,5.681941e-02,5.822582e-02,5.732052e-02
+raw threads=16 run 1 tessera gls n=2000 m=500 median_s=3.837649e-02 err=8.880e-17 times_s=1.942045e-01,4.749140e-02,3.813186e-02,3.832953e-02,3.837649e-02,3.825122e-02,3.853413e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.4% (waited 0s); load 4.37 5.97 6.29
+raw threads=16 run 2 base gls n=2000 m=500 median_s=5.958170e-02 err=-1.000e+00 times_s=4.603147e-01,6.940842e-02,5.880686e-02,5.893206e-02,5.958170e-02,5.803259e-02,6.058658e-02
+raw threads=16 run 2 norules gls n=2000 m=500 median_s=6.073731e-02 err=-1.000e+00 times_s=9.050189e-02,6.950106e-02,5.932311e-02,6.073731e-02,5.952902e-02,6.079240e-02,6.065315e-02
+raw threads=16 run 2 nofacts gls n=2000 m=500 median_s=6.056340e-02 err=-1.000e+00 times_s=8.822645e-02,7.163855e-02,6.099019e-02,5.920876e-02,5.931348e-02,5.979947e-02,6.056340e-02
+raw threads=16 run 2 tessera gls n=2000 m=500 median_s=3.878900e-02 err=-1.000e+00 times_s=6.395385e-02,5.026951e-02,3.878900e-02,3.874776e-02,3.857845e-02,3.876329e-02,3.885225e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.5% (waited 0s); load 4.19 5.74 6.20
+raw threads=16 run 3 base gls n=2000 m=500 median_s=5.932333e-02 err=-1.000e+00 times_s=1.395665e-01,6.902670e-02,5.929663e-02,5.891744e-02,5.809373e-02,5.932333e-02,5.963465e-02
+raw threads=16 run 3 norules gls n=2000 m=500 median_s=6.236067e-02 err=-1.000e+00 times_s=9.002811e-02,7.329995e-02,6.187360e-02,6.199890e-02,6.236067e-02,6.263743e-02,6.123077e-02
+raw threads=16 run 3 nofacts gls n=2000 m=500 median_s=6.059555e-02 err=-1.000e+00 times_s=2.926535e+00,2.048010e+00,5.918552e-02,6.028283e-02,6.059555e-02,6.028668e-02,6.068582e-02
+raw threads=16 run 3 tessera gls n=2000 m=500 median_s=3.922234e-02 err=-1.000e+00 times_s=9.349761e-01,5.005487e-02,3.922234e-02,3.919581e-02,3.943341e-02,3.909655e-02,3.919065e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.4% (waited 96s); load 3.51 4.99 5.86
+raw threads=16 run 4 base gls n=2000 m=500 median_s=6.088153e-02 err=-1.000e+00 times_s=8.812963e-02,7.183633e-02,6.057722e-02,6.039587e-02,6.088153e-02,5.981990e-02,6.090473e-02
+raw threads=16 run 4 norules gls n=2000 m=500 median_s=6.115040e-02 err=-1.000e+00 times_s=8.847133e-02,7.084462e-02,5.986689e-02,5.960007e-02,6.102189e-02,6.115040e-02,6.170157e-02
+raw threads=16 run 4 nofacts gls n=2000 m=500 median_s=6.085221e-02 err=-1.000e+00 times_s=8.677536e-02,7.086386e-02,5.971389e-02,6.085221e-02,6.085773e-02,5.958688e-02,5.934551e-02
+raw threads=16 run 4 tessera gls n=2000 m=500 median_s=3.818551e-02 err=-1.000e+00 times_s=6.237097e-02,4.783867e-02,3.789173e-02,3.809586e-02,3.818551e-02,3.763089e-02,3.867355e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.1% (waited 0s); load 3.72 4.88 5.79
+raw threads=16 run 5 base gls n=2000 m=500 median_s=5.821461e-02 err=-1.000e+00 times_s=9.996856e-01,6.801445e-02,5.780865e-02,5.784268e-02,5.791288e-02,5.823077e-02,5.821461e-02
+raw threads=16 run 5 norules gls n=2000 m=500 median_s=5.967918e-02 err=-1.000e+00 times_s=8.895760e-02,7.202990e-02,5.936850e-02,5.907207e-02,6.085843e-02,5.967918e-02,5.880840e-02
+raw threads=16 run 5 nofacts gls n=2000 m=500 median_s=6.357302e-02 err=-1.000e+00 times_s=9.184919e-02,7.469164e-02,6.210634e-02,6.336100e-02,6.357302e-02,6.353373e-02,6.390076e-02
+raw threads=16 run 5 tessera gls n=2000 m=500 median_s=3.769300e-02 err=-1.000e+00 times_s=1.569738e-01,4.885048e-02,3.764696e-02,3.785933e-02,3.769300e-02,3.750630e-02,3.759941e-02
+threads=16 gls 2000 500     base     0.05958 [0.05821, 0.06088] s   err 8.801e-17
+threads=16 gls 2000 500     norules  0.06115 [0.05968, 0.06236] s   err 8.801e-17
+threads=16 gls 2000 500     nofacts  0.0606 [0.05823, 0.06357] s    err 8.801e-17
+threads=16 gls 2000 500     tessera  0.03838 [0.03769, 0.03922] s   err 8.880e-17
+threads=16 gls 2000 500     norules  speedup 0.97x
+threads=16 gls 2000 500     nofacts  speedup 0.98x
+threads=16 gls 2000 500     tessera  speedup 1.55x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.3% (waited 0s); load 4.28 4.93 5.78
+raw threads=16 run 1 base gls n=3000 m=750 median_s=1.545691e-01 err=9.300e-17 times_s=5.587573e-01,1.570192e-01,1.540865e-01,1.529771e-01,1.545691e-01,1.539749e-01,1.548798e-01
+raw threads=16 run 1 norules gls n=3000 m=750 median_s=1.569543e-01 err=9.300e-17 times_s=1.928591e-01,1.597981e-01,1.555740e-01,1.567545e-01,1.556284e-01,1.588366e-01,1.569543e-01
+raw threads=16 run 1 nofacts gls n=3000 m=750 median_s=1.546856e-01 err=9.300e-17 times_s=1.928076e-01,1.586101e-01,1.546931e-01,1.546551e-01,1.545269e-01,1.537547e-01,1.546856e-01
+raw threads=16 run 1 tessera gls n=3000 m=750 median_s=1.054719e-01 err=8.989e-17 times_s=3.564718e-01,1.110701e-01,1.049295e-01,1.052548e-01,1.054719e-01,1.053507e-01,1.056128e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 3.26 4.30 5.41
+raw threads=16 run 2 base gls n=3000 m=750 median_s=1.561290e-01 err=-1.000e+00 times_s=1.939361e-01,1.606692e-01,1.558709e-01,1.551910e-01,1.553409e-01,1.569526e-01,1.561290e-01
+raw threads=16 run 2 norules gls n=3000 m=750 median_s=1.570803e-01 err=-1.000e+00 times_s=3.610681e-01,1.631895e-01,1.564353e-01,1.560941e-01,1.573333e-01,1.570619e-01,1.570803e-01
+raw threads=16 run 2 nofacts gls n=3000 m=750 median_s=1.583333e-01 err=-1.000e+00 times_s=1.934178e-01,1.625623e-01,1.587295e-01,1.560640e-01,1.583333e-01,1.579376e-01,1.579459e-01
+raw threads=16 run 2 tessera gls n=3000 m=750 median_s=1.052809e-01 err=-1.000e+00 times_s=1.417125e-01,1.104086e-01,1.048065e-01,1.052809e-01,1.050829e-01,1.053373e-01,1.046482e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 3.25 3.87 5.11
+raw threads=16 run 3 base gls n=3000 m=750 median_s=1.582175e-01 err=-1.000e+00 times_s=1.924467e-01,1.611755e-01,1.571379e-01,1.571451e-01,1.570660e-01,1.582175e-01,1.588183e-01
+raw threads=16 run 3 norules gls n=3000 m=750 median_s=1.550252e-01 err=-1.000e+00 times_s=1.935078e-01,1.581321e-01,1.539709e-01,1.548101e-01,1.550252e-01,1.546152e-01,1.587049e-01
+raw threads=16 run 3 nofacts gls n=3000 m=750 median_s=1.573871e-01 err=-1.000e+00 times_s=1.921165e-01,1.629669e-01,1.576367e-01,1.569454e-01,1.562282e-01,1.565659e-01,1.573871e-01
+raw threads=16 run 3 tessera gls n=3000 m=750 median_s=1.040036e-01 err=-1.000e+00 times_s=1.421941e-01,1.080164e-01,1.039161e-01,1.040036e-01,1.036086e-01,1.037440e-01,1.047575e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.2% (waited 0s); load 3.54 3.72 4.90
+raw threads=16 run 4 base gls n=3000 m=750 median_s=1.558489e-01 err=-1.000e+00 times_s=1.913503e-01,1.592163e-01,1.557698e-01,1.595474e-01,1.548261e-01,1.558489e-01,1.551618e-01
+raw threads=16 run 4 norules gls n=3000 m=750 median_s=1.584281e-01 err=-1.000e+00 times_s=1.944706e-01,1.614664e-01,1.579005e-01,1.582658e-01,1.592646e-01,1.584281e-01,1.580678e-01
+raw threads=16 run 4 nofacts gls n=3000 m=750 median_s=1.572940e-01 err=-1.000e+00 times_s=1.932679e-01,1.644623e-01,1.572940e-01,1.569897e-01,1.561223e-01,1.580383e-01,1.571707e-01
+raw threads=16 run 4 tessera gls n=3000 m=750 median_s=1.046806e-01 err=-1.000e+00 times_s=1.412883e-01,1.080928e-01,1.038558e-01,1.055253e-01,1.042002e-01,1.045224e-01,1.046806e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.83 3.39 4.64
+raw threads=16 run 5 base gls n=3000 m=750 median_s=1.569836e-01 err=-1.000e+00 times_s=1.940185e-01,1.607386e-01,1.567796e-01,1.578527e-01,1.569836e-01,1.567137e-01,1.567130e-01
+raw threads=16 run 5 norules gls n=3000 m=750 median_s=1.586235e-01 err=-1.000e+00 times_s=1.993318e-01,1.645919e-01,1.586235e-01,1.587470e-01,1.572217e-01,1.578210e-01,1.560183e-01
+raw threads=16 run 5 nofacts gls n=3000 m=750 median_s=1.597219e-01 err=-1.000e+00 times_s=3.574917e+00,1.606619e-01,1.592169e-01,1.597219e-01,1.680015e-01,1.565649e-01,1.568600e-01
+raw threads=16 run 5 tessera gls n=3000 m=750 median_s=1.034500e-01 err=-1.000e+00 times_s=5.569445e-01,1.071486e-01,1.030338e-01,1.029864e-01,1.031436e-01,1.036066e-01,1.034500e-01
+threads=16 gls 3000 750     base     0.1561 [0.1546, 0.1582] s      err 9.300e-17
+threads=16 gls 3000 750     norules  0.1571 [0.155, 0.1586] s       err 9.300e-17
+threads=16 gls 3000 750     nofacts  0.1574 [0.1547, 0.1597] s      err 9.300e-17
+threads=16 gls 3000 750     tessera  0.1047 [0.1035, 0.1055] s      err 8.989e-17
+threads=16 gls 3000 750     norules  speedup 0.99x
+threads=16 gls 3000 750     nofacts  speedup 0.99x
+threads=16 gls 3000 750     tessera  speedup 1.49x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.45 3.06 4.36
+raw threads=16 run 1 base opt n=500 m=250 median_s=2.104323e-03 err=7.362e-16 times_s=3.957937e-03,2.104323e-03,2.117362e-03,2.084253e-03,2.118404e-03,2.046425e-03,2.076000e-03
+raw threads=16 run 1 norules opt n=500 m=250 median_s=2.028708e-03 err=7.362e-16 times_s=4.093001e-03,2.035489e-03,2.042229e-03,2.028708e-03,2.008819e-03,2.010050e-03,2.015499e-03
+raw threads=16 run 1 nofacts opt n=500 m=250 median_s=2.072695e-03 err=7.362e-16 times_s=4.078219e-03,2.112245e-03,2.070401e-03,2.072695e-03,2.088679e-03,2.045784e-03,1.988498e-03
+raw threads=16 run 1 tessera opt n=500 m=250 median_s=1.186124e-03 err=7.393e-16 times_s=1.899613e-03,1.147957e-03,1.145272e-03,1.188618e-03,1.191222e-03,1.183190e-03,1.186124e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 2.45 3.06 4.36
+raw threads=16 run 2 base opt n=500 m=250 median_s=2.039775e-03 err=-1.000e+00 times_s=4.106832e-03,2.068288e-03,2.034507e-03,1.996230e-03,2.047537e-03,1.990671e-03,2.039775e-03
+raw threads=16 run 2 norules opt n=500 m=250 median_s=2.076180e-03 err=-1.000e+00 times_s=3.985258e-03,2.089661e-03,2.075509e-03,2.076180e-03,2.080187e-03,2.074998e-03,2.061759e-03
+raw threads=16 run 2 nofacts opt n=500 m=250 median_s=2.035419e-03 err=-1.000e+00 times_s=4.023095e-03,2.057051e-03,2.014737e-03,2.035419e-03,1.992784e-03,1.987907e-03,2.040146e-03
+raw threads=16 run 2 tessera opt n=500 m=250 median_s=1.198202e-03 err=-1.000e+00 times_s=1.924371e-03,1.181387e-03,1.231583e-03,1.159173e-03,1.204823e-03,1.164591e-03,1.198202e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.2% (waited 0s); load 2.45 3.06 4.36
+raw threads=16 run 3 base opt n=500 m=250 median_s=2.054548e-03 err=-1.000e+00 times_s=4.142666e-03,2.059265e-03,2.054548e-03,2.011372e-03,2.044162e-03,2.015829e-03,2.058484e-03
+raw threads=16 run 3 norules opt n=500 m=250 median_s=2.044733e-03 err=-1.000e+00 times_s=3.815511e-03,2.052054e-03,2.054227e-03,1.987967e-03,1.993435e-03,2.044733e-03,2.025123e-03
+raw threads=16 run 3 nofacts opt n=500 m=250 median_s=2.058033e-03 err=-1.000e+00 times_s=4.028533e-03,2.064933e-03,2.087327e-03,2.013736e-03,2.058033e-03,2.045273e-03,2.038023e-03
+raw threads=16 run 3 tessera opt n=500 m=250 median_s=1.178071e-03 err=-1.000e+00 times_s=1.890299e-03,1.187756e-03,1.182969e-03,1.178071e-03,1.173946e-03,1.160946e-03,1.122027e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.49 3.06 4.36
+raw threads=16 run 4 base opt n=500 m=250 median_s=2.039375e-03 err=-1.000e+00 times_s=4.053001e-03,2.059054e-03,2.027377e-03,2.036610e-03,2.036621e-03,2.056350e-03,2.039375e-03
+raw threads=16 run 4 norules opt n=500 m=250 median_s=2.054848e-03 err=-1.000e+00 times_s=3.885627e-03,2.040336e-03,2.054848e-03,2.047247e-03,2.106446e-03,2.074548e-03,2.044632e-03
+raw threads=16 run 4 nofacts opt n=500 m=250 median_s=2.027646e-03 err=-1.000e+00 times_s=4.142976e-03,2.044162e-03,2.026476e-03,2.027646e-03,2.000316e-03,2.011703e-03,2.056220e-03
+raw threads=16 run 4 tessera opt n=500 m=250 median_s=1.186404e-03 err=-1.000e+00 times_s=1.876639e-03,1.220937e-03,1.161667e-03,1.156579e-03,1.195849e-03,1.155458e-03,1.186404e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 2.49 3.06 4.36
+raw threads=16 run 5 base opt n=500 m=250 median_s=1.966995e-03 err=-1.000e+00 times_s=2.392443e-01,1.867184e-02,1.974106e-03,1.960986e-03,1.928307e-03,1.952163e-03,1.966995e-03
+raw threads=16 run 5 norules opt n=500 m=250 median_s=2.074588e-03 err=-1.000e+00 times_s=3.984657e-03,2.023360e-03,1.942959e-03,2.056931e-03,2.074588e-03,2.096531e-03,2.078735e-03
+raw threads=16 run 5 nofacts opt n=500 m=250 median_s=2.010622e-03 err=-1.000e+00 times_s=4.077177e-03,2.074518e-03,2.031382e-03,2.010622e-03,1.984111e-03,2.002278e-03,1.993626e-03
+raw threads=16 run 5 tessera opt n=500 m=250 median_s=1.170911e-03 err=-1.000e+00 times_s=1.818240e-03,1.160896e-03,1.191432e-03,1.180495e-03,1.128177e-03,1.170911e-03,1.164261e-03
+threads=16 opt 500 250      base     0.00204 [0.001967, 0.002104] s err 7.362e-16
+threads=16 opt 500 250      norules  0.002055 [0.002029, 0.002076] s err 7.362e-16
+threads=16 opt 500 250      nofacts  0.002035 [0.002011, 0.002073] s err 7.362e-16
+threads=16 opt 500 250      tessera  0.001186 [0.001171, 0.001198] s err 7.393e-16
+threads=16 opt 500 250      norules  speedup 0.99x
+threads=16 opt 500 250      nofacts  speedup 1.00x
+threads=16 opt 500 250      tessera  speedup 1.72x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.0% (waited 0s); load 2.53 3.06 4.35
+raw threads=16 run 1 base opt n=1000 m=500 median_s=6.018864e-03 err=1.084e-15 times_s=8.905319e-03,6.577628e-03,5.972694e-03,6.018864e-03,5.919323e-03,6.023721e-03,5.982729e-03
+raw threads=16 run 1 norules opt n=1000 m=500 median_s=5.882337e-03 err=1.084e-15 times_s=8.764156e-03,6.370086e-03,5.832522e-03,5.882337e-03,5.817620e-03,5.845501e-03,5.911722e-03
+raw threads=16 run 1 nofacts opt n=1000 m=500 median_s=5.987817e-03 err=1.084e-15 times_s=9.067275e-03,6.466301e-03,5.968908e-03,5.987817e-03,5.964782e-03,5.988178e-03,5.954677e-03
+raw threads=16 run 1 tessera opt n=1000 m=500 median_s=3.264267e-03 err=1.075e-15 times_s=6.757592e-03,3.953339e-03,3.252189e-03,3.345730e-03,3.222524e-03,3.190116e-03,3.264267e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 2.53 3.06 4.35
+raw threads=16 run 2 base opt n=1000 m=500 median_s=5.947746e-03 err=-1.000e+00 times_s=8.900403e-03,6.485399e-03,5.947086e-03,5.947746e-03,5.909058e-03,5.948668e-03,5.929088e-03
+raw threads=16 run 2 norules opt n=1000 m=500 median_s=6.017351e-03 err=-1.000e+00 times_s=8.704717e-03,6.467312e-03,5.981688e-03,6.017351e-03,6.020165e-03,6.009891e-03,5.965854e-03
+raw threads=16 run 2 nofacts opt n=1000 m=500 median_s=5.920515e-03 err=-1.000e+00 times_s=8.990138e-03,6.273610e-03,5.923319e-03,5.821085e-03,5.920515e-03,5.846934e-03,5.830849e-03
+raw threads=16 run 2 tessera opt n=1000 m=500 median_s=3.349666e-03 err=-1.000e+00 times_s=6.956452e-03,4.139992e-03,3.247071e-03,3.268634e-03,3.262806e-03,3.349666e-03,3.415036e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.49 3.04 4.34
+raw threads=16 run 3 base opt n=1000 m=500 median_s=5.706091e-03 err=-1.000e+00 times_s=8.653139e-03,6.282733e-03,5.772802e-03,5.705680e-03,5.706091e-03,5.691248e-03,5.664298e-03
+raw threads=16 run 3 norules opt n=1000 m=500 median_s=5.948378e-03 err=-1.000e+00 times_s=8.786640e-03,6.465179e-03,5.964291e-03,5.921586e-03,5.913765e-03,5.882718e-03,5.948378e-03
+raw threads=16 run 3 nofacts opt n=1000 m=500 median_s=5.779492e-03 err=-1.000e+00 times_s=9.021005e-03,6.371467e-03,5.779492e-03,5.764590e-03,5.740352e-03,5.679882e-03,5.839573e-03
+raw threads=16 run 3 tessera opt n=1000 m=500 median_s=3.221082e-03 err=-1.000e+00 times_s=6.812424e-03,4.004116e-03,3.145948e-03,3.118908e-03,3.208613e-03,3.221082e-03,3.344289e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.0% (waited 0s); load 2.49 3.04 4.34
+raw threads=16 run 4 base opt n=1000 m=500 median_s=5.938192e-03 err=-1.000e+00 times_s=8.789575e-03,6.452921e-03,5.974747e-03,5.931882e-03,5.924892e-03,5.928147e-03,5.938192e-03
+raw threads=16 run 4 norules opt n=1000 m=500 median_s=5.814375e-03 err=-1.000e+00 times_s=8.799770e-03,6.349334e-03,5.786323e-03,5.681634e-03,5.705049e-03,5.814375e-03,5.860945e-03
+raw threads=16 run 4 nofacts opt n=1000 m=500 median_s=5.958393e-03 err=-1.000e+00 times_s=8.932051e-03,6.405569e-03,5.930760e-03,6.030832e-03,5.939024e-03,5.915577e-03,5.958393e-03
+raw threads=16 run 4 tessera opt n=1000 m=500 median_s=3.214582e-03 err=-1.000e+00 times_s=6.829811e-03,4.059650e-03,3.158087e-03,3.214582e-03,3.197756e-03,3.279661e-03,3.156475e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 2.37 3.00 4.32
+raw threads=16 run 5 base opt n=1000 m=500 median_s=5.973656e-03 err=-1.000e+00 times_s=9.083199e-03,6.506452e-03,5.973656e-03,6.027457e-03,5.951842e-03,5.973536e-03,5.962498e-03
+raw threads=16 run 5 norules opt n=1000 m=500 median_s=5.994938e-03 err=-1.000e+00 times_s=9.175328e-03,6.535966e-03,5.961057e-03,5.999294e-03,5.994938e-03,5.966104e-03,5.811140e-03
+raw threads=16 run 5 nofacts opt n=1000 m=500 median_s=5.987616e-03 err=-1.000e+00 times_s=9.029548e-03,6.400401e-03,5.976570e-03,5.957512e-03,5.904230e-03,5.998614e-03,5.987616e-03
+raw threads=16 run 5 tessera opt n=1000 m=500 median_s=3.376257e-03 err=-1.000e+00 times_s=6.953278e-03,4.210228e-03,3.282315e-03,3.421385e-03,3.301985e-03,3.376257e-03,3.272169e-03
+threads=16 opt 1000 500     base     0.005948 [0.005706, 0.006019] s err 1.084e-15
+threads=16 opt 1000 500     norules  0.005948 [0.005814, 0.006017] s err 1.084e-15
+threads=16 opt 1000 500     nofacts  0.005958 [0.005779, 0.005988] s err 1.084e-15
+threads=16 opt 1000 500     tessera  0.003264 [0.003215, 0.003376] s err 1.075e-15
+threads=16 opt 1000 500     norules  speedup 1.00x
+threads=16 opt 1000 500     nofacts  speedup 1.00x
+threads=16 opt 1000 500     tessera  speedup 1.82x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.2% (waited 0s); load 2.37 3.00 4.32
+raw threads=16 run 1 base opt n=2000 m=1000 median_s=2.362817e-02 err=1.456e-15 times_s=3.238619e-02,2.609796e-02,2.351996e-02,2.368643e-02,2.354076e-02,2.358505e-02,2.362817e-02
+raw threads=16 run 1 norules opt n=2000 m=1000 median_s=2.354963e-02 err=1.456e-15 times_s=3.224952e-02,2.608828e-02,2.354963e-02,2.325859e-02,2.345851e-02,2.374731e-02,2.323373e-02
+raw threads=16 run 1 nofacts opt n=2000 m=1000 median_s=2.346740e-02 err=1.456e-15 times_s=3.210794e-02,2.624533e-02,2.363031e-02,2.335009e-02,2.340807e-02,2.327917e-02,2.346740e-02
+raw threads=16 run 1 tessera opt n=2000 m=1000 median_s=1.300831e-02 err=1.459e-15 times_s=2.239936e-02,1.512182e-02,1.291426e-02,1.294176e-02,1.293360e-02,1.300831e-02,1.303562e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 2.23 2.95 4.29
+raw threads=16 run 2 base opt n=2000 m=1000 median_s=2.351855e-02 err=-1.000e+00 times_s=3.223072e-02,2.601461e-02,2.351855e-02,2.350681e-02,2.353534e-02,2.341022e-02,2.341752e-02
+raw threads=16 run 2 norules opt n=2000 m=1000 median_s=2.362636e-02 err=-1.000e+00 times_s=3.171411e-02,2.642090e-02,2.379346e-02,2.362636e-02,2.353007e-02,2.360264e-02,2.357785e-02
+raw threads=16 run 2 nofacts opt n=2000 m=1000 median_s=2.373484e-02 err=-1.000e+00 times_s=3.179377e-02,2.629764e-02,2.380208e-02,2.373484e-02,2.364151e-02,2.363004e-02,2.354842e-02
+raw threads=16 run 2 tessera opt n=2000 m=1000 median_s=1.365223e-02 err=-1.000e+00 times_s=2.317913e-02,1.590000e-02,1.352977e-02,1.369082e-02,1.365223e-02,1.325224e-02,1.324904e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 2.23 2.95 4.29
+raw threads=16 run 3 base opt n=2000 m=1000 median_s=2.368338e-02 err=-1.000e+00 times_s=3.232531e-02,2.639282e-02,2.368338e-02,2.367119e-02,2.364300e-02,2.376963e-02,2.361295e-02
+raw threads=16 run 3 norules opt n=2000 m=1000 median_s=2.405288e-02 err=-1.000e+00 times_s=3.227797e-02,2.682133e-02,2.412723e-02,2.385778e-02,2.368057e-02,2.374527e-02,2.405288e-02
+raw threads=16 run 3 nofacts opt n=2000 m=1000 median_s=2.419641e-02 err=-1.000e+00 times_s=3.226166e-02,2.682064e-02,2.408729e-02,2.395537e-02,2.404177e-02,2.423119e-02,2.419641e-02
+raw threads=16 run 3 tessera opt n=2000 m=1000 median_s=1.319180e-02 err=-1.000e+00 times_s=2.403096e-02,1.602297e-02,1.319180e-02,1.311947e-02,1.318782e-02,1.327343e-02,1.310121e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.21 2.94 4.27
+raw threads=16 run 4 base opt n=2000 m=1000 median_s=2.441952e-02 err=-1.000e+00 times_s=3.217394e-02,2.647605e-02,2.381690e-02,2.378213e-02,2.441952e-02,2.455783e-02,2.345141e-02
+raw threads=16 run 4 norules opt n=2000 m=1000 median_s=2.397476e-02 err=-1.000e+00 times_s=3.129326e-02,2.662566e-02,2.405221e-02,2.397476e-02,2.373933e-02,2.390430e-02,2.357243e-02
+raw threads=16 run 4 nofacts opt n=2000 m=1000 median_s=2.435407e-02 err=-1.000e+00 times_s=3.238367e-02,2.660269e-02,2.428638e-02,2.435407e-02,2.434628e-02,2.421346e-02,2.472715e-02
+raw threads=16 run 4 tessera opt n=2000 m=1000 median_s=1.330367e-02 err=-1.000e+00 times_s=2.205828e-02,1.592536e-02,1.351140e-02,1.330367e-02,1.303780e-02,1.314302e-02,1.302382e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 2.21 2.94 4.27
+raw threads=16 run 5 base opt n=2000 m=1000 median_s=2.399766e-02 err=-1.000e+00 times_s=3.209077e-02,2.656891e-02,2.399300e-02,2.399766e-02,2.393955e-02,2.408936e-02,2.392660e-02
+raw threads=16 run 5 norules opt n=2000 m=1000 median_s=2.397196e-02 err=-1.000e+00 times_s=3.197135e-02,2.617530e-02,2.372466e-02,2.373369e-02,2.397196e-02,2.518804e-02,2.389598e-02
+raw threads=16 run 5 nofacts opt n=2000 m=1000 median_s=2.433021e-02 err=-1.000e+00 times_s=3.212853e-02,2.713466e-02,2.429397e-02,2.435063e-02,2.422635e-02,2.433021e-02,2.418686e-02
+raw threads=16 run 5 tessera opt n=2000 m=1000 median_s=1.317710e-02 err=-1.000e+00 times_s=2.302322e-02,1.546728e-02,1.307986e-02,1.301865e-02,1.306026e-02,1.321896e-02,1.317710e-02
+threads=16 opt 2000 1000    base     0.02368 [0.02352, 0.02442] s   err 1.456e-15
+threads=16 opt 2000 1000    norules  0.02397 [0.02355, 0.02405] s   err 1.456e-15
+threads=16 opt 2000 1000    nofacts  0.0242 [0.02347, 0.02435] s    err 1.456e-15
+threads=16 opt 2000 1000    tessera  0.01319 [0.01301, 0.01365] s   err 1.459e-15
+threads=16 opt 2000 1000    norules  speedup 0.99x
+threads=16 opt 2000 1000    nofacts  speedup 0.98x
+threads=16 opt 2000 1000    tessera  speedup 1.80x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 30%, mean 3.1% (waited 0s); load 3.56 3.20 4.35
+raw threads=16 run 1 base opt n=4000 m=2000 median_s=1.491743e-01 err=2.206e-15 times_s=1.615108e-01,1.517643e-01,1.570210e-01,1.462293e-01,1.491743e-01,1.384993e-01,1.365507e-01
+raw threads=16 run 1 norules opt n=4000 m=2000 median_s=1.364819e-01 err=2.206e-15 times_s=1.611090e-01,1.433113e-01,1.385314e-01,1.356374e-01,1.364819e-01,1.356516e-01,1.359478e-01
+raw threads=16 run 1 nofacts opt n=4000 m=2000 median_s=1.358252e-01 err=2.206e-15 times_s=1.599456e-01,1.434546e-01,1.339727e-01,1.358252e-01,1.350130e-01,1.365608e-01,1.355666e-01
+raw threads=16 run 1 tessera opt n=4000 m=2000 median_s=7.047196e-02 err=2.184e-15 times_s=1.038284e-01,7.518647e-02,6.919594e-02,6.907312e-02,6.920418e-02,7.047196e-02,7.193966e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 2.66 2.97 4.14
+raw threads=16 run 2 base opt n=4000 m=2000 median_s=1.349197e-01 err=-1.000e+00 times_s=1.593959e-01,1.423881e-01,1.337388e-01,1.354109e-01,1.338900e-01,1.340331e-01,1.349197e-01
+raw threads=16 run 2 norules opt n=4000 m=2000 median_s=1.366160e-01 err=-1.000e+00 times_s=1.603642e-01,1.453345e-01,1.355964e-01,1.364044e-01,1.366160e-01,1.366082e-01,1.371409e-01
+raw threads=16 run 2 nofacts opt n=4000 m=2000 median_s=1.387188e-01 err=-1.000e+00 times_s=1.610454e-01,1.467793e-01,1.389111e-01,1.380683e-01,1.384234e-01,1.381784e-01,1.387188e-01
+raw threads=16 run 2 tessera opt n=4000 m=2000 median_s=6.995510e-02 err=-1.000e+00 times_s=1.092302e-01,7.716426e-02,6.982506e-02,6.991875e-02,7.013931e-02,6.995510e-02,6.963610e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 2.77 2.99 4.14
+raw threads=16 run 3 base opt n=4000 m=2000 median_s=1.363672e-01 err=-1.000e+00 times_s=1.597493e-01,1.445219e-01,1.355516e-01,1.363672e-01,1.362329e-01,1.361886e-01,1.372546e-01
+raw threads=16 run 3 norules opt n=4000 m=2000 median_s=1.389860e-01 err=-1.000e+00 times_s=1.614714e-01,1.473825e-01,1.381228e-01,1.381840e-01,1.389860e-01,1.387842e-01,1.399869e-01
+raw threads=16 run 3 nofacts opt n=4000 m=2000 median_s=1.444726e-01 err=-1.000e+00 times_s=1.612123e-01,1.509410e-01,1.393779e-01,1.444726e-01,1.413530e-01,1.483009e-01,1.406370e-01
+raw threads=16 run 3 tessera opt n=4000 m=2000 median_s=7.079685e-02 err=-1.000e+00 times_s=1.076396e-01,7.736374e-02,7.073730e-02,7.077356e-02,7.072577e-02,7.086160e-02,7.079685e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 13%, mean 1.1% (waited 0s); load 2.62 2.96 4.12
+raw threads=16 run 4 base opt n=4000 m=2000 median_s=1.421315e-01 err=-1.000e+00 times_s=1.926817e-01,1.532505e-01,1.418475e-01,1.399249e-01,1.415549e-01,1.424401e-01,1.421315e-01
+raw threads=16 run 4 norules opt n=4000 m=2000 median_s=1.603623e-01 err=-1.000e+00 times_s=2.860223e-01,1.591050e-01,1.445737e-01,1.523773e-01,1.648452e-01,1.636666e-01,1.603623e-01
+raw threads=16 run 4 nofacts opt n=4000 m=2000 median_s=1.385319e-01 err=-1.000e+00 times_s=1.883187e-01,1.471357e-01,1.383566e-01,1.379987e-01,1.385580e-01,1.385319e-01,1.382279e-01
+raw threads=16 run 4 tessera opt n=4000 m=2000 median_s=6.971796e-02 err=-1.000e+00 times_s=1.064533e-01,7.572606e-02,6.909222e-02,6.954894e-02,7.098937e-02,6.971796e-02,6.938271e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 3.78 3.19 4.19
+raw threads=16 run 5 base opt n=4000 m=2000 median_s=1.409963e-01 err=-1.000e+00 times_s=1.605740e-01,1.454066e-01,1.381877e-01,1.386656e-01,1.409963e-01,1.518239e-01,1.382088e-01
+raw threads=16 run 5 norules opt n=4000 m=2000 median_s=1.404951e-01 err=-1.000e+00 times_s=1.638503e-01,1.496576e-01,1.396448e-01,1.400818e-01,1.401111e-01,1.404951e-01,1.410308e-01
+raw threads=16 run 5 nofacts opt n=4000 m=2000 median_s=1.452924e-01 err=-1.000e+00 times_s=1.642286e-01,1.498324e-01,1.409570e-01,1.458084e-01,1.410209e-01,1.452924e-01,1.426383e-01
+raw threads=16 run 5 tessera opt n=4000 m=2000 median_s=7.044249e-02 err=-1.000e+00 times_s=1.094480e-01,7.642624e-02,7.006233e-02,7.044249e-02,7.042688e-02,7.048841e-02,7.031583e-02
+threads=16 opt 4000 2000    base     0.141 [0.1349, 0.1492] s       err 2.206e-15
+threads=16 opt 4000 2000    norules  0.139 [0.1365, 0.1604] s       err 2.206e-15
+threads=16 opt 4000 2000    nofacts  0.1387 [0.1358, 0.1453] s      err 2.206e-15
+threads=16 opt 4000 2000    tessera  0.07044 [0.06972, 0.0708] s    err 2.184e-15
+threads=16 opt 4000 2000    norules  speedup 1.01x
+threads=16 opt 4000 2000    nofacts  speedup 1.02x
+threads=16 opt 4000 2000    tessera  speedup 2.00x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 4.83 3.42 4.26
+raw threads=16 run 1 base tri n=500 m=250 median_s=4.544856e-03 err=5.169e-17 times_s=7.214846e-02,5.288681e-03,4.538697e-03,4.499518e-03,4.544856e-03,4.560360e-03,4.512087e-03
+raw threads=16 run 1 norules tri n=500 m=250 median_s=4.543063e-03 err=5.169e-17 times_s=6.941051e-03,5.346809e-03,4.526228e-03,4.593159e-03,4.480809e-03,4.523925e-03,4.543063e-03
+raw threads=16 run 1 nofacts tri n=500 m=250 median_s=4.546858e-03 err=5.169e-17 times_s=7.331902e-03,5.384085e-03,4.630475e-03,4.533829e-03,4.546858e-03,4.528832e-03,4.508210e-03
+raw threads=16 run 1 tessera tri n=500 m=250 median_s=1.151482e-03 err=2.846e-17 times_s=4.470363e-03,1.949188e-03,1.127576e-03,1.139063e-03,1.117431e-03,1.171693e-03,1.151482e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.3% (waited 0s); load 4.53 3.38 4.25
+raw threads=16 run 2 base tri n=500 m=250 median_s=4.586149e-03 err=-1.000e+00 times_s=6.900580e-03,5.346408e-03,4.590906e-03,4.503543e-03,4.577856e-03,4.550835e-03,4.586149e-03
+raw threads=16 run 2 norules tri n=500 m=250 median_s=4.518676e-03 err=-1.000e+00 times_s=7.283920e-03,5.347641e-03,4.604436e-03,4.505366e-03,4.482672e-03,4.509592e-03,4.518676e-03
+raw threads=16 run 2 nofacts tri n=500 m=250 median_s=4.573979e-03 err=-1.000e+00 times_s=8.075438e-03,5.389414e-03,4.573979e-03,4.607621e-03,4.532438e-03,4.569924e-03,4.534600e-03
+raw threads=16 run 2 tessera tri n=500 m=250 median_s=6.942454e-03 err=-1.000e+00 times_s=1.464998e-02,6.303226e-03,5.920417e-03,7.984099e-03,5.972015e-03,6.942454e-03,1.093452e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 31%, mean 1.5% (waited 0s); load 4.53 3.38 4.25
+raw threads=16 run 3 base tri n=500 m=250 median_s=4.364724e-03 err=-1.000e+00 times_s=6.867830e-03,5.243253e-03,4.380267e-03,4.364724e-03,4.363041e-03,4.331924e-03,4.308939e-03
+raw threads=16 run 3 norules tri n=500 m=250 median_s=4.586529e-03 err=-1.000e+00 times_s=2.197536e-01,5.399328e-03,4.579268e-03,4.527329e-03,4.563114e-03,4.586529e-03,4.590425e-03
+raw threads=16 run 3 nofacts tri n=500 m=250 median_s=4.460778e-03 err=-1.000e+00 times_s=3.670175e-02,5.293449e-03,4.458705e-03,4.460778e-03,4.478746e-03,4.424714e-03,4.427058e-03
+raw threads=16 run 3 tessera tri n=500 m=250 median_s=1.393484e-02 err=-1.000e+00 times_s=1.950346e-02,1.292787e-02,1.393484e-02,1.294223e-02,1.494494e-02,1.294497e-02,1.594702e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.5% (waited 0s); load 4.25 3.34 4.23
+raw threads=16 run 4 base tri n=500 m=250 median_s=4.502101e-03 err=-1.000e+00 times_s=6.885106e-03,5.288341e-03,4.552237e-03,4.502101e-03,4.460509e-03,4.446577e-03,4.492196e-03
+raw threads=16 run 4 norules tri n=500 m=250 median_s=4.573029e-03 err=-1.000e+00 times_s=7.241516e-03,5.376605e-03,4.530644e-03,4.573029e-03,4.584596e-03,4.524786e-03,4.567190e-03
+raw threads=16 run 4 nofacts tri n=500 m=250 median_s=4.388069e-03 err=-1.000e+00 times_s=6.165565e-01,5.246488e-03,4.414519e-03,4.388069e-03,4.375920e-03,4.378004e-03,4.383652e-03
+raw threads=16 run 4 tessera tri n=500 m=250 median_s=1.152213e-03 err=-1.000e+00 times_s=4.356962e-03,2.007337e-03,1.210171e-03,1.134246e-03,1.122689e-03,1.152213e-03,1.128958e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.1% (waited 0s); load 4.25 3.34 4.23
+raw threads=16 run 5 base tri n=500 m=250 median_s=4.504856e-03 err=-1.000e+00 times_s=6.932057e-03,5.200278e-03,4.381308e-03,4.392555e-03,4.490714e-03,4.507519e-03,4.504856e-03
+raw threads=16 run 5 norules tri n=500 m=250 median_s=4.540590e-03 err=-1.000e+00 times_s=7.069065e-03,5.357916e-03,4.507960e-03,4.585397e-03,4.540590e-03,4.523654e-03,4.407949e-03
+raw threads=16 run 5 nofacts tri n=500 m=250 median_s=4.515983e-03 err=-1.000e+00 times_s=7.338302e-03,5.316243e-03,4.571496e-03,4.471405e-03,4.515983e-03,4.487550e-03,4.484134e-03
+raw threads=16 run 5 tessera tri n=500 m=250 median_s=1.141357e-03 err=-1.000e+00 times_s=4.250741e-03,1.955308e-03,1.141357e-03,1.112133e-03,1.200276e-03,1.114236e-03,1.121707e-03
+threads=16 tri 500 250      base     0.004505 [0.004365, 0.004586] s err 5.169e-17
+threads=16 tri 500 250      norules  0.004543 [0.004519, 0.004587] s err 5.169e-17
+threads=16 tri 500 250      nofacts  0.004516 [0.004388, 0.004574] s err 5.169e-17
+threads=16 tri 500 250      tessera  0.001152 [0.001141, 0.01393] s err 2.846e-17
+threads=16 tri 500 250      norules  speedup 0.99x
+threads=16 tri 500 250      nofacts  speedup 1.00x
+threads=16 tri 500 250      tessera  speedup 3.91x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.0% (waited 0s); load 3.98 3.30 4.21
+raw threads=16 run 1 base tri n=1000 m=500 median_s=1.691485e-02 err=7.430e-16 times_s=2.309661e-02,2.023125e-02,1.665891e-02,1.677294e-02,1.688489e-02,1.691485e-02,1.694433e-02
+raw threads=16 run 1 norules tri n=1000 m=500 median_s=1.640713e-02 err=7.430e-16 times_s=2.326151e-02,1.973274e-02,1.641860e-02,1.639219e-02,1.637107e-02,1.640713e-02,1.639740e-02
+raw threads=16 run 1 nofacts tri n=1000 m=500 median_s=1.663281e-02 err=7.430e-16 times_s=2.283088e-02,2.035926e-02,1.657407e-02,1.663281e-02,1.658017e-02,1.663325e-02,1.661772e-02
+raw threads=16 run 1 tessera tri n=1000 m=500 median_s=6.369606e-03 err=7.399e-16 times_s=1.476415e-02,8.989731e-03,6.218719e-03,6.273542e-03,6.369606e-03,6.389647e-03,6.312571e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.3% (waited 0s); load 3.83 3.28 4.20
+raw threads=16 run 2 base tri n=1000 m=500 median_s=1.614380e-02 err=-1.000e+00 times_s=1.439344e+00,1.963167e-02,1.614380e-02,1.631589e-02,1.608506e-02,1.603906e-02,1.599034e-02
+raw threads=16 run 2 norules tri n=1000 m=500 median_s=1.672169e-02 err=-1.000e+00 times_s=2.563528e-02,2.019938e-02,1.661947e-02,1.683108e-02,1.672169e-02,1.666053e-02,1.668982e-02
+raw threads=16 run 2 nofacts tri n=1000 m=500 median_s=1.703181e-02 err=-1.000e+00 times_s=2.452702e-02,2.061702e-02,1.693976e-02,1.703181e-02,1.708344e-02,1.686588e-02,1.698926e-02
+raw threads=16 run 2 tessera tri n=1000 m=500 median_s=6.077805e-03 err=-1.000e+00 times_s=1.587060e-02,9.223033e-03,6.084004e-03,6.075682e-03,6.077805e-03,6.017995e-03,6.045256e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 3.83 3.28 4.20
+raw threads=16 run 3 base tri n=1000 m=500 median_s=1.691172e-02 err=-1.000e+00 times_s=2.266844e-02,2.034795e-02,1.681569e-02,1.681006e-02,1.691172e-02,1.690845e-02,1.695211e-02
+raw threads=16 run 3 norules tri n=1000 m=500 median_s=1.698318e-02 err=-1.000e+00 times_s=2.584331e-02,1.997252e-02,1.681681e-02,1.641602e-02,1.689349e-02,1.698318e-02,1.699661e-02
+raw threads=16 run 3 nofacts tri n=1000 m=500 median_s=1.704867e-02 err=-1.000e+00 times_s=2.442297e-02,2.053346e-02,1.675521e-02,1.698776e-02,1.686182e-02,1.704867e-02,1.729460e-02
+raw threads=16 run 3 tessera tri n=1000 m=500 median_s=6.461737e-03 err=-1.000e+00 times_s=1.704867e-02,9.180980e-03,6.424620e-03,6.378510e-03,6.378470e-03,6.461737e-03,6.487805e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 6%, mean 0.4% (waited 0s); load 3.60 3.24 4.18
+raw threads=16 run 4 base tri n=1000 m=500 median_s=1.659706e-02 err=-1.000e+00 times_s=1.450399e-01,2.036780e-02,1.648191e-02,1.651942e-02,1.659706e-02,1.661232e-02,1.651629e-02
+raw threads=16 run 4 norules tri n=1000 m=500 median_s=1.668182e-02 err=-1.000e+00 times_s=2.515514e-02,2.028427e-02,1.658791e-02,1.669030e-02,1.668182e-02,1.665408e-02,1.666934e-02
+raw threads=16 run 4 nofacts tri n=1000 m=500 median_s=1.665470e-02 err=-1.000e+00 times_s=2.240319e-02,2.026263e-02,1.655310e-02,1.665470e-02,1.617482e-02,1.674282e-02,1.659135e-02
+raw threads=16 run 4 tessera tri n=1000 m=500 median_s=1.475700e-02 err=-1.000e+00 times_s=3.361849e-02,2.027310e-02,1.382603e-02,1.454983e-02,1.241963e-02,1.592741e-02,1.475700e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 8%, mean 0.3% (waited 0s); load 3.60 3.24 4.18
+raw threads=16 run 5 base tri n=1000 m=500 median_s=1.690400e-02 err=-1.000e+00 times_s=2.296261e-02,2.028576e-02,1.678491e-02,1.690094e-02,1.690400e-02,1.689224e-02,1.695821e-02
+raw threads=16 run 5 norules tri n=1000 m=500 median_s=1.684830e-02 err=-1.000e+00 times_s=2.268114e-02,2.046976e-02,1.684830e-02,1.669078e-02,1.671064e-02,1.690481e-02,1.675979e-02
+raw threads=16 run 5 nofacts tri n=1000 m=500 median_s=1.670778e-02 err=-1.000e+00 times_s=2.298748e-02,2.051148e-02,1.662266e-02,1.687966e-02,1.662046e-02,1.670714e-02,1.670778e-02
+raw threads=16 run 5 tessera tri n=1000 m=500 median_s=6.123584e-03 err=-1.000e+00 times_s=1.519605e-02,9.077944e-03,6.507275e-03,6.079418e-03,6.094731e-03,6.034530e-03,6.123584e-03
+threads=16 tri 1000 500     base     0.0169 [0.01614, 0.01691] s    err 7.430e-16
+threads=16 tri 1000 500     norules  0.01672 [0.01641, 0.01698] s   err 7.430e-16
+threads=16 tri 1000 500     nofacts  0.01671 [0.01663, 0.01705] s   err 7.430e-16
+threads=16 tri 1000 500     tessera  0.00637 [0.006078, 0.01476] s  err 7.399e-16
+threads=16 tri 1000 500     norules  speedup 1.01x
+threads=16 tri 1000 500     nofacts  speedup 1.01x
+threads=16 tri 1000 500     tessera  speedup 2.65x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 21%, mean 0.7% (waited 0s); load 4.83 3.50 4.26
+raw threads=16 run 1 base tri n=2000 m=1000 median_s=6.405708e-02 err=1.275e-15 times_s=9.199686e-02,7.932286e-02,6.517819e-02,6.403681e-02,6.318416e-02,6.405708e-02,6.327244e-02
+raw threads=16 run 1 norules tri n=2000 m=1000 median_s=6.432072e-02 err=1.275e-15 times_s=8.965057e-02,7.698189e-02,6.432072e-02,6.375462e-02,6.398205e-02,6.444426e-02,6.390504e-02
+raw threads=16 run 1 nofacts tri n=2000 m=1000 median_s=6.371551e-02 err=1.275e-15 times_s=9.082248e-02,7.759869e-02,6.272668e-02,6.371551e-02,6.349774e-02,6.337453e-02,6.462191e-02
+raw threads=16 run 1 tessera tri n=2000 m=1000 median_s=2.610032e-02 err=1.276e-15 times_s=5.897621e-02,3.792575e-02,2.597540e-02,2.610032e-02,2.603615e-02,2.674359e-02,2.599712e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.1% (waited 0s); load 4.36 3.46 4.23
+raw threads=16 run 2 base tri n=2000 m=1000 median_s=6.428790e-02 err=-1.000e+00 times_s=9.073775e-02,7.676123e-02,6.254971e-02,6.395431e-02,6.428790e-02,6.633547e-02,6.392904e-02
+raw threads=16 run 2 norules tri n=2000 m=1000 median_s=6.738342e-02 err=-1.000e+00 times_s=9.138944e-02,8.215938e-02,7.017018e-02,6.341126e-02,6.738342e-02,6.585808e-02,6.369157e-02
+raw threads=16 run 2 nofacts tri n=2000 m=1000 median_s=6.494174e-02 err=-1.000e+00 times_s=8.907013e-02,7.962583e-02,6.471739e-02,6.475973e-02,6.506363e-02,6.494174e-02,6.479987e-02
+raw threads=16 run 2 tessera tri n=2000 m=1000 median_s=2.677479e-02 err=-1.000e+00 times_s=5.867104e-02,3.818209e-02,2.668915e-02,2.658618e-02,2.636859e-02,2.677479e-02,2.682217e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 4.09 3.42 4.22
+raw threads=16 run 3 base tri n=2000 m=1000 median_s=6.481104e-02 err=-1.000e+00 times_s=9.141495e-02,7.852806e-02,6.296081e-02,6.481104e-02,6.343786e-02,6.466361e-02,6.486015e-02
+raw threads=16 run 3 norules tri n=2000 m=1000 median_s=6.585058e-02 err=-1.000e+00 times_s=9.092075e-02,7.867098e-02,6.482856e-02,6.588051e-02,6.499446e-02,6.585058e-02,6.540547e-02
+raw threads=16 run 3 nofacts tri n=2000 m=1000 median_s=6.547389e-02 err=-1.000e+00 times_s=9.225405e-02,7.997335e-02,6.521960e-02,6.582182e-02,6.519022e-02,6.510142e-02,6.547389e-02
+raw threads=16 run 3 tessera tri n=2000 m=1000 median_s=4.280426e-02 err=-1.000e+00 times_s=7.216556e-02,5.114714e-02,3.939380e-02,4.363859e-02,3.795396e-02,4.280426e-02,3.704935e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 3.85 3.38 4.20
+raw threads=16 run 4 base tri n=2000 m=1000 median_s=6.503108e-02 err=-1.000e+00 times_s=9.169596e-02,7.653330e-02,6.415043e-02,6.322628e-02,6.467266e-02,6.520106e-02,6.503108e-02
+raw threads=16 run 4 norules tri n=2000 m=1000 median_s=6.403955e-02 err=-1.000e+00 times_s=9.274679e-02,7.766674e-02,6.393810e-02,6.387512e-02,6.376408e-02,6.403955e-02,6.481471e-02
+raw threads=16 run 4 nofacts tri n=2000 m=1000 median_s=6.355815e-02 err=-1.000e+00 times_s=1.520217e-01,7.829169e-02,6.433502e-02,6.239799e-02,6.265885e-02,6.355815e-02,6.352481e-02
+raw threads=16 run 4 tessera tri n=2000 m=1000 median_s=2.682327e-02 err=-1.000e+00 times_s=5.755203e-02,3.802112e-02,2.664135e-02,2.682327e-02,2.680922e-02,2.724047e-02,2.647333e-02
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.5% (waited 0s); load 3.70 3.36 4.19
+raw threads=16 run 5 base tri n=2000 m=1000 median_s=6.510099e-02 err=-1.000e+00 times_s=9.167850e-02,7.768513e-02,6.484646e-02,6.481758e-02,6.510099e-02,6.497052e-02,6.535622e-02
+raw threads=16 run 5 norules tri n=2000 m=1000 median_s=6.555182e-02 err=-1.000e+00 times_s=9.268298e-02,8.143742e-02,6.660719e-02,6.526292e-02,6.555182e-02,6.487655e-02,6.477437e-02
+raw threads=16 run 5 nofacts tri n=2000 m=1000 median_s=6.488689e-02 err=-1.000e+00 times_s=8.863301e-02,8.037246e-02,6.488689e-02,6.488088e-02,6.480136e-02,6.470814e-02,6.509334e-02
+raw threads=16 run 5 tessera tri n=2000 m=1000 median_s=2.628095e-02 err=-1.000e+00 times_s=5.621129e-02,3.704976e-02,2.579564e-02,2.577414e-02,2.628095e-02,2.579617e-02,2.636037e-02
+threads=16 tri 2000 1000    base     0.06481 [0.06406, 0.0651] s    err 1.275e-15
+threads=16 tri 2000 1000    norules  0.06555 [0.06404, 0.06738] s   err 1.275e-15
+threads=16 tri 2000 1000    nofacts  0.06489 [0.06356, 0.06547] s   err 1.275e-15
+threads=16 tri 2000 1000    tessera  0.02677 [0.0261, 0.0428] s     err 1.276e-15
+threads=16 tri 2000 1000    norules  speedup 0.99x
+threads=16 tri 2000 1000    nofacts  speedup 1.00x
+threads=16 tri 2000 1000    tessera  speedup 2.42x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 3.70 3.36 4.19
+raw threads=16 run 1 base tri n=4000 m=2000 median_s=4.049226e-01 err=1.959e-15 times_s=4.217561e-01,4.049226e-01,4.192774e-01,4.293357e-01,4.042334e-01,4.026288e-01,4.037686e-01
+raw threads=16 run 1 norules tri n=4000 m=2000 median_s=4.070461e-01 err=1.959e-15 times_s=4.291243e-01,4.012384e-01,4.048696e-01,4.137752e-01,4.050485e-01,4.070461e-01,4.071454e-01
+raw threads=16 run 1 nofacts tri n=4000 m=2000 median_s=4.059651e-01 err=1.959e-15 times_s=4.195427e-01,4.001674e-01,4.018158e-01,4.199281e-01,5.358002e-01,4.035043e-01,4.059651e-01
+raw threads=16 run 1 tessera tri n=4000 m=2000 median_s=1.976391e-01 err=1.958e-15 times_s=2.420530e-01,1.988572e-01,1.961906e-01,2.000314e-01,1.976391e-01,1.969602e-01,1.976231e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 6.32 4.85 4.57
+raw threads=16 run 2 base tri n=4000 m=2000 median_s=4.055692e-01 err=-1.000e+00 times_s=4.218803e-01,4.005487e-01,4.021452e-01,4.055692e-01,4.031076e-01,4.089740e-01,4.064586e-01
+raw threads=16 run 2 norules tri n=4000 m=2000 median_s=4.076760e-01 err=-1.000e+00 times_s=4.270496e-01,4.047229e-01,4.048634e-01,4.070068e-01,4.076760e-01,4.081780e-01,4.095977e-01
+raw threads=16 run 2 nofacts tri n=4000 m=2000 median_s=4.086864e-01 err=-1.000e+00 times_s=4.434323e-01,4.086864e-01,4.118351e-01,4.092400e-01,4.067396e-01,4.085296e-01,4.080114e-01
+raw threads=16 run 2 tessera tri n=4000 m=2000 median_s=1.978087e-01 err=-1.000e+00 times_s=2.439456e-01,1.986476e-01,1.972511e-01,1.976565e-01,1.973537e-01,1.978087e-01,1.982235e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 5%, mean 0.2% (waited 0s); load 6.86 5.01 4.62
+raw threads=16 run 3 base tri n=4000 m=2000 median_s=4.074270e-01 err=-1.000e+00 times_s=4.242755e-01,4.027327e-01,4.046609e-01,4.074270e-01,4.064539e-01,4.077999e-01,4.084201e-01
+raw threads=16 run 3 norules tri n=4000 m=2000 median_s=4.140574e-01 err=-1.000e+00 times_s=4.581444e-01,4.143031e-01,4.095372e-01,4.114743e-01,4.126079e-01,4.146691e-01,4.140574e-01
+raw threads=16 run 3 nofacts tri n=4000 m=2000 median_s=4.131047e-01 err=-1.000e+00 times_s=4.375407e-01,4.098827e-01,4.085962e-01,4.131047e-01,4.168434e-01,4.170117e-01,4.130016e-01
+raw threads=16 run 3 tessera tri n=4000 m=2000 median_s=1.994060e-01 err=-1.000e+00 times_s=2.494634e-01,2.000834e-01,1.985591e-01,2.001417e-01,1.984072e-01,1.991189e-01,1.994060e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.2% (waited 0s); load 8.31 5.40 4.76
+raw threads=16 run 4 base tri n=4000 m=2000 median_s=4.043665e-01 err=-1.000e+00 times_s=4.348818e-01,4.009391e-01,4.043665e-01,4.041967e-01,7.620783e-01,4.043509e-01,4.072699e-01
+raw threads=16 run 4 norules tri n=4000 m=2000 median_s=4.139259e-01 err=-1.000e+00 times_s=4.376769e-01,4.085262e-01,4.139313e-01,4.121712e-01,4.213766e-01,4.127795e-01,4.139259e-01
+raw threads=16 run 4 nofacts tri n=4000 m=2000 median_s=4.135974e-01 err=-1.000e+00 times_s=4.401888e-01,4.152547e-01,4.117696e-01,4.131652e-01,4.144363e-01,4.135974e-01,4.129317e-01
+raw threads=16 run 4 tessera tri n=4000 m=2000 median_s=2.006328e-01 err=-1.000e+00 times_s=2.555801e-01,2.019364e-01,2.010373e-01,2.006328e-01,1.995243e-01,2.000771e-01,1.999465e-01
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.0% (waited 0s); load 10.44 6.02 4.97
+raw threads=16 run 5 base tri n=4000 m=2000 median_s=4.086277e-01 err=-1.000e+00 times_s=4.269413e-01,4.161350e-01,4.052253e-01,4.075925e-01,4.231072e-01,4.070774e-01,4.086277e-01
+raw threads=16 run 5 norules tri n=4000 m=2000 median_s=4.135864e-01 err=-1.000e+00 times_s=4.354736e-01,4.123462e-01,4.130702e-01,4.142023e-01,4.131837e-01,4.135864e-01,4.141255e-01
+raw threads=16 run 5 nofacts tri n=4000 m=2000 median_s=4.151553e-01 err=-1.000e+00 times_s=4.407494e-01,4.174240e-01,4.129768e-01,4.132511e-01,4.144600e-01,4.158684e-01,4.151553e-01
+raw threads=16 run 5 tessera tri n=4000 m=2000 median_s=2.041052e-01 err=-1.000e+00 times_s=2.620559e-01,2.036024e-01,2.050926e-01,2.036569e-01,2.041052e-01,2.068350e-01,2.017772e-01
+threads=16 tri 4000 2000    base     0.4056 [0.4044, 0.4086] s      err 1.959e-15
+threads=16 tri 4000 2000    norules  0.4136 [0.407, 0.4141] s       err 1.959e-15
+threads=16 tri 4000 2000    nofacts  0.4131 [0.406, 0.4152] s       err 1.959e-15
+threads=16 tri 4000 2000    tessera  0.1994 [0.1976, 0.2041] s      err 1.958e-15
+threads=16 tri 4000 2000    norules  speedup 0.98x
+threads=16 tri 4000 2000    nofacts  speedup 0.98x
+threads=16 tri 4000 2000    tessera  speedup 2.03x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 10%, mean 0.7% (waited 0s); load 11.02 6.39 5.11
+raw threads=16 run 1 base diag n=500 m=250 median_s=4.194197e-03 err=3.287e-18 times_s=6.461484e-01,3.019839e-01,4.271825e-03,4.158373e-03,4.144612e-03,4.194197e-03,4.184933e-03
+raw threads=16 run 1 norules diag n=500 m=250 median_s=4.274699e-03 err=3.287e-18 times_s=6.577464e-03,5.112206e-03,4.245595e-03,4.190372e-03,4.319177e-03,4.274699e-03,4.247968e-03
+raw threads=16 run 1 nofacts diag n=500 m=250 median_s=4.242870e-03 err=3.287e-18 times_s=6.678377e-03,5.000848e-03,4.280177e-03,4.242870e-03,4.211183e-03,4.172114e-03,4.176640e-03
+raw threads=16 run 1 tessera diag n=500 m=250 median_s=8.394703e-05 err=1.981e-18 times_s=4.345380e-04,8.394703e-05,8.472800e-05,8.383702e-05,8.667097e-05,8.303602e-05,8.301501e-05
+# chiplet 64-71,160-167,72-79,168-175 busy: max 1%, mean 0.1% (waited 0s); load 11.02 6.39 5.11
+raw threads=16 run 2 base diag n=500 m=250 median_s=4.182069e-03 err=-1.000e+00 times_s=3.756782e-01,4.970993e-03,4.189269e-03,4.163420e-03,4.148018e-03,4.182069e-03,4.179185e-03
+raw threads=16 run 2 norules diag n=500 m=250 median_s=4.237162e-03 err=-1.000e+00 times_s=6.788293e-03,5.051675e-03,4.237162e-03,4.275541e-03,4.208158e-03,4.225064e-03,4.217282e-03
+raw threads=16 run 2 nofacts diag n=500 m=250 median_s=4.249772e-03 err=-1.000e+00 times_s=7.028736e-03,5.010152e-03,4.285906e-03,4.249772e-03,4.200066e-03,4.192555e-03,4.180967e-03
+raw threads=16 run 2 tessera diag n=500 m=250 median_s=8.616102e-05 err=-1.000e+00 times_s=4.664360e-04,9.572500e-05,9.455299e-05,8.616102e-05,8.341600e-05,8.259498e-05,8.261501e-05
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.4% (waited 0s); load 11.50 6.57 5.18
+raw threads=16 run 3 base diag n=500 m=250 median_s=4.235179e-03 err=-1.000e+00 times_s=6.338252e-03,5.047048e-03,4.235179e-03,4.246927e-03,4.232535e-03,4.171503e-03,4.202349e-03
+raw threads=16 run 3 norules diag n=500 m=250 median_s=4.148177e-03 err=-1.000e+00 times_s=6.583022e-03,4.961238e-03,4.135038e-03,4.110390e-03,4.148177e-03,4.240567e-03,4.086344e-03
+raw threads=16 run 3 nofacts diag n=500 m=250 median_s=4.197922e-03 err=-1.000e+00 times_s=6.404352e-03,4.844000e-03,4.138873e-03,4.067536e-03,4.197922e-03,4.242561e-03,4.168699e-03
+raw threads=16 run 3 tessera diag n=500 m=250 median_s=8.346699e-05 err=-1.000e+00 times_s=4.341870e-04,8.441700e-05,8.346699e-05,8.375698e-05,8.272502e-05,8.273503e-05,7.920002e-05
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.4% (waited 0s); load 11.50 6.57 5.18
+raw threads=16 run 4 base diag n=500 m=250 median_s=4.209230e-03 err=-1.000e+00 times_s=9.893589e-02,4.945114e-03,4.155749e-03,4.209230e-03,4.238034e-03,4.102869e-03,4.053765e-03
+raw threads=16 run 4 norules diag n=500 m=250 median_s=4.206436e-03 err=-1.000e+00 times_s=6.378583e-03,4.854277e-03,4.149410e-03,4.284133e-03,4.206436e-03,4.188579e-03,4.178623e-03
+raw threads=16 run 4 nofacts diag n=500 m=250 median_s=4.212755e-03 err=-1.000e+00 times_s=6.643954e-03,5.112456e-03,4.129560e-03,4.212755e-03,4.208860e-03,4.155599e-03,4.227398e-03
+raw threads=16 run 4 tessera diag n=500 m=250 median_s=9.387196e-05 err=-1.000e+00 times_s=6.646160e-04,9.028701e-05,9.387196e-05,9.361102e-05,9.608502e-05,9.439298e-05,9.033695e-05
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 10.74 6.49 5.16
+raw threads=16 run 5 base diag n=500 m=250 median_s=4.141728e-03 err=-1.000e+00 times_s=6.274335e-03,4.925844e-03,4.131723e-03,4.112403e-03,4.176340e-03,4.133836e-03,4.141728e-03
+raw threads=16 run 5 norules diag n=500 m=250 median_s=4.233787e-03 err=-1.000e+00 times_s=6.676644e-03,5.016091e-03,4.233787e-03,4.290343e-03,4.212955e-03,4.198744e-03,4.154196e-03
+raw threads=16 run 5 nofacts diag n=500 m=250 median_s=4.257844e-03 err=-1.000e+00 times_s=6.472816e-03,5.076162e-03,4.210542e-03,4.238204e-03,4.293748e-03,4.257844e-03,4.200647e-03
+raw threads=16 run 5 tessera diag n=500 m=250 median_s=9.538402e-05 err=-1.000e+00 times_s=5.194660e-04,9.902002e-05,9.538402e-05,9.754702e-05,9.226898e-05,9.196997e-05,9.205902e-05
+threads=16 diag 500 250     base     0.004194 [0.004142, 0.004235] s err 3.287e-18
+threads=16 diag 500 250     norules  0.004234 [0.004148, 0.004275] s err 3.287e-18
+threads=16 diag 500 250     nofacts  0.004243 [0.004198, 0.004258] s err 3.287e-18
+threads=16 diag 500 250     tessera  8.616e-05 [8.347e-05, 9.538e-05] s err 1.981e-18
+threads=16 diag 500 250     norules  speedup 0.99x
+threads=16 diag 500 250     nofacts  speedup 0.99x
+threads=16 diag 500 250     tessera  speedup 48.68x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 10.74 6.49 5.16
+raw threads=16 run 1 base diag n=1000 m=500 median_s=1.543747e-02 err=2.294e-18 times_s=2.044600e-02,1.892914e-02,1.540471e-02,1.543747e-02,1.540015e-02,1.534319e-02,1.544050e-02
+raw threads=16 run 1 norules diag n=1000 m=500 median_s=1.540392e-02 err=2.294e-18 times_s=2.298958e-02,1.824427e-02,1.539200e-02,1.532954e-02,1.522674e-02,1.540392e-02,1.543931e-02
+raw threads=16 run 1 nofacts diag n=1000 m=500 median_s=1.544442e-02 err=2.294e-18 times_s=2.172671e-02,1.911111e-02,1.544442e-02,1.548368e-02,1.506543e-02,1.516747e-02,1.537095e-02
+raw threads=16 run 1 tessera diag n=1000 m=500 median_s=3.478860e-04 err=1.428e-18 times_s=1.759853e-03,3.484470e-04,3.495190e-04,3.464350e-04,3.467940e-04,3.471450e-04,3.478860e-04
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 10.04 6.42 5.14
+raw threads=16 run 2 base diag n=1000 m=500 median_s=1.541806e-02 err=-1.000e+00 times_s=2.076240e-02,1.871133e-02,1.535975e-02,1.543546e-02,1.541806e-02,1.539648e-02,1.539058e-02
+raw threads=16 run 2 norules diag n=1000 m=500 median_s=1.548366e-02 err=-1.000e+00 times_s=2.300780e-02,1.884406e-02,1.549129e-02,1.534890e-02,1.512751e-02,1.531726e-02,1.548366e-02
+raw threads=16 run 2 nofacts diag n=1000 m=500 median_s=1.538721e-02 err=-1.000e+00 times_s=2.012920e-02,1.852228e-02,1.533125e-02,1.542200e-02,1.538721e-02,1.533907e-02,1.538082e-02
+raw threads=16 run 2 tessera diag n=1000 m=500 median_s=3.486980e-04 err=-1.000e+00 times_s=1.757941e-03,3.580320e-04,3.407160e-04,3.437100e-04,3.452430e-04,3.493090e-04,3.486980e-04
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 9.31 6.33 5.12
+raw threads=16 run 3 base diag n=1000 m=500 median_s=1.525847e-02 err=-1.000e+00 times_s=2.089781e-02,1.902773e-02,1.525093e-02,1.525847e-02,1.524168e-02,1.528066e-02,1.515419e-02
+raw threads=16 run 3 norules diag n=1000 m=500 median_s=1.516247e-02 err=-1.000e+00 times_s=2.352672e-02,1.894802e-02,1.516247e-02,1.510824e-02,1.535406e-02,1.514793e-02,1.509622e-02
+raw threads=16 run 3 nofacts diag n=1000 m=500 median_s=1.543820e-02 err=-1.000e+00 times_s=2.174947e-02,1.878409e-02,1.535945e-02,1.537517e-02,1.543820e-02,1.541691e-02,1.546491e-02
+raw threads=16 run 3 tessera diag n=1000 m=500 median_s=3.504700e-04 err=-1.000e+00 times_s=1.845894e-03,3.643820e-04,3.545370e-04,3.474660e-04,3.470650e-04,3.416670e-04,3.504700e-04
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 9.31 6.33 5.12
+raw threads=16 run 4 base diag n=1000 m=500 median_s=1.546711e-02 err=-1.000e+00 times_s=2.007330e-02,1.871737e-02,1.546711e-02,1.551939e-02,1.540847e-02,1.517366e-02,1.533663e-02
+raw threads=16 run 4 norules diag n=1000 m=500 median_s=1.543282e-02 err=-1.000e+00 times_s=2.019443e-02,1.885299e-02,1.542276e-02,1.534502e-02,1.523212e-02,1.543282e-02,1.546795e-02
+raw threads=16 run 4 nofacts diag n=1000 m=500 median_s=1.540578e-02 err=-1.000e+00 times_s=2.022896e-02,1.887198e-02,1.531533e-02,1.537658e-02,1.541700e-02,1.538147e-02,1.540578e-02
+raw threads=16 run 4 tessera diag n=1000 m=500 median_s=3.451830e-04 err=-1.000e+00 times_s=2.341223e-03,3.660540e-04,3.484570e-04,3.451830e-04,3.346660e-04,3.426880e-04,3.378710e-04
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 8.65 6.24 5.10
+raw threads=16 run 5 base diag n=1000 m=500 median_s=1.535314e-02 err=-1.000e+00 times_s=2.061736e-02,1.861151e-02,1.519183e-02,1.533651e-02,1.535314e-02,1.536450e-02,1.528119e-02
+raw threads=16 run 5 norules diag n=1000 m=500 median_s=1.536552e-02 err=-1.000e+00 times_s=2.349325e-02,1.881784e-02,1.533166e-02,1.536859e-02,1.529305e-02,1.536552e-02,1.533258e-02
+raw threads=16 run 5 nofacts diag n=1000 m=500 median_s=1.509379e-02 err=-1.000e+00 times_s=2.359277e-02,1.815053e-02,1.474393e-02,1.506853e-02,1.564184e-02,1.504367e-02,1.509379e-02
+raw threads=16 run 5 tessera diag n=1000 m=500 median_s=3.456230e-04 err=-1.000e+00 times_s=1.797530e-03,3.624390e-04,3.476960e-04,3.399940e-04,3.446720e-04,3.456230e-04,3.381010e-04
+threads=16 diag 1000 500    base     0.01542 [0.01526, 0.01547] s   err 2.294e-18
+threads=16 diag 1000 500    norules  0.0154 [0.01516, 0.01548] s    err 2.294e-18
+threads=16 diag 1000 500    nofacts  0.01541 [0.01509, 0.01544] s   err 2.294e-18
+threads=16 diag 1000 500    tessera  0.0003479 [0.0003452, 0.0003505] s err 1.428e-18
+threads=16 diag 1000 500    norules  speedup 1.00x
+threads=16 diag 1000 500    nofacts  speedup 1.00x
+threads=16 diag 1000 500    tessera  speedup 44.32x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 3%, mean 0.2% (waited 0s); load 8.65 6.24 5.10
+raw threads=16 run 1 base diag n=2000 m=1000 median_s=5.916085e-02 err=1.614e-18 times_s=8.005982e-02,7.208250e-02,5.772866e-02,5.760560e-02,5.848787e-02,5.916085e-02,5.923862e-02
+raw threads=16 run 1 norules diag n=2000 m=1000 median_s=6.016241e-02 err=1.614e-18 times_s=8.237342e-02,7.252037e-02,5.908367e-02,5.857525e-02,5.882031e-02,6.016241e-02,6.079664e-02
+raw threads=16 run 1 nofacts diag n=2000 m=1000 median_s=5.932298e-02 err=1.614e-18 times_s=8.124471e-02,7.325374e-02,5.939870e-02,5.932298e-02,5.763429e-02,5.863635e-02,5.892473e-02
+raw threads=16 run 1 tessera diag n=2000 m=1000 median_s=1.612340e-03 err=1.015e-18 times_s=7.288079e-03,1.685321e-03,1.615345e-03,1.612340e-03,1.594162e-03,1.590767e-03,1.597678e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.3% (waited 0s); load 7.18 6.03 5.05
+raw threads=16 run 2 base diag n=2000 m=1000 median_s=5.861458e-02 err=-1.000e+00 times_s=5.492825e-01,7.087496e-02,5.692829e-02,5.767037e-02,5.838430e-02,5.861458e-02,5.862266e-02
+raw threads=16 run 2 norules diag n=2000 m=1000 median_s=6.092801e-02 err=-1.000e+00 times_s=7.985881e-02,7.395966e-02,6.092801e-02,6.021753e-02,6.094277e-02,6.076628e-02,6.071625e-02
+raw threads=16 run 2 nofacts diag n=2000 m=1000 median_s=6.079902e-02 err=-1.000e+00 times_s=8.010999e-02,7.558785e-02,6.079902e-02,5.998732e-02,6.162809e-02,5.973841e-02,5.978847e-02
+raw threads=16 run 2 tessera diag n=2000 m=1000 median_s=1.534872e-03 err=-1.000e+00 times_s=7.066325e-03,1.712332e-03,1.663637e-03,1.514192e-03,1.534872e-03,1.531898e-03,1.528764e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.1% (waited 0s); load 6.68 5.94 5.02
+raw threads=16 run 3 base diag n=2000 m=1000 median_s=5.992712e-02 err=-1.000e+00 times_s=8.133788e-02,7.321942e-02,5.953218e-02,6.116563e-02,5.918114e-02,5.976216e-02,5.992712e-02
+raw threads=16 run 3 norules diag n=2000 m=1000 median_s=6.180854e-02 err=-1.000e+00 times_s=8.062745e-02,7.464285e-02,6.400571e-02,6.180854e-02,5.972398e-02,6.173677e-02,6.118627e-02
+raw threads=16 run 3 nofacts diag n=2000 m=1000 median_s=6.148915e-02 err=-1.000e+00 times_s=8.356566e-02,7.486558e-02,6.148915e-02,5.896576e-02,5.987595e-02,5.961233e-02,6.270396e-02
+raw threads=16 run 3 tessera diag n=2000 m=1000 median_s=1.599050e-03 err=-1.000e+00 times_s=7.776389e-03,1.712492e-03,1.603016e-03,1.581153e-03,1.591188e-03,1.591849e-03,1.599050e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 6.31 5.88 5.01
+raw threads=16 run 4 base diag n=2000 m=1000 median_s=5.989653e-02 err=-1.000e+00 times_s=8.029683e-02,7.220272e-02,5.925732e-02,5.998934e-02,5.989653e-02,5.940613e-02,5.888676e-02
+raw threads=16 run 4 norules diag n=2000 m=1000 median_s=6.072233e-02 err=-1.000e+00 times_s=8.223597e-02,7.374045e-02,6.053748e-02,6.228618e-02,5.873732e-02,6.072233e-02,6.029255e-02
+raw threads=16 run 4 nofacts diag n=2000 m=1000 median_s=6.059678e-02 err=-1.000e+00 times_s=7.816435e-02,7.431240e-02,5.954619e-02,6.059678e-02,6.051200e-02,5.906960e-02,6.092276e-02
+raw threads=16 run 4 tessera diag n=2000 m=1000 median_s=1.610678e-03 err=-1.000e+00 times_s=9.420507e-03,1.746513e-03,1.630718e-03,1.610678e-03,1.608224e-03,1.593371e-03,1.592410e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 6.31 5.88 5.01
+raw threads=16 run 5 base diag n=2000 m=1000 median_s=5.997956e-02 err=-1.000e+00 times_s=7.977853e-02,7.203507e-02,6.030865e-02,5.904079e-02,5.852179e-02,5.979115e-02,5.997956e-02
+raw threads=16 run 5 norules diag n=2000 m=1000 median_s=6.040982e-02 err=-1.000e+00 times_s=7.993009e-02,7.703397e-02,6.040982e-02,6.011607e-02,6.002880e-02,6.119280e-02,6.006488e-02
+raw threads=16 run 5 nofacts diag n=2000 m=1000 median_s=6.033856e-02 err=-1.000e+00 times_s=8.265949e-02,7.391351e-02,5.974949e-02,5.998297e-02,6.046560e-02,6.014569e-02,6.033856e-02
+raw threads=16 run 5 tessera diag n=2000 m=1000 median_s=1.603797e-03 err=-1.000e+00 times_s=7.140156e-03,1.695426e-03,1.594392e-03,1.603707e-03,1.603797e-03,1.614634e-03,1.593903e-03
+threads=16 diag 2000 1000   base     0.0599 [0.05861, 0.05998] s    err 1.614e-18
+threads=16 diag 2000 1000   norules  0.06072 [0.06016, 0.06181] s   err 1.614e-18
+threads=16 diag 2000 1000   nofacts  0.0606 [0.05932, 0.06149] s    err 1.614e-18
+threads=16 diag 2000 1000   tessera  0.001604 [0.001535, 0.001612] s err 1.015e-18
+threads=16 diag 2000 1000   norules  speedup 0.99x
+threads=16 diag 2000 1000   nofacts  speedup 0.99x
+threads=16 diag 2000 1000   tessera  speedup 37.35x
+# chiplet 64-71,160-167,72-79,168-175 busy: max 0%, mean 0.1% (waited 0s); load 7.16 6.06 5.07
+raw threads=16 run 1 base diag n=4000 m=2000 median_s=3.421993e-01 err=1.152e-18 times_s=3.672728e-01,3.398907e-01,3.463190e-01,3.414208e-01,7.340581e-01,3.405825e-01,3.421993e-01
+raw threads=16 run 1 norules diag n=4000 m=2000 median_s=3.393874e-01 err=1.152e-18 times_s=3.689512e-01,3.397934e-01,3.393509e-01,3.400148e-01,3.393874e-01,3.358300e-01,3.368380e-01
+raw threads=16 run 1 nofacts diag n=4000 m=2000 median_s=3.328717e-01 err=1.152e-18 times_s=3.675536e-01,3.328717e-01,3.312580e-01,3.328107e-01,3.317161e-01,3.423557e-01,8.132018e-01
+raw threads=16 run 1 tessera diag n=4000 m=2000 median_s=7.394982e-03 err=7.135e-19 times_s=3.134366e-02,7.436885e-03,7.389014e-03,7.373210e-03,7.383254e-03,7.636057e-03,7.394982e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 19%, mean 2.5% (waited 0s); load 2.87 4.72 4.75
+raw threads=16 run 2 base diag n=4000 m=2000 median_s=3.525694e-01 err=-1.000e+00 times_s=2.639662e+00,2.897001e+00,2.300060e+00,3.433432e-01,3.416212e-01,3.525694e-01,3.443324e-01
+raw threads=16 run 2 norules diag n=4000 m=2000 median_s=3.453293e-01 err=-1.000e+00 times_s=1.500473e+00,3.525268e-01,3.415314e-01,3.445797e-01,3.453293e-01,3.449019e-01,3.458022e-01
+raw threads=16 run 2 nofacts diag n=4000 m=2000 median_s=3.476775e-01 err=-1.000e+00 times_s=2.896530e+00,3.454601e-01,3.476775e-01,3.468659e-01,3.493340e-01,6.421234e-01,3.450528e-01
+raw threads=16 run 2 tessera diag n=4000 m=2000 median_s=7.732724e-03 err=-1.000e+00 times_s=3.265525e-02,7.578060e-03,7.581435e-03,7.617049e-03,7.732724e-03,7.833406e-03,7.780937e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 64s); load 2.88 4.43 4.65
+raw threads=16 run 3 base diag n=4000 m=2000 median_s=3.389829e-01 err=-1.000e+00 times_s=3.529039e-01,3.337874e-01,3.347321e-01,3.516313e-01,3.738824e-01,3.389829e-01,3.384495e-01
+raw threads=16 run 3 norules diag n=4000 m=2000 median_s=3.383469e-01 err=-1.000e+00 times_s=3.616661e-01,3.399401e-01,3.383469e-01,3.382459e-01,3.371603e-01,3.369552e-01,5.243856e-01
+raw threads=16 run 3 nofacts diag n=4000 m=2000 median_s=3.492766e-01 err=-1.000e+00 times_s=3.622674e-01,3.549925e-01,3.377397e-01,3.492766e-01,3.380680e-01,4.909089e-01,3.392273e-01
+raw threads=16 run 3 tessera diag n=4000 m=2000 median_s=7.438569e-03 err=-1.000e+00 times_s=3.095832e-02,7.488625e-03,7.449876e-03,7.435214e-03,7.412840e-03,7.438569e-03,7.419971e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 5.05 4.85 4.79
+raw threads=16 run 4 base diag n=4000 m=2000 median_s=3.351284e-01 err=-1.000e+00 times_s=3.544674e-01,3.486306e-01,3.350749e-01,3.387272e-01,3.351284e-01,3.326774e-01,3.346350e-01
+raw threads=16 run 4 norules diag n=4000 m=2000 median_s=3.437973e-01 err=-1.000e+00 times_s=3.598372e-01,3.437973e-01,3.365154e-01,3.373893e-01,3.371964e-01,6.352515e-01,3.455680e-01
+raw threads=16 run 4 nofacts diag n=4000 m=2000 median_s=3.406991e-01 err=-1.000e+00 times_s=3.637838e-01,3.415232e-01,3.452180e-01,3.406991e-01,3.382355e-01,3.359727e-01,3.351338e-01
+raw threads=16 run 4 tessera diag n=4000 m=2000 median_s=7.766105e-03 err=-1.000e+00 times_s=3.273059e-02,7.750811e-03,7.736269e-03,7.778783e-03,7.752884e-03,7.790061e-03,7.766105e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 2%, mean 0.1% (waited 0s); load 6.74 5.22 4.91
+raw threads=16 run 5 base diag n=4000 m=2000 median_s=3.357912e-01 err=-1.000e+00 times_s=3.594302e-01,3.318829e-01,3.356448e-01,3.450626e-01,6.536477e-01,3.339544e-01,3.357912e-01
+raw threads=16 run 5 norules diag n=4000 m=2000 median_s=3.391787e-01 err=-1.000e+00 times_s=3.842272e-01,3.388655e-01,3.365115e-01,3.391787e-01,6.957121e-01,3.340495e-01,3.543729e-01
+raw threads=16 run 5 nofacts diag n=4000 m=2000 median_s=3.417934e-01 err=-1.000e+00 times_s=3.627278e-01,3.446410e-01,3.394684e-01,3.417934e-01,4.460324e-01,3.369257e-01,3.373903e-01
+raw threads=16 run 5 tessera diag n=4000 m=2000 median_s=7.838875e-03 err=-1.000e+00 times_s=3.019947e-02,7.854508e-03,7.838875e-03,7.840607e-03,7.814398e-03,7.804963e-03,7.814128e-03
+threads=16 diag 4000 2000   base     0.339 [0.3351, 0.3526] s       err 1.152e-18
+threads=16 diag 4000 2000   norules  0.3394 [0.3383, 0.3453] s      err 1.152e-18
+threads=16 diag 4000 2000   nofacts  0.3418 [0.3329, 0.3493] s      err 1.152e-18
+threads=16 diag 4000 2000   tessera  0.007733 [0.007395, 0.007839] s err 7.135e-19
+threads=16 diag 4000 2000   norules  speedup 1.00x
+threads=16 diag 4000 2000   nofacts  speedup 0.99x
+threads=16 diag 4000 2000   tessera  speedup 43.84x
+## dgesv vs dposv alone, 16 thread(s): GLS's systems (n, nrhs) = (500, 126), (125, 1); min of 21
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.2% (waited 0s); load 8.54 5.65 5.05
+gesv n=500 nrhs=126 min_s=3.937e-03
+posv n=500 nrhs=126 min_s=1.584e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.3% (waited 0s); load 7.94 5.58 5.03
+gesv n=125 nrhs=1 min_s=5.351e-04
+posv n=125 nrhs=1 min_s=4.237e-05
+# chiplet 64-71,160-167,72-79,168-175 busy: max 4%, mean 0.4% (waited 0s); load 7.94 5.58 5.03
+gesv n=1000 nrhs=251 min_s=1.345e-02
+posv n=1000 nrhs=251 min_s=6.350e-03
+# chiplet 64-71,160-167,72-79,168-175 busy: max 8%, mean 0.5% (waited 0s); load 7.70 5.57 5.03
+gesv n=250 nrhs=1 min_s=1.344e-03
+posv n=250 nrhs=1 min_s=5.883e-04

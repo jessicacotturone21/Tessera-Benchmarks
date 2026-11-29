@@ -1,0 +1,274 @@
+# measured: 2026-11-12 04:55:36 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.39 5.34 5.47; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 32s); load 5.20 5.30 5.45
+EDGE2 2 gxx 1 144.8
+EDGE3 3 gxx 1 213.4
+TRI3 3 gxx 1 226.7
+QUAD4 4 gxx 1 333.8
+TRI6 6 gxx 1 759.2
+QUAD8 8 gxx 1 1420.5
+QUAD9 9 gxx 1 1700.0
+TET4 4 gxx 1 345.4
+HEX8 8 gxx 1 1294.3
+TET10 10 gxx 1 2391.2
+HEX20 20 gxx 1 13481.7
+HEX27 27 gxx 1 26466.8
+EDGE2 2 rcbase 1 147.1
+EDGE3 3 rcbase 1 221.8
+TRI3 3 rcbase 1 246.1
+QUAD4 4 rcbase 1 344.4
+TRI6 6 rcbase 1 777.2
+QUAD8 8 rcbase 1 1397.2
+QUAD9 9 rcbase 1 1700.3
+TET4 4 rcbase 1 360.5
+HEX8 8 rcbase 1 1313.3
+TET10 10 rcbase 1 2354.1
+HEX20 20 rcbase 1 13202.0
+HEX27 27 rcbase 1 25536.1
+EDGE2 2 annotated 1 128.6
+EDGE3 3 annotated 1 225.4
+TRI3 3 annotated 1 232.3
+QUAD4 4 annotated 1 377.2
+TRI6 6 annotated 1 880.2
+QUAD8 8 annotated 1 1546.2
+QUAD9 9 annotated 1 1999.4
+TET4 4 annotated 1 387.6
+HEX8 8 annotated 1 1486.5
+TET10 10 annotated 1 2698.8
+HEX20 20 annotated 1 14245.7
+HEX27 27 annotated 1 27573.1
+EDGE2 2 manual 1 128.2
+EDGE3 3 manual 1 229.3
+TRI3 3 manual 1 232.6
+QUAD4 4 manual 1 378.3
+TRI6 6 manual 1 875.8
+QUAD8 8 manual 1 1543.6
+QUAD9 9 manual 1 1993.6
+TET4 4 manual 1 385.5
+HEX8 8 manual 1 1483.7
+TET10 10 manual 1 2654.6
+HEX20 20 manual 1 14182.2
+HEX27 27 manual 1 27509.8
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.39 5.33 5.45
+EDGE2 2 gxx 2 145.8
+EDGE3 3 gxx 2 216.3
+TRI3 3 gxx 2 232.4
+QUAD4 4 gxx 2 337.1
+TRI6 6 gxx 2 755.9
+QUAD8 8 gxx 2 1417.5
+QUAD9 9 gxx 2 1697.1
+TET4 4 gxx 2 352.5
+HEX8 8 gxx 2 1317.1
+TET10 10 gxx 2 2399.6
+HEX20 20 gxx 2 13500.5
+HEX27 27 gxx 2 26538.0
+EDGE2 2 rcbase 2 146.1
+EDGE3 3 rcbase 2 221.0
+TRI3 3 rcbase 2 248.1
+QUAD4 4 rcbase 2 346.9
+TRI6 6 rcbase 2 775.9
+QUAD8 8 rcbase 2 1393.8
+QUAD9 9 rcbase 2 1696.2
+TET4 4 rcbase 2 360.2
+HEX8 8 rcbase 2 1312.0
+TET10 10 rcbase 2 2361.0
+HEX20 20 rcbase 2 13146.0
+HEX27 27 rcbase 2 25493.0
+EDGE2 2 annotated 2 128.4
+EDGE3 3 annotated 2 239.7
+TRI3 3 annotated 2 236.7
+QUAD4 4 annotated 2 378.4
+TRI6 6 annotated 2 876.3
+QUAD8 8 annotated 2 1543.8
+QUAD9 9 annotated 2 1979.5
+TET4 4 annotated 2 394.2
+HEX8 8 annotated 2 1491.2
+TET10 10 annotated 2 2653.7
+HEX20 20 annotated 2 14215.8
+HEX27 27 annotated 2 27589.3
+EDGE2 2 manual 2 127.5
+EDGE3 3 manual 2 225.4
+TRI3 3 manual 2 232.0
+QUAD4 4 manual 2 376.5
+TRI6 6 manual 2 875.7
+QUAD8 8 manual 2 1565.6
+QUAD9 9 manual 2 1990.9
+TET4 4 manual 2 383.6
+HEX8 8 manual 2 1486.5
+TET10 10 manual 2 2647.7
+HEX20 20 manual 2 14124.8
+HEX27 27 manual 2 27590.6
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.43 5.35 5.45
+EDGE2 2 gxx 3 144.7
+EDGE3 3 gxx 3 214.7
+TRI3 3 gxx 3 227.8
+QUAD4 4 gxx 3 335.4
+TRI6 6 gxx 3 759.6
+QUAD8 8 gxx 3 1531.3
+QUAD9 9 gxx 3 1720.5
+TET4 4 gxx 3 350.5
+HEX8 8 gxx 3 1316.7
+TET10 10 gxx 3 2419.5
+HEX20 20 gxx 3 13745.8
+HEX27 27 gxx 3 26846.2
+EDGE2 2 rcbase 3 149.2
+EDGE3 3 rcbase 3 222.4
+TRI3 3 rcbase 3 247.0
+QUAD4 4 rcbase 3 350.1
+TRI6 6 rcbase 3 788.4
+QUAD8 8 rcbase 3 1417.9
+QUAD9 9 rcbase 3 1710.3
+TET4 4 rcbase 3 360.4
+HEX8 8 rcbase 3 1324.3
+TET10 10 rcbase 3 2415.2
+HEX20 20 rcbase 3 13327.0
+HEX27 27 rcbase 3 25928.1
+EDGE2 2 annotated 3 129.4
+EDGE3 3 annotated 3 229.9
+TRI3 3 annotated 3 235.8
+QUAD4 4 annotated 3 379.7
+TRI6 6 annotated 3 887.4
+QUAD8 8 annotated 3 1569.5
+QUAD9 9 annotated 3 2009.5
+TET4 4 annotated 3 392.1
+HEX8 8 annotated 3 1508.6
+TET10 10 annotated 3 2703.5
+HEX20 20 annotated 3 14354.6
+HEX27 27 annotated 3 28015.2
+EDGE2 2 manual 3 129.5
+EDGE3 3 manual 3 229.1
+TRI3 3 manual 3 235.1
+QUAD4 4 manual 3 381.0
+TRI6 6 manual 3 894.4
+QUAD8 8 manual 3 1570.9
+QUAD9 9 manual 3 2046.7
+TET4 4 manual 3 392.7
+HEX8 8 manual 3 1505.7
+TET10 10 manual 3 2701.4
+HEX20 20 manual 3 14401.6
+HEX27 27 manual 3 27902.9
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.23 5.31 5.44
+EDGE2 2 gxx 4 146.9
+EDGE3 3 gxx 4 213.3
+TRI3 3 gxx 4 228.4
+QUAD4 4 gxx 4 340.2
+TRI6 6 gxx 4 763.3
+QUAD8 8 gxx 4 1430.1
+QUAD9 9 gxx 4 1725.6
+TET4 4 gxx 4 351.9
+HEX8 8 gxx 4 1330.6
+TET10 10 gxx 4 2464.3
+HEX20 20 gxx 4 13787.3
+HEX27 27 gxx 4 27134.5
+EDGE2 2 rcbase 4 148.7
+EDGE3 3 rcbase 4 222.9
+TRI3 3 rcbase 4 257.1
+QUAD4 4 rcbase 4 348.7
+TRI6 6 rcbase 4 787.9
+QUAD8 8 rcbase 4 1422.0
+QUAD9 9 rcbase 4 1720.2
+TET4 4 rcbase 4 361.5
+HEX8 8 rcbase 4 1338.7
+TET10 10 rcbase 4 2422.3
+HEX20 20 rcbase 4 13372.0
+HEX27 27 rcbase 4 25841.8
+EDGE2 2 annotated 4 130.0
+EDGE3 3 annotated 4 229.0
+TRI3 3 annotated 4 234.9
+QUAD4 4 annotated 4 380.7
+TRI6 6 annotated 4 887.4
+QUAD8 8 annotated 4 1568.8
+QUAD9 9 annotated 4 2006.8
+TET4 4 annotated 4 390.9
+HEX8 8 annotated 4 1505.5
+TET10 10 annotated 4 2685.9
+HEX20 20 annotated 4 14353.2
+HEX27 27 annotated 4 28061.7
+EDGE2 2 manual 4 129.4
+EDGE3 3 manual 4 229.2
+TRI3 3 manual 4 237.9
+QUAD4 4 manual 4 380.7
+TRI6 6 manual 4 888.2
+QUAD8 8 manual 4 1563.7
+QUAD9 9 manual 4 2009.2
+TET4 4 manual 4 390.5
+HEX8 8 manual 4 1512.2
+TET10 10 manual 4 2703.3
+HEX20 20 manual 4 14346.0
+HEX27 27 manual 4 27926.4
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.18 5.30 5.43
+EDGE2 2 gxx 5 146.3
+EDGE3 3 gxx 5 215.8
+TRI3 3 gxx 5 229.5
+QUAD4 4 gxx 5 341.0
+TRI6 6 gxx 5 791.4
+QUAD8 8 gxx 5 1428.2
+QUAD9 9 gxx 5 1735.6
+TET4 4 gxx 5 352.4
+HEX8 8 gxx 5 1319.0
+TET10 10 gxx 5 2425.4
+HEX20 20 gxx 5 13793.0
+HEX27 27 gxx 5 26886.3
+EDGE2 2 rcbase 5 148.9
+EDGE3 3 rcbase 5 222.0
+TRI3 3 rcbase 5 247.5
+QUAD4 4 rcbase 5 351.4
+TRI6 6 rcbase 5 789.3
+QUAD8 8 rcbase 5 1414.5
+QUAD9 9 rcbase 5 1713.2
+TET4 4 rcbase 5 361.2
+HEX8 8 rcbase 5 1317.2
+TET10 10 rcbase 5 2374.4
+HEX20 20 rcbase 5 13258.1
+HEX27 27 rcbase 5 25881.0
+EDGE2 2 annotated 5 129.7
+EDGE3 3 annotated 5 228.9
+TRI3 3 annotated 5 233.9
+QUAD4 4 annotated 5 378.2
+TRI6 6 annotated 5 882.5
+QUAD8 8 annotated 5 1553.6
+QUAD9 9 annotated 5 1991.0
+TET4 4 annotated 5 389.5
+HEX8 8 annotated 5 1490.7
+TET10 10 annotated 5 2660.8
+HEX20 20 annotated 5 14245.8
+HEX27 27 annotated 5 27729.4
+EDGE2 2 manual 5 128.3
+EDGE3 3 manual 5 237.8
+TRI3 3 manual 5 234.5
+QUAD4 4 manual 5 378.7
+TRI6 6 manual 5 881.1
+QUAD8 8 manual 5 1579.9
+QUAD9 9 manual 5 1999.3
+TET4 4 manual 5 392.1
+HEX8 8 manual 5 1496.2
+TET10 10 manual 5 2668.1
+HEX20 20 manual 5 14250.1
+HEX27 27 manual 5 27708.8

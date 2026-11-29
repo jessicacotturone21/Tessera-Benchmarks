@@ -1,0 +1,95 @@
+# measured: 2026-11-12 14:09:14 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 1.77 3.29 3.88; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +33 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# spd_project_bench, Thu Nov 12 02:09:14 PM CST 2026, CPU 64, 5 rounds, load 1.77 3.29 3.88
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.63 3.24 3.86
+== round 1 stock ==
+ p    n   ns/Project                   sum|I|
+ 1    8      10048.4  3.70510244030447069e+01
+ 2   27      89736.1  5.58845656297733399e+02
+ 3   64    1189289.3  6.38542158314528569e+03
+ 4  125    3732836.0  6.55725810293188406e+04
+== round 1 manual ==
+ p    n   ns/Project                   sum|I|
+ 1    8       8848.2  3.70510244030447069e+01
+ 2   27      66726.6  5.58845656297733626e+02
+ 3   64    1318587.7  6.38542158314571680e+03
+ 4  125    2507519.7  6.55725810294526309e+04
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.53 3.16 3.83
+== round 2 stock ==
+ p    n   ns/Project                   sum|I|
+ 1    8      10032.2  3.70510244030447069e+01
+ 2   27      90361.7  5.58845656297733399e+02
+ 3   64     838376.7  6.38542158314528569e+03
+ 4  125    3714688.0  6.55725810293188406e+04
+== round 2 manual ==
+ p    n   ns/Project                   sum|I|
+ 1    8       8704.5  3.70510244030447069e+01
+ 2   27      66123.1  5.58845656297733626e+02
+ 3   64    1192456.8  6.38542158314571680e+03
+ 4  125    2495257.5  6.55725810294526309e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.53 3.11 3.80
+== round 3 stock ==
+ p    n   ns/Project                   sum|I|
+ 1    8      10087.9  3.70510244030447069e+01
+ 2   27      90447.7  5.58845656297733399e+02
+ 3   64     923646.7  6.38542158314528569e+03
+ 4  125    3744332.2  6.55725810293188406e+04
+== round 3 manual ==
+ p    n   ns/Project                   sum|I|
+ 1    8       8743.9  3.70510244030447069e+01
+ 2   27      66216.5  5.58845656297733626e+02
+ 3   64     974839.2  6.38542158314571680e+03
+ 4  125    2498673.2  6.55725810294526309e+04
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.47 3.02 3.76
+== round 4 stock ==
+ p    n   ns/Project                   sum|I|
+ 1    8      10047.4  3.70510244030447069e+01
+ 2   27      89822.6  5.58845656297733399e+02
+ 3   64    1040000.8  6.38542158314528569e+03
+ 4  125    3742933.4  6.55725810293188406e+04
+== round 4 manual ==
+ p    n   ns/Project                   sum|I|
+ 1    8       8741.6  3.70510244030447069e+01
+ 2   27      66287.1  5.58845656297733626e+02
+ 3   64    1347297.2  6.38542158314571680e+03
+ 4  125    2513859.9  6.55725810294526309e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.55 2.99 3.74
+== round 5 stock ==
+ p    n   ns/Project                   sum|I|
+ 1    8      10038.5  3.70510244030447069e+01
+ 2   27      89813.1  5.58845656297733399e+02
+ 3   64    1129622.5  6.38542158314528569e+03
+ 4  125    3758214.8  6.55725810293188406e+04
+== round 5 manual ==
+ p    n   ns/Project                   sum|I|
+ 1    8       8703.4  3.70510244030447069e+01
+ 2   27      66256.7  5.58845656297733626e+02
+ 3   64    1189535.0  6.38542158314571680e+03
+ 4  125    2500473.9  6.55725810294526309e+04

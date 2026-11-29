@@ -28,8 +28,18 @@ ns per call, clang -O2 -march=native (2026-09-30, from the original README):
 | sym_v3 (triangle blocked + mirror) | 411.6 | 3459.6 |
 | sym_packed (triangle, no mirror) | ~231 | ~1210 |
 
-Against sparse: sym_v2 is 1.12x / 0.93x, sym_v3 0.92x / 0.62x, and sym_packed 1.42x / 1.55x. A 2026-10-30 smoke run of
-the committed kernels gave 0.96x for rw against base at dof = 8.
+Against sparse: sym_v2 is 1.12x / 0.93x, sym_v3 0.92x / 0.62x, and sym_packed 1.42x / 1.55x.
+
+The committed kernels through the rule (`results/2026-11-12_050540.txt`, 2026-11-12, pinned to CPU 64, median ns per
+call over 5 rounds; rw is the rewritten arm, base the dense one):
+
+| dof (n) | symmetric C: rw | base | speedup | non-symmetric (control): speedup |
+|---|---|---|---|---|
+| 8 (24) | 651.2 | 616.1 | 0.95x | 0.98x |
+| 27 (81) | 9077.7 | 3378.8 | **0.37x** | 1.02x |
+
+The 2026-10-30 run gave the same (0.93x and 0.36x). At dof = 27 the committed v1 kernel, with its run-time index table
+and scatter mirror, is almost 3x slower than the dense loop.
 
 **Why it fails.** Bᵀ C B does 3 FMAs per output element against a read-modify-write of that element. That is about
 0.4 flop/byte, firmly memory-bound. The triangular loop skips half the arithmetic, but the mirror puts every store

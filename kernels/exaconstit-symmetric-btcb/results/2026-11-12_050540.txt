@@ -1,0 +1,97 @@
+# measured: 2026-11-12 05:05:40 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.74 5.43 5.42; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# exaconstit B^T C B, Thu Nov 12 05:05:40 AM CST 2026, CPU 64, 5 rounds, 0 sites, load 5.74 5.43 5.42
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.74 5.43 5.42
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.022646 iterations=34133 ns_per_op=663.5 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021167 iterations=34133 ns_per_op=620.1 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.60 5.41 5.41
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.022226 iterations=34133 ns_per_op=651.2 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.020901 iterations=34133 ns_per_op=612.3 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+# chiplet 64-71,160-167 busy: max 5%, mean 0.3% (waited 0s); load 5.60 5.41 5.41
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021918 iterations=34133 ns_per_op=642.1 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021030 iterations=34133 ns_per_op=616.1 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.48 5.38 5.40
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.022410 iterations=34133 ns_per_op=656.5 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.020921 iterations=34133 ns_per_op=612.9 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.48 5.38 5.40
+arm=rw dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.022091 iterations=34133 ns_per_op=647.2 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+arm=base dof=8 n=24 sites=34133 sym=1 k_mb=150.0 elapsed_seconds=0.021161 iterations=34133 ns_per_op=620.0 running=-1.188261682584e+05 full_checksum=-9.384341105233e+05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.36 5.36 5.39
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.022080 iterations=34133 ns_per_op=646.9 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021158 iterations=34133 ns_per_op=619.9 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.36 5.36 5.39
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021756 iterations=34133 ns_per_op=637.4 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021951 iterations=34133 ns_per_op=643.1 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.36 5.36 5.39
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021587 iterations=34133 ns_per_op=632.4 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.020991 iterations=34133 ns_per_op=615.0 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.33 5.35 5.39
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021733 iterations=34133 ns_per_op=636.7 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021383 iterations=34133 ns_per_op=626.5 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.33 5.35 5.39
+arm=rw dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021171 iterations=34133 ns_per_op=620.3 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+arm=base dof=8 n=24 sites=34133 sym=0 k_mb=150.0 elapsed_seconds=0.021245 iterations=34133 ns_per_op=622.4 running=-1.174615127774e+05 full_checksum=-8.486526553236e+05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.38 5.36 5.40
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027819 iterations=2996 ns_per_op=9285.4 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010643 iterations=2996 ns_per_op=3552.4 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.38 5.36 5.40
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027197 iterations=2996 ns_per_op=9077.7 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010053 iterations=2996 ns_per_op=3355.4 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.35 5.36 5.39
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027131 iterations=2996 ns_per_op=9055.7 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010771 iterations=2996 ns_per_op=3595.1 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+# chiplet 64-71,160-167 busy: max 4%, mean 0.2% (waited 0s); load 5.35 5.36 5.39
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.027158 iterations=2996 ns_per_op=9064.8 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010061 iterations=2996 ns_per_op=3358.2 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.24 5.33 5.39
+arm=rw dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.028648 iterations=2996 ns_per_op=9562.0 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+arm=base dof=27 n=81 sites=2996 sym=1 k_mb=150.0 elapsed_seconds=0.010123 iterations=2996 ns_per_op=3378.8 running=-3.722266813128e+04 full_checksum=-4.530551135602e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.24 5.33 5.39
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010349 iterations=2996 ns_per_op=3454.3 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010556 iterations=2996 ns_per_op=3523.4 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.14 5.31 5.38
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010345 iterations=2996 ns_per_op=3452.9 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010724 iterations=2996 ns_per_op=3579.5 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.14 5.31 5.38
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010675 iterations=2996 ns_per_op=3563.1 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010103 iterations=2996 ns_per_op=3372.2 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.14 5.31 5.38
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010238 iterations=2996 ns_per_op=3417.2 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010665 iterations=2996 ns_per_op=3559.7 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.13 5.31 5.38
+arm=rw dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010342 iterations=2996 ns_per_op=3451.9 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+arm=base dof=27 n=81 sites=2996 sym=0 k_mb=150.0 elapsed_seconds=0.010438 iterations=2996 ns_per_op=3484.0 running=-3.988569294102e+04 full_checksum=-4.550995660369e+05
+
+== median ns per call; speedup = base / rw ==
+ dof    n sym        rw      base  speedup
+   8   24   1     651.2     616.1    0.95x
+   8   24   0     636.7     622.4    0.98x
+  27   81   1    9077.7    3378.8    0.37x
+  27   81   0    3452.9    3523.4    1.02x

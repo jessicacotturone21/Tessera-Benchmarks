@@ -1,0 +1,38 @@
+# measured: 2026-11-12 14:09:04 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 2.00 3.39 3.92; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +32 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# mfem_spd_factor, Thu Nov 12 02:09:05 PM CST 2026, CPU 64, load 2.00 3.39 3.92
+# chiplet 64-71,160-167 busy: max 11%, mean 0.9% (waited 0s); load 1.84 3.33 3.90
+== gxx ==
+order      n     LU factor  Chol factor     ratio     LU inverse Chol inverse     ratio   max|diff|
+    1      8        0.0005       0.0003     1.63x         0.0009       0.0010     0.83x   4.26e-14
+    2     27        0.0045       0.0024     1.89x         0.0118       0.0079     1.49x   4.55e-13
+    3     64        0.0264       0.0128     2.06x         0.0710       0.0545     1.30x   9.55e-12
+    4    125        0.1249       0.0607     2.06x         0.4750       0.2497     1.90x   3.64e-11
+    5    216        0.4507       0.2192     2.06x         1.6892       0.9509     1.78x   2.76e-10

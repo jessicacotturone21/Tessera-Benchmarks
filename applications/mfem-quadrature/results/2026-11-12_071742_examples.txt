@@ -1,0 +1,486 @@
+# measured: 2026-11-12 07:17:42 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 8.23 6.58 6.95; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# examples, started Thu Nov 12 07:17:42 AM CST 2026, CPU 64, rounds 3, benches ex1 ex26 ex14, load 8.23 6.58 6.95
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 8.23 6.58 6.95
+round 1 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.34 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.89 6.54 6.93
+round 1 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.26 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.89 6.54 6.93
+round 1 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.37 iterations 50
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.58 6.49 6.92
+round 1 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.26 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.58 6.49 6.92
+round 1 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 2.41 iterations 128
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 128s); load 4.94 5.79 6.59
+round 1 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.39 iterations 128
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 4.94 5.79 6.59
+round 1 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 3.18 iterations 128
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.95 5.78 6.58
+round 1 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.47 iterations 128
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 4.95 5.76 6.57
+round 1 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 11.64 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.88 5.71 6.54
+round 1 bench ex1 config fichera_pa_p3 lib native arm annotated wall 7.00 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.82 5.67 6.52
+round 1 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 15.66 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.00 5.67 6.51
+round 1 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 10.17 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.14 5.67 6.49
+round 1 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 31.87 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.25 5.64 6.45
+round 1 bench ex1 config fichera_pa_p4 lib native arm annotated wall 25.66 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.21 5.59 6.41
+round 1 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 41.59 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.27 5.56 6.36
+round 1 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 33.55 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.21 5.52 6.32
+round 1 bench ex1 config beam_pa_p2 lib native arm rcbase wall 2.87 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.11 5.49 6.31
+round 1 bench ex1 config beam_pa_p2 lib native arm annotated wall 1.62 iterations 129
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.11 5.49 6.31
+round 1 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 3.75 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.09 5.47 6.29
+round 1 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 1.72 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.09 5.47 6.29
+round 1 bench ex1 config beam_pa_p3 lib native arm rcbase wall 13.26 iterations 272
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.21 5.48 6.28
+round 1 bench ex1 config beam_pa_p3 lib native arm annotated wall 8.43 iterations 272
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.16 5.46 6.26
+round 1 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 17.76 iterations 272
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.28 5.46 6.24
+round 1 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 12.15 iterations 272
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.24 5.45 6.23
+round 1 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 4.41 iterations 71
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.12 5.42 6.21
+round 1 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 3.63 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.03 5.39 6.20
+round 1 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 4.24 iterations 71
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.03 5.38 6.19
+round 1 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 3.49 iterations 71
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.10 5.39 6.19
+round 1 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 38.41 iterations 113
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.36 5.42 6.16
+round 1 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 33.00 iterations 113
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.39 5.42 6.14
+round 1 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 36.55 iterations 113
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.63 5.48 6.12
+round 1 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 31.24 iterations 113
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.33 5.43 6.08
+round 1 bench ex26 config fichera lib native arm rcbase wall 0.73 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.33 5.43 6.08
+round 1 bench ex26 config fichera lib native arm annotated wall 0.53 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.22 5.40 6.07
+round 1 bench ex26 config fichera lib noarch arm rcbase wall 0.89 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.22 5.40 6.07
+round 1 bench ex26 config fichera lib noarch arm annotated wall 0.64 iterations 7
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.21 5.39 6.06
+round 1 bench ex26 config fichera_gr1 lib native arm rcbase wall 6.10 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.35 5.42 6.07
+round 1 bench ex26 config fichera_gr1 lib native arm annotated wall 4.48 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.22 5.39 6.05
+round 1 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 7.32 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.10 5.36 6.03
+round 1 bench ex26 config fichera_gr1 lib noarch arm annotated wall 5.29 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.09 5.35 6.03
+round 1 bench ex26 config beam_gr1 lib native arm rcbase wall 6.97 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.00 5.33 6.01
+round 1 bench ex26 config beam_gr1 lib native arm annotated wall 5.16 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.00 5.32 6.00
+round 1 bench ex26 config beam_gr1 lib noarch arm rcbase wall 8.40 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.00 5.31 5.99
+round 1 bench ex26 config beam_gr1 lib noarch arm annotated wall 6.11 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.00 5.30 5.98
+round 1 bench ex26 config fichera_or3 lib native arm rcbase wall 9.13 iterations 9
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.08 5.30 5.98
+round 1 bench ex26 config fichera_or3 lib native arm annotated wall 6.95 iterations 9
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.14 5.31 5.97
+round 1 bench ex26 config fichera_or3 lib noarch arm rcbase wall 9.78 iterations 9
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 5.28 5.33 5.97
+round 1 bench ex26 config fichera_or3 lib noarch arm annotated wall 7.44 iterations 9
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.32 5.34 5.97
+round 1 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.48 iterations 87
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.21 5.32 5.96
+round 1 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.47 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.21 5.32 5.96
+round 1 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.48 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.11 5.29 5.95
+round 1 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.47 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.11 5.29 5.95
+round 1 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 1.83 iterations 174
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.10 5.29 5.94
+round 1 bench ex14 config fichera_pa_p2 lib native arm annotated wall 1.68 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.02 5.27 5.93
+round 1 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 1.88 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.93 5.25 5.92
+round 1 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.67 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.93 5.25 5.92
+round 1 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 4.49 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.18 5.29 5.93
+round 1 bench ex14 config fichera_pa_p3 lib native arm annotated wall 4.05 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.08 5.27 5.92
+round 1 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 4.90 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.08 5.26 5.91
+round 1 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 4.31 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.07 5.26 5.91
+round 1 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 11.53 iterations 329
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.21 5.28 5.90
+round 1 bench ex14 config fichera_pa_p4 lib native arm annotated wall 10.94 iterations 329
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.16 5.26 5.89
+round 1 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 12.24 iterations 329
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.05 5.23 5.87
+round 1 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 11.28 iterations 329
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.23 5.86
+round 1 bench ex14 config beam_pa_p3 lib native arm rcbase wall 5.12 iterations 225
+# chiplet 64-71,160-167 busy: max 6%, mean 0.3% (waited 0s); load 5.03 5.22 5.85
+round 1 bench ex14 config beam_pa_p3 lib native arm annotated wall 4.62 iterations 225
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 5.03 5.21 5.84
+round 1 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 5.57 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.17 5.24 5.84
+round 1 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 4.96 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.15 5.24 5.84
+round 1 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 3.19 iterations 88
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.14 5.23 5.83
+round 1 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.02 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.13 5.23 5.83
+round 1 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 2.30 iterations 88
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.20 5.24 5.83
+round 1 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.21 iterations 88
+# load after round 1: 5.20 5.24 5.83
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.18 5.24 5.83
+round 2 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.35 iterations 50
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.18 5.24 5.83
+round 2 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.26 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.09 5.21 5.82
+round 2 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.37 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.09 5.21 5.82
+round 2 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.26 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 96s); load 4.83 5.04 5.69
+round 2 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 2.45 iterations 128
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.76 5.02 5.68
+round 2 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.40 iterations 128
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.76 5.02 5.68
+round 2 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 3.16 iterations 128
+# chiplet 64-71,160-167 busy: max 5%, mean 0.4% (waited 0s); load 4.78 5.02 5.67
+round 2 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.47 iterations 128
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.80 5.02 5.67
+round 2 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 11.46 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.76 5.00 5.65
+round 2 bench ex1 config fichera_pa_p3 lib native arm annotated wall 7.00 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.79 5.00 5.64
+round 2 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 15.68 iterations 271
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.20 5.08 5.66
+round 2 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 10.25 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.23 5.09 5.65
+round 2 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 32.04 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.20 5.10 5.64
+round 2 bench ex1 config fichera_pa_p4 lib native arm annotated wall 25.83 iterations 401
+# chiplet 64-71,160-167 busy: max 4%, mean 0.2% (waited 0s); load 5.38 5.15 5.64
+round 2 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 41.63 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.30 5.16 5.62
+round 2 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 33.23 iterations 401
+# chiplet 64-71,160-167 busy: max 4%, mean 0.2% (waited 0s); load 5.24 5.16 5.60
+round 2 bench ex1 config beam_pa_p2 lib native arm rcbase wall 2.81 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.14 5.14 5.59
+round 2 bench ex1 config beam_pa_p2 lib native arm annotated wall 1.62 iterations 129
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.04 5.12 5.58
+round 2 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 3.73 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.12 5.58
+round 2 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 1.70 iterations 129
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.04 5.12 5.58
+round 2 bench ex1 config beam_pa_p3 lib native arm rcbase wall 13.02 iterations 272
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 5.10 5.13 5.58
+round 2 bench ex1 config beam_pa_p3 lib native arm annotated wall 8.50 iterations 272
+# chiplet 64-71,160-167 busy: max 6%, mean 0.5% (waited 0s); load 5.15 5.14 5.57
+round 2 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 17.70 iterations 272
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.20 5.15 5.57
+round 2 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 12.21 iterations 272
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.15 5.14 5.56
+round 2 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 4.44 iterations 71
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.13 5.13 5.55
+round 2 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 3.66 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.12 5.54
+round 2 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 4.25 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.11 5.54
+round 2 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 3.49 iterations 71
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.19 5.15 5.55
+round 2 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 38.21 iterations 113
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.43 5.21 5.55
+round 2 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 33.01 iterations 113
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.34 5.21 5.54
+round 2 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 36.60 iterations 113
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.44 5.25 5.54
+round 2 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 31.06 iterations 113
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.16 5.20 5.51
+round 2 bench ex26 config fichera lib native arm rcbase wall 0.74 iterations 7
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.16 5.20 5.51
+round 2 bench ex26 config fichera lib native arm annotated wall 0.55 iterations 7
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.07 5.18 5.50
+round 2 bench ex26 config fichera lib noarch arm rcbase wall 0.90 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.07 5.18 5.50
+round 2 bench ex26 config fichera lib noarch arm annotated wall 0.65 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.98 5.16 5.50
+round 2 bench ex26 config fichera_gr1 lib native arm rcbase wall 6.09 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.99 5.16 5.49
+round 2 bench ex26 config fichera_gr1 lib native arm annotated wall 4.52 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.91 5.14 5.48
+round 2 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 7.38 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.00 5.15 5.48
+round 2 bench ex26 config fichera_gr1 lib noarch arm annotated wall 5.37 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.08 5.16 5.48
+round 2 bench ex26 config beam_gr1 lib native arm rcbase wall 7.01 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.99 5.14 5.47
+round 2 bench ex26 config beam_gr1 lib native arm annotated wall 5.34 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.99 5.14 5.47
+round 2 bench ex26 config beam_gr1 lib noarch arm rcbase wall 8.43 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.07 5.15 5.47
+round 2 bench ex26 config beam_gr1 lib noarch arm annotated wall 6.14 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.14 5.16 5.47
+round 2 bench ex26 config fichera_or3 lib native arm rcbase wall 9.09 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.12 5.16 5.46
+round 2 bench ex26 config fichera_or3 lib native arm annotated wall 6.73 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.10 5.15 5.46
+round 2 bench ex26 config fichera_or3 lib noarch arm rcbase wall 9.73 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.08 5.15 5.45
+round 2 bench ex26 config fichera_or3 lib noarch arm annotated wall 7.36 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.15 5.16 5.45
+round 2 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.48 iterations 87
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.14 5.15 5.45
+round 2 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.46 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.14 5.15 5.45
+round 2 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.48 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.05 5.14 5.44
+round 2 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.46 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.05 5.14 5.44
+round 2 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 1.80 iterations 174
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.04 5.13 5.44
+round 2 bench ex14 config fichera_pa_p2 lib native arm annotated wall 1.69 iterations 174
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 4.96 5.11 5.43
+round 2 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 1.90 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.13 5.44
+round 2 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.69 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.04 5.13 5.44
+round 2 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 4.47 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.96 5.11 5.43
+round 2 bench ex14 config fichera_pa_p3 lib native arm annotated wall 4.06 iterations 227
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.04 5.12 5.43
+round 2 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 4.86 iterations 227
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.04 5.12 5.43
+round 2 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 4.30 iterations 227
+# chiplet 64-71,160-167 busy: max 5%, mean 0.3% (waited 0s); load 5.03 5.12 5.42
+round 2 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 11.40 iterations 329
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.03 5.11 5.42
+round 2 bench ex14 config fichera_pa_p4 lib native arm annotated wall 10.89 iterations 329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.17 5.14 5.42
+round 2 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 12.21 iterations 329
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.12 5.13 5.41
+round 2 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 11.34 iterations 329
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.10 5.13 5.41
+round 2 bench ex14 config beam_pa_p3 lib native arm rcbase wall 5.15 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.01 5.10 5.40
+round 2 bench ex14 config beam_pa_p3 lib native arm annotated wall 4.64 iterations 225
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.01 5.10 5.40
+round 2 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 5.59 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.92 5.08 5.39
+round 2 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 4.92 iterations 225
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.93 5.08 5.38
+round 2 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 3.18 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.94 5.08 5.38
+round 2 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.03 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.02 5.10 5.39
+round 2 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 2.30 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.94 5.08 5.38
+round 2 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.17 iterations 88
+# load after round 2: 4.94 5.08 5.38
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 4.86 5.06 5.37
+round 3 bench ex1 config fichera_pa_p1 lib native arm rcbase wall 0.35 iterations 50
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 4.86 5.06 5.37
+round 3 bench ex1 config fichera_pa_p1 lib native arm annotated wall 0.27 iterations 50
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 4.88 5.06 5.37
+round 3 bench ex1 config fichera_pa_p1 lib noarch arm rcbase wall 0.37 iterations 50
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 4.88 5.06 5.37
+round 3 bench ex1 config fichera_pa_p1 lib noarch arm annotated wall 0.27 iterations 50
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.97 5.07 5.37
+round 3 bench ex1 config fichera_pa_p2 lib native arm rcbase wall 2.40 iterations 128
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.97 5.07 5.37
+round 3 bench ex1 config fichera_pa_p2 lib native arm annotated wall 1.40 iterations 128
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 4.97 5.07 5.37
+round 3 bench ex1 config fichera_pa_p2 lib noarch arm rcbase wall 3.16 iterations 128
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.97 5.07 5.37
+round 3 bench ex1 config fichera_pa_p2 lib noarch arm annotated wall 1.47 iterations 128
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 4.89 5.05 5.36
+round 3 bench ex1 config fichera_pa_p3 lib native arm rcbase wall 12.43 iterations 271
+# chiplet 64-71,160-167 busy: max 7%, mean 0.4% (waited 0s); load 5.06 5.08 5.36
+round 3 bench ex1 config fichera_pa_p3 lib native arm annotated wall 7.11 iterations 271
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.42 5.16 5.39
+round 3 bench ex1 config fichera_pa_p3 lib noarch arm rcbase wall 16.39 iterations 271
+# chiplet 64-71,160-167 busy: max 30%, mean 16.0% (waited 0s); load 13.90 6.96 5.97
+round 3 bench ex1 config fichera_pa_p3 lib noarch arm annotated wall 10.46 iterations 271
+# chiplet 64-71,160-167 busy: max 6%, mean 2.8% (waited 0s); load 18.43 8.40 6.46
+round 3 bench ex1 config fichera_pa_p4 lib native arm rcbase wall 32.64 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 13.23 8.20 6.46
+round 3 bench ex1 config fichera_pa_p4 lib native arm annotated wall 26.18 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 10.76 8.02 6.45
+round 3 bench ex1 config fichera_pa_p4 lib noarch arm rcbase wall 42.16 iterations 401
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 8.59 7.84 6.46
+round 3 bench ex1 config fichera_pa_p4 lib noarch arm annotated wall 33.72 iterations 401
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.89 7.75 6.48
+round 3 bench ex1 config beam_pa_p2 lib native arm rcbase wall 2.85 iterations 129
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 7.74 7.72 6.48
+round 3 bench ex1 config beam_pa_p2 lib native arm annotated wall 1.64 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.60 7.69 6.48
+round 3 bench ex1 config beam_pa_p2 lib noarch arm rcbase wall 3.77 iterations 129
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.47 7.66 6.47
+round 3 bench ex1 config beam_pa_p2 lib noarch arm annotated wall 1.75 iterations 129
+# chiplet 64-71,160-167 busy: max 6%, mean 0.3% (waited 0s); load 7.35 7.64 6.47
+round 3 bench ex1 config beam_pa_p3 lib native arm rcbase wall 13.35 iterations 272
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.05 7.56 6.46
+round 3 bench ex1 config beam_pa_p3 lib native arm annotated wall 8.46 iterations 272
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.89 7.50 6.46
+round 3 bench ex1 config beam_pa_p3 lib noarch arm rcbase wall 17.75 iterations 272
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.68 7.42 6.45
+round 3 bench ex1 config beam_pa_p3 lib noarch arm annotated wall 12.05 iterations 272
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 6.39 7.32 6.43
+round 3 bench ex1 config fichera_sparse_p2 lib native arm rcbase wall 4.53 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 288s); load 4.78 5.88 6.06
+round 3 bench ex1 config fichera_sparse_p2 lib native arm annotated wall 3.62 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.87 5.88 6.06
+round 3 bench ex1 config fichera_sparse_p2 lib noarch arm rcbase wall 4.27 iterations 71
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.97 5.88 6.06
+round 3 bench ex1 config fichera_sparse_p2 lib noarch arm annotated wall 3.50 iterations 71
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.97 5.87 6.05
+round 3 bench ex1 config fichera_sparse_p3 lib native arm rcbase wall 38.90 iterations 113
+# chiplet 64-71,160-167 busy: max 6%, mean 0.3% (waited 0s); load 5.48 5.89 6.05
+round 3 bench ex1 config fichera_sparse_p3 lib native arm annotated wall 33.55 iterations 113
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.84 5.95 6.06
+round 3 bench ex1 config fichera_sparse_p3 lib noarch arm rcbase wall 36.99 iterations 113
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.06 6.00 6.08
+round 3 bench ex1 config fichera_sparse_p3 lib noarch arm annotated wall 31.58 iterations 113
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 6.17 6.03 6.08
+round 3 bench ex26 config fichera lib native arm rcbase wall 0.74 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.16 6.03 6.08
+round 3 bench ex26 config fichera lib native arm annotated wall 0.54 iterations 7
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.16 6.03 6.08
+round 3 bench ex26 config fichera lib noarch arm rcbase wall 0.90 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.14 6.03 6.08
+round 3 bench ex26 config fichera lib noarch arm annotated wall 0.66 iterations 7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.14 6.03 6.08
+round 3 bench ex26 config fichera_gr1 lib native arm rcbase wall 6.13 iterations 6
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 6.20 6.05 6.09
+round 3 bench ex26 config fichera_gr1 lib native arm annotated wall 4.55 iterations 6
+# chiplet 64-71,160-167 busy: max 6%, mean 0.5% (waited 0s); load 6.18 6.04 6.09
+round 3 bench ex26 config fichera_gr1 lib noarch arm rcbase wall 7.47 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.24 6.06 6.09
+round 3 bench ex26 config fichera_gr1 lib noarch arm annotated wall 5.36 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.20 6.06 6.09
+round 3 bench ex26 config beam_gr1 lib native arm rcbase wall 7.00 iterations 6
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 6.26 6.07 6.10
+round 3 bench ex26 config beam_gr1 lib native arm annotated wall 5.25 iterations 6
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.30 6.09 6.10
+round 3 bench ex26 config beam_gr1 lib noarch arm rcbase wall 8.64 iterations 6
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.41 6.12 6.11
+round 3 bench ex26 config beam_gr1 lib noarch arm annotated wall 6.30 iterations 6
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.43 6.13 6.11
+round 3 bench ex26 config fichera_or3 lib native arm rcbase wall 9.37 iterations 9
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.36 6.13 6.11
+round 3 bench ex26 config fichera_or3 lib native arm annotated wall 6.95 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.38 6.14 6.12
+round 3 bench ex26 config fichera_or3 lib noarch arm rcbase wall 9.98 iterations 9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.64 6.20 6.14
+round 3 bench ex26 config fichera_or3 lib noarch arm annotated wall 7.49 iterations 9
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.70 6.23 6.15
+round 3 bench ex14 config fichera_pa_p1 lib native arm rcbase wall 0.49 iterations 87
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 6.80 6.26 6.16
+round 3 bench ex14 config fichera_pa_p1 lib native arm annotated wall 0.48 iterations 87
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.80 6.26 6.16
+round 3 bench ex14 config fichera_pa_p1 lib noarch arm rcbase wall 0.49 iterations 87
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.66 6.24 6.15
+round 3 bench ex14 config fichera_pa_p1 lib noarch arm annotated wall 0.47 iterations 87
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.66 6.24 6.15
+round 3 bench ex14 config fichera_pa_p2 lib native arm rcbase wall 1.86 iterations 174
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.69 6.25 6.15
+round 3 bench ex14 config fichera_pa_p2 lib native arm annotated wall 1.73 iterations 174
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.63 6.24 6.15
+round 3 bench ex14 config fichera_pa_p2 lib noarch arm rcbase wall 1.92 iterations 174
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.63 6.24 6.15
+round 3 bench ex14 config fichera_pa_p2 lib noarch arm annotated wall 1.72 iterations 174
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.58 6.24 6.15
+round 3 bench ex14 config fichera_pa_p3 lib native arm rcbase wall 4.58 iterations 227
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.41 6.21 6.14
+round 3 bench ex14 config fichera_pa_p3 lib native arm annotated wall 4.14 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.30 6.19 6.14
+round 3 bench ex14 config fichera_pa_p3 lib noarch arm rcbase wall 4.98 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.27 6.19 6.14
+round 3 bench ex14 config fichera_pa_p3 lib noarch arm annotated wall 4.37 iterations 227
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.41 6.22 6.15
+round 3 bench ex14 config fichera_pa_p4 lib native arm rcbase wall 11.75 iterations 329
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.39 6.23 6.15
+round 3 bench ex14 config fichera_pa_p4 lib native arm annotated wall 11.04 iterations 329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 6.29 6.21 6.15
+round 3 bench ex14 config fichera_pa_p4 lib noarch arm rcbase wall 12.37 iterations 329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.14 6.19 6.14
+round 3 bench ex14 config fichera_pa_p4 lib noarch arm annotated wall 11.67 iterations 329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.12 6.18 6.14
+round 3 bench ex14 config beam_pa_p3 lib native arm rcbase wall 5.26 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.18 6.19 6.14
+round 3 bench ex14 config beam_pa_p3 lib native arm annotated wall 4.66 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.17 6.19 6.14
+round 3 bench ex14 config beam_pa_p3 lib noarch arm rcbase wall 5.60 iterations 225
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.06 6.16 6.13
+round 3 bench ex14 config beam_pa_p3 lib noarch arm annotated wall 4.98 iterations 225
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 6.14 6.18 6.14
+round 3 bench ex14 config fichera_sparse_p2 lib native arm rcbase wall 3.23 iterations 88
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 6.13 6.17 6.14
+round 3 bench ex14 config fichera_sparse_p2 lib native arm annotated wall 3.06 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.20 6.19 6.14
+round 3 bench ex14 config fichera_sparse_p2 lib noarch arm rcbase wall 2.34 iterations 88
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.18 6.18 6.14
+round 3 bench ex14 config fichera_sparse_p2 lib noarch arm annotated wall 2.19 iterations 88
+# load after round 3: 6.16 6.18 6.14
+
+# medians (s), wall time of the run
+# speedup = rcbase / annotated; march gain = rcbase noarch / rcbase native
+bench      config             | noarch rc   annot speedup | native rc   annot speedup |  march | iters  max diff (noarch, native)
+ex1        fichera_pa_p1      |      0.37    0.26   1.42x |      0.35    0.26   1.35x |  1.06x | 50     0.0e+00, 0.0e+00
+ex1        fichera_pa_p2      |      3.16    1.47   2.15x |      2.41    1.40   1.72x |  1.31x | 128    0.0e+00, 0.0e+00
+ex1        fichera_pa_p3      |     15.68   10.25   1.53x |     11.64    7.00   1.66x |  1.35x | 271    6.5e-09, 6.5e-09
+ex1        fichera_pa_p4      |     41.63   33.55   1.24x |     32.04   25.83   1.24x |  1.30x | 401    6.5e-08, 6.5e-08
+ex1        beam_pa_p2         |      3.75    1.72   2.18x |      2.85    1.62   1.76x |  1.32x | 129    0.0e+00, 0.0e+00
+ex1        beam_pa_p3         |     17.75   12.15   1.46x |     13.26    8.46   1.57x |  1.34x | 272    1.4e-08, 0.0e+00
+ex1        fichera_sparse_p2  |      4.25    3.49   1.22x |      4.44    3.63   1.22x |  0.96x | 71     6.5e-09, 6.5e-09
+ex1        fichera_sparse_p3  |     36.60   31.24   1.17x |     38.41   33.01   1.16x |  0.95x | 113    6.5e-09, 6.5e-09
+ex26       fichera            |      0.90    0.65   1.38x |      0.74    0.54   1.37x |  1.22x | 7      0.0e+00, 0.0e+00
+ex26       fichera_gr1        |      7.38    5.36   1.38x |      6.10    4.52   1.35x |  1.21x | 6      0.0e+00, 0.0e+00
+ex26       beam_gr1           |      8.43    6.14   1.37x |      7.00    5.25   1.33x |  1.20x | 6      0.0e+00, 0.0e+00
+ex26       fichera_or3        |      9.78    7.44   1.31x |      9.13    6.95   1.31x |  1.07x | 9      0.0e+00, 0.0e+00
+ex14       fichera_pa_p1      |      0.48    0.47   1.02x |      0.48    0.47   1.02x |  1.00x | 87     0.0e+00, 0.0e+00
+ex14       fichera_pa_p2      |      1.90    1.69   1.12x |      1.83    1.69   1.08x |  1.04x | 174    6.5e-17, 1.3e-16
+ex14       fichera_pa_p3      |      4.90    4.31   1.14x |      4.49    4.06   1.11x |  1.09x | 227    6.5e-14, 6.5e-14
+ex14       fichera_pa_p4      |     12.24   11.34   1.08x |     11.53   10.94   1.05x |  1.06x | 329    6.5e-08, 6.5e-08
+ex14       beam_pa_p3         |      5.59    4.96   1.13x |      5.15    4.64   1.11x |  1.09x | 225    1.4e-08, 1.4e-08
+ex14       fichera_sparse_p2  |      2.30    2.19   1.05x |      3.19    3.03   1.05x |  0.72x | 88     0.0e+00, 6.5e-09

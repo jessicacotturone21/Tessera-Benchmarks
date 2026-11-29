@@ -1,0 +1,303 @@
+# measured: 2026-11-12 14:14:00 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 1 threads
+# load: 1.86 2.24 3.25; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +45 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+== MCC detector, process() on mcc_ccm_test (900x463, resized to 1944x1000 inside); ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.79 2.22 3.23
+raw mcc run 1 gxx 54.942
+raw mcc run 1 rcbase 55.424
+raw mcc run 1 tessera 52.191
+raw mcc run 1 memo 51.884
+raw mcc run 1 manual 52.325
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.73 2.20 3.22
+raw mcc run 2 gxx 56.579
+raw mcc run 2 rcbase 56.742
+raw mcc run 2 tessera 52.900
+raw mcc run 2 memo 53.005
+raw mcc run 2 manual 53.015
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 1.67 2.18 3.21
+raw mcc run 3 gxx 56.240
+raw mcc run 3 rcbase 56.528
+raw mcc run 3 tessera 53.028
+raw mcc run 3 memo 52.977
+raw mcc run 3 manual 53.161
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.69 2.17 3.20
+raw mcc run 4 gxx 56.361
+raw mcc run 4 rcbase 57.050
+raw mcc run 4 tessera 53.356
+raw mcc run 4 memo 53.371
+raw mcc run 4 manual 53.710
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.80 2.19 3.20
+raw mcc run 5 gxx 56.548
+raw mcc run 5 rcbase 56.937
+raw mcc run 5 tessera 53.538
+raw mcc run 5 memo 53.259
+raw mcc run 5 manual 53.372
+mcc                        gxx      median 56.36 [54.94, 56.58]       process: best 56.548 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+mcc                        rcbase   median 56.74 [55.42, 57.05]       process: best 56.937 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+mcc                        tessera  median 53.03 [52.19, 53.54]       process: best 53.538 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+mcc                        memo     median 53.01 [51.88, 53.37]       process: best 53.259 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+mcc                        manual   median 53.16 [52.33, 53.71]       process: best 53.372 ms over 10 calls, found 1  box (251.389,90.429) (618.812,93.153) (640.434,347.055) (234.627,343.148)  charts mean 113.094503
+== frames loop, one 5x5 kernel; us/frame
+# chiplet 64-71,160-167 busy: max 6%, mean 0.8% (waited 0s); load 1.73 2.17 3.19
+raw box 64x64x2000 run 1 gxx 8.685
+raw box 64x64x2000 run 1 rcbase 8.697
+raw box 64x64x2000 run 1 tessera 4.352
+raw box 64x64x2000 run 1 memo 4.810
+raw box 64x64x2000 run 1 split 4.315
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 1.73 2.17 3.19
+raw box 64x64x2000 run 2 gxx 8.839
+raw box 64x64x2000 run 2 rcbase 9.316
+raw box 64x64x2000 run 2 tessera 4.404
+raw box 64x64x2000 run 2 memo 5.192
+raw box 64x64x2000 run 2 split 4.331
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.68 2.15 3.18
+raw box 64x64x2000 run 3 gxx 8.748
+raw box 64x64x2000 run 3 rcbase 8.718
+raw box 64x64x2000 run 3 tessera 4.328
+raw box 64x64x2000 run 3 memo 4.780
+raw box 64x64x2000 run 3 split 4.466
+# chiplet 64-71,160-167 busy: max 7%, mean 0.5% (waited 0s); load 1.68 2.15 3.18
+raw box 64x64x2000 run 4 gxx 8.827
+raw box 64x64x2000 run 4 rcbase 9.062
+raw box 64x64x2000 run 4 tessera 4.502
+raw box 64x64x2000 run 4 memo 4.809
+raw box 64x64x2000 run 4 split 4.400
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 1.54 2.11 3.16
+raw box 64x64x2000 run 5 gxx 11.920
+raw box 64x64x2000 run 5 rcbase 8.641
+raw box 64x64x2000 run 5 tessera 4.270
+raw box 64x64x2000 run 5 memo 4.701
+raw box 64x64x2000 run 5 split 4.285
+box 64x64x2000             gxx      median 8.827 [8.685, 11.92]       box k=5 64x64 frames=2000: best 11.920 us/frame, checksum 13118775503930085934
+box 64x64x2000             rcbase   median 8.718 [8.641, 9.316]       box k=5 64x64 frames=2000: best 8.641 us/frame, checksum 13118775503930085934
+box 64x64x2000             tessera  median 4.352 [4.27, 4.502]        box k=5 64x64 frames=2000: best 4.270 us/frame, checksum 13118775503930085934
+box 64x64x2000             memo     median 4.809 [4.701, 5.192]       box k=5 64x64 frames=2000: best 4.701 us/frame, checksum 13118775503930085934
+box 64x64x2000             split    median 4.331 [4.285, 4.466]       box k=5 64x64 frames=2000: best 4.285 us/frame, checksum 13118775503930085934
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.54 2.11 3.16
+raw box 1944x1000x20 run 1 gxx 3275.467
+raw box 1944x1000x20 run 1 rcbase 3258.440
+raw box 1944x1000x20 run 1 tessera 1495.233
+raw box 1944x1000x20 run 1 memo 1509.100
+raw box 1944x1000x20 run 1 split 1533.146
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.50 2.09 3.15
+raw box 1944x1000x20 run 2 gxx 3314.082
+raw box 1944x1000x20 run 2 rcbase 3276.155
+raw box 1944x1000x20 run 2 tessera 1643.054
+raw box 1944x1000x20 run 2 memo 1641.061
+raw box 1944x1000x20 run 2 split 1624.316
+# chiplet 64-71,160-167 busy: max 7%, mean 0.9% (waited 0s); load 1.38 2.06 3.13
+raw box 1944x1000x20 run 3 gxx 3278.378
+raw box 1944x1000x20 run 3 rcbase 3307.840
+raw box 1944x1000x20 run 3 tessera 1507.102
+raw box 1944x1000x20 run 3 memo 1622.611
+raw box 1944x1000x20 run 3 split 1495.528
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 1.38 2.06 3.13
+raw box 1944x1000x20 run 4 gxx 3268.670
+raw box 1944x1000x20 run 4 rcbase 3264.328
+raw box 1944x1000x20 run 4 tessera 1518.647
+raw box 1944x1000x20 run 4 memo 1547.870
+raw box 1944x1000x20 run 4 split 1493.065
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 1.51 2.07 3.13
+raw box 1944x1000x20 run 5 gxx 3308.849
+raw box 1944x1000x20 run 5 rcbase 3262.411
+raw box 1944x1000x20 run 5 tessera 1491.772
+raw box 1944x1000x20 run 5 memo 1498.741
+raw box 1944x1000x20 run 5 split 1485.692
+box 1944x1000x20           gxx      median 3278 [3269, 3314]          box k=5 1944x1000 frames=20: best 3308.849 us/frame, checksum 11980656044555683899
+box 1944x1000x20           rcbase   median 3264 [3258, 3308]          box k=5 1944x1000 frames=20: best 3262.411 us/frame, checksum 11980656044555683899
+box 1944x1000x20           tessera  median 1507 [1492, 1643]          box k=5 1944x1000 frames=20: best 1491.772 us/frame, checksum 11980656044555683899
+box 1944x1000x20           memo     median 1548 [1499, 1641]          box k=5 1944x1000 frames=20: best 1498.741 us/frame, checksum 11980656044555683899
+box 1944x1000x20           split    median 1496 [1486, 1624]          box k=5 1944x1000 frames=20: best 1485.692 us/frame, checksum 11980656044555683899
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.51 2.07 3.13
+raw rank1 64x64x2000 run 1 gxx 8.619
+raw rank1 64x64x2000 run 1 rcbase 8.701
+raw rank1 64x64x2000 run 1 tessera 5.944
+raw rank1 64x64x2000 run 1 memo 5.920
+raw rank1 64x64x2000 run 1 split 5.955
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.39 2.04 3.11
+raw rank1 64x64x2000 run 2 gxx 8.700
+raw rank1 64x64x2000 run 2 rcbase 8.704
+raw rank1 64x64x2000 run 2 tessera 5.985
+raw rank1 64x64x2000 run 2 memo 5.933
+raw rank1 64x64x2000 run 2 split 5.969
+# chiplet 64-71,160-167 busy: max 6%, mean 0.6% (waited 0s); load 1.39 2.04 3.11
+raw rank1 64x64x2000 run 3 gxx 11.845
+raw rank1 64x64x2000 run 3 rcbase 11.857
+raw rank1 64x64x2000 run 3 tessera 6.379
+raw rank1 64x64x2000 run 3 memo 6.318
+raw rank1 64x64x2000 run 3 split 6.455
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 32s); load 6.36 3.47 3.57
+raw rank1 64x64x2000 run 4 gxx 8.618
+raw rank1 64x64x2000 run 4 rcbase 8.550
+raw rank1 64x64x2000 run 4 tessera 5.930
+raw rank1 64x64x2000 run 4 memo 5.855
+raw rank1 64x64x2000 run 4 split 5.923
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.85 3.41 3.55
+raw rank1 64x64x2000 run 5 gxx 8.805
+raw rank1 64x64x2000 run 5 rcbase 8.620
+raw rank1 64x64x2000 run 5 tessera 6.294
+raw rank1 64x64x2000 run 5 memo 5.899
+raw rank1 64x64x2000 run 5 split 6.011
+rank1 64x64x2000           gxx      median 8.7 [8.618, 11.85]         rank1 k=5 64x64 frames=2000: best 8.805 us/frame, checksum 6664508709565501279
+rank1 64x64x2000           rcbase   median 8.701 [8.55, 11.86]        rank1 k=5 64x64 frames=2000: best 8.620 us/frame, checksum 6664508709565501279
+rank1 64x64x2000           tessera  median 5.985 [5.93, 6.379]        rank1 k=5 64x64 frames=2000: best 6.294 us/frame, checksum 6664508709565501279
+rank1 64x64x2000           memo     median 5.92 [5.855, 6.318]        rank1 k=5 64x64 frames=2000: best 5.899 us/frame, checksum 6664508709565501279
+rank1 64x64x2000           split    median 5.969 [5.923, 6.455]       rank1 k=5 64x64 frames=2000: best 6.011 us/frame, checksum 6664508709565501279
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 5.85 3.41 3.55
+raw rank1 1944x1000x20 run 1 gxx 3245.392
+raw rank1 1944x1000x20 run 1 rcbase 3256.478
+raw rank1 1944x1000x20 run 1 tessera 1895.393
+raw rank1 1944x1000x20 run 1 memo 1815.881
+raw rank1 1944x1000x20 run 1 split 1824.106
+# chiplet 64-71,160-167 busy: max 24%, mean 10.2% (waited 0s); load 5.55 3.39 3.54
+raw rank1 1944x1000x20 run 2 gxx 3676.608
+raw rank1 1944x1000x20 run 2 rcbase 3386.667
+raw rank1 1944x1000x20 run 2 tessera 2067.216
+raw rank1 1944x1000x20 run 2 memo 2008.881
+raw rank1 1944x1000x20 run 2 split 1974.905
+# chiplet 64-71,160-167 busy: max 9%, mean 2.2% (waited 32s); load 10.14 4.78 4.00
+raw rank1 1944x1000x20 run 3 gxx 5440.760
+raw rank1 1944x1000x20 run 3 rcbase 5523.157
+raw rank1 1944x1000x20 run 3 tessera 2929.600
+raw rank1 1944x1000x20 run 3 memo 2890.034
+raw rank1 1944x1000x20 run 3 split 2348.219
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 64s); load 8.83 5.90 4.47
+raw rank1 1944x1000x20 run 4 gxx 3301.833
+raw rank1 1944x1000x20 run 4 rcbase 3324.745
+raw rank1 1944x1000x20 run 4 tessera 1840.865
+raw rank1 1944x1000x20 run 4 memo 1853.133
+raw rank1 1944x1000x20 run 4 split 1875.725
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 8.44 5.87 4.46
+raw rank1 1944x1000x20 run 5 gxx 3374.793
+raw rank1 1944x1000x20 run 5 rcbase 3297.080
+raw rank1 1944x1000x20 run 5 tessera 1838.195
+raw rank1 1944x1000x20 run 5 memo 1838.895
+raw rank1 1944x1000x20 run 5 split 1839.877
+rank1 1944x1000x20         gxx      median 3375 [3245, 5441]          rank1 k=5 1944x1000 frames=20: best 3374.793 us/frame, checksum 15689834110265498956
+rank1 1944x1000x20         rcbase   median 3325 [3256, 5523]          rank1 k=5 1944x1000 frames=20: best 3297.080 us/frame, checksum 15689834110265498956
+rank1 1944x1000x20         tessera  median 1895 [1838, 2930]          rank1 k=5 1944x1000 frames=20: best 1838.195 us/frame, checksum 15689834110265498956
+rank1 1944x1000x20         memo     median 1853 [1816, 2890]          rank1 k=5 1944x1000 frames=20: best 1838.895 us/frame, checksum 15689834110265498956
+rank1 1944x1000x20         split    median 1876 [1824, 2348]          rank1 k=5 1944x1000 frames=20: best 1839.877 us/frame, checksum 15689834110265498956
+# chiplet 64-71,160-167 busy: max 5%, mean 0.4% (waited 0s); load 8.44 5.87 4.46
+raw general 64x64x2000 run 1 gxx 8.701
+raw general 64x64x2000 run 1 rcbase 8.733
+raw general 64x64x2000 run 1 tessera 8.766
+raw general 64x64x2000 run 1 memo 8.733
+raw general 64x64x2000 run 1 split 8.827
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 7.92 5.81 4.45
+raw general 64x64x2000 run 2 gxx 8.726
+raw general 64x64x2000 run 2 rcbase 8.792
+raw general 64x64x2000 run 2 tessera 8.797
+raw general 64x64x2000 run 2 memo 8.755
+raw general 64x64x2000 run 2 split 8.798
+# chiplet 64-71,160-167 busy: max 6%, mean 0.8% (waited 0s); load 7.92 5.81 4.45
+raw general 64x64x2000 run 3 gxx 8.684
+raw general 64x64x2000 run 3 rcbase 8.774
+raw general 64x64x2000 run 3 tessera 8.896
+raw general 64x64x2000 run 3 memo 8.837
+raw general 64x64x2000 run 3 split 8.807
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 7.85 5.83 4.47
+raw general 64x64x2000 run 4 gxx 8.712
+raw general 64x64x2000 run 4 rcbase 8.727
+raw general 64x64x2000 run 4 tessera 8.816
+raw general 64x64x2000 run 4 memo 8.774
+raw general 64x64x2000 run 4 split 9.046
+# chiplet 64-71,160-167 busy: max 5%, mean 0.9% (waited 0s); load 7.85 5.83 4.47
+raw general 64x64x2000 run 5 gxx 8.780
+raw general 64x64x2000 run 5 rcbase 8.797
+raw general 64x64x2000 run 5 tessera 8.929
+raw general 64x64x2000 run 5 memo 8.925
+raw general 64x64x2000 run 5 split 8.866
+general 64x64x2000         gxx      median 8.712 [8.684, 8.78]        general k=5 64x64 frames=2000: best 8.780 us/frame, checksum 3027448355335514031
+general 64x64x2000         rcbase   median 8.774 [8.727, 8.797]       general k=5 64x64 frames=2000: best 8.797 us/frame, checksum 3027448355335514031
+general 64x64x2000         tessera  median 8.816 [8.766, 8.929]       general k=5 64x64 frames=2000: best 8.929 us/frame, checksum 3027448355335514031
+general 64x64x2000         memo     median 8.774 [8.733, 8.925]       general k=5 64x64 frames=2000: best 8.925 us/frame, checksum 3027448355335514031
+general 64x64x2000         split    median 8.827 [8.798, 9.046]       general k=5 64x64 frames=2000: best 8.866 us/frame, checksum 3027448355335514031
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 7.30 5.75 4.45
+raw general 1944x1000x20 run 1 gxx 3403.417
+raw general 1944x1000x20 run 1 rcbase 3319.309
+raw general 1944x1000x20 run 1 tessera 3343.390
+raw general 1944x1000x20 run 1 memo 3331.304
+raw general 1944x1000x20 run 1 split 3385.431
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 7.30 5.75 4.45
+raw general 1944x1000x20 run 2 gxx 3443.839
+raw general 1944x1000x20 run 2 rcbase 3375.944
+raw general 1944x1000x20 run 2 tessera 3359.389
+raw general 1944x1000x20 run 2 memo 3304.345
+raw general 1944x1000x20 run 2 split 3349.961
+# chiplet 64-71,160-167 busy: max 5%, mean 0.6% (waited 0s); load 6.96 5.70 4.44
+raw general 1944x1000x20 run 3 gxx 3321.961
+raw general 1944x1000x20 run 3 rcbase 3296.881
+raw general 1944x1000x20 run 3 tessera 3296.705
+raw general 1944x1000x20 run 3 memo 3330.747
+raw general 1944x1000x20 run 3 split 3320.466
+# chiplet 64-71,160-167 busy: max 10%, mean 1.6% (waited 0s); load 6.80 5.69 4.44
+raw general 1944x1000x20 run 4 gxx 3317.129
+raw general 1944x1000x20 run 4 rcbase 3288.426
+raw general 1944x1000x20 run 4 tessera 3292.000
+raw general 1944x1000x20 run 4 memo 3297.085
+raw general 1944x1000x20 run 4 split 3311.338
+# chiplet 64-71,160-167 busy: max 6%, mean 1.1% (waited 0s); load 6.80 5.69 4.44
+raw general 1944x1000x20 run 5 gxx 3539.045
+raw general 1944x1000x20 run 5 rcbase 3442.560
+raw general 1944x1000x20 run 5 tessera 3333.639
+raw general 1944x1000x20 run 5 memo 3312.457
+raw general 1944x1000x20 run 5 split 3312.539
+general 1944x1000x20       gxx      median 3403 [3317, 3539]          general k=5 1944x1000 frames=20: best 3539.045 us/frame, checksum 4334566261194769278
+general 1944x1000x20       rcbase   median 3319 [3288, 3443]          general k=5 1944x1000 frames=20: best 3442.560 us/frame, checksum 4334566261194769278
+general 1944x1000x20       tessera  median 3334 [3292, 3359]          general k=5 1944x1000 frames=20: best 3333.639 us/frame, checksum 4334566261194769278
+general 1944x1000x20       memo     median 3312 [3297, 3331]          general k=5 1944x1000 frames=20: best 3312.457 us/frame, checksum 4334566261194769278
+general 1944x1000x20       split    median 3320 [3311, 3385]          general k=5 1944x1000 frames=20: best 3312.539 us/frame, checksum 4334566261194769278
+== kernel check cost
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 6.41 5.63 4.43
+== check cost per call (ns)
+k= 3 box     kind 1  analysis     31.2 ns  memo hit    26.9 ns
+k= 3 rank1   kind 2  analysis     50.4 ns  memo hit    28.8 ns
+k= 3 general kind 0  analysis     40.4 ns  memo hit    27.5 ns
+k= 5 box     kind 1  analysis     35.8 ns  memo hit    26.1 ns
+k= 5 rank1   kind 2  analysis     82.7 ns  memo hit    26.3 ns
+k= 5 general kind 0  analysis     50.7 ns  memo hit    28.0 ns
+k= 9 box     kind 1  analysis     64.8 ns  memo hit    27.6 ns
+k= 9 rank1   kind 2  analysis    160.6 ns  memo hit    28.7 ns
+k= 9 general kind 0  analysis     69.7 ns  memo hit    28.3 ns
+k=15 box     kind 1  analysis    136.7 ns  memo hit    32.6 ns
+k=15 rank1   kind 2  analysis    370.6 ns  memo hit    30.5 ns
+k=15 general kind 0  analysis     99.5 ns  memo hit    32.3 ns
+k=31 box     kind 1  analysis    508.1 ns  memo hit    54.2 ns
+k=31 rank1   kind 0  analysis    185.5 ns  memo hit    57.8 ns
+k=31 general kind 0  analysis    176.0 ns  memo hit    52.6 ns
+== filtering an 8-bit image with a 5x5 box (us per call)
+   8x8    filter2D     1.394  boxFilter     0.518  helper per-call     0.535  helper memo     0.525
+  16x16   filter2D     1.374  boxFilter     0.733  helper per-call     0.755  helper memo     0.755
+  32x32   filter2D     2.434  boxFilter     1.052  helper per-call     1.066  helper memo     1.056
+  64x64   filter2D     6.342  boxFilter     2.359  helper per-call     2.335  helper memo     2.314
+ 128x128  filter2D    20.193  boxFilter     4.851  helper per-call     4.867  helper memo     4.833
+ 512x512  filter2D   277.979  boxFilter    34.912  helper per-call    35.466  helper memo    35.540
+1944x1000 filter2D  2083.771  boxFilter   261.836  helper per-call   263.045  helper memo   261.839
+# load at end: 6.41 5.63 4.43

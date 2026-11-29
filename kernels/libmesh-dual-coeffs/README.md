@@ -28,20 +28,29 @@ at `$LIBMESH_INSTALL` (`../../env.sh`).
 
 ## Results
 
-`results/2026-09-30.txt` (the console log, and each arm's check run; the raw timing file of that run was empty).
-Annotated is bit-identical to manual. The solve alone, LU vs Cholesky, on the same matrices:
+`results/2026-11-12_045536.txt` (2026-11-12), pinned to CPU 64, median ns per call over 5 rounds. Annotated is
+bit-identical to manual, rcbase to gxx, and A C = D to 1e-12 in every arm. The solve alone, LU vs Cholesky, on the
+same matrices (it is 54–67% of the kernel):
 
 | element | n | lu/chol |
 |---|---|---|
-| EDGE2 | 2 | 1.40x |
-| EDGE3, TRI3 | 3 | 1.22–1.23x |
-| QUAD4, TET4 | 4 | 0.78–0.86x |
-| TRI6 … HEX27 | 6–27 | 0.91–0.99x |
+| EDGE2 | 2 | 1.32x |
+| EDGE3, TRI3 | 3 | 1.15x |
+| QUAD4, TET4 | 4 | 1.08–1.09x |
+| TRI6 | 6 | 1.03x |
+| QUAD8 … HEX27 | 8–27 | 0.88–0.97x |
 
-Whole kernel call, rcbase → annotated: 1.12–1.25x for EDGE2/EDGE3/TRI3, and 0.93–1.05x for the rest. A 2026-10-30
-smoke run after the move agrees in shape: 1.17x on EDGE2, 0.84–0.95x for most larger elements, and annotated equal to
-manual throughout.
+Whole kernel call, rcbase → annotated:
+
+| element | n | rcbase ns | annotated ns | speedup |
+|---|---|---|---|---|
+| EDGE2 | 2 | 148.7 | 129.4 | 1.15x |
+| EDGE3 | 3 | 222.0 | 229.0 | 0.97x |
+| TRI3 | 3 | 247.5 | 234.9 | 1.05x |
+| QUAD4, TET4 | 4 | 348.7, 360.5 | 378.4, 390.9 | 0.92x |
+| TRI6 … HEX27 | 6–27 | | | 0.86–0.93x |
 
 So the fact is true and the rewrite is what libMesh's developers chose, but at these sizes Cholesky is not reliably
-faster than libMesh's LU. Only the smallest (edge and triangle) interface elements gain. This has not been measured
+faster than libMesh's LU, and the whole call loses more than the solve alone suggests. Only EDGE2 gains clearly (the
+2026-09-30 run, on an earlier machine, also had EDGE3 and TRI3 at 1.12–1.25x). This has not been measured
 inside a full mortar solve.

@@ -58,7 +58,7 @@ RAW="../results/$(date +%F_%H%M%S).txt"
 tessera_header > "$RAW"
 for w in "${WORKLOADS[@]}"; do
   for ((r = 1; r <= RUNS; r++)); do
-    tessera_wait_quiet
+    tessera_wait_quiet | tee -a "$RAW"
     # Alternate the arms so any drift in machine load hits all alike.
     for arm in "${ARMS[@]}"; do
       t=$( { GNUTERM=unknown /usr/bin/time -f %e taskset -c "$CPU" ./sollya-$arm < "$T/$w.sollya" >/dev/null || true; } 2>&1 | tail -1 )

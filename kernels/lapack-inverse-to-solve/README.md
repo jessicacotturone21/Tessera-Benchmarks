@@ -17,15 +17,17 @@ Tessera:
 
 ## Results
 
-gcc 13.3 -O2 -march=native, single-threaded OpenBLAS, ms per op (recorded in the source; a 2026-10-30 run gave
-2.53–2.61x):
+`results/2026-11-12_043039.txt` (2026-11-12), gcc 13.3 -O2 -march=native, single-threaded OpenBLAS, pinned to CPU
+64, ms per op, median of 5 rounds:
 
 | n | inv + gemv | gesv | speedup |
 |---|---|---|---|
-| 64 | 0.0407 | 0.0184 | 2.52x |
-| 128 | 0.2434 | 0.0960 | 2.59x |
-| 256 | 1.5521 | 0.5932 | 2.59x |
-| 512 | 9.6939 | 3.3339 | 2.79x |
+| 64 | 0.0475 | 0.0189 | 2.51x |
+| 128 | 0.2583 | 0.0999 | 2.59x |
+| 256 | 1.5434 | 0.6017 | 2.57x |
+| 512 | 9.7071 | 3.4866 | 2.78x |
+
+The two arms' checksums agree to the last digit or two at every size.
 
 ## Why there is no Tessera arm
 

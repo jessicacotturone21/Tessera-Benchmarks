@@ -1,0 +1,291 @@
+# measured: 2026-11-12 20:59:49 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 10.29 10.36 10.12; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +50 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# bench_kspsolve, Thu Nov 12 08:59:49 PM CST 2026, CPU 64, 5 runs, n = 22 34 45 64 100 128 160, load 10.29 10.36 10.12
+# n arm run seconds iterations error_norm
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.19 10.33 10.11
+22 stripped 1 0.00815 13 5.304e-04
+22 manual 1 0.00673 13 5.304e-04
+22 manual+cg 1 0.00541 13 5.059e-04
+22 tessera 1 0.00543 13 5.059e-04
+22 shipped_tessera 1 0.00537 13 5.059e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 10.17 10.33 10.11
+22 stripped 2 0.00814 13 5.304e-04
+22 manual 2 0.00665 13 5.304e-04
+22 manual+cg 2 0.00538 13 5.059e-04
+22 tessera 2 0.00538 13 5.059e-04
+22 shipped_tessera 2 0.00543 13 5.059e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 1.2% (waited 0s); load 10.06 10.30 10.10
+22 stripped 3 0.00819 13 5.304e-04
+22 manual 3 0.00666 13 5.304e-04
+22 manual+cg 3 0.00540 13 5.059e-04
+22 tessera 3 0.00535 13 5.059e-04
+22 shipped_tessera 3 0.00540 13 5.059e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 1.1% (waited 0s); load 10.14 10.31 10.11
+22 stripped 4 0.00819 13 5.304e-04
+22 manual 4 0.00668 13 5.304e-04
+22 manual+cg 4 0.00536 13 5.059e-04
+22 tessera 4 0.00537 13 5.059e-04
+22 shipped_tessera 4 0.00542 13 5.059e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 10.11 10.30 10.10
+22 stripped 5 0.00821 13 5.304e-04
+22 manual 5 0.00667 13 5.304e-04
+22 manual+cg 5 0.00542 13 5.059e-04
+22 tessera 5 0.00541 13 5.059e-04
+22 shipped_tessera 5 0.00539 13 5.059e-04
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.18 10.31 10.11
+34 stripped 1 0.04068 18 2.223e-03
+34 manual 1 0.03328 18 2.223e-03
+34 manual+cg 1 0.02567 18 1.691e-03
+34 tessera 1 0.02576 18 1.691e-03
+34 shipped_tessera 1 0.02555 18 1.691e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.33 10.34 10.12
+34 stripped 2 0.04119 18 2.223e-03
+34 manual 2 0.03341 18 2.223e-03
+34 manual+cg 2 0.02565 18 1.691e-03
+34 tessera 2 0.02591 18 1.691e-03
+34 shipped_tessera 2 0.02559 18 1.691e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 1.1% (waited 0s); load 10.67 10.41 10.15
+34 stripped 3 0.04083 18 2.223e-03
+34 manual 3 0.03331 18 2.223e-03
+34 manual+cg 3 0.02563 18 1.691e-03
+34 tessera 3 0.02553 18 1.691e-03
+34 shipped_tessera 3 0.02567 18 1.691e-03
+# chiplet 64-71,160-167 busy: max 3%, mean 0.7% (waited 0s); load 10.54 10.39 10.14
+34 stripped 4 0.04072 18 2.223e-03
+34 manual 4 0.03344 18 2.223e-03
+34 manual+cg 4 0.02568 18 1.691e-03
+34 tessera 4 0.02558 18 1.691e-03
+34 shipped_tessera 4 0.02559 18 1.691e-03
+# chiplet 64-71,160-167 busy: max 2%, mean 0.6% (waited 0s); load 10.45 10.38 10.14
+34 stripped 5 0.04099 18 2.223e-03
+34 manual 5 0.03336 18 2.223e-03
+34 manual+cg 5 0.02568 18 1.691e-03
+34 tessera 5 0.02566 18 1.691e-03
+34 shipped_tessera 5 0.02566 18 1.691e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 1.1% (waited 0s); load 10.41 10.37 10.14
+45 stripped 1 0.11588 21 9.948e-03
+45 manual 1 0.09529 21 9.948e-03
+45 manual+cg 1 0.07368 22 5.430e-03
+45 tessera 1 0.07355 22 5.430e-03
+45 shipped_tessera 1 0.07384 22 5.430e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.36 10.36 10.14
+45 stripped 2 0.11618 21 9.948e-03
+45 manual 2 0.09517 21 9.948e-03
+45 manual+cg 2 0.07370 22 5.430e-03
+45 tessera 2 0.07365 22 5.430e-03
+45 shipped_tessera 2 0.07398 22 5.430e-03
+# chiplet 64-71,160-167 busy: max 6%, mean 1.1% (waited 0s); load 10.33 10.35 10.13
+45 stripped 3 0.11648 21 9.948e-03
+45 manual 3 0.09559 21 9.948e-03
+45 manual+cg 3 0.07402 22 5.430e-03
+45 tessera 3 0.07402 22 5.430e-03
+45 shipped_tessera 3 0.07389 22 5.430e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.35 10.36 10.14
+45 stripped 4 0.11586 21 9.948e-03
+45 manual 4 0.09530 21 9.948e-03
+45 manual+cg 4 0.07350 22 5.430e-03
+45 tessera 4 0.07414 22 5.430e-03
+45 shipped_tessera 4 0.07354 22 5.430e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 1.5% (waited 0s); load 10.44 10.38 10.15
+45 stripped 5 0.11628 21 9.948e-03
+45 manual 5 0.09510 21 9.948e-03
+45 manual+cg 5 0.07403 22 5.430e-03
+45 tessera 5 0.07356 22 5.430e-03
+45 shipped_tessera 5 0.07400 22 5.430e-03
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 10.33 10.35 10.14
+64 stripped 1 0.43987 28 1.449e-02
+64 manual 1 0.38339 28 1.449e-02
+64 manual+cg 1 0.27152 28 1.270e-02
+64 tessera 1 0.27105 28 1.270e-02
+64 shipped_tessera 1 0.27012 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 7%, mean 1.8% (waited 0s); load 10.43 10.37 10.15
+64 stripped 2 0.43868 28 1.449e-02
+64 manual 2 0.38181 28 1.449e-02
+64 manual+cg 2 0.27017 28 1.270e-02
+64 tessera 2 0.27057 28 1.270e-02
+64 shipped_tessera 2 0.27081 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 1.1% (waited 0s); load 10.29 10.35 10.14
+64 stripped 3 0.43792 28 1.449e-02
+64 manual 3 0.38195 28 1.449e-02
+64 manual+cg 3 0.27099 28 1.270e-02
+64 tessera 3 0.27047 28 1.270e-02
+64 shipped_tessera 3 0.27283 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 38%, mean 3.2% (waited 0s); load 10.63 10.42 10.17
+64 stripped 4 0.44080 28 1.449e-02
+64 manual 4 0.38352 28 1.449e-02
+64 manual+cg 4 0.27245 28 1.270e-02
+64 tessera 4 0.27177 28 1.270e-02
+64 shipped_tessera 4 0.27189 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 0s); load 10.77 10.45 10.18
+64 stripped 5 0.44265 28 1.449e-02
+64 manual 5 0.38342 28 1.449e-02
+64 manual+cg 5 0.27261 28 1.270e-02
+64 tessera 5 0.27152 28 1.270e-02
+64 shipped_tessera 5 0.27131 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 1.2% (waited 0s); load 10.57 10.42 10.18
+100 stripped 1 2.38094 41 1.579e-01
+100 manual 1 2.16340 41 1.579e-01
+100 manual+cg 1 1.58725 40 2.618e-02
+100 tessera 1 1.58926 40 2.618e-02
+100 shipped_tessera 1 1.63783 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 1.6% (waited 0s); load 10.78 10.48 10.20
+100 stripped 2 2.38278 41 1.579e-01
+100 manual 2 2.18513 41 1.579e-01
+100 manual+cg 2 1.59020 40 2.618e-02
+100 tessera 2 1.58934 40 2.618e-02
+100 shipped_tessera 2 1.59130 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 3%, mean 0.8% (waited 0s); load 10.84 10.51 10.22
+100 stripped 3 2.39647 41 1.579e-01
+100 manual 3 2.18239 41 1.579e-01
+100 manual+cg 3 1.60195 40 2.618e-02
+100 tessera 3 1.59808 40 2.618e-02
+100 shipped_tessera 3 1.60303 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 10%, mean 1.8% (waited 0s); load 10.90 10.54 10.23
+100 stripped 4 2.44805 41 1.579e-01
+100 manual 4 2.16756 41 1.579e-01
+100 manual+cg 4 1.59700 40 2.618e-02
+100 tessera 4 1.58807 40 2.618e-02
+100 shipped_tessera 4 1.60082 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 11%, mean 1.4% (waited 0s); load 10.73 10.53 10.24
+100 stripped 5 2.39223 41 1.579e-01
+100 manual 5 2.17980 41 1.579e-01
+100 manual+cg 5 1.59226 40 2.618e-02
+100 tessera 5 1.59013 40 2.618e-02
+100 shipped_tessera 5 1.59243 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 0s); load 11.03 10.61 10.27
+128 stripped 1 7.04498 61 5.432e-02
+128 manual 1 6.46309 61 5.432e-02
+128 manual+cg 1 3.52524 46 8.844e-02
+128 tessera 1 3.53282 46 8.844e-02
+128 shipped_tessera 1 3.53998 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.61 10.56 10.27
+128 stripped 2 7.10020 61 5.432e-02
+128 manual 2 6.38192 61 5.432e-02
+128 manual+cg 2 3.51689 46 8.844e-02
+128 tessera 2 3.52769 46 8.844e-02
+128 shipped_tessera 2 3.47557 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 19%, mean 2.4% (waited 0s); load 10.58 10.56 10.28
+128 stripped 3 7.03919 61 5.432e-02
+128 manual 3 6.40312 61 5.432e-02
+128 manual+cg 3 3.50926 46 8.844e-02
+128 tessera 3 3.54422 46 8.844e-02
+128 shipped_tessera 3 3.56330 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.97 10.66 10.33
+128 stripped 4 7.06549 61 5.432e-02
+128 manual 4 6.38146 61 5.432e-02
+128 manual+cg 4 3.54862 46 8.844e-02
+128 tessera 4 3.50565 46 8.844e-02
+128 shipped_tessera 4 3.49656 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.72 10.64 10.33
+128 stripped 5 7.04764 61 5.432e-02
+128 manual 5 6.38306 61 5.432e-02
+128 manual+cg 5 3.49190 46 8.844e-02
+128 tessera 5 3.48262 46 8.844e-02
+128 shipped_tessera 5 3.53955 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 7%, mean 1.7% (waited 0s); load 10.60 10.62 10.34
+160 stripped 1 15.93642 73 4.880e-01
+160 manual 1 14.39494 73 4.880e-01
+160 manual+cg 1 8.37086 56 9.212e-02
+160 tessera 1 8.25893 56 9.212e-02
+160 shipped_tessera 1 8.31014 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 1.1% (waited 0s); load 10.99 10.72 10.40
+160 stripped 2 15.86717 73 4.880e-01
+160 manual 2 14.53373 73 4.880e-01
+160 manual+cg 2 8.47871 56 9.212e-02
+160 tessera 2 8.49313 56 9.212e-02
+160 shipped_tessera 2 8.45166 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.70 10.68 10.41
+160 stripped 3 16.15072 73 4.880e-01
+160 manual 3 14.75562 73 4.880e-01
+160 manual+cg 3 8.49733 56 9.212e-02
+160 tessera 3 8.50791 56 9.212e-02
+160 shipped_tessera 3 8.43868 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 11.17 10.83 10.48
+160 stripped 4 16.25807 73 4.880e-01
+160 manual 4 14.71883 73 4.880e-01
+160 manual+cg 4 8.65309 56 9.212e-02
+160 tessera 4 8.62359 56 9.212e-02
+160 shipped_tessera 4 8.76940 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 3%, mean 0.6% (waited 0s); load 10.78 10.79 10.49
+160 stripped 5 16.33255 73 4.880e-01
+160 manual 5 15.11707 73 4.880e-01
+160 manual+cg 5 8.69293 56 9.212e-02
+160 tessera 5 8.70079 56 9.212e-02
+160 shipped_tessera 5 8.57715 56 9.212e-02
+
+== median KSPSolve seconds [min, max] ==
+n     stripped                   manual                     manual+cg                  tessera                    shipped_tessera           
+22    0.0082 [0.0081, 0.0082]    0.0067 [0.0066, 0.0067]    0.0054 [0.0054, 0.0054]    0.0054 [0.0053, 0.0054]    0.0054 [0.0054, 0.0054]   
+34    0.0408 [0.0407, 0.0412]    0.0334 [0.0333, 0.0334]    0.0257 [0.0256, 0.0257]    0.0257 [0.0255, 0.0259]    0.0256 [0.0255, 0.0257]   
+45    0.1162 [0.1159, 0.1165]    0.0953 [0.0951, 0.0956]    0.0737 [0.0735, 0.0740]    0.0736 [0.0736, 0.0741]    0.0739 [0.0735, 0.0740]   
+64    0.4399 [0.4379, 0.4426]    0.3834 [0.3818, 0.3835]    0.2715 [0.2702, 0.2726]    0.2711 [0.2705, 0.2718]    0.2713 [0.2701, 0.2728]   
+100   2.3922 [2.3809, 2.4480]    2.1798 [2.1634, 2.1851]    1.5923 [1.5873, 1.6019]    1.5893 [1.5881, 1.5981]    1.6008 [1.5913, 1.6378]   
+128   7.0476 [7.0392, 7.1002]    6.3831 [6.3815, 6.4631]    3.5169 [3.4919, 3.5486]    3.5277 [3.4826, 3.5442]    3.5396 [3.4756, 3.5633]   
+160   16.1507 [15.8672, 16.3326] 14.7188 [14.3949, 15.1171] 8.4973 [8.3709, 8.6929]    8.5079 [8.2589, 8.7008]    8.4517 [8.3101, 8.7694]   
+
+speedup over stripped (nothing declared: gmres ilu)
+n     manual     manual+cg  tessera    shipped_tessera
+22    1.23x      1.52x      1.52x      1.52x     
+34    1.22x      1.59x      1.59x      1.60x     
+45    1.22x      1.58x      1.58x      1.57x     
+64    1.15x      1.62x      1.62x      1.62x     
+100   1.10x      1.50x      1.51x      1.49x     
+128   1.10x      2.00x      2.00x      1.99x     
+160   1.10x      1.90x      1.90x      1.91x     
+
+speedup over manual (as shipped: gmres icc)
+n     stripped   manual+cg  tessera    shipped_tessera
+22    0.81x      1.24x      1.24x      1.24x     
+34    0.82x      1.30x      1.30x      1.30x     
+45    0.82x      1.29x      1.29x      1.29x     
+64    0.87x      1.41x      1.41x      1.41x     
+100   0.91x      1.37x      1.37x      1.36x     
+128   0.91x      1.81x      1.81x      1.80x     
+160   0.91x      1.73x      1.73x      1.74x     
+
+KSP iterations
+n     stripped   manual     manual+cg  tessera    shipped_tessera
+22    13         13         13         13         13        
+34    18         18         18         18         18        
+45    21         21         22         22         22        
+64    28         28         28         28         28        
+100   41         41         40         40         40        
+128   61         61         46         46         46        
+160   73         73         56         56         56        
+
+final error norm (accuracy is not held equal across solvers)
+n     stripped   manual     manual+cg  tessera    shipped_tessera
+22    5.304e-04  5.304e-04  5.059e-04  5.059e-04  5.059e-04 
+34    2.223e-03  2.223e-03  1.691e-03  1.691e-03  1.691e-03 
+45    9.948e-03  9.948e-03  5.430e-03  5.430e-03  5.430e-03 
+64    1.449e-02  1.449e-02  1.270e-02  1.270e-02  1.270e-02 
+100   1.579e-01  1.579e-01  2.618e-02  2.618e-02  2.618e-02 
+128   5.432e-02  5.432e-02  8.844e-02  8.844e-02  8.844e-02 
+160   4.880e-01  4.880e-01  9.212e-02  9.212e-02  9.212e-02 

@@ -29,15 +29,15 @@ changes it but keeps it sorted, so it is `tessera_preserves("sorted(this)")`, sh
 
 ## Results
 
-`results/2026-11-01_140842.txt`, pinned to CPU 9 (`CPU=9 ./run.sh`), median ns per lookup, plugin built from Enzyme-JaX
-8f7fd6ecd:
+`results/2026-11-12_041947.txt` (2026-11-12), pinned to CPU 64, median ns per lookup over 5 runs, plugin built from
+Enzyme-JaX 21add01a1390:
 
 | n | linear | tessera | manual | speedup |
 |---|---|---|---|---|
 | 10³ | 175 | 14 | 14 | 13x |
-| 10⁴ | 1705 | 43 | 43 | 40x |
-| 10⁵ | 16944 | 60 | 60 | 282x |
-| 10⁶ | 167118 | 95 | 90 | 1760x |
+| 10⁴ | 1704 | 43 | 43 | 40x |
+| 10⁵ | 16802 | 60 | 60 | 281x |
+| 10⁶ | 166881 | 93 | 95 | 1792x |
 
 Every arm counts the same hits. This is O(n) → O(log n) on a toy library: it shows a property flowing to a call that can
 use it, not a speedup to quote.

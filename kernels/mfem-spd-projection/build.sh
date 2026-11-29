@@ -19,8 +19,9 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-require "libmfem.a" "$MFEM_DIR/libmfem.a"
-FLAGS=(-O3 -std=c++17 -I"$MFEM_DIR")
+# MFEM with LAPACK ($MFEM_LAPACK_DIR), headers and fe_pos.cpp from $MFEM_DIR (env.sh).
+require "libmfem.a" "$MFEM_LAPACK_DIR/libmfem.a"
+FLAGS=(-O3 -std=c++17 -I"$MFEM_DIR" "-DMFEM_CONFIG_FILE=\"$MFEM_LAPACK_DIR/config/_config.hpp\"")
 cmp -s src/fe_pos.stock.cpp "$MFEM_DIR/fem/fe/fe_pos.cpp" ||
   echo "warning: src/fe_pos.stock.cpp is no longer MFEM's fem/fe/fe_pos.cpp; recopy it and redo the manual edit" >&2
 same_but src/fe_pos.stock.cpp src/fe_pos.manual.cpp 'DenseMatrixInverse pos_mass_inv\(pos_mass'
@@ -32,7 +33,7 @@ for arm in stock manual; do
   g++ "${FLAGS[@]}" -iquote "$MFEM_DIR/fem/fe" -c "src/fe_pos.$arm.cpp" -o "build/fe_pos_$arm.o"
   # The arm's fe_pos.o first: it defines every symbol libmfem.a's fe_pos.o
   # would, so that member is never pulled in.
-  g++ build/spd_project_bench.o "build/fe_pos_$arm.o" -L"$MFEM_DIR" -lmfem \
+  g++ build/spd_project_bench.o "build/fe_pos_$arm.o" -L"$MFEM_LAPACK_DIR" -lmfem \
     -L"$OPENBLAS_DIR/lib" -lopenblas -Wl,-rpath,"$OPENBLAS_DIR/lib" -lrt -lm \
     -o "build/spd_project_bench_$arm"
   echo "  built build/spd_project_bench_$arm"

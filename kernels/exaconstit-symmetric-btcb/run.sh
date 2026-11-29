@@ -34,7 +34,7 @@ RAW="results/$(date +%F_%H%M%S).txt"
 for d in "${DOFS[@]}"; do
   for sym in 1 0; do
     for ((r = 1; r <= ROUNDS; r++)); do
-      tessera_wait_quiet
+      tessera_wait_quiet | tee -a "$RAW"
       for arm in rw base; do
         EXA_ARM=$arm taskset -c "$CPU" "build/exaconstit_btcb_$arm" "$NSITES" "$d" "$sym" | tee -a "$RAW"
       done

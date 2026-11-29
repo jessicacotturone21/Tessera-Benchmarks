@@ -20,7 +20,7 @@
 #              -DTESSERA_ENABLE_ANNOTATIONS
 # Quote rcbase vs annotated; gxx shows rcbase is not slow.
 #
-# Libraries: the examples link $MFEM_DIR (serial, LAPACK,
+# Libraries: the examples link $MFEM_DIR (serial, no LAPACK,
 # -march=native) as build/<prog>_<arm>, and the same objects are linked again
 # against $MFEM_NOARCH_DIR (built without -march=native) as
 # build/<prog>_<arm>_noarch. The diag-smoothers miniapps need MPI and link

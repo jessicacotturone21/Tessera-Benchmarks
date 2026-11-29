@@ -1,0 +1,69 @@
+# measured: 2026-11-12 04:58:36 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.20 5.29 5.42; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 5.18 5.29 5.42
+20 gxx 1 92.946 2124.832
+20 rcbase 1 94.389 2317.603
+20 annotated 1 96.320 2307.644
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 5.00 5.24 5.40
+20 gxx 2 92.899 2109.415
+20 rcbase 2 93.446 2311.152
+20 annotated 2 96.124 2321.321
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 5.00 5.23 5.40
+20 gxx 3 92.712 2140.623
+20 rcbase 3 93.197 2313.480
+20 annotated 3 96.316 2277.893
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 5.15 5.26 5.41
+20 gxx 4 92.727 2137.433
+20 rcbase 4 93.209 2285.887
+20 annotated 4 95.687 2437.542
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 5.42 5.31 5.42
+20 gxx 5 92.576 2125.003
+20 rcbase 5 93.202 2297.892
+20 annotated 5 96.097 2300.813
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 5.22 5.27 5.41
+40 gxx 1 93.071 2035.151
+40 rcbase 1 93.852 2282.593
+40 annotated 1 96.362 2254.603
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 5.25 5.28 5.40
+40 gxx 2 93.492 2032.862
+40 rcbase 2 93.720 2251.633
+40 annotated 2 96.446 2272.078
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 5.39 5.31 5.41
+40 gxx 3 93.343 2035.320
+40 rcbase 3 93.843 2248.599
+40 annotated 3 96.162 2271.947
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 5.60 5.36 5.42
+40 gxx 4 92.953 2016.033
+40 rcbase 4 93.448 2250.813
+40 annotated 4 95.900 2231.220
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.26 5.31 5.40
+40 gxx 5 92.933 2027.497
+40 rcbase 5 93.481 2291.991
+40 annotated 5 96.507 2263.246

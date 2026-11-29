@@ -1,0 +1,93 @@
+# measured: 2026-11-12 04:19:47 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 6.09 6.03 6.87; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 128s); load 6.14 6.07 6.77
+rcbase 1000 1.75110006e-07 473
+rcbase 1000 1.77333495e-07 473
+rcbase 1000 1.74959496e-07 473
+rcbase 1000 1.74944507e-07 473
+rcbase 1000 1.76878006e-07 473
+tessera 1000 3.21990083e-08 473
+tessera 1000 2.22035014e-08 473
+tessera 1000 1.37610041e-08 473
+tessera 1000 1.03710045e-08 473
+tessera 1000 9.34899435e-09 473
+manual 1000 3.22084961e-08 473
+manual 1000 2.22840026e-08 473
+manual 1000 1.38910109e-08 473
+manual 1000 1.0375501e-08 473
+manual 1000 9.31900286e-09 473
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 6.21 6.08 6.77
+rcbase 10000 1.703724e-06 439
+rcbase 10000 1.70184151e-06 439
+rcbase 10000 1.71060501e-06 439
+rcbase 10000 1.7045805e-06 439
+rcbase 10000 1.701446e-06 439
+tessera 10000 4.40519943e-08 439
+tessera 10000 4.26244951e-08 439
+tessera 10000 4.24994942e-08 439
+tessera 10000 4.23040037e-08 439
+tessera 10000 4.2219006e-08 439
+manual 10000 4.42720047e-08 439
+manual 10000 4.28795029e-08 439
+manual 10000 4.23739984e-08 439
+manual 10000 4.24039899e-08 439
+manual 10000 4.25545004e-08 439
+# chiplet 64-71,160-167 busy: max 0%, mean 0.2% (waited 0s); load 6.21 6.08 6.77
+rcbase 100000 1.69013175e-05 439
+rcbase 100000 1.66388845e-05 439
+rcbase 100000 1.68236645e-05 439
+rcbase 100000 1.6796198e-05 439
+rcbase 100000 1.6802077e-05 439
+tessera 100000 5.96655009e-08 439
+tessera 100000 6.01759966e-08 439
+tessera 100000 6.81829988e-08 439
+tessera 100000 5.97555045e-08 439
+tessera 100000 5.97205071e-08 439
+manual 100000 5.97555045e-08 439
+manual 100000 6.07874972e-08 439
+manual 100000 6.02060027e-08 439
+manual 100000 6.13125012e-08 439
+manual 100000 5.98955085e-08 439
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.20 6.08 6.77
+rcbase 1000000 0.000166662227 451
+rcbase 1000000 0.000165109502 451
+rcbase 1000000 0.000166881445 451
+rcbase 1000000 0.000167033921 451
+rcbase 1000000 0.000167305207 451
+tessera 1000000 9.64510109e-08 451
+tessera 1000000 9.09274968e-08 451
+tessera 1000000 9.31209943e-08 451
+tessera 1000000 9.26049979e-08 451
+tessera 1000000 9.51789989e-08 451
+manual 1000000 9.30154929e-08 451
+manual 1000000 9.45179927e-08 451
+manual 1000000 9.49489913e-08 451
+manual 1000000 9.50740068e-08 451
+manual 1000000 9.43779887e-08 451

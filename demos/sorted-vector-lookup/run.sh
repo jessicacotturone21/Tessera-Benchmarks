@@ -25,7 +25,7 @@ mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
 tessera_header > "$RAW"
 for n in "${SIZES[@]}"; do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   for arm in "${ARMS[@]}"; do
     taskset -c "$CPU" "build/lookup_$arm" "$n" "$QUERIES" "$RUNS" |
       sed "s/^/$arm /" | tee -a "$RAW"   # arm n seconds_per_lookup hits

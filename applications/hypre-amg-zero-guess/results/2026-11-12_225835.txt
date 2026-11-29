@@ -1,0 +1,128 @@
+# measured: 2026-11-12 22:58:35 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 1.72 2.45 10.47; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +51 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 1.58 2.41 10.41
+raw problem 1 -n 80 80 80 run 1 gxx solve_cpu 0.986934 whole_run 1.900850
+raw problem 1 -n 80 80 80 run 1 rcbase solve_cpu 0.849341 whole_run 1.747325
+raw problem 1 -n 80 80 80 run 1 tessera solve_cpu 0.804200 whole_run 1.714621
+raw problem 1 -n 80 80 80 run 1 manual solve_cpu 0.749424 whole_run 1.650780
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.57 2.38 10.32
+raw problem 1 -n 80 80 80 run 2 gxx solve_cpu 0.973863 whole_run 1.869215
+raw problem 1 -n 80 80 80 run 2 rcbase solve_cpu 0.849847 whole_run 1.743732
+raw problem 1 -n 80 80 80 run 2 tessera solve_cpu 0.804219 whole_run 1.703845
+raw problem 1 -n 80 80 80 run 2 manual solve_cpu 0.741445 whole_run 1.633439
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.61 2.37 10.27
+raw problem 1 -n 80 80 80 run 3 gxx solve_cpu 0.979923 whole_run 1.879556
+raw problem 1 -n 80 80 80 run 3 rcbase solve_cpu 0.849088 whole_run 1.739979
+raw problem 1 -n 80 80 80 run 3 tessera solve_cpu 0.796781 whole_run 1.692759
+raw problem 1 -n 80 80 80 run 3 manual solve_cpu 0.741572 whole_run 1.650267
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.66 2.36 10.18
+raw problem 1 -n 80 80 80 run 4 gxx solve_cpu 0.988364 whole_run 1.875091
+raw problem 1 -n 80 80 80 run 4 rcbase solve_cpu 0.849629 whole_run 1.754070
+raw problem 1 -n 80 80 80 run 4 tessera solve_cpu 0.798268 whole_run 1.700702
+raw problem 1 -n 80 80 80 run 4 manual solve_cpu 0.743321 whole_run 1.640444
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.56 2.31 10.08
+raw problem 1 -n 80 80 80 run 5 gxx solve_cpu 0.983073 whole_run 1.913130
+raw problem 1 -n 80 80 80 run 5 rcbase solve_cpu 0.856346 whole_run 1.748037
+raw problem 1 -n 80 80 80 run 5 tessera solve_cpu 0.796724 whole_run 1.692454
+raw problem 1 -n 80 80 80 run 5 manual solve_cpu 0.737567 whole_run 1.626648
+problem 1 -n 80 80 80      gxx      solve cpu 0.9831 [0.9739, 0.9884] s    iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      rcbase   solve cpu 0.8496 [0.8491, 0.8563] s    iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      tessera  solve cpu 0.7983 [0.7967, 0.8042] s    iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      manual   solve cpu 0.7416 [0.7376, 0.7494] s    iterations 21   residual 4.326492e-09
+problem 1 -n 80 80 80      gxx      whole run 1.88 [1.869, 1.913] s       
+problem 1 -n 80 80 80      rcbase   whole run 1.747 [1.74, 1.754] s       
+problem 1 -n 80 80 80      tessera  whole run 1.701 [1.692, 1.715] s      
+problem 1 -n 80 80 80      manual   whole run 1.64 [1.627, 1.651] s       
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.77 2.34 10.01
+raw problem 1 -n 120 120 120 run 1 gxx solve_cpu 3.710781 whole_run 6.869450
+raw problem 1 -n 120 120 120 run 1 rcbase solve_cpu 3.273123 whole_run 6.456329
+raw problem 1 -n 120 120 120 run 1 tessera solve_cpu 3.015210 whole_run 6.220194
+raw problem 1 -n 120 120 120 run 1 manual solve_cpu 2.832143 whole_run 6.016962
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.57 2.24 9.77
+raw problem 1 -n 120 120 120 run 2 gxx solve_cpu 3.715596 whole_run 6.972201
+raw problem 1 -n 120 120 120 run 2 rcbase solve_cpu 3.274643 whole_run 6.453199
+raw problem 1 -n 120 120 120 run 2 tessera solve_cpu 3.014183 whole_run 6.208265
+raw problem 1 -n 120 120 120 run 2 manual solve_cpu 2.835061 whole_run 6.010134
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.76 2.23 9.53
+raw problem 1 -n 120 120 120 run 3 gxx solve_cpu 3.708128 whole_run 6.871988
+raw problem 1 -n 120 120 120 run 3 rcbase solve_cpu 3.257462 whole_run 6.432311
+raw problem 1 -n 120 120 120 run 3 tessera solve_cpu 3.011805 whole_run 6.196000
+raw problem 1 -n 120 120 120 run 3 manual solve_cpu 2.817321 whole_run 5.978395
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.80 2.20 9.32
+raw problem 1 -n 120 120 120 run 4 gxx solve_cpu 3.709079 whole_run 6.875475
+raw problem 1 -n 120 120 120 run 4 rcbase solve_cpu 3.269365 whole_run 6.435597
+raw problem 1 -n 120 120 120 run 4 tessera solve_cpu 3.007887 whole_run 6.196464
+raw problem 1 -n 120 120 120 run 4 manual solve_cpu 2.821085 whole_run 5.996610
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.94 2.18 9.09
+raw problem 1 -n 120 120 120 run 5 gxx solve_cpu 3.704534 whole_run 6.860920
+raw problem 1 -n 120 120 120 run 5 rcbase solve_cpu 3.261667 whole_run 6.440046
+raw problem 1 -n 120 120 120 run 5 tessera solve_cpu 3.013246 whole_run 6.218919
+raw problem 1 -n 120 120 120 run 5 manual solve_cpu 2.820967 whole_run 6.000170
+problem 1 -n 120 120 120   gxx      solve cpu 3.709 [3.705, 3.716] s       iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   rcbase   solve cpu 3.269 [3.257, 3.275] s       iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   tessera  solve cpu 3.013 [3.008, 3.015] s       iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   manual   solve cpu 2.821 [2.817, 2.835] s       iterations 21   residual 8.082382e-09
+problem 1 -n 120 120 120   gxx      whole run 6.872 [6.861, 6.972] s      
+problem 1 -n 120 120 120   rcbase   whole run 6.44 [6.432, 6.456] s       
+problem 1 -n 120 120 120   tessera  whole run 6.208 [6.196, 6.22] s       
+problem 1 -n 120 120 120   manual   whole run 6 [5.978, 6.017] s          
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.68 2.10 8.88
+raw problem 2 -n 60 60 60 run 1 gxx solve_cpu 6.413612 whole_run 6.505816
+raw problem 2 -n 60 60 60 run 1 rcbase solve_cpu 5.773016 whole_run 5.867179
+raw problem 2 -n 60 60 60 run 1 tessera solve_cpu 5.587602 whole_run 5.680781
+raw problem 2 -n 60 60 60 run 1 manual solve_cpu 5.261319 whole_run 5.353100
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.60 2.04 8.64
+raw problem 2 -n 60 60 60 run 2 gxx solve_cpu 6.416674 whole_run 6.526980
+raw problem 2 -n 60 60 60 run 2 rcbase solve_cpu 5.776017 whole_run 5.867377
+raw problem 2 -n 60 60 60 run 2 tessera solve_cpu 5.589591 whole_run 5.681779
+raw problem 2 -n 60 60 60 run 2 manual solve_cpu 5.267682 whole_run 5.359995
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 1.39 1.96 8.44
+raw problem 2 -n 60 60 60 run 3 gxx solve_cpu 6.408626 whole_run 6.501709
+raw problem 2 -n 60 60 60 run 3 rcbase solve_cpu 5.756809 whole_run 5.849195
+raw problem 2 -n 60 60 60 run 3 tessera solve_cpu 5.566039 whole_run 5.657375
+raw problem 2 -n 60 60 60 run 3 manual solve_cpu 5.258519 whole_run 5.349727
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 1.39 1.91 8.25
+raw problem 2 -n 60 60 60 run 4 gxx solve_cpu 6.391916 whole_run 6.482977
+raw problem 2 -n 60 60 60 run 4 rcbase solve_cpu 5.772194 whole_run 5.863193
+raw problem 2 -n 60 60 60 run 4 tessera solve_cpu 5.572860 whole_run 5.665596
+raw problem 2 -n 60 60 60 run 4 manual solve_cpu 5.247346 whole_run 5.339108
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 1.23 1.84 8.05
+raw problem 2 -n 60 60 60 run 5 gxx solve_cpu 6.367063 whole_run 6.459319
+raw problem 2 -n 60 60 60 run 5 rcbase solve_cpu 5.765525 whole_run 5.859641
+raw problem 2 -n 60 60 60 run 5 tessera solve_cpu 5.575043 whole_run 5.667614
+raw problem 2 -n 60 60 60 run 5 manual solve_cpu 5.265687 whole_run 5.358133
+problem 2 -n 60 60 60      gxx      solve cpu 6.409 [6.367, 6.417] s       iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      rcbase   solve cpu 5.772 [5.757, 5.776] s       iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      tessera  solve cpu 5.575 [5.566, 5.59] s        iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      manual   solve cpu 5.261 [5.247, 5.268] s       iterations 214   residual 3.127893e-15
+problem 2 -n 60 60 60      gxx      whole run 6.502 [6.459, 6.527] s      
+problem 2 -n 60 60 60      rcbase   whole run 5.863 [5.849, 5.867] s      
+problem 2 -n 60 60 60      tessera  whole run 5.668 [5.657, 5.682] s      
+problem 2 -n 60 60 60      manual   whole run 5.353 [5.339, 5.36] s       

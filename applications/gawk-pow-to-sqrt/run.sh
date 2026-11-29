@@ -50,7 +50,7 @@ tessera_header > "$RAW"
 for p in "${PRECS[@]}"; do
   for w in "${WORKLOADS[@]}"; do
     for ((r = 1; r <= RUNS; r++)); do
-      tessera_wait_quiet
+      tessera_wait_quiet | tee -a "$RAW"
       # Alternate the arms so any drift in machine load hits both alike.
       for arm in "${ARMS[@]}"; do
         t=$( { /usr/bin/time -f %e taskset -c "$CPU" ./gawk-$arm -M -v PREC=$p "${PROG[$w]}" >/dev/null; } 2>&1 )

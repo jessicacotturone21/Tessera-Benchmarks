@@ -25,15 +25,32 @@ FILECHECK="${FILECHECK:-$ROOT/llvm-project/build/bin/FileCheck}"
 
 # --- libraries ---------------------------------------------------------------
 OPENBLAS_DIR="${OPENBLAS_DIR:-$ROOT/opt/openblas}"
+# OpenBLAS as a binary distribution (kernels/openblas-linnea): the
+# scipy-openblas32 0.3.34.0.0 wheel, unpacked; its symbols carry a scipy_ prefix.
+#   pip download --no-deps --only-binary=:all: scipy-openblas32==0.3.34.0.0
+#   python3 -m zipfile -e scipy_openblas32-0.3.34.0.0-*.whl <dir>
+SCIPY_OPENBLAS_DIR="${SCIPY_OPENBLAS_DIR:-$ROOT/tessera-bench-deps/scipy-openblas32-0.3.34.0.0/scipy_openblas32}"
+# The CUDA toolkit, for cuBLAS and the CUDA runtime (gpu/).
+CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
 # PETSc 3.25.6, branch tessera-annotations: the SPD rule is in its headers.
 PETSC_DIR="${PETSC_DIR:-$ROOT/petsc}"
 PETSC_ARCH="${PETSC_ARCH:-arch-tessera-opt}"
 PETIGA_DIR="${PETIGA_DIR:-$ROOT/PetIGA}"
-# MFEM, annotated headers, three builds: serial with LAPACK and -march=native
-# (the default), the same without -march=native, and MPI (for the miniapps).
+# MFEM, annotated headers (the source tree is MFEM_DIR), four builds: serial
+# with -march=native and no LAPACK (MFEM_DIR itself), the same without
+# -march=native, MPI (for the miniapps), and serial with LAPACK from OpenBLAS
+# and -march=native (kernels/mfem-dense-matrix, kernels/mfem-spd-projection).
+# The other three are out-of-source builds of MFEM_DIR; a program built against
+# one takes MFEM_DIR's headers with -DMFEM_CONFIG_FILE naming that build's
+# config/_config.hpp. MFEM_LAPACK_DIR was made with
+#   make -C $MFEM_DIR BUILD_DIR=$MFEM_LAPACK_DIR config MFEM_USE_LAPACK=YES \
+#     LAPACK_LIB="-L$OPENBLAS_DIR/lib -lopenblas -Wl,-rpath,$OPENBLAS_DIR/lib" \
+#     CXXFLAGS="-O3 -std=c++17 -march=native"
+#   make -C $MFEM_LAPACK_DIR -j32 lib
 MFEM_DIR="${MFEM_DIR:-$ROOT/mfem}"
 MFEM_NOARCH_DIR="${MFEM_NOARCH_DIR:-$ROOT/mfem-noarch}"
 MFEM_MPI_DIR="${MFEM_MPI_DIR:-$ROOT/mfem-mpi}"
+MFEM_LAPACK_DIR="${MFEM_LAPACK_DIR:-$ROOT/mfem-lapack}"
 MPFR_DIR="${MPFR_DIR:-$ROOT/mpfr}"
 MPFI_DIR="${MPFI_DIR:-$ROOT/mpfi}"
 FPLLL_DIR="${FPLLL_DIR:-$ROOT/fplll}"
@@ -55,18 +72,56 @@ IMAGEMAGICK6_DIR="${IMAGEMAGICK6_DIR:-$ROOT/ImageMagick6}"
 AMG_DIR="${AMG_DIR:-$ROOT/AMG}"
 
 # --- running -----------------------------------------------------------------
-# The core single-threaded runs are pinned to.
-CPU="${CPU:-8}"
+# The CPU single-threaded runs are pinned to. Linux numbers hardware threads:
+# CPU n and n+96 are the two threads of core n, and each chiplet's 8 cores
+# share one L3 cache (CPU 64's chiplet: CPUs 64-71 and 160-167). CPU 0's
+# chiplet is avoided because the kernel does more of its own work there.
+CPU="${CPU:-64}"
+# The 8 cores multi-threaded runs (MFEM's 8-rank runs, psi4 at 8 threads) are
+# pinned to: CPU's chiplet, one thread per core.
+CPUS8="${CPUS8:-$CPU-$((CPU + 7))}"
+# The CPUs a pinned run shares hardware with: every CPU on CPU's chiplet,
+# including the SMT siblings.
+CHIPLET="${CHIPLET:-$(cat /sys/devices/system/cpu/cpu$CPU/cache/index3/shared_cpu_list 2>/dev/null || echo "$CPU")}"
 
 # One timing protocol for every run.sh: RUNS runs of each arm, the arms
-# interleaved within each run (so a change in machine load hits them alike),
-# every raw time kept in the results file, and the median reported with the
-# min and max. Each run waits until the 1-minute load average is below
-# MAX_LOAD: the machine is shared.
+# interleaved within each run (so a change in the machine's state hits them
+# alike), every raw time kept in the results file, and the median reported with
+# the min and max. The machine is shared, so before each run every CPU on
+# CPU's chiplet must be below CHIPLET_MAX_BUSY percent busy over 2 seconds;
+# the rest of the machine may be busy. Another job that would slow a run shows
+# as a CPU near 100%; interactive programs passing through show a few percent.
 RUNS="${RUNS:-5}"
-MAX_LOAD="${MAX_LOAD:-8}"
+CHIPLET_MAX_BUSY="${CHIPLET_MAX_BUSY:-50}"
+# Waits for the chiplet to be idle, then prints one '#' line for the results
+# file: how busy the chiplet was, how long it waited, the machine's load.
 tessera_wait_quiet() {
-  while awk -v m="$MAX_LOAD" '{exit !($1 >= m)}' /proc/loadavg; do sleep 30; done
+  local waited=0 busy
+  while :; do
+    busy=$(python3 -I - "$CHIPLET" <<'PY'
+import sys, time
+cpus = set()
+for part in sys.argv[1].split(","):
+    a, _, b = part.partition("-")
+    cpus.update(range(int(a), int(b or a) + 1))
+def snap():
+    d = {}
+    for line in open("/proc/stat"):
+        f = line.split()
+        if f[0][3:].isdigit() and int(f[0][3:]) in cpus:
+            v = list(map(int, f[1:]))
+            d[f[0]] = (sum(v) - v[3] - v[4], sum(v))
+    return d
+a = snap(); time.sleep(2); b = snap()
+busy = [100 * (b[c][0] - a[c][0]) / max(1, b[c][1] - a[c][1]) for c in a]
+print(f"{max(busy):.0f} {sum(busy) / len(busy):.1f}")
+PY
+)
+    (( ${busy%% *} < CHIPLET_MAX_BUSY )) && break
+    ((waited == 600)) && echo "chiplet $CHIPLET busy for 10 minutes; set CPU to a CPU on another chiplet" >&2
+    sleep 30; ((waited += 32))
+  done
+  echo "# chiplet $CHIPLET busy: max ${busy%% *}%, mean ${busy#* }% (waited ${waited}s); load $(cut -d' ' -f1-3 /proc/loadavg)"
 }
 # "median [min, max]" of the numbers on stdin (whitespace-separated); "-" if none.
 tessera_median() {
@@ -79,7 +134,8 @@ tessera_median() {
 # The first lines of every results file: the versions and the protocol.
 tessera_header() {
   tessera_stamp
-  echo "# protocol: $RUNS runs per arm, arms interleaved, median [min, max]; each run waits for load < $MAX_LOAD"
+  echo "# protocol: $RUNS runs per arm, arms interleaved, median [min, max];" \
+       "each run waits until every CPU on chiplet $CHIPLET is below $CHIPLET_MAX_BUSY% busy"
 }
 
 # reactant-clang as every benchmark invokes it. Scripts add -fno-exceptions
@@ -105,7 +161,7 @@ tessera_stamp() {
       "$(git -C "$2" branch --show-current 2>/dev/null)" "$( ((n)) && echo " +$n modified")"
   }
   echo "# measured: $(date '+%Y-%m-%d %H:%M:%S %Z') on $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) threads"
-  echo "# load: $(cut -d' ' -f1-3 /proc/loadavg); single-thread runs pinned to CPU $CPU"
+  echo "# load: $(cut -d' ' -f1-3 /proc/loadavg); single-thread runs pinned to CPU $CPU, 8-thread runs to $CPUS8"
   echo "# repositories:"
   _tessera_rev Tessera-Benchmarks "$TESSERA_BENCH_ROOT"
   for name in Enzyme-JaX Reactant petsc PetIGA mfem mpfr mpfi fplll sollya gawk libmesh \

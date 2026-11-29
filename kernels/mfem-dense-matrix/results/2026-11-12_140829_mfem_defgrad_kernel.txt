@@ -1,0 +1,40 @@
+# measured: 2026-11-12 14:08:29 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 2.38 3.63 4.01; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +31 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# mfem_defgrad_kernel, Thu Nov 12 02:08:30 PM CST 2026, CPU 64, load 2.38 3.63 4.01
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 2.19 3.57 3.99
+== gxx ==
+elements=20000 qpts=160000 working_set=69.1 MB passes=10
+elapsed=0.5327 s  ns_per_qpt=332.9  checksum=-625.299209806
+== rcbase ==
+elements=20000 qpts=160000 working_set=69.1 MB passes=10
+elapsed=0.5259 s  ns_per_qpt=328.7  checksum=-625.299209806
+== annotated ==
+elements=20000 qpts=160000 working_set=69.1 MB passes=10
+elapsed=0.5264 s  ns_per_qpt=329.0  checksum=-625.299209806

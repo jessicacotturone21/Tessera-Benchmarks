@@ -1,0 +1,166 @@
+# measured: 2026-11-12 05:44:07 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 6.14 8.60 7.35; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# bench_kspsolve, Thu Nov 12 05:44:07 AM CST 2026, CPU 64, 5 runs, n = 64 100 128 160, load 6.14 8.60 7.35
+# n arm run seconds iterations error_norm
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 32s); load 5.92 8.27 7.29
+64 stripped 1 0.40702 28 1.449e-02
+64 manual 1 0.35400 28 1.449e-02
+64 manual+cg 1 0.25060 28 1.270e-02
+64 tessera 1 0.25022 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.86 8.18 7.27
+64 stripped 2 0.40397 28 1.449e-02
+64 manual 2 0.35030 28 1.449e-02
+64 manual+cg 2 0.25218 28 1.270e-02
+64 tessera 2 0.25162 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.87 8.14 7.26
+64 stripped 3 0.40819 28 1.449e-02
+64 manual 3 0.35383 28 1.449e-02
+64 manual+cg 3 0.25087 28 1.270e-02
+64 tessera 3 0.25070 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 5.81 8.05 7.24
+64 stripped 4 0.40380 28 1.449e-02
+64 manual 4 0.35137 28 1.449e-02
+64 manual+cg 4 0.25152 28 1.270e-02
+64 tessera 4 0.25219 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 32s); load 5.24 7.63 7.13
+64 stripped 5 0.40099 28 1.449e-02
+64 manual 5 0.34607 28 1.449e-02
+64 manual+cg 5 0.24875 28 1.270e-02
+64 tessera 5 0.25309 28 1.270e-02
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 5.30 7.61 7.13
+100 stripped 1 2.15081 41 1.579e-01
+100 manual 1 1.89367 41 1.579e-01
+100 manual+cg 1 1.37612 40 2.618e-02
+100 tessera 1 1.37490 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.52 7.54 7.11
+100 stripped 2 2.15895 41 1.579e-01
+100 manual 2 1.91116 41 1.579e-01
+100 manual+cg 2 1.38071 40 2.618e-02
+100 tessera 2 1.37618 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 40%, mean 2.5% (waited 0s); load 5.62 7.47 7.10
+100 stripped 3 2.15793 41 1.579e-01
+100 manual 3 1.90563 41 1.579e-01
+100 manual+cg 3 1.36765 40 2.618e-02
+100 tessera 3 1.37254 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.70 7.39 7.08
+100 stripped 4 2.16627 41 1.579e-01
+100 manual 4 1.90797 41 1.579e-01
+100 manual+cg 4 1.37247 40 2.618e-02
+100 tessera 4 1.37628 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 5.78 7.33 7.06
+100 stripped 5 2.22562 41 1.579e-01
+100 manual 5 1.90777 41 1.579e-01
+100 manual+cg 5 1.37361 40 2.618e-02
+100 tessera 5 1.37252 40 2.618e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 0.5% (waited 0s); load 5.97 7.27 7.05
+128 stripped 1 6.50592 61 5.432e-02
+128 manual 1 5.81073 61 5.432e-02
+128 manual+cg 1 3.28902 46 8.844e-02
+128 tessera 1 3.14084 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.05 7.16 7.02
+128 stripped 2 6.53091 61 5.432e-02
+128 manual 2 5.86528 61 5.432e-02
+128 manual+cg 2 3.18725 46 8.844e-02
+128 tessera 2 3.18422 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 0.5% (waited 0s); load 5.89 7.02 6.97
+128 stripped 3 6.56790 61 5.432e-02
+128 manual 3 5.84509 61 5.432e-02
+128 manual+cg 3 3.19377 46 8.844e-02
+128 tessera 3 3.28992 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.22 7.00 6.97
+128 stripped 4 6.58430 61 5.432e-02
+128 manual 4 5.87622 61 5.432e-02
+128 manual+cg 4 3.17151 46 8.844e-02
+128 tessera 4 3.21947 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 6%, mean 0.7% (waited 0s); load 6.48 6.98 6.97
+128 stripped 5 6.59145 61 5.432e-02
+128 manual 5 5.90739 61 5.432e-02
+128 manual+cg 5 3.19769 46 8.844e-02
+128 tessera 5 3.16869 46 8.844e-02
+# chiplet 64-71,160-167 busy: max 19%, mean 1.3% (waited 0s); load 6.69 6.99 6.97
+160 stripped 1 14.73598 73 4.880e-01
+160 manual 1 13.33309 73 4.880e-01
+160 manual+cg 1 7.52495 56 9.212e-02
+160 tessera 1 7.52633 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 6.64 6.91 6.94
+160 stripped 2 14.95336 73 4.880e-01
+160 manual 2 13.25992 73 4.880e-01
+160 manual+cg 2 7.59430 56 9.212e-02
+160 tessera 2 7.53967 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 6.50 6.81 6.90
+160 stripped 3 14.90870 73 4.880e-01
+160 manual 3 13.22328 73 4.880e-01
+160 manual+cg 3 7.52188 56 9.212e-02
+160 tessera 3 7.49607 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.37 6.71 6.86
+160 stripped 4 14.74008 73 4.880e-01
+160 manual 4 13.17909 73 4.880e-01
+160 manual+cg 4 7.51100 56 9.212e-02
+160 tessera 4 7.52894 56 9.212e-02
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.39 6.66 6.83
+160 stripped 5 14.75475 73 4.880e-01
+160 manual 5 13.26867 73 4.880e-01
+160 manual+cg 5 7.47394 56 9.212e-02
+160 tessera 5 7.57896 56 9.212e-02
+
+== median KSPSolve seconds [min, max] ==
+n     stripped                   manual                     manual+cg                  tessera                   
+64    0.4040 [0.4010, 0.4082]    0.3514 [0.3461, 0.3540]    0.2509 [0.2487, 0.2522]    0.2516 [0.2502, 0.2531]   
+100   2.1589 [2.1508, 2.2256]    1.9078 [1.8937, 1.9112]    1.3736 [1.3677, 1.3807]    1.3749 [1.3725, 1.3763]   
+128   6.5679 [6.5059, 6.5915]    5.8653 [5.8107, 5.9074]    3.1938 [3.1715, 3.2890]    3.1842 [3.1408, 3.2899]   
+160   14.7547 [14.7360, 14.9534] 13.2599 [13.1791, 13.3331] 7.5219 [7.4739, 7.5943]    7.5289 [7.4961, 7.5790]   
+
+speedup over stripped (nothing declared: gmres ilu)
+n     manual     manual+cg  tessera   
+64    1.15x      1.61x      1.61x     
+100   1.13x      1.57x      1.57x     
+128   1.12x      2.06x      2.06x     
+160   1.11x      1.96x      1.96x     
+
+speedup over manual (as shipped: gmres icc)
+n     stripped   manual+cg  tessera   
+64    0.87x      1.40x      1.40x     
+100   0.88x      1.39x      1.39x     
+128   0.89x      1.84x      1.84x     
+160   0.90x      1.76x      1.76x     
+
+KSP iterations
+n     stripped   manual     manual+cg  tessera   
+64    28         28         28         28        
+100   41         41         40         40        
+128   61         61         46         46        
+160   73         73         56         56        
+
+final error norm (accuracy is not held equal across solvers)
+n     stripped   manual     manual+cg  tessera   
+64    1.449e-02  1.449e-02  1.270e-02  1.270e-02 
+100   1.579e-01  1.579e-01  2.618e-02  2.618e-02 
+128   5.432e-02  5.432e-02  8.844e-02  8.844e-02 
+160   4.880e-01  4.880e-01  9.212e-02  9.212e-02 

@@ -1,0 +1,436 @@
+# measured: 2026-11-12 20:48:24 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 10.08 9.84 9.76; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +50 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# KSP tutorials, Thu Nov 12 08:48:24 PM CST 2026, CPU 64, 5 runs, load 10.08 9.84 9.76
+# example n arm run seconds iterations
+# chiplet 64-71,160-167 busy: max 5%, mean 1.0% (waited 0s); load 10.00 9.82 9.75
+ex2 100 stripped 1 0.021829 84
+ex2 100 manual 1 0.020980 84
+ex2 100 manual+cg 1 0.007707 58
+ex2 100 tessera 1 0.007714 58
+ex2 100 shipped_tessera 1 0.007701 58
+# chiplet 64-71,160-167 busy: max 8%, mean 1.3% (waited 0s); load 10.00 9.83 9.75
+ex2 100 stripped 2 0.021788 84
+ex2 100 manual 2 0.021026 84
+ex2 100 manual+cg 2 0.007740 58
+ex2 100 tessera 2 0.007685 58
+ex2 100 shipped_tessera 2 0.007708 58
+# chiplet 64-71,160-167 busy: max 5%, mean 0.9% (waited 0s); load 9.92 9.81 9.75
+ex2 100 stripped 3 0.021854 84
+ex2 100 manual 3 0.021005 84
+ex2 100 manual+cg 3 0.007709 58
+ex2 100 tessera 3 0.007740 58
+ex2 100 shipped_tessera 3 0.007722 58
+# chiplet 64-71,160-167 busy: max 5%, mean 0.9% (waited 0s); load 10.08 9.85 9.76
+ex2 100 stripped 4 0.021798 84
+ex2 100 manual 4 0.020938 84
+ex2 100 manual+cg 4 0.007706 58
+ex2 100 tessera 4 0.007698 58
+ex2 100 shipped_tessera 4 0.007671 58
+# chiplet 64-71,160-167 busy: max 5%, mean 1.1% (waited 0s); load 9.99 9.84 9.76
+ex2 100 stripped 5 0.021792 84
+ex2 100 manual 5 0.020987 84
+ex2 100 manual+cg 5 0.007733 58
+ex2 100 tessera 5 0.007718 58
+ex2 100 shipped_tessera 5 0.007717 58
+# chiplet 64-71,160-167 busy: max 6%, mean 1.2% (waited 0s); load 9.99 9.84 9.76
+ex2 200 stripped 1 0.345980 342
+ex2 200 manual 1 0.332540 342
+ex2 200 manual+cg 1 0.059038 111
+ex2 200 tessera 1 0.059134 111
+ex2 200 shipped_tessera 1 0.058908 111
+# chiplet 64-71,160-167 busy: max 4%, mean 1.2% (waited 0s); load 9.99 9.85 9.77
+ex2 200 stripped 2 0.346600 342
+ex2 200 manual 2 0.333390 342
+ex2 200 manual+cg 2 0.059037 111
+ex2 200 tessera 2 0.059027 111
+ex2 200 shipped_tessera 2 0.058940 111
+# chiplet 64-71,160-167 busy: max 5%, mean 1.2% (waited 0s); load 9.99 9.85 9.77
+ex2 200 stripped 3 0.346390 342
+ex2 200 manual 3 0.333130 342
+ex2 200 manual+cg 3 0.059129 111
+ex2 200 tessera 3 0.059091 111
+ex2 200 shipped_tessera 3 0.059085 111
+# chiplet 64-71,160-167 busy: max 6%, mean 1.3% (waited 0s); load 10.30 9.92 9.79
+ex2 200 stripped 4 0.346330 342
+ex2 200 manual 4 0.333090 342
+ex2 200 manual+cg 4 0.059032 111
+ex2 200 tessera 4 0.059054 111
+ex2 200 shipped_tessera 4 0.059054 111
+# chiplet 64-71,160-167 busy: max 10%, mean 1.6% (waited 0s); load 10.27 9.92 9.79
+ex2 200 stripped 5 0.346710 342
+ex2 200 manual 5 0.333080 342
+ex2 200 manual+cg 5 0.059056 111
+ex2 200 tessera 5 0.059152 111
+ex2 200 shipped_tessera 5 0.059186 111
+# chiplet 64-71,160-167 busy: max 5%, mean 1.7% (waited 0s); load 10.47 9.98 9.81
+ex2 300 stripped 1 1.298400 561
+ex2 300 manual 1 1.262100 561
+ex2 300 manual+cg 1 0.199440 166
+ex2 300 tessera 1 0.199460 166
+ex2 300 shipped_tessera 1 0.199470 166
+# chiplet 64-71,160-167 busy: max 6%, mean 1.7% (waited 0s); load 10.55 10.01 9.82
+ex2 300 stripped 2 1.302400 561
+ex2 300 manual 2 1.262600 561
+ex2 300 manual+cg 2 0.199180 166
+ex2 300 tessera 2 0.199300 166
+ex2 300 shipped_tessera 2 0.199410 166
+# chiplet 64-71,160-167 busy: max 5%, mean 1.0% (waited 0s); load 10.84 10.09 9.85
+ex2 300 stripped 3 1.298100 561
+ex2 300 manual 3 1.262100 561
+ex2 300 manual+cg 3 0.199430 166
+ex2 300 tessera 3 0.199460 166
+ex2 300 shipped_tessera 3 0.199640 166
+# chiplet 64-71,160-167 busy: max 6%, mean 1.0% (waited 0s); load 11.18 10.19 9.89
+ex2 300 stripped 4 1.302100 561
+ex2 300 manual 4 1.264600 561
+ex2 300 manual+cg 4 0.199560 166
+ex2 300 tessera 4 0.199240 166
+ex2 300 shipped_tessera 4 0.199070 166
+# chiplet 64-71,160-167 busy: max 5%, mean 1.0% (waited 0s); load 10.92 10.18 9.89
+ex2 300 stripped 5 1.298300 561
+ex2 300 manual 5 1.260200 561
+ex2 300 manual+cg 5 0.199350 166
+ex2 300 tessera 5 0.199190 166
+ex2 300 shipped_tessera 5 0.199380 166
+# chiplet 64-71,160-167 busy: max 8%, mean 1.5% (waited 0s); load 10.77 10.17 9.89
+ex54 99 stripped 1 0.037839 126
+ex54 99 manual 1 0.034677 126
+ex54 99 manual+cg 1 0.012053 76
+ex54 99 tessera 1 0.012045 76
+ex54 99 shipped_tessera 1 0.012055 76
+# chiplet 64-71,160-167 busy: max 5%, mean 1.1% (waited 0s); load 10.71 10.17 9.89
+ex54 99 stripped 2 0.037793 126
+ex54 99 manual 2 0.034648 126
+ex54 99 manual+cg 2 0.012107 76
+ex54 99 tessera 2 0.012105 76
+ex54 99 shipped_tessera 2 0.012066 76
+# chiplet 64-71,160-167 busy: max 8%, mean 1.7% (waited 0s); load 10.98 10.25 9.92
+ex54 99 stripped 3 0.037903 126
+ex54 99 manual 3 0.034731 126
+ex54 99 manual+cg 3 0.012045 76
+ex54 99 tessera 3 0.012136 76
+ex54 99 shipped_tessera 3 0.012074 76
+# chiplet 64-71,160-167 busy: max 5%, mean 1.4% (waited 0s); load 10.82 10.23 9.92
+ex54 99 stripped 4 0.037964 126
+ex54 99 manual 4 0.034872 126
+ex54 99 manual+cg 4 0.012034 76
+ex54 99 tessera 4 0.012119 76
+ex54 99 shipped_tessera 4 0.015908 76
+# chiplet 64-71,160-167 busy: max 10%, mean 1.4% (waited 0s); load 10.83 10.24 9.92
+ex54 99 stripped 5 0.037826 126
+ex54 99 manual 5 0.034851 126
+ex54 99 manual+cg 5 0.012047 76
+ex54 99 tessera 5 0.012103 76
+ex54 99 shipped_tessera 5 0.012108 76
+# chiplet 64-71,160-167 busy: max 5%, mean 1.7% (waited 0s); load 10.79 10.25 9.93
+ex54 199 stripped 1 0.635409 537
+ex54 199 manual 1 0.581361 537
+ex54 199 manual+cg 1 0.096142 152
+ex54 199 tessera 1 0.096260 152
+ex54 199 shipped_tessera 1 0.096330 152
+# chiplet 64-71,160-167 busy: max 5%, mean 1.4% (waited 0s); load 10.66 10.24 9.93
+ex54 199 stripped 2 0.636646 537
+ex54 199 manual 2 0.581890 537
+ex54 199 manual+cg 2 0.096115 152
+ex54 199 tessera 2 0.096285 152
+ex54 199 shipped_tessera 2 0.096353 152
+# chiplet 64-71,160-167 busy: max 7%, mean 1.2% (waited 0s); load 10.69 10.25 9.93
+ex54 199 stripped 3 0.635583 537
+ex54 199 manual 3 0.582637 537
+ex54 199 manual+cg 3 0.096182 152
+ex54 199 tessera 3 0.096359 152
+ex54 199 shipped_tessera 3 0.096341 152
+# chiplet 64-71,160-167 busy: max 5%, mean 1.2% (waited 0s); load 10.96 10.33 9.96
+ex54 199 stripped 4 0.636258 537
+ex54 199 manual 4 0.581302 537
+ex54 199 manual+cg 4 0.096686 152
+ex54 199 tessera 4 0.096439 152
+ex54 199 shipped_tessera 4 0.096696 152
+# chiplet 64-71,160-167 busy: max 8%, mean 1.9% (waited 0s); load 10.88 10.33 9.97
+ex54 199 stripped 5 0.636869 537
+ex54 199 manual 5 0.581909 537
+ex54 199 manual+cg 5 0.096311 152
+ex54 199 tessera 5 0.096298 152
+ex54 199 shipped_tessera 5 0.096266 152
+# chiplet 64-71,160-167 busy: max 5%, mean 1.0% (waited 0s); load 10.67 10.30 9.96
+ex54 299 stripped 1 2.495260 899
+ex54 299 manual 1 2.278928 899
+ex54 299 manual+cg 1 0.298220 208
+ex54 299 tessera 1 0.298482 208
+ex54 299 shipped_tessera 1 0.298457 208
+# chiplet 64-71,160-167 busy: max 8%, mean 1.4% (waited 0s); load 10.59 10.30 9.97
+ex54 299 stripped 2 2.485996 899
+ex54 299 manual 2 2.285096 899
+ex54 299 manual+cg 2 0.298459 208
+ex54 299 tessera 2 0.298898 208
+ex54 299 shipped_tessera 2 0.299497 208
+# chiplet 64-71,160-167 busy: max 3%, mean 1.0% (waited 0s); load 10.58 10.31 9.98
+ex54 299 stripped 3 2.484323 899
+ex54 299 manual 3 2.291401 899
+ex54 299 manual+cg 3 0.298985 208
+ex54 299 tessera 3 0.299225 208
+ex54 299 shipped_tessera 3 0.299059 208
+# chiplet 64-71,160-167 busy: max 6%, mean 1.8% (waited 0s); load 10.45 10.29 9.98
+ex54 299 stripped 4 2.481062 899
+ex54 299 manual 4 2.296329 899
+ex54 299 manual+cg 4 0.298931 208
+ex54 299 tessera 4 0.298680 208
+ex54 299 shipped_tessera 4 0.298476 208
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 0s); load 10.62 10.34 10.00
+ex54 299 stripped 5 2.485700 899
+ex54 299 manual 5 2.293280 899
+ex54 299 manual+cg 5 0.299535 208
+ex54 299 tessera 5 0.298979 208
+ex54 299 shipped_tessera 5 0.299687 208
+# chiplet 64-71,160-167 busy: max 9%, mean 1.2% (waited 0s); load 10.76 10.38 10.02
+ex55 70 stripped 1 0.072651 253
+ex55 70 manual 1 0.072036 253
+ex55 70 manual+cg 1 0.018504 107
+ex55 70 tessera 1 0.018366 107
+ex55 70 shipped_tessera 1 0.018322 107
+# chiplet 64-71,160-167 busy: max 5%, mean 0.9% (waited 0s); load 10.49 10.34 10.00
+ex55 70 stripped 2 0.072761 253
+ex55 70 manual 2 0.071789 253
+ex55 70 manual+cg 2 0.018323 107
+ex55 70 tessera 2 0.018258 107
+ex55 70 shipped_tessera 2 0.018605 107
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 0s); load 10.53 10.35 10.01
+ex55 70 stripped 3 0.072548 253
+ex55 70 manual 3 0.072028 253
+ex55 70 manual+cg 3 0.018534 107
+ex55 70 tessera 3 0.018358 107
+ex55 70 shipped_tessera 3 0.018499 107
+# chiplet 64-71,160-167 busy: max 6%, mean 1.5% (waited 0s); load 10.59 10.37 10.02
+ex55 70 stripped 4 0.072563 253
+ex55 70 manual 4 0.071905 253
+ex55 70 manual+cg 4 0.018425 107
+ex55 70 tessera 4 0.018360 107
+ex55 70 shipped_tessera 4 0.018344 107
+# chiplet 64-71,160-167 busy: max 5%, mean 0.8% (waited 0s); load 10.46 10.35 10.01
+ex55 70 stripped 5 0.072532 253
+ex55 70 manual 5 0.072049 253
+ex55 70 manual+cg 5 0.018371 107
+ex55 70 tessera 5 0.018285 107
+ex55 70 shipped_tessera 5 0.018327 107
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 10.31 10.32 10.01
+ex55 141 stripped 1 1.505118 1281
+ex55 141 manual 1 1.568969 1378
+ex55 141 manual+cg 1 0.148884 218
+ex55 141 tessera 1 0.148319 218
+ex55 141 shipped_tessera 1 0.148267 218
+# chiplet 64-71,160-167 busy: max 6%, mean 1.0% (waited 0s); load 10.18 10.29 10.00
+ex55 141 stripped 2 1.512740 1281
+ex55 141 manual 2 1.574142 1378
+ex55 141 manual+cg 2 0.148769 218
+ex55 141 tessera 2 0.148508 218
+ex55 141 shipped_tessera 2 0.148489 218
+# chiplet 64-71,160-167 busy: max 5%, mean 1.1% (waited 0s); load 10.15 10.28 10.00
+ex55 141 stripped 3 1.510481 1281
+ex55 141 manual 3 1.585930 1378
+ex55 141 manual+cg 3 0.150013 218
+ex55 141 tessera 3 0.149305 218
+ex55 141 shipped_tessera 3 0.149101 218
+# chiplet 64-71,160-167 busy: max 32%, mean 2.8% (waited 0s); load 10.13 10.27 10.00
+ex55 141 stripped 4 1.509954 1281
+ex55 141 manual 4 1.585117 1378
+ex55 141 manual+cg 4 0.149656 218
+ex55 141 tessera 4 0.149048 218
+ex55 141 shipped_tessera 4 0.149088 218
+# chiplet 64-71,160-167 busy: max 6%, mean 0.8% (waited 0s); load 10.40 10.33 10.02
+ex55 141 stripped 5 1.498017 1281
+ex55 141 manual 5 1.585220 1378
+ex55 141 manual+cg 5 0.149996 218
+ex55 141 tessera 5 0.150086 218
+ex55 141 shipped_tessera 5 0.153599 218
+# chiplet 64-71,160-167 busy: max 4%, mean 0.6% (waited 32s); load 9.86 10.20 9.99
+ex55 211 stripped 1 6.894534 2298
+ex55 211 manual 1 5.413352 1925
+ex55 211 manual+cg 1 0.529598 329
+ex55 211 tessera 1 0.526426 329
+ex55 211 shipped_tessera 1 0.526797 329
+# chiplet 64-71,160-167 busy: max 3%, mean 0.7% (waited 0s); load 10.05 10.22 10.00
+ex55 211 stripped 2 6.874456 2298
+ex55 211 manual 2 5.448538 1925
+ex55 211 manual+cg 2 0.527440 329
+ex55 211 tessera 2 0.528655 329
+ex55 211 shipped_tessera 2 0.529253 329
+# chiplet 64-71,160-167 busy: max 12%, mean 1.4% (waited 0s); load 10.17 10.24 10.01
+ex55 211 stripped 3 6.934462 2298
+ex55 211 manual 3 5.460985 1925
+ex55 211 manual+cg 3 0.527544 329
+ex55 211 tessera 3 0.532635 329
+ex55 211 shipped_tessera 3 0.528705 329
+# chiplet 64-71,160-167 busy: max 6%, mean 1.3% (waited 0s); load 10.23 10.25 10.02
+ex55 211 stripped 4 6.850777 2298
+ex55 211 manual 4 5.431068 1925
+ex55 211 manual+cg 4 0.533823 329
+ex55 211 tessera 4 0.532880 329
+ex55 211 shipped_tessera 4 0.531755 329
+# chiplet 64-71,160-167 busy: max 8%, mean 1.0% (waited 0s); load 10.30 10.26 10.03
+ex55 211 stripped 5 6.824334 2298
+ex55 211 manual 5 5.422677 1925
+ex55 211 manual+cg 5 0.527883 329
+ex55 211 tessera 5 0.530414 329
+ex55 211 shipped_tessera 5 0.528994 329
+# chiplet 64-71,160-167 busy: max 5%, mean 1.5% (waited 0s); load 10.42 10.30 10.05
+ex56 14 stripped 1 0.017516 30
+ex56 14 manual 1 0.020337 30
+ex56 14 manual+cg 1 0.019041 37
+ex56 14 tessera 1 0.019087 37
+ex56 14 shipped_tessera 1 0.019043 37
+# chiplet 64-71,160-167 busy: max 6%, mean 1.0% (waited 0s); load 10.43 10.30 10.05
+ex56 14 stripped 2 0.017454 30
+ex56 14 manual 2 0.020257 30
+ex56 14 manual+cg 2 0.019100 37
+ex56 14 tessera 2 0.019021 37
+ex56 14 shipped_tessera 2 0.018898 37
+# chiplet 64-71,160-167 busy: max 5%, mean 1.3% (waited 0s); load 10.64 10.35 10.07
+ex56 14 stripped 3 0.017512 30
+ex56 14 manual 3 0.020273 30
+ex56 14 manual+cg 3 0.019034 37
+ex56 14 tessera 3 0.019165 37
+ex56 14 shipped_tessera 3 0.019005 37
+# chiplet 64-71,160-167 busy: max 6%, mean 1.3% (waited 0s); load 10.54 10.34 10.07
+ex56 14 stripped 4 0.017841 30
+ex56 14 manual 4 0.020442 30
+ex56 14 manual+cg 4 0.018976 37
+ex56 14 tessera 4 0.018920 37
+ex56 14 shipped_tessera 4 0.019108 37
+# chiplet 64-71,160-167 busy: max 8%, mean 1.1% (waited 0s); load 10.74 10.38 10.08
+ex56 14 stripped 5 0.019007 30
+ex56 14 manual 5 0.020276 30
+ex56 14 manual+cg 5 0.018941 37
+ex56 14 tessera 5 0.018851 37
+ex56 14 shipped_tessera 5 0.019097 37
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 10.68 10.37 10.08
+ex56 23 stripped 1 0.277776 55
+ex56 23 manual 1 0.266244 55
+ex56 23 manual+cg 1 0.258584 62
+ex56 23 tessera 1 0.245479 62
+ex56 23 shipped_tessera 1 0.258016 62
+# chiplet 64-71,160-167 busy: max 7%, mean 1.2% (waited 0s); load 10.80 10.41 10.10
+ex56 23 stripped 2 0.284390 55
+ex56 23 manual 2 0.263461 55
+ex56 23 manual+cg 2 0.256695 62
+ex56 23 tessera 2 0.240091 62
+ex56 23 shipped_tessera 2 0.258423 62
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.60 10.38 10.09
+ex56 23 stripped 3 0.285225 55
+ex56 23 manual 3 0.261430 55
+ex56 23 manual+cg 3 0.258066 62
+ex56 23 tessera 3 0.242945 62
+ex56 23 shipped_tessera 3 0.252897 62
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.59 10.39 10.10
+ex56 23 stripped 4 0.279539 55
+ex56 23 manual 4 0.267725 55
+ex56 23 manual+cg 4 0.246272 62
+ex56 23 tessera 4 0.243385 62
+ex56 23 shipped_tessera 4 0.258206 62
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.50 10.37 10.09
+ex56 23 stripped 5 0.275306 55
+ex56 23 manual 5 0.266843 55
+ex56 23 manual+cg 5 0.258072 62
+ex56 23 tessera 5 0.258506 62
+ex56 23 shipped_tessera 5 0.246055 62
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.54 10.38 10.10
+ex56 30 stripped 1 0.866196 69
+ex56 30 manual 1 0.817663 69
+ex56 30 manual+cg 1 0.828375 80
+ex56 30 tessera 1 0.827457 80
+ex56 30 shipped_tessera 1 0.828163 80
+# chiplet 64-71,160-167 busy: max 6%, mean 0.9% (waited 0s); load 10.72 10.43 10.12
+ex56 30 stripped 2 0.869086 69
+ex56 30 manual 2 0.821251 69
+ex56 30 manual+cg 2 0.828590 80
+ex56 30 tessera 2 0.829171 80
+ex56 30 shipped_tessera 2 0.825096 80
+# chiplet 64-71,160-167 busy: max 4%, mean 1.0% (waited 0s); load 10.77 10.46 10.13
+ex56 30 stripped 3 0.864157 69
+ex56 30 manual 3 0.822428 69
+ex56 30 manual+cg 3 0.829433 80
+ex56 30 tessera 3 0.828791 80
+ex56 30 shipped_tessera 3 0.828612 80
+# chiplet 64-71,160-167 busy: max 4%, mean 1.3% (waited 0s); load 10.65 10.44 10.13
+ex56 30 stripped 4 0.862622 69
+ex56 30 manual 4 0.820489 69
+ex56 30 manual+cg 4 0.829906 80
+ex56 30 tessera 4 0.829542 80
+ex56 30 shipped_tessera 4 0.828042 80
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 32s); load 10.15 10.33 10.11
+ex56 30 stripped 5 0.867234 69
+ex56 30 manual 5 0.821531 69
+ex56 30 manual+cg 5 0.830023 80
+ex56 30 tessera 5 0.830943 80
+ex56 30 shipped_tessera 5 0.828005 80
+
+== median seconds [min, max] ==
+      n    stripped                   manual                     manual+cg                  tessera                    shipped_tessera           
+ex2   100  0.0218 [0.0218, 0.0219]    0.0210 [0.0209, 0.0210]    0.0077 [0.0077, 0.0077]    0.0077 [0.0077, 0.0077]    0.0077 [0.0077, 0.0077]   
+ex2   200  0.3464 [0.3460, 0.3467]    0.3331 [0.3325, 0.3334]    0.0590 [0.0590, 0.0591]    0.0591 [0.0590, 0.0592]    0.0591 [0.0589, 0.0592]   
+ex2   300  1.2984 [1.2981, 1.3024]    1.2621 [1.2602, 1.2646]    0.1994 [0.1992, 0.1996]    0.1993 [0.1992, 0.1995]    0.1994 [0.1991, 0.1996]   
+ex54  99   0.0378 [0.0378, 0.0380]    0.0347 [0.0346, 0.0349]    0.0120 [0.0120, 0.0121]    0.0121 [0.0120, 0.0121]    0.0121 [0.0121, 0.0159]   
+ex54  199  0.6363 [0.6354, 0.6369]    0.5819 [0.5813, 0.5826]    0.0962 [0.0961, 0.0967]    0.0963 [0.0963, 0.0964]    0.0963 [0.0963, 0.0967]   
+ex54  299  2.4857 [2.4811, 2.4953]    2.2914 [2.2789, 2.2963]    0.2989 [0.2982, 0.2995]    0.2989 [0.2985, 0.2992]    0.2991 [0.2985, 0.2997]   
+ex55  70   0.0726 [0.0725, 0.0728]    0.0720 [0.0718, 0.0720]    0.0184 [0.0183, 0.0185]    0.0184 [0.0183, 0.0184]    0.0183 [0.0183, 0.0186]   
+ex55  141  1.5100 [1.4980, 1.5127]    1.5851 [1.5690, 1.5859]    0.1497 [0.1488, 0.1500]    0.1490 [0.1483, 0.1501]    0.1491 [0.1483, 0.1536]   
+ex55  211  6.8745 [6.8243, 6.9345]    5.4311 [5.4134, 5.4610]    0.5279 [0.5274, 0.5338]    0.5304 [0.5264, 0.5329]    0.5290 [0.5268, 0.5318]   
+ex56  14   0.0175 [0.0175, 0.0190]    0.0203 [0.0203, 0.0204]    0.0190 [0.0189, 0.0191]    0.0190 [0.0189, 0.0192]    0.0190 [0.0189, 0.0191]   
+ex56  23   0.2795 [0.2753, 0.2852]    0.2662 [0.2614, 0.2677]    0.2581 [0.2463, 0.2586]    0.2434 [0.2401, 0.2585]    0.2580 [0.2461, 0.2584]   
+ex56  30   0.8662 [0.8626, 0.8691]    0.8213 [0.8177, 0.8224]    0.8294 [0.8284, 0.8300]    0.8292 [0.8275, 0.8309]    0.8280 [0.8251, 0.8286]   
+
+speedup over stripped, and KSP iterations
+      n    manual     manual+cg  tessera    shipped_tessera   iterations (stripped / manual / manual+cg / tessera / shipped_tessera)
+ex2   100  1.04x      2.83x      2.83x      2.83x        84 / 84 / 58 / 58 / 58
+ex2   200  1.04x      5.87x      5.86x      5.87x        342 / 342 / 111 / 111 / 111
+ex2   300  1.03x      6.51x      6.51x      6.51x        561 / 561 / 166 / 166 / 166
+ex54  99   1.09x      3.14x      3.13x      3.13x        126 / 126 / 76 / 76 / 76
+ex54  199  1.09x      6.62x      6.61x      6.60x        537 / 537 / 152 / 152 / 152
+ex54  299  1.08x      8.32x      8.32x      8.31x        899 / 899 / 208 / 208 / 208
+ex55  70   1.01x      3.94x      3.95x      3.96x        253 / 253 / 107 / 107 / 107
+ex55  141  0.95x      10.09x     10.13x     10.13x       1281 / 1378 / 218 / 218 / 218
+ex55  211  1.27x      13.02x     12.96x     13.00x       2298 / 1925 / 329 / 329 / 329
+ex56  14   0.86x      0.92x      0.92x      0.92x        30 / 30 / 37 / 37 / 37
+ex56  23   1.05x      1.08x      1.15x      1.08x        55 / 55 / 62 / 62 / 62
+ex56  30   1.05x      1.04x      1.04x      1.05x        69 / 69 / 80 / 80 / 80
+
+speedup over manual (the tutorial as shipped)
+      n    manual+cg  tessera    shipped_tessera
+ex2   100  2.72x      2.72x      2.72x     
+ex2   200  5.64x      5.64x      5.64x     
+ex2   300  6.33x      6.33x      6.33x     
+ex54  99   2.88x      2.87x      2.88x     
+ex54  199  6.05x      6.04x      6.04x     
+ex54  299  7.67x      7.67x      7.66x     
+ex55  70   3.91x      3.92x      3.93x     
+ex55  141  10.59x     10.63x     10.63x    
+ex55  211  10.29x     10.24x     10.27x    
+ex56  14   1.07x      1.07x      1.06x     
+ex56  23   1.03x      1.09x      1.03x     
+ex56  30   0.99x      0.99x      0.99x     

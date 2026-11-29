@@ -1,0 +1,129 @@
+# measured: 2026-11-12 05:02:23 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.37 5.33 5.41; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# exaconstit solver dispatch, Thu Nov 12 05:02:23 AM CST 2026, CPU 64, 5 rounds, load 5.37 5.33 5.41
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.26 5.31 5.40
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.049268 applies=+85 ms_per_solve=16.423 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.094648 applies=+156 ms_per_solve=31.549 checksum=-3.239167032508e+04
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.26 5.31 5.40
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.048243 applies=+85 ms_per_solve=16.081 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.097443 applies=+156 ms_per_solve=32.481 checksum=-3.239167032508e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.16 5.29 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.048166 applies=+85 ms_per_solve=16.055 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093116 applies=+156 ms_per_solve=31.039 checksum=-3.239167032508e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.16 5.29 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.050226 applies=+85 ms_per_solve=16.742 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092989 applies=+156 ms_per_solve=30.996 checksum=-3.239167032508e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.23 5.30 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.048243 applies=+85 ms_per_solve=16.081 checksum=-3.239167045731e+04
+arm=base elems=6x6x6 ndof=1029 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093536 applies=+156 ms_per_solve=31.179 checksum=-3.239167032508e+04
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.23 5.30 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092792 applies=+156 ms_per_solve=30.931 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093580 applies=+156 ms_per_solve=31.193 checksum=-3.282770671472e+04
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.21 5.29 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092563 applies=+156 ms_per_solve=30.854 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093075 applies=+156 ms_per_solve=31.025 checksum=-3.282770671472e+04
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 5.21 5.29 5.39
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.093194 applies=+156 ms_per_solve=31.065 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092734 applies=+156 ms_per_solve=30.911 checksum=-3.282770671472e+04
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.11 5.27 5.38
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.092862 applies=+156 ms_per_solve=30.954 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.094199 applies=+156 ms_per_solve=31.400 checksum=-3.282770671472e+04
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.11 5.27 5.38
+arm=rw elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.095731 applies=+156 ms_per_solve=31.910 checksum=-3.282770671472e+04
+arm=base elems=6x6x6 ndof=1029 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.095933 applies=+156 ms_per_solve=31.978 checksum=-3.282770671472e+04
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.02 5.25 5.38
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.365542 applies=+138 ms_per_solve=121.847 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.694439 applies=+249 ms_per_solve=231.480 checksum=-3.337217178817e+05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.02 5.25 5.38
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.367465 applies=+138 ms_per_solve=122.488 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.689948 applies=+249 ms_per_solve=229.983 checksum=-3.337217178817e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.34 5.31 5.40
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.369541 applies=+138 ms_per_solve=123.180 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.690916 applies=+249 ms_per_solve=230.305 checksum=-3.337217178817e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.31 5.31 5.39
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.362520 applies=+138 ms_per_solve=120.840 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.689547 applies=+249 ms_per_solve=229.849 checksum=-3.337217178817e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.29 5.30 5.39
+arm=rw elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.363550 applies=+138 ms_per_solve=121.183 checksum=-3.337217262033e+05
+arm=base elems=10x10x10 ndof=3993 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.692438 applies=+249 ms_per_solve=230.813 checksum=-3.337217178817e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.35 5.31 5.39
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.689451 applies=+249 ms_per_solve=229.817 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.689798 applies=+249 ms_per_solve=229.933 checksum=-2.954718785373e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.24 5.29 5.39
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.689006 applies=+249 ms_per_solve=229.669 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.692161 applies=+249 ms_per_solve=230.720 checksum=-2.954718785373e+05
+# chiplet 64-71,160-167 busy: max 5%, mean 0.3% (waited 0s); load 5.22 5.29 5.38
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.692053 applies=+249 ms_per_solve=230.684 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.707182 applies=+249 ms_per_solve=235.727 checksum=-2.954718785373e+05
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.20 5.28 5.38
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.690046 applies=+249 ms_per_solve=230.015 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.692491 applies=+249 ms_per_solve=230.830 checksum=-2.954718785373e+05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 5.10 5.26 5.37
+arm=rw elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.690046 applies=+249 ms_per_solve=230.015 checksum=-2.954718785373e+05
+arm=base elems=10x10x10 ndof=3993 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=0.698029 applies=+249 ms_per_solve=232.676 checksum=-2.954718785373e+05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.10 5.26 5.37
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.397033 applies=+192 ms_per_solve=465.678 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.109281 applies=+404 ms_per_solve=1036.427 checksum=-3.255817678531e+06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.00 5.23 5.36
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.411990 applies=+192 ms_per_solve=470.663 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.130387 applies=+404 ms_per_solve=1043.462 checksum=-3.255817678531e+06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.24 5.27 5.37
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.412401 applies=+192 ms_per_solve=470.800 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.124221 applies=+404 ms_per_solve=1041.407 checksum=-3.255817678531e+06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.60 5.35 5.40
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.411046 applies=+192 ms_per_solve=470.349 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.121381 applies=+404 ms_per_solve=1040.460 checksum=-3.255817678531e+06
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.51 5.33 5.39
+arm=rw elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=1.415790 applies=+192 ms_per_solve=471.930 checksum=-3.255817843245e+06
+arm=base elems=14x14x14 ndof=10125 sym=1 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.145783 applies=+404 ms_per_solve=1048.594 checksum=-3.255817678531e+06
+# chiplet 64-71,160-167 busy: max 5%, mean 0.3% (waited 0s); load 5.45 5.33 5.39
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.128606 applies=+404 ms_per_solve=1042.869 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.171311 applies=+404 ms_per_solve=1057.104 checksum=-3.411832726383e+06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.56 5.36 5.40
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.116856 applies=+404 ms_per_solve=1038.952 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.127012 applies=+404 ms_per_solve=1042.337 checksum=-3.411832726383e+06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.47 5.35 5.39
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.115013 applies=+404 ms_per_solve=1038.338 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.120292 applies=+404 ms_per_solve=1040.097 checksum=-3.411832726383e+06
+# chiplet 64-71,160-167 busy: max 3%, mean 0.2% (waited 0s); load 5.44 5.35 5.39
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.120114 applies=+404 ms_per_solve=1040.038 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.123608 applies=+404 ms_per_solve=1041.203 checksum=-3.411832726383e+06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 5.57 5.38 5.40
+arm=rw elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.127659 applies=+404 ms_per_solve=1042.553 checksum=-3.411832726383e+06
+arm=base elems=14x14x14 ndof=10125 sym=0 gmres_m=30 tol=1.0e-08 reps=3 elapsed_seconds=3.116206 applies=+404 ms_per_solve=1038.735 checksum=-3.411832726383e+06
+
+== median ms per solve; speedup = base / rw ==
+  elements   ndof sym        rw      base  speedup  applies (rw/base)  checksums
+     6x6x6   1029   1      16.1      31.2    1.94x  +85/+156  differ
+     6x6x6   1029   0      31.0      31.2    1.01x  +156/+156  identical
+  10x10x10   3993   1     121.8     230.3    1.89x  +138/+249  differ
+  10x10x10   3993   0     230.0     230.8    1.00x  +249/+249  identical
+  14x14x14  10125   1     470.7    1041.4    2.21x  +192/+404  differ
+  14x14x14  10125   0    1040.0    1041.2    1.00x  +404/+404  identical

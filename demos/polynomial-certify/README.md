@@ -24,17 +24,19 @@ already do this. For MPFI, nothing does.
 
 ## Results
 
-`results/2026-10-01.txt` holds **one** run (degree 10, K = 4000, S = 20000, M = 16384):
+`results/2026-11-12_042453.txt` (2026-11-12), pinned to CPU 64, medians of 5 (degree 10, K = 4000, S = 20000,
+M = 16384):
 
-| phase | macro | rcbase | tessera |
-|---|---|---|---|
-| fit (LAPACK) | 0.44 ms | 0.42 ms | 0.40 ms |
-| MPFR estimate | 108.8 ms | 108.8 ms | 108.0 ms |
-| MPFI bound | 128.9 ms | 129.5 ms | 130.2 ms |
+| phase | macro | rcbase | tessera | tessera vs rcbase |
+|---|---|---|---|---|
+| fit (LAPACK) | 0.31 ms | 0.27 ms | 0.28 ms | 0.97x |
+| MPFR estimate | 63.9 ms | 64.3 ms | 65.2 ms | 0.99x |
+| MPFI bound | 74.2 ms | 73.9 ms | 73.3 ms | 1.01x |
 
 Nothing changes end to end. The power-of-two operations are a negligible part of the work, and the fit is under a
 millisecond. The rewrites do fire: `build.sh` shows dposv and the `_2ui` calls in the tessera arm. The error estimate
 and bound move in the 7th digit (5.9028312871e-09 → 5.9028306422e-09), because Cholesky rounds differently from LU in
 the fit.
 
-Kept as the negative result for overhead-only rewrites in a real computation. A run of 5 has not been done.
+Kept as the negative result for overhead-only rewrites in a real computation. (The single run of 2026-10-01, on an
+earlier machine, took about 1.7x as long in every arm, with the same results to every digit.)

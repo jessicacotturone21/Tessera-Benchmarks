@@ -9,14 +9,14 @@
 #   ./run.sh mg-abs-l1-jacobi [rounds]
 #
 # rounds defaults to 3. Arms are interleaved within each round. Single-rank
-# runs are pinned to CPU $CPU, 8-rank runs to CPUS8 (default 9-16). Results go
+# runs are pinned to CPU $CPU, 8-rank runs to CPUS8 (env.sh). Results go
 # to results/<date>_<mode>.txt. The runs are long (examples: hours), so every
 # mode is resumable: rerun with RES=<that results file> and the
 # measurements already in it are skipped. To outlive the session:
 #   setsid nohup ./run.sh examples > build/run_examples.out 2>&1 < /dev/null &
 #
-# Each mode waits until the 1-minute load average is below MAX_LOAD (default
-# 8) before it starts: the machine is shared.
+# Each run waits until CPU's chiplet is idle (env.sh: tessera_wait_quiet):
+# the machine is shared.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
@@ -26,15 +26,12 @@ MODE="${1:-}"
 case "$MODE" in examples|abs-l1-jacobi|mg-abs-l1-jacobi) ;;
   *) echo "usage: $0 examples|abs-l1-jacobi|mg-abs-l1-jacobi [rounds]" >&2; exit 1 ;; esac
 ROUNDS="${2:-3}"
-CPUS8="${CPUS8:-9-16}"
-MAX_LOAD="${MAX_LOAD:-8}"
 B="$HERE/build"
 DATA="$MFEM_DIR/data"
 mkdir -p results "$B/runs"
 RES="${RES:-$HERE/results/$(date +%Y-%m-%d_%H%M%S)_$MODE.txt}"
 RUN="$B/runs/$MODE"; mkdir -p "$RUN"
 
-while awk -v m="$MAX_LOAD" '{exit !($1 >= m)}' /proc/loadavg; do sleep 30; done
 [[ -s $RES ]] && what=resumed || what=started
 load() { cut -d' ' -f1-3 /proc/loadavg; }
 
@@ -77,6 +74,7 @@ examples)
         IFS='|' read -r name opts <<< "$cfg"
         for lib in native noarch; do for arm in rcbase annotated; do
           have $round $prog $name $lib $arm && continue; ran=1
+          tessera_wait_quiet | tee -a "$RES"
           line=$(timed "$RUN/$prog/$name/$lib/$arm" "$(exe $prog $lib $arm)" $opts)
           echo "round $round bench $prog config $name lib $lib arm $arm $line" | tee -a "$RES"
         done; done
@@ -123,6 +121,7 @@ abs-l1-jacobi|mg-abs-l1-jacobi)
       arms="rcbase annotated"; (( round % 2 == 0 )) && arms="annotated rcbase"
       for arm in $arms; do
         have $round $name $arm && continue
+        tessera_wait_quiet | tee -a "$RES"
         dir="$RUN/$name/$arm"; mkdir -p "$dir"
         out=$(cd "$dir" && /usr/bin/time -f "WALL %e" mpirun -np $np --cpu-set $cpus --bind-to core \
                 "$B/${MODE}_$arm" -m $MESH $opts -no-vis 2>&1)

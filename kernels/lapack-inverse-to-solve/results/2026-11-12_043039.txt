@@ -1,0 +1,80 @@
+# measured: 2026-11-12 04:30:39 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 6.21 6.16 6.51; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# lapack_inv_solve_simple, Thu Nov 12 04:30:39 AM CST 2026, CPU 64, 5 rounds, load 6.21 6.16 6.51
+# chiplet 64-71,160-167 busy: max 19%, mean 1.2% (waited 0s); load 6.21 6.16 6.51
+== round 1 ==
+n=64   iterations=15258  inv_ms=  0.0475 solve_ms=  0.0191 speedup= 2.48x
+n=64   checksum_inv=21.83362470360586 checksum_solve=21.83362470360586
+n=128  iterations=1907   inv_ms=  0.2578 solve_ms=  0.0999 speedup= 2.58x
+n=128  checksum_inv=1.3642821822831546 checksum_solve=1.3642821822831548
+n=256  iterations=238    inv_ms=  1.5441 solve_ms=  0.5998 speedup= 2.57x
+n=256  checksum_inv=0.085056710388017112 checksum_solve=0.085056710388016807
+n=512  iterations=29     inv_ms=  9.6632 solve_ms=  3.4794 speedup= 2.78x
+n=512  checksum_inv=0.0051786881800797487 checksum_solve=0.0051786881800797453
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.20 6.15 6.50
+== round 2 ==
+n=64   iterations=15258  inv_ms=  0.0474 solve_ms=  0.0189 speedup= 2.51x
+n=64   checksum_inv=21.83362470360586 checksum_solve=21.83362470360586
+n=128  iterations=1907   inv_ms=  0.2573 solve_ms=  0.0994 speedup= 2.59x
+n=128  checksum_inv=1.3642821822831546 checksum_solve=1.3642821822831548
+n=256  iterations=238    inv_ms=  1.5432 solve_ms=  0.6019 speedup= 2.56x
+n=256  checksum_inv=0.085056710388017112 checksum_solve=0.085056710388016807
+n=512  iterations=29     inv_ms=  9.7150 solve_ms=  3.4866 speedup= 2.79x
+n=512  checksum_inv=0.0051786881800797487 checksum_solve=0.0051786881800797453
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.26 6.17 6.51
+== round 3 ==
+n=64   iterations=15258  inv_ms=  0.0475 solve_ms=  0.0190 speedup= 2.50x
+n=64   checksum_inv=21.83362470360586 checksum_solve=21.83362470360586
+n=128  iterations=1907   inv_ms=  0.2599 solve_ms=  0.1015 speedup= 2.56x
+n=128  checksum_inv=1.3642821822831546 checksum_solve=1.3642821822831548
+n=256  iterations=238    inv_ms=  1.5434 solve_ms=  0.6017 speedup= 2.56x
+n=256  checksum_inv=0.085056710388017112 checksum_solve=0.085056710388016807
+n=512  iterations=29     inv_ms=  9.7071 solve_ms=  3.4509 speedup= 2.81x
+n=512  checksum_inv=0.0051786881800797487 checksum_solve=0.0051786881800797453
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.24 6.16 6.50
+== round 4 ==
+n=64   iterations=15258  inv_ms=  0.0477 solve_ms=  0.0188 speedup= 2.54x
+n=64   checksum_inv=21.83362470360586 checksum_solve=21.83362470360586
+n=128  iterations=1907   inv_ms=  0.2583 solve_ms=  0.0994 speedup= 2.60x
+n=128  checksum_inv=1.3642821822831546 checksum_solve=1.3642821822831548
+n=256  iterations=238    inv_ms=  1.5259 solve_ms=  0.6003 speedup= 2.54x
+n=256  checksum_inv=0.085056710388017112 checksum_solve=0.085056710388016807
+n=512  iterations=29     inv_ms=  9.6052 solve_ms=  3.4979 speedup= 2.75x
+n=512  checksum_inv=0.0051786881800797487 checksum_solve=0.0051786881800797453
+# chiplet 64-71,160-167 busy: max 12%, mean 0.7% (waited 0s); load 6.14 6.14 6.50
+== round 5 ==
+n=64   iterations=15258  inv_ms=  0.0474 solve_ms=  0.0189 speedup= 2.51x
+n=64   checksum_inv=21.83362470360586 checksum_solve=21.83362470360586
+n=128  iterations=1907   inv_ms=  0.2605 solve_ms=  0.1010 speedup= 2.58x
+n=128  checksum_inv=1.3642821822831546 checksum_solve=1.3642821822831548
+n=256  iterations=238    inv_ms=  1.5544 solve_ms=  0.6107 speedup= 2.55x
+n=256  checksum_inv=0.085056710388017112 checksum_solve=0.085056710388016807
+n=512  iterations=29     inv_ms=  9.7557 solve_ms=  3.5243 speedup= 2.77x
+n=512  checksum_inv=0.0051786881800797487 checksum_solve=0.0051786881800797453

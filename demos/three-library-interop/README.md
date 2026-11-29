@@ -24,15 +24,16 @@
 
 ## Results
 
-`results/2026-10-01.txt`, medians of 5:
+`results/2026-11-12_042427.txt` (2026-11-12), pinned to CPU 64, medians of 5:
 
 | phase | rcbase | tessera | speedup |
 |---|---|---|---|
-| PDE (PETSc) | 111.1 ms (GMRES+ILU, 289 its) | 37.4 ms (CG+ICC, 136 its) | 2.97x |
-| Gram matrix | 52.5 ms | 52.5 ms | 1.00x |
-| dense solve (LAPACK) | 1.32 ms | 1.13 ms | 1.16x |
-| MPFR | 2.08 ms | 2.19 ms | 0.95x |
-| **total** | **167.0 ms** | **93.3 ms** | **1.79x** |
+| PDE (PETSc) | 110.8 ms (GMRES+ILU, 289 its) | 37.3 ms (CG+ICC, 136 its) | 2.97x |
+| Gram matrix | 52.1 ms | 52.2 ms | 1.00x |
+| dense solve (LAPACK) | 1.29 ms | 1.09 ms | 1.19x |
+| MPFR | 2.08 ms | 2.16 ms | 0.96x |
+| **total** | **166.3 ms** | **92.8 ms** | **1.79x** |
 
-The PDE error is the same in both arms (3.56e-5), and so is the surrogate misfit (1.87e-12 vs 1.88e-12). Almost all of the gain is PETSc's. The MPFR shift rule is
-about 5% *slower* here, a small but consistent effect that has not been investigated.
+The PDE error is the same in both arms (3.56e-5), and so is the surrogate misfit (1.87e-12 vs 1.88e-12). Almost all of
+the gain is PETSc's. The MPFR shift rule is about 4% *slower* here, a small but consistent effect (also seen on
+2026-10-01) that has not been investigated.

@@ -19,7 +19,7 @@ mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
 { tessera_header; echo "# spd_project_bench, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for ((r = 1; r <= ROUNDS; r++)); do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   for arm in stock manual; do
     echo "== round $r $arm ==" | tee -a "$RAW"
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" "build/spd_project_bench_$arm" "$SECONDS_PER" | tee -a "$RAW"

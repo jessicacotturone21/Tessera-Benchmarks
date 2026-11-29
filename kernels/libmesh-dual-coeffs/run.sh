@@ -26,7 +26,7 @@ run() { local arm="$1"; shift; OMP_NUM_THREADS=1 taskset -c "$CPU" "./dual_coeff
 
 echo "== correctness =="
 for arm in "${ARMS[@]}"; do run "$arm" 0.01 > "check_$arm.txt"; done
-awk 'NR > 1 && $5 > 1e-12 { print FILENAME ": " $1 " residual " $5; bad = 1 } END { exit bad }' check_*.txt \
+awk 'FNR > 1 && $5 > 1e-12 { print FILENAME ": " $1 " residual " $5; bad = 1 } END { exit bad }' check_*.txt \
   && echo "  A C = D to 1e-12 in every arm"
 cols() { awk 'NR > 1 { print $1, $6 }' "check_$1.txt"; }
 cmp -s <(cols annotated) <(cols manual) && echo "  annotated == manual, bit for bit" \
@@ -44,7 +44,7 @@ mkdir -p ../results
 RAW="../results/$(date +%F_%H%M%S).txt"
 tessera_header > "$RAW"
 for ((r = 1; r <= ROUNDS; r++)); do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   for arm in "${ARMS[@]}"; do
     run "$arm" "$SECONDS_PER" | awk -v a="$arm" -v r="$r" 'NR > 1 { print $1, $2, a, r, $4 }' | tee -a "$RAW" > /dev/null
   done

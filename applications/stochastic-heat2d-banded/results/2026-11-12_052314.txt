@@ -1,0 +1,167 @@
+# measured: 2026-11-12 05:23:14 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 1 threads
+# load: 5.42 5.29 5.27; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+== stochastic_heat2d_prb, whole program (s)
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 5.42 5.29 5.27
+raw run 1 gxx .891273162
+raw run 1 rcbase .949548078
+raw run 1 tessera .084830203
+raw run 1 split .074714952
+raw run 1 manual .067635835
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.39 5.28 5.27
+raw run 2 gxx .894586618
+raw run 2 rcbase .949737064
+raw run 2 tessera .075382852
+raw run 2 split .074747560
+raw run 2 manual .066769474
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.28 5.26 5.26
+raw run 3 gxx .893057265
+raw run 3 rcbase .954293543
+raw run 3 tessera .076997877
+raw run 3 split .074908785
+raw run 3 manual .067615104
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.17 5.24 5.26
+raw run 4 gxx .898687338
+raw run 4 rcbase .949166893
+raw run 4 tessera .076327212
+raw run 4 split .075847325
+raw run 4 manual .067109329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.17 5.24 5.26
+raw run 5 gxx .888363691
+raw run 5 rcbase .953041088
+raw run 5 tessera .075376072
+raw run 5 split .075665440
+raw run 5 manual .066759499
+gxx      0.8931 [0.8884, 0.8987]
+rcbase   0.9497 [0.9492, 0.9543]
+tessera  0.07633 [0.07538, 0.08483]
+split    0.07491 [0.07471, 0.07585]
+manual   0.06711 [0.06676, 0.06764]
+== outputs against gxx
+rcbase: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+tessera: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+split: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+manual: printed means same, umean_data.txt same, solution_data.txt lines differing: 56
+solutions compared: 442 (194922 values), max |u| 5.92
+rcbase   max |u - u_gxx| 4.20e-12  (relative to max |u|: 7.10e-13)
+tessera  max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+split    max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+manual   max |u - u_gxx| 4.98e-12  (relative to max |u|: 8.42e-13)
+== derived: one matrix, many right-hand sides; per-solve time (us)
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.07 5.22 5.25
+raw size 11 2000 run 1 rcbase 39.4
+raw size 11 2000 run 1 tessera 20.1
+raw size 11 2000 run 1 hoist 18.6
+raw size 11 2000 run 1 manual 18.8
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.07 5.22 5.25
+raw size 11 2000 run 2 rcbase 39.9
+raw size 11 2000 run 2 tessera 19.8
+raw size 11 2000 run 2 hoist 18.3
+raw size 11 2000 run 2 manual 18.2
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.98 5.20 5.24
+raw size 11 2000 run 3 rcbase 40.1
+raw size 11 2000 run 3 tessera 20.0
+raw size 11 2000 run 3 hoist 18.3
+raw size 11 2000 run 3 manual 18.4
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 4.98 5.20 5.24
+raw size 11 2000 run 4 rcbase 39.1
+raw size 11 2000 run 4 tessera 20.3
+raw size 11 2000 run 4 hoist 18.5
+raw size 11 2000 run 4 manual 18.2
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.98 5.20 5.24
+raw size 11 2000 run 5 rcbase 39.2
+raw size 11 2000 run 5 tessera 20.2
+raw size 11 2000 run 5 hoist 18.2
+raw size 11 2000 run 5 manual 18.4
+size 11 2000  rcbase   per-solve 39.4 [39.1, 40.1] us   (last run: nx 11 n 121 solves 2000 time 0.078410 s per-solve 39.2 us checksum 123640.99001169467)
+size 11 2000  tessera  per-solve 20.1 [19.8, 20.3] us   (last run: nx 11 n 121 solves 2000 time 0.040332 s per-solve 20.2 us checksum 123640.99001169592)
+size 11 2000  hoist    per-solve 18.3 [18.2, 18.6] us   (last run: nx 11 n 121 solves 2000 time 0.036441 s per-solve 18.2 us checksum 123640.99001169592)
+size 11 2000  manual   per-solve 18.4 [18.2, 18.8] us   (last run: nx 11 n 121 solves 2000 time 0.036702 s per-solve 18.4 us checksum 123640.99001169592)
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.90 5.18 5.24
+raw size 21 441 run 1 rcbase 1032.5
+raw size 21 441 run 1 tessera 131.6
+raw size 21 441 run 1 hoist 116.3
+raw size 21 441 run 1 manual 115.3
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 4.90 5.18 5.24
+raw size 21 441 run 2 rcbase 1041.8
+raw size 21 441 run 2 tessera 132.4
+raw size 21 441 run 2 hoist 115.1
+raw size 21 441 run 2 manual 115.7
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.99 5.19 5.24
+raw size 21 441 run 3 rcbase 1043.9
+raw size 21 441 run 3 tessera 132.9
+raw size 21 441 run 3 hoist 116.4
+raw size 21 441 run 3 manual 113.4
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 4.99 5.19 5.24
+raw size 21 441 run 4 rcbase 1035.8
+raw size 21 441 run 4 tessera 132.0
+raw size 21 441 run 4 hoist 115.3
+raw size 21 441 run 4 manual 117.2
+# chiplet 64-71,160-167 busy: max 10%, mean 0.7% (waited 0s); load 4.99 5.19 5.24
+raw size 21 441 run 5 rcbase 1043.8
+raw size 21 441 run 5 tessera 134.3
+raw size 21 441 run 5 hoist 115.2
+raw size 21 441 run 5 manual 115.0
+size 21 441   rcbase   per-solve 1042 [1032, 1044] us   (last run: nx 21 n 441 solves 441 time 0.460299 s per-solve 1043.8 us checksum 59378.464465632016)
+size 21 441   tessera  per-solve 132.4 [131.6, 134.3] us   (last run: nx 21 n 441 solves 441 time 0.059239 s per-solve 134.3 us checksum 59378.464465629098)
+size 21 441   hoist    per-solve 115.3 [115.1, 116.4] us   (last run: nx 21 n 441 solves 441 time 0.050801 s per-solve 115.2 us checksum 59378.464465629098)
+size 21 441   manual   per-solve 115.3 [113.4, 117.2] us   (last run: nx 21 n 441 solves 441 time 0.050710 s per-solve 115.0 us checksum 59378.464465629098)
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.91 5.17 5.23
+raw size 41 40 run 1 rcbase 40214.2
+raw size 41 40 run 1 tessera 1590.9
+raw size 41 40 run 1 hoist 1367.1
+raw size 41 40 run 1 manual 1307.6
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 4.91 5.17 5.23
+raw size 41 40 run 2 rcbase 40242.3
+raw size 41 40 run 2 tessera 1595.6
+raw size 41 40 run 2 hoist 1351.3
+raw size 41 40 run 2 manual 1301.8
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 4.92 5.16 5.23
+raw size 41 40 run 3 rcbase 40417.1
+raw size 41 40 run 3 tessera 1613.0
+raw size 41 40 run 3 hoist 1368.4
+raw size 41 40 run 3 manual 1298.9
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 4.84 5.14 5.22
+raw size 41 40 run 4 rcbase 40514.5
+raw size 41 40 run 4 tessera 1607.3
+raw size 41 40 run 4 hoist 1356.6
+raw size 41 40 run 4 manual 1300.9
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 4.86 5.14 5.22
+raw size 41 40 run 5 rcbase 40409.2
+raw size 41 40 run 5 tessera 1609.3
+raw size 41 40 run 5 hoist 1368.0
+raw size 41 40 run 5 manual 1299.5
+size 41 40    rcbase   per-solve 4.041e+04 [4.021e+04, 4.051e+04] us   (last run: nx 41 n 1681 solves 40 time 1.616367 s per-solve 40409.2 us checksum 17053.739813100634)
+size 41 40    tessera  per-solve 1607 [1591, 1613] us   (last run: nx 41 n 1681 solves 40 time 0.064370 s per-solve 1609.3 us checksum 17053.739813092328)
+size 41 40    hoist    per-solve 1367 [1351, 1368] us   (last run: nx 41 n 1681 solves 40 time 0.054721 s per-solve 1368.0 us checksum 17053.739813092328)
+size 41 40    manual   per-solve 1301 [1299, 1308] us   (last run: nx 41 n 1681 solves 40 time 0.051982 s per-solve 1299.5 us checksum 17053.739813092328)
+== control: the loop writes outside the band (nx 21, 100 solves)
+rcbase_change  nx 21 n 441 solves 100 time 0.107745 s per-solve 1077.5 us checksum 11577.401439727295
+hoist_change   nx 21 n 441 solves 100 time 0.106870 s per-solve 1068.7 us checksum 11577.401439727295
+hoist          nx 21 n 441 solves 100 time 0.011630 s per-solve 116.3 us checksum 11582.784739726731

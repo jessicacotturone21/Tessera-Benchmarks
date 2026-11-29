@@ -62,41 +62,39 @@ it to `env.sh`; the default is `$ROOT/graphviz`.
 Toolchain: reactant-clang from Reactant `932c166`, and `enzymexlamlir-opt` from Enzyme-JAX `059e8b5e6`
 (`arpitj/tessera-propagation-fixes`; it has `tessera-hoist-invariant`).
 
-## Results (2026-11-10, results/2026-11-10.txt, load average 3–5 on a shared 24-core VM)
+## Results (2026-11-12, results/2026-11-12_052421.txt, pinned to CPU 64, median of 5)
 
 Graphs from Graphviz's `tests/graphs`, run with `-Elen=1.5`. "APSP" is neato's own "Calculating shortest paths"
 timer, with 10 ms resolution.
 
 | graph (n, edges) | rcbase total | APSP rcbase | APSP tessera (per call) | APSP tessera-hoist | APSP manual | total rcbase / tessera-hoist |
 |---|---|---|---|---|---|---|
-| b100 (1463, 5806) | 11.18 s | 0.28 s | 0.11 s | 0.06 s | 0.07 s | 1.02x |
-| b103 (944, 2438) | 4.68 s | 0.11 s | 0.03 s | 0.02 s | 0.02 s | 1.00x |
-| root (1054, 1083) | 4.01 s | 0.13 s | 0.01 s | 0.01 s | 0.01 s | 1.02x |
+| b100 (1463, 5806) | 5.65 s | 0.15 s | 0.04 s | 0.03 s | 0.02 s | 1.02x |
+| b103 (944, 2438) | 2.27 s | 0.05 s | 0.01 s | 0.01 s | 0.01 s | 1.02x |
+| root (1054, 1083) | 1.96 s | 0.06 s | 0.01 s | 0.00 s | 0.00 s | 1.03x |
 
 - **Outputs.** Every arm's `-Tplain` output (positions and edge routes) is byte-identical to gxx's on all six inputs.
   - This includes `Heawood.gv`, where the lengths are 2.5 and 1, so the check fails and the helper falls back to
     Dijkstra.
   - It also includes `ER.gv` (uniform `len`, tiny) and b100 without `len` (neato already uses BFS there).
-  - In this results file, the "vs rcbase" column for gxx was computed before rcbase had run. `run.sh` now prints `-`.
-- **The shortest-path phase gets 2.5–13x faster, but the whole run gains only 0–2% (noise level).** Stress
-  majorization (200 iterations, O(n²) each) takes about 97% of the run.
-- **gxx and manual are about 5–6% slower in total than the reactant-clang arms.** This is the compiler on stress.c's
-  iteration loop, not the rewrite: compare gxx with manual, and rcbase with tessera.
+- **The shortest-path phase gets 4–6x faster or more (the timer bottoms out at 10 ms), but the whole run gains only
+  2–3%.** Stress majorization (200 iterations, O(n²) each) takes about 97% of the run.
+- gxx and rcbase are within 1% of each other in total (on the 2026-11-10 VM, gxx and manual were 5–6% slower).
 
-**Check cost** (`apsp_micro`, all n sources, seconds):
+**Check cost** (`apsp_micro`, all n sources, seconds, best of 3 inside the program):
 
 | graph | Dijkstra | per call (check+BFS) | amortized | BFS alone | check alone, per call | mixed: per call vs Dijkstra |
 |---|---|---|---|---|---|---|
-| b100 | 0.279 | 0.113 | 0.057 | 0.057 | 34 µs | 0.333 vs 0.277 (+20%) |
-| b103 | 0.107 | 0.032 | 0.016 | 0.016 | 13 µs | 0.123 vs 0.107 (+15%) |
-| root | 0.132 | 0.012 | 0.006 | 0.006 | 6 µs | 0.138 vs 0.132 (+5%) |
+| b100 | 0.144 | 0.057 | 0.022 | 0.022 | 23 µs | 0.179 vs 0.145 (+24%) |
+| b103 | 0.051 | 0.015 | 0.006 | 0.006 | 10 µs | 0.061 vs 0.051 (+18%) |
+| root | 0.056 | 0.008 | 0.003 | 0.003 | 4.5 µs | 0.061 vs 0.056 (+9%) |
 
-- **The check costs about as much as the BFS** (both read every edge once). Done per call, it halves the gain:
-  2.5–11x instead of 4.9–22x over Dijkstra.
-- **When the lengths differ, a failing check adds 5–20% to each Dijkstra call.** Amortized, it is one O(edges) scan per
+- **The check costs more than the BFS** (both read every edge once; the check also compares lengths). Done per call,
+  it cuts the gain to 2.5–7.5x instead of 6.5–19x over Dijkstra.
+- **When the lengths differ, a failing check adds 9–24% to each Dijkstra call.** Amortized, it is one O(edges) scan per
   layout, which can't be measured.
 - **The check dominates the helper's own cost whenever the property holds.** It matters for the end result only
-  relative to Dijkstra: it costs about one BFS, while Dijkstra costs 2–20 BFSs here.
+  relative to Dijkstra: it costs about one and a half BFSs, while Dijkstra costs 6–19 BFSs here.
 
 ## Caveats
 

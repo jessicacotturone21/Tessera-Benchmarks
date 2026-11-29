@@ -24,7 +24,7 @@ mkdir -p results
 RAW="results/$(date +%F_%H%M%S).txt"
 tessera_header > "$RAW"
 for n in "${SIZES[@]}"; do
-  tessera_wait_quiet
+  tessera_wait_quiet | tee -a "$RAW"
   for arm in "${ARMS[@]}"; do
     out=$(OPENBLAS_NUM_THREADS=1 taskset -c "$CPU" "build/ridge_$arm" "$n" "$RUNS")
     echo "$out" | grep -v residual | sed "s/^/$arm /" | tee -a "$RAW"   # arm n form_s solve_s

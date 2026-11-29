@@ -23,13 +23,13 @@ in OpenBLAS's `lapacke.h` (`../../annotations/openblas-lapacke.patch`). Neither 
 
 ## Results
 
-`results/2026-09-30.txt`, medians of 5, single-threaded OpenBLAS:
+`results/2026-11-12_042206.txt` (2026-11-12), pinned to CPU 64, medians of 5, single-threaded OpenBLAS:
 
-| n | forming G | LU solve | Cholesky (tessera) | solve speedup | whole program |
-|---|---|---|---|---|---|
-| 500 | 0.0045 s | 0.0029 s | 0.0020 s | 1.43x | 1.14x |
-| 1000 | 0.0336 s | 0.0180 s | 0.0112 s | 1.61x | 1.15x |
-| 2000 | 0.2481 s | 0.1157 s | 0.0691 s | 1.68x | 1.14x |
+| n | forming G | LU solve | Cholesky (tessera) | Cholesky (manual) | solve speedup | whole program |
+|---|---|---|---|---|---|---|
+| 500 | 0.0044 s | 0.0029 s | 0.0020 s | 0.0020 s | 1.44x | 1.13x |
+| 1000 | 0.0337 s | 0.0185 s | 0.0111 s | 0.0111 s | 1.68x | 1.17x |
+| 2000 | 0.2471 s | 0.1150 s | 0.0688 s | 0.0685 s | 1.67x | 1.15x |
 
-Tessera matches the hand rewrite exactly. The solve is 1.4–1.7x faster, but forming VᵀV takes 1.5–2.1x as long as
-the LU solve, so the whole program gains about 1.15x.
+Tessera matches the hand rewrite. The solve is 1.4–1.7x faster, but forming VᵀV takes 1.5–2.1x as long as the LU
+solve, so the whole program gains about 1.15x.

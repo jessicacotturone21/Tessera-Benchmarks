@@ -59,7 +59,10 @@ done
 cp "$SRC" build/levmarq.manual.cpp
 (cd build && patch -s levmarq.manual.cpp < "$HERE/src/levmarq.manual.patch")
 cmd=${COMPILE//"$OBJ"/$HERE/build/levmarq_manual.o}
-cmd=${cmd//"$SRC"/$HERE/build/levmarq.manual.cpp}
+# ninja names the source by whatever path CMake was given (which may reach
+# OPENCV_SRC through a symlink), so match the path's tail, not "$SRC".
+cmd=$(sed "s#[^ ]*/modules/geometry/src/levmarq\.cpp#$HERE/build/levmarq.manual.cpp#" <<< "$cmd")
+grep -q "$HERE/build/levmarq.manual.cpp" <<< "$cmd" || { echo "levmarq.cpp not found in ninja's compile command" >&2; exit 1; }
 # The copy lives in build/, so its quote includes need the original's directory.
 (cd "$OPENCV_BUILD" && bash -c "$cmd -iquote $OPENCV_SRC/modules/geometry/src")
 relink manual "$HERE/build/levmarq_manual.o"

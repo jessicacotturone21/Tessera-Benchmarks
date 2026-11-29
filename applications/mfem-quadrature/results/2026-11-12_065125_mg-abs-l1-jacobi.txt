@@ -1,0 +1,126 @@
+# measured: 2026-11-12 06:51:25 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 13.48 12.07 10.54; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# mg-abs-l1-jacobi, started Thu Nov 12 06:51:25 AM CST 2026, CPU 64 / 64-71, rounds 3, load 13.48 12.07 10.54
+# chiplet 64-71,160-167 busy: max 8%, mean 0.8% (waited 0s); load 13.48 12.07 10.54
+round 1 config np1_gl2_p1 arm rcbase wall 5.78 iterations 35 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 16%, mean 1.0% (waited 0s); load 12.41 11.89 10.50
+round 1 config np1_gl2_p1 arm annotated wall 3.48 iterations 30 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 11%, mean 0.8% (waited 0s); load 11.82 11.77 10.47
+round 1 config np1_gl2_p2 arm rcbase wall 6.93 iterations 47 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 11%, mean 1.0% (waited 0s); load 11.35 11.68 10.44
+round 1 config np1_gl2_p2 arm annotated wall 4.19 iterations 45 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 19%, mean 1.2% (waited 0s); load 10.45 11.47 10.39
+round 1 config np1_gl2_ol2_p4 arm rcbase wall 30.64 iterations 50 error 9.0674e-11
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 736s); load 5.04 5.75 7.68
+round 1 config np1_gl2_ol2_p4 arm annotated wall 24.65 iterations 50 error 1.40621e-10
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 4.94 5.66 7.59
+round 1 config np1_gl2_ol3_p8 arm rcbase wall 50.83 iterations 92 error 7.65822e-11
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.25 5.63 7.48
+round 1 config np1_gl2_ol3_p8 arm annotated wall 42.98 iterations 88 error 3.07883e-11
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.33 5.59 7.37
+round 1 config np1_gl2_p1_kershaw arm rcbase wall 22.50 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.16 5.53 7.30
+round 1 config np1_gl2_p1_kershaw arm annotated wall 22.24 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.10 5.49 7.24
+round 1 config np8_gl2_p1 arm rcbase wall 10.03 iterations 39 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.99 5.67 7.27
+round 1 config np8_gl2_p1 arm annotated wall 6.60 iterations 32 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 3%, mean 0.3% (waited 0s); load 6.55 5.79 7.31
+round 1 config np8_gl2_p2 arm rcbase wall 12.82 iterations 60 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.83 6.11 7.39
+round 1 config np8_gl2_p2 arm annotated wall 7.77 iterations 47 error 4.16484e-07
+# load after round 1: 8.62 6.34 7.45
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 8.62 6.34 7.45
+round 2 config np1_gl2_p1 arm annotated wall 3.63 iterations 30 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 8.33 6.32 7.43
+round 2 config np1_gl2_p1 arm rcbase wall 5.79 iterations 35 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.82 6.28 7.41
+round 2 config np1_gl2_p2 arm annotated wall 4.41 iterations 45 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.59 6.25 7.39
+round 2 config np1_gl2_p2 arm rcbase wall 6.90 iterations 47 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.19 6.21 7.37
+round 2 config np1_gl2_ol2_p4 arm annotated wall 24.61 iterations 50 error 1.40621e-10
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 6.67 6.16 7.32
+round 2 config np1_gl2_ol2_p4 arm rcbase wall 30.27 iterations 50 error 9.0674e-11
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.05 6.07 7.24
+round 2 config np1_gl2_ol3_p8 arm annotated wall 43.38 iterations 88 error 3.07883e-11
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.60 5.95 7.14
+round 2 config np1_gl2_ol3_p8 arm rcbase wall 50.60 iterations 92 error 7.65822e-11
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.63 5.89 7.06
+round 2 config np1_gl2_p1_kershaw arm annotated wall 22.04 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.44 5.82 7.01
+round 2 config np1_gl2_p1_kershaw arm rcbase wall 22.84 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 10%, mean 0.7% (waited 0s); load 5.41 5.79 6.96
+round 2 config np8_gl2_p1 arm annotated wall 6.56 iterations 32 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.86 5.88 6.98
+round 2 config np8_gl2_p1 arm rcbase wall 9.97 iterations 39 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 6.80 6.08 7.03
+round 2 config np8_gl2_p2 arm annotated wall 7.79 iterations 47 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.84 6.32 7.10
+round 2 config np8_gl2_p2 arm rcbase wall 12.63 iterations 60 error 4.16484e-07
+# load after round 2: 8.76 6.60 7.18
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 8.76 6.60 7.18
+round 3 config np1_gl2_p1 arm rcbase wall 6.07 iterations 35 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 8.10 6.53 7.15
+round 3 config np1_gl2_p1 arm annotated wall 3.67 iterations 30 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 8.09 6.56 7.16
+round 3 config np1_gl2_p2 arm rcbase wall 7.23 iterations 47 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 7.54 6.49 7.13
+round 3 config np1_gl2_p2 arm annotated wall 4.34 iterations 45 error 3.33105e-06
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 7.33 6.46 7.12
+round 3 config np1_gl2_ol2_p4 arm rcbase wall 30.34 iterations 50 error 9.0674e-11
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 6.44 6.35 7.05
+round 3 config np1_gl2_ol2_p4 arm annotated wall 24.54 iterations 50 error 1.40621e-10
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.93 6.24 7.00
+round 3 config np1_gl2_ol3_p8 arm rcbase wall 51.12 iterations 92 error 7.65822e-11
+# chiplet 64-71,160-167 busy: max 6%, mean 0.3% (waited 0s); load 5.73 6.14 6.92
+round 3 config np1_gl2_ol3_p8 arm annotated wall 42.94 iterations 88 error 3.07883e-11
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.46 6.01 6.84
+round 3 config np1_gl2_p1_kershaw arm rcbase wall 22.40 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.49 5.97 6.81
+round 3 config np1_gl2_p1_kershaw arm annotated wall 22.24 iterations 185 error 6.23998e-05
+# chiplet 64-71,160-167 busy: max 2%, mean 0.1% (waited 0s); load 5.57 5.94 6.77
+round 3 config np8_gl2_p1 arm rcbase wall 10.13 iterations 39 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.35 6.11 6.81
+round 3 config np8_gl2_p1 arm annotated wall 6.48 iterations 32 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 6.88 6.22 6.85
+round 3 config np8_gl2_p2 arm rcbase wall 12.72 iterations 60 error 4.16484e-07
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 7.54 6.39 6.89
+round 3 config np8_gl2_p2 arm annotated wall 7.70 iterations 47 error 4.16484e-07
+# load after round 3: 8.23 6.58 6.95
+
+# medians (s), wall time of the run; speedup = rcbase / annotated
+config                 rcbase    annot  speedup  iterations (rc/annot)  L2 error (rc/annot)
+np1_gl2_p1               5.79     3.63    1.60x     35/30                3.33105e-06/3.33105e-06
+np1_gl2_p2               6.93     4.34    1.60x     47/45                3.33105e-06/3.33105e-06
+np1_gl2_ol2_p4          30.34    24.61    1.23x     50/50                9.0674e-11/1.40621e-10
+np1_gl2_ol3_p8          50.83    42.98    1.18x     92/88                7.65822e-11/3.07883e-11
+np1_gl2_p1_kershaw      22.50    22.24    1.01x    185/185               6.23998e-05/6.23998e-05
+np8_gl2_p1              10.03     6.56    1.53x     39/32                4.16484e-07/4.16484e-07
+np8_gl2_p2              12.72     7.77    1.64x     60/47                4.16484e-07/4.16484e-07

@@ -54,16 +54,16 @@ Speedup is rcbase / tessera.
 `BURKARDT_DIR` (default `$ROOT/jburkardt-c`) is where `setup.sh` puts the
 source; add it to `env.sh` with the other library trees.
 
-## Results (2026-11-10, arpitj-dev, `taskset -c 10`, 1 BLAS thread, load ~4.7)
+## Results (2026-11-12, results/2026-11-12_052314.txt, pinned to CPU 64, 1 BLAS thread)
 
-Whole program, best of 3:
+Whole program, median of 5:
 
 ```
-gxx      1.452 s
-rcbase   1.471 s
-tessera  0.327 s   4.5x
-split    0.330 s   4.5x
-manual   0.163 s   9.0x
+gxx      0.893 s
+rcbase   0.950 s
+tessera  0.076 s   12.4x
+split    0.075 s   12.7x
+manual   0.067 s   14.2x
 ```
 
 Outputs:
@@ -76,22 +76,22 @@ Outputs:
   `|u - u_gxx|` is `5.0e-12` for tessera, split and manual, and `4.2e-12` for
   rcbase. The largest `|u|` is 5.9.
 
-**The check costs about as much as the banded solve.** In the program it is
-about 0.37 ms per call (tessera minus manual), roughly half of tessera's time.
-The dense solve it replaces costs 3.3 ms. A cache-warm loop measures the check
-at only 71 µs, so the in-program figure probably reflects a 1.5 MB matrix,
-just rebuilt, that is not in cache; this was not profiled.
+**The check costs about 12% of tessera's time.** In the program it is about
+21 µs per call (tessera minus manual, over 442 solves), against 2.1 ms for the
+dense solve it replaces. (On the 2026-11-10 VM it was 0.37 ms per call, about
+half of tessera's time, probably because the just-rebuilt 1.5 MB matrix was
+not in cache there; that run gave 4.5x for tessera and 9.0x for manual.)
 
-Derived loop (one matrix, many right-hand sides), per solve, best of 3:
+Derived loop (one matrix, many right-hand sides), per solve, median of 5:
 
 ```
 n      rcbase      tessera   hoist     manual    check (tessera - hoist)
-121      92 us       53 us     48 us     49 us      5 us
-441    2217 us      362 us    291 us    290 us     71 us
-1681   122 ms      3774 us   3071 us   2802 us    703 us
+121      39 us       20 us     18 us     18 us      2 us
+441    1042 us      132 us    115 us    115 us     17 us
+1681     40 ms     1607 us   1367 us   1301 us    240 us
 ```
 
-- **The hoisted check matches manual** at n = 121 and 441, and is 10% slower
+- **The hoisted check matches manual** at n = 121 and 441, and is 5% slower
   at n = 1681.
 - **Kill control** (`-DCHANGE_A`: the loop writes the top-right corner, far
   outside the band). The check stays in the loop, every solve falls back to
@@ -111,10 +111,9 @@ n      rcbase      tessera   hoist     manual    check (tessera - hoist)
 - The default pipeline that reactant-clang reports has no
   `tessera-hoist-invariant`. `build.sh` inserts it after `tessera-apply-pdl`
   for the `rhs_hoist*` arms.
-- Toolchain:
-  - reactant-clang from Reactant `932c166` (tessera/preserving-properties);
-  - Enzyme-JAX `059e8b5e6` (arpitj/tessera-propagation-fixes);
-  - OpenBLAS: scipy-openblas32 (prefixed symbols, `-DOPENBLAS_SCIPY_PREFIX`).
+- Toolchain: the one in the results file's header (Enzyme-JaX `21add01a1390`,
+  Reactant `25e6791c0ffc`). OpenBLAS: `OPENBLAS_DIR` (env.sh);
+  `OPENBLAS_LIB=scipy_openblas` builds against a scipy-openblas32 wheel instead.
 - Memoizing the check per matrix would be unsound here. The matrix is freshly
   `malloc`ed for each call, often at the same address, so a cache keyed by
   pointer would go stale; hashing the contents costs as much as the check.

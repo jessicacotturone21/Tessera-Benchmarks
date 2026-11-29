@@ -1,0 +1,348 @@
+# measured: 2026-11-12 14:10:10 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 1 threads
+# load: 1.54 2.94 3.72; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +33 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.54 2.94 3.72
+raw n=6 geodesic=0 run 1 gxx 0.041 ms
+raw n=6 geodesic=0 run 1 rcbase 0.040 ms
+raw n=6 geodesic=0 run 1 tessera 0.033 ms
+raw n=6 geodesic=0 run 1 manual 0.032 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.54 2.94 3.72
+raw n=6 geodesic=0 run 2 gxx 0.041 ms
+raw n=6 geodesic=0 run 2 rcbase 0.040 ms
+raw n=6 geodesic=0 run 2 tessera 0.037 ms
+raw n=6 geodesic=0 run 2 manual 0.034 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.49 2.91 3.70
+raw n=6 geodesic=0 run 3 gxx 0.041 ms
+raw n=6 geodesic=0 run 3 rcbase 0.041 ms
+raw n=6 geodesic=0 run 3 tessera 0.033 ms
+raw n=6 geodesic=0 run 3 manual 0.032 ms
+# chiplet 64-71,160-167 busy: max 7%, mean 0.9% (waited 0s); load 1.49 2.91 3.70
+raw n=6 geodesic=0 run 4 gxx 0.042 ms
+raw n=6 geodesic=0 run 4 rcbase 0.042 ms
+raw n=6 geodesic=0 run 4 tessera 0.033 ms
+raw n=6 geodesic=0 run 4 manual 0.033 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.37 2.86 3.68
+raw n=6 geodesic=0 run 5 gxx 0.033 ms
+raw n=6 geodesic=0 run 5 rcbase 0.032 ms
+raw n=6 geodesic=0 run 5 tessera 0.026 ms
+raw n=6 geodesic=0 run 5 manual 0.027 ms
+n=6    geodesic=0 gxx      0.041 [0.033, 0.042] ms        iterations 3  sum(x) -0.617125750463
+n=6    geodesic=0 rcbase   0.04 [0.032, 0.042] ms         iterations 3  sum(x) -0.617125750463
+n=6    geodesic=0 tessera  0.033 [0.026, 0.037] ms        iterations 3  sum(x) -0.617125750463
+n=6    geodesic=0 manual   0.032 [0.027, 0.034] ms        iterations 3  sum(x) -0.617125750463
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.37 2.86 3.68
+raw n=6 geodesic=1 run 1 gxx 0.062 ms
+raw n=6 geodesic=1 run 1 rcbase 0.063 ms
+raw n=6 geodesic=1 run 1 tessera 0.049 ms
+raw n=6 geodesic=1 run 1 manual 0.050 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.34 2.83 3.67
+raw n=6 geodesic=1 run 2 gxx 0.076 ms
+raw n=6 geodesic=1 run 2 rcbase 0.076 ms
+raw n=6 geodesic=1 run 2 tessera 0.064 ms
+raw n=6 geodesic=1 run 2 manual 0.060 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.34 2.83 3.67
+raw n=6 geodesic=1 run 3 gxx 0.072 ms
+raw n=6 geodesic=1 run 3 rcbase 0.071 ms
+raw n=6 geodesic=1 run 3 tessera 0.059 ms
+raw n=6 geodesic=1 run 3 manual 0.060 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.34 2.83 3.67
+raw n=6 geodesic=1 run 4 gxx 0.074 ms
+raw n=6 geodesic=1 run 4 rcbase 0.076 ms
+raw n=6 geodesic=1 run 4 tessera 0.060 ms
+raw n=6 geodesic=1 run 4 manual 0.060 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.24 2.78 3.65
+raw n=6 geodesic=1 run 5 gxx 0.075 ms
+raw n=6 geodesic=1 run 5 rcbase 0.076 ms
+raw n=6 geodesic=1 run 5 tessera 0.058 ms
+raw n=6 geodesic=1 run 5 manual 0.059 ms
+n=6    geodesic=1 gxx      0.074 [0.062, 0.076] ms        iterations 3  sum(x) -0.617125758976
+n=6    geodesic=1 rcbase   0.076 [0.063, 0.076] ms        iterations 3  sum(x) -0.617125758976
+n=6    geodesic=1 tessera  0.059 [0.049, 0.064] ms        iterations 3  sum(x) -0.617125770929
+n=6    geodesic=1 manual   0.06 [0.05, 0.06] ms           iterations 3  sum(x) -0.617125770929
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.24 2.78 3.65
+raw n=20 geodesic=0 run 1 gxx 0.205 ms
+raw n=20 geodesic=0 run 1 rcbase 0.205 ms
+raw n=20 geodesic=0 run 1 tessera 0.042 ms
+raw n=20 geodesic=0 run 1 manual 0.041 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.38 2.78 3.64
+raw n=20 geodesic=0 run 2 gxx 0.205 ms
+raw n=20 geodesic=0 run 2 rcbase 0.209 ms
+raw n=20 geodesic=0 run 2 tessera 0.042 ms
+raw n=20 geodesic=0 run 2 manual 0.042 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.38 2.78 3.64
+raw n=20 geodesic=0 run 3 gxx 0.205 ms
+raw n=20 geodesic=0 run 3 rcbase 0.206 ms
+raw n=20 geodesic=0 run 3 tessera 0.044 ms
+raw n=20 geodesic=0 run 3 manual 0.041 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 1.38 2.78 3.64
+raw n=20 geodesic=0 run 4 gxx 0.260 ms
+raw n=20 geodesic=0 run 4 rcbase 0.260 ms
+raw n=20 geodesic=0 run 4 tessera 0.054 ms
+raw n=20 geodesic=0 run 4 manual 0.052 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.6% (waited 0s); load 1.35 2.75 3.63
+raw n=20 geodesic=0 run 5 gxx 0.261 ms
+raw n=20 geodesic=0 run 5 rcbase 0.264 ms
+raw n=20 geodesic=0 run 5 tessera 0.053 ms
+raw n=20 geodesic=0 run 5 manual 0.052 ms
+n=20   geodesic=0 gxx      0.205 [0.205, 0.261] ms        iterations 3  sum(x) -0.444105460811
+n=20   geodesic=0 rcbase   0.209 [0.205, 0.264] ms        iterations 3  sum(x) -0.444105460811
+n=20   geodesic=0 tessera  0.044 [0.042, 0.054] ms        iterations 3  sum(x) -0.444105460811
+n=20   geodesic=0 manual   0.042 [0.041, 0.052] ms        iterations 3  sum(x) -0.444105460811
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.35 2.75 3.63
+raw n=20 geodesic=1 run 1 gxx 0.518 ms
+raw n=20 geodesic=1 run 1 rcbase 0.516 ms
+raw n=20 geodesic=1 run 1 tessera 0.103 ms
+raw n=20 geodesic=1 run 1 manual 0.099 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.24 2.71 3.61
+raw n=20 geodesic=1 run 2 gxx 0.404 ms
+raw n=20 geodesic=1 run 2 rcbase 0.409 ms
+raw n=20 geodesic=1 run 2 tessera 0.079 ms
+raw n=20 geodesic=1 run 2 manual 0.079 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.5% (waited 0s); load 1.24 2.71 3.61
+raw n=20 geodesic=1 run 3 gxx 0.514 ms
+raw n=20 geodesic=1 run 3 rcbase 0.521 ms
+raw n=20 geodesic=1 run 3 tessera 0.102 ms
+raw n=20 geodesic=1 run 3 manual 0.097 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.24 2.71 3.61
+raw n=20 geodesic=1 run 4 gxx 0.515 ms
+raw n=20 geodesic=1 run 4 rcbase 0.520 ms
+raw n=20 geodesic=1 run 4 tessera 0.104 ms
+raw n=20 geodesic=1 run 4 manual 0.097 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 1.30 2.69 3.60
+raw n=20 geodesic=1 run 5 gxx 0.521 ms
+raw n=20 geodesic=1 run 5 rcbase 0.515 ms
+raw n=20 geodesic=1 run 5 tessera 0.105 ms
+raw n=20 geodesic=1 run 5 manual 0.100 ms
+n=20   geodesic=1 gxx      0.515 [0.404, 0.521] ms        iterations 3  sum(x) -0.444105467887
+n=20   geodesic=1 rcbase   0.516 [0.409, 0.521] ms        iterations 3  sum(x) -0.444105467887
+n=20   geodesic=1 tessera  0.103 [0.079, 0.105] ms        iterations 3  sum(x) -0.444105476609
+n=20   geodesic=1 manual   0.097 [0.079, 0.1] ms          iterations 3  sum(x) -0.444105476609
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.30 2.69 3.60
+raw n=50 geodesic=0 run 1 gxx 2.217 ms
+raw n=50 geodesic=0 run 1 rcbase 2.216 ms
+raw n=50 geodesic=0 run 1 tessera 0.145 ms
+raw n=50 geodesic=0 run 1 manual 0.133 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.28 2.67 3.59
+raw n=50 geodesic=0 run 2 gxx 1.744 ms
+raw n=50 geodesic=0 run 2 rcbase 1.749 ms
+raw n=50 geodesic=0 run 2 tessera 0.110 ms
+raw n=50 geodesic=0 run 2 manual 0.105 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.28 2.67 3.59
+raw n=50 geodesic=0 run 3 gxx 2.217 ms
+raw n=50 geodesic=0 run 3 rcbase 2.222 ms
+raw n=50 geodesic=0 run 3 tessera 0.140 ms
+raw n=50 geodesic=0 run 3 manual 0.132 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 1.25 2.64 3.57
+raw n=50 geodesic=0 run 4 gxx 1.750 ms
+raw n=50 geodesic=0 run 4 rcbase 1.757 ms
+raw n=50 geodesic=0 run 4 tessera 0.110 ms
+raw n=50 geodesic=0 run 4 manual 0.104 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 1.25 2.64 3.57
+raw n=50 geodesic=0 run 5 gxx 2.227 ms
+raw n=50 geodesic=0 run 5 rcbase 2.220 ms
+raw n=50 geodesic=0 run 5 tessera 0.139 ms
+raw n=50 geodesic=0 run 5 manual 0.132 ms
+n=50   geodesic=0 gxx      2.217 [1.744, 2.227] ms        iterations 2  sum(x) -0.651054809919
+n=50   geodesic=0 rcbase   2.216 [1.749, 2.222] ms        iterations 2  sum(x) -0.651054809919
+n=50   geodesic=0 tessera  0.139 [0.11, 0.145] ms         iterations 2  sum(x) -0.651054809919
+n=50   geodesic=0 manual   0.132 [0.104, 0.133] ms        iterations 2  sum(x) -0.651054809919
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.25 2.64 3.57
+raw n=50 geodesic=1 run 1 gxx 4.343 ms
+raw n=50 geodesic=1 run 1 rcbase 4.341 ms
+raw n=50 geodesic=1 run 1 tessera 0.247 ms
+raw n=50 geodesic=1 run 1 manual 0.232 ms
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 1.23 2.61 3.56
+raw n=50 geodesic=1 run 2 gxx 3.295 ms
+raw n=50 geodesic=1 run 2 rcbase 3.413 ms
+raw n=50 geodesic=1 run 2 tessera 0.192 ms
+raw n=50 geodesic=1 run 2 manual 0.182 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.23 2.61 3.56
+raw n=50 geodesic=1 run 3 gxx 4.349 ms
+raw n=50 geodesic=1 run 3 rcbase 4.362 ms
+raw n=50 geodesic=1 run 3 tessera 0.248 ms
+raw n=50 geodesic=1 run 3 manual 0.227 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.9% (waited 0s); load 1.13 2.57 3.54
+raw n=50 geodesic=1 run 4 gxx 3.118 ms
+raw n=50 geodesic=1 run 4 rcbase 3.083 ms
+raw n=50 geodesic=1 run 4 tessera 0.201 ms
+raw n=50 geodesic=1 run 4 manual 0.181 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.13 2.57 3.54
+raw n=50 geodesic=1 run 5 gxx 4.348 ms
+raw n=50 geodesic=1 run 5 rcbase 4.344 ms
+raw n=50 geodesic=1 run 5 tessera 0.245 ms
+raw n=50 geodesic=1 run 5 manual 0.235 ms
+n=50   geodesic=1 gxx      4.343 [3.118, 4.349] ms        iterations 2  sum(x) -0.651054808748
+n=50   geodesic=1 rcbase   4.341 [3.083, 4.362] ms        iterations 2  sum(x) -0.651054808748
+n=50   geodesic=1 tessera  0.245 [0.192, 0.248] ms        iterations 2  sum(x) -0.651054809738
+n=50   geodesic=1 manual   0.227 [0.181, 0.235] ms        iterations 2  sum(x) -0.651054809738
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 1.13 2.57 3.54
+raw n=160 geodesic=0 run 1 gxx 72.355 ms
+raw n=160 geodesic=0 run 1 rcbase 52.990 ms
+raw n=160 geodesic=0 run 1 tessera 2.798 ms
+raw n=160 geodesic=0 run 1 manual 2.770 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.12 2.54 3.53
+raw n=160 geodesic=0 run 2 gxx 53.226 ms
+raw n=160 geodesic=0 run 2 rcbase 52.053 ms
+raw n=160 geodesic=0 run 2 tessera 2.706 ms
+raw n=160 geodesic=0 run 2 manual 2.911 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.12 2.54 3.53
+raw n=160 geodesic=0 run 3 gxx 71.174 ms
+raw n=160 geodesic=0 run 3 rcbase 55.301 ms
+raw n=160 geodesic=0 run 3 tessera 2.987 ms
+raw n=160 geodesic=0 run 3 manual 2.921 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.11 2.52 3.51
+raw n=160 geodesic=0 run 4 gxx 69.891 ms
+raw n=160 geodesic=0 run 4 rcbase 52.190 ms
+raw n=160 geodesic=0 run 4 tessera 2.795 ms
+raw n=160 geodesic=0 run 4 manual 2.926 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.11 2.52 3.51
+raw n=160 geodesic=0 run 5 gxx 69.974 ms
+raw n=160 geodesic=0 run 5 rcbase 53.621 ms
+raw n=160 geodesic=0 run 5 tessera 2.992 ms
+raw n=160 geodesic=0 run 5 manual 2.905 ms
+n=160  geodesic=0 gxx      69.97 [53.23, 72.36] ms        iterations 2  sum(x) 0.024778690329
+n=160  geodesic=0 rcbase   52.99 [52.05, 55.3] ms         iterations 2  sum(x) 0.024778690329
+n=160  geodesic=0 tessera  2.798 [2.706, 2.992] ms        iterations 2  sum(x) 0.024778690329
+n=160  geodesic=0 manual   2.911 [2.77, 2.926] ms         iterations 2  sum(x) 0.024778690329
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.02 2.47 3.49
+raw n=160 geodesic=1 run 1 gxx 102.847 ms
+raw n=160 geodesic=1 run 1 rcbase 103.737 ms
+raw n=160 geodesic=1 run 1 tessera 4.046 ms
+raw n=160 geodesic=1 run 1 manual 3.784 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.02 2.47 3.49
+raw n=160 geodesic=1 run 2 gxx 102.794 ms
+raw n=160 geodesic=1 run 2 rcbase 104.030 ms
+raw n=160 geodesic=1 run 2 tessera 3.867 ms
+raw n=160 geodesic=1 run 2 manual 3.740 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 1.02 2.45 3.48
+raw n=160 geodesic=1 run 3 gxx 106.549 ms
+raw n=160 geodesic=1 run 3 rcbase 102.802 ms
+raw n=160 geodesic=1 run 3 tessera 3.736 ms
+raw n=160 geodesic=1 run 3 manual 3.933 ms
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 1.02 2.45 3.48
+raw n=160 geodesic=1 run 4 gxx 105.816 ms
+raw n=160 geodesic=1 run 4 rcbase 103.984 ms
+raw n=160 geodesic=1 run 4 tessera 4.001 ms
+raw n=160 geodesic=1 run 4 manual 3.929 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 1.18 2.46 3.48
+raw n=160 geodesic=1 run 5 gxx 103.413 ms
+raw n=160 geodesic=1 run 5 rcbase 103.278 ms
+raw n=160 geodesic=1 run 5 tessera 4.036 ms
+raw n=160 geodesic=1 run 5 manual 3.939 ms
+n=160  geodesic=1 gxx      103.4 [102.8, 106.5] ms        iterations 2  sum(x) 0.024778723222
+n=160  geodesic=1 rcbase   103.7 [102.8, 104] ms          iterations 2  sum(x) 0.024778723222
+n=160  geodesic=1 tessera  4.001 [3.736, 4.046] ms        iterations 2  sum(x) 0.024778721341
+n=160  geodesic=1 manual   3.929 [3.74, 3.939] ms         iterations 2  sum(x) 0.024778721341
+# chiplet 64-71,160-167 busy: max 2%, mean 0.5% (waited 0s); load 1.17 2.43 3.46
+raw n=400 geodesic=0 run 1 gxx 883.472 ms
+raw n=400 geodesic=0 run 1 rcbase 891.620 ms
+raw n=400 geodesic=0 run 1 tessera 38.812 ms
+raw n=400 geodesic=0 run 1 manual 38.478 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.47 2.48 3.47
+raw n=400 geodesic=0 run 2 gxx 890.503 ms
+raw n=400 geodesic=0 run 2 rcbase 886.252 ms
+raw n=400 geodesic=0 run 2 tessera 38.940 ms
+raw n=400 geodesic=0 run 2 manual 38.211 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.32 2.41 3.44
+raw n=400 geodesic=0 run 3 gxx 884.253 ms
+raw n=400 geodesic=0 run 3 rcbase 888.343 ms
+raw n=400 geodesic=0 run 3 tessera 38.820 ms
+raw n=400 geodesic=0 run 3 manual 38.198 ms
+# chiplet 64-71,160-167 busy: max 4%, mean 0.8% (waited 0s); load 1.29 2.39 3.43
+raw n=400 geodesic=0 run 4 gxx 884.539 ms
+raw n=400 geodesic=0 run 4 rcbase 884.746 ms
+raw n=400 geodesic=0 run 4 tessera 40.062 ms
+raw n=400 geodesic=0 run 4 manual 38.610 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.40 2.37 3.41
+raw n=400 geodesic=0 run 5 gxx 882.989 ms
+raw n=400 geodesic=0 run 5 rcbase 889.088 ms
+raw n=400 geodesic=0 run 5 tessera 38.757 ms
+raw n=400 geodesic=0 run 5 manual 38.503 ms
+n=400  geodesic=0 gxx      884.3 [883, 890.5] ms          iterations 2  sum(x) -0.694668770235
+n=400  geodesic=0 rcbase   888.3 [884.7, 891.6] ms        iterations 2  sum(x) -0.694668770235
+n=400  geodesic=0 tessera  38.82 [38.76, 40.06] ms        iterations 2  sum(x) -0.694668770235
+n=400  geodesic=0 manual   38.48 [38.2, 38.61] ms         iterations 2  sum(x) -0.694668770235
+# chiplet 64-71,160-167 busy: max 2%, mean 0.3% (waited 0s); load 1.37 2.35 3.40
+raw n=400 geodesic=1 run 1 gxx 1777.375 ms
+raw n=400 geodesic=1 run 1 rcbase 1780.430 ms
+raw n=400 geodesic=1 run 1 tessera 52.583 ms
+raw n=400 geodesic=1 run 1 manual 52.245 ms
+# chiplet 64-71,160-167 busy: max 2%, mean 0.4% (waited 0s); load 1.52 2.33 3.37
+raw n=400 geodesic=1 run 2 gxx 1780.363 ms
+raw n=400 geodesic=1 run 2 rcbase 1780.569 ms
+raw n=400 geodesic=1 run 2 tessera 51.855 ms
+raw n=400 geodesic=1 run 2 manual 51.058 ms
+# chiplet 64-71,160-167 busy: max 1%, mean 0.3% (waited 0s); load 1.52 2.31 3.35
+raw n=400 geodesic=1 run 3 gxx 1786.087 ms
+raw n=400 geodesic=1 run 3 rcbase 1791.436 ms
+raw n=400 geodesic=1 run 3 tessera 52.658 ms
+raw n=400 geodesic=1 run 3 manual 52.317 ms
+# chiplet 64-71,160-167 busy: max 7%, mean 0.7% (waited 0s); load 1.49 2.26 3.32
+raw n=400 geodesic=1 run 4 gxx 1794.815 ms
+raw n=400 geodesic=1 run 4 rcbase 1790.782 ms
+raw n=400 geodesic=1 run 4 tessera 51.808 ms
+raw n=400 geodesic=1 run 4 manual 51.453 ms
+# chiplet 64-71,160-167 busy: max 8%, mean 0.7% (waited 0s); load 1.66 2.26 3.30
+raw n=400 geodesic=1 run 5 gxx 1796.321 ms
+raw n=400 geodesic=1 run 5 rcbase 1793.299 ms
+raw n=400 geodesic=1 run 5 tessera 51.719 ms
+raw n=400 geodesic=1 run 5 manual 51.190 ms
+n=400  geodesic=1 gxx      1786 [1777, 1796] ms           iterations 2  sum(x) -0.694668791699
+n=400  geodesic=1 rcbase   1791 [1780, 1793] ms           iterations 2  sum(x) -0.694668791699
+n=400  geodesic=1 tessera  51.85 [51.72, 52.66] ms        iterations 2  sum(x) -0.694668764364
+n=400  geodesic=1 manual   51.45 [51.06, 52.32] ms        iterations 2  sum(x) -0.694668764364
+# chiplet 64-71,160-167 busy: max 8%, mean 0.8% (waited 0s); load 1.86 2.29 3.30
+== micro, gxx
+== solve with an SPD matrix: DECOMP_SVD vs DECOMP_CHOLESKY
+n=   2  SVD      0.277 us  Cholesky     0.055 us  speedup     5.0x  rel diff 2.9e-16
+n=   4  SVD      0.852 us  Cholesky     0.236 us  speedup     3.6x  rel diff 2.3e-15
+n=   6  SVD      2.196 us  Cholesky     0.299 us  speedup     7.3x  rel diff 4.1e-16
+n=   8  SVD      4.736 us  Cholesky     0.396 us  speedup    12.0x  rel diff 1.5e-15
+n=  12  SVD     13.711 us  Cholesky     0.645 us  speedup    21.2x  rel diff 1.2e-15
+n=  50  SVD    778.761 us  Cholesky     9.451 us  speedup    82.4x  rel diff 2.8e-15
+n= 160  SVD  25440.666 us  Cholesky   275.176 us  speedup    92.5x  rel diff 7.5e-15
+n= 500  SVD 865290.207 us  Cholesky 10634.552 us  speedup    81.4x  rel diff 9.9e-15
+== EPnP step: M^T M (12x12) then SVDecomp vs cv::eigen
+M  12x12  SVDecomp    12.40 us  eigen    13.87 us  speedup  0.89x  smallest vector diff 3.0e-15
+M  60x12  SVDecomp    12.59 us  eigen    13.27 us  speedup  0.95x  smallest vector diff 1.2e-15
+M 200x12  SVDecomp    13.16 us  eigen    14.11 us  speedup  0.93x  smallest vector diff 2.7e-15
+== micro, tessera
+== solve with an SPD matrix: DECOMP_SVD vs DECOMP_CHOLESKY
+n=   2  SVD      0.278 us  Cholesky     0.057 us  speedup     4.9x  rel diff 2.9e-16
+n=   4  SVD      0.848 us  Cholesky     0.236 us  speedup     3.6x  rel diff 2.3e-15
+n=   6  SVD      2.184 us  Cholesky     0.293 us  speedup     7.5x  rel diff 4.1e-16
+n=   8  SVD      4.696 us  Cholesky     0.380 us  speedup    12.4x  rel diff 1.5e-15
+n=  12  SVD     13.628 us  Cholesky     0.660 us  speedup    20.7x  rel diff 1.2e-15
+n=  50  SVD    783.755 us  Cholesky     9.415 us  speedup    83.2x  rel diff 2.8e-15
+n= 160  SVD  25369.880 us  Cholesky   272.112 us  speedup    93.2x  rel diff 7.5e-15
+n= 500  SVD 866210.166 us  Cholesky 10616.228 us  speedup    81.6x  rel diff 9.9e-15
+== EPnP step: M^T M (12x12) then SVDecomp vs cv::eigen
+M  12x12  SVDecomp    12.36 us  eigen    13.91 us  speedup  0.89x  smallest vector diff 3.0e-15
+M  60x12  SVDecomp    12.62 us  eigen    13.35 us  speedup  0.95x  smallest vector diff 1.2e-15
+M 200x12  SVDecomp    13.18 us  eigen    14.16 us  speedup  0.93x  smallest vector diff 2.7e-15

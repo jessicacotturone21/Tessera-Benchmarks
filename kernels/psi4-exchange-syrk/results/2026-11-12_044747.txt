@@ -1,0 +1,210 @@
+# measured: 2026-11-12 04:47:47 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.30 5.14 5.53; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.44 5.18 5.54
+raw threads=1 500 50 100 4 sym=1 run 1 gxx total 0.3470 K-product 0.1430
+raw threads=1 500 50 100 4 sym=1 run 1 rcbase total 0.3450 K-product 0.1427
+raw threads=1 500 50 100 4 sym=1 run 1 tessera total 0.2842 K-product 0.0822
+raw threads=1 500 50 100 4 sym=1 run 1 manual total 0.2829 K-product 0.0817
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.56 5.21 5.54
+raw threads=1 500 50 100 4 sym=1 run 2 gxx total 0.3488 K-product 0.1424
+raw threads=1 500 50 100 4 sym=1 run 2 rcbase total 0.3433 K-product 0.1419
+raw threads=1 500 50 100 4 sym=1 run 2 tessera total 0.2845 K-product 0.0822
+raw threads=1 500 50 100 4 sym=1 run 2 manual total 0.2830 K-product 0.0819
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.56 5.21 5.54
+raw threads=1 500 50 100 4 sym=1 run 3 gxx total 0.3447 K-product 0.1421
+raw threads=1 500 50 100 4 sym=1 run 3 rcbase total 0.3443 K-product 0.1429
+raw threads=1 500 50 100 4 sym=1 run 3 tessera total 0.2856 K-product 0.0833
+raw threads=1 500 50 100 4 sym=1 run 3 manual total 0.2861 K-product 0.0825
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.52 5.20 5.54
+raw threads=1 500 50 100 4 sym=1 run 4 gxx total 0.3429 K-product 0.1417
+raw threads=1 500 50 100 4 sym=1 run 4 rcbase total 0.3429 K-product 0.1415
+raw threads=1 500 50 100 4 sym=1 run 4 tessera total 0.2833 K-product 0.0820
+raw threads=1 500 50 100 4 sym=1 run 4 manual total 0.2828 K-product 0.0817
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.48 5.20 5.54
+raw threads=1 500 50 100 4 sym=1 run 5 gxx total 0.3416 K-product 0.1412
+raw threads=1 500 50 100 4 sym=1 run 5 rcbase total 0.3425 K-product 0.1417
+raw threads=1 500 50 100 4 sym=1 run 5 tessera total 0.2832 K-product 0.0817
+raw threads=1 500 50 100 4 sym=1 run 5 manual total 0.2826 K-product 0.0816
+threads=1 500 50 100 4     sym=1 gxx      total 0.3447 [0.3416, 0.3488] s  K-product 0.1421 [0.1412, 0.143] s   sum(K) 3.4160633802e+07
+threads=1 500 50 100 4     sym=1 rcbase   total 0.3433 [0.3425, 0.345] s   K-product 0.1419 [0.1415, 0.1429] s  sum(K) 3.4160633802e+07
+threads=1 500 50 100 4     sym=1 tessera  total 0.2842 [0.2832, 0.2856] s  K-product 0.0822 [0.0817, 0.0833] s  sum(K) 3.4160633802e+07
+threads=1 500 50 100 4     sym=1 manual   total 0.2829 [0.2826, 0.2861] s  K-product 0.0817 [0.0816, 0.0825] s  sum(K) 3.4160633802e+07
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 5.36 5.18 5.53
+raw threads=1 500 50 100 4 sym=0 run 1 gxx total 0.5474 K-product 0.1432
+raw threads=1 500 50 100 4 sym=0 run 1 rcbase total 0.5491 K-product 0.1446
+raw threads=1 500 50 100 4 sym=0 run 1 tessera total 0.5480 K-product 0.1443
+raw threads=1 500 50 100 4 sym=0 run 1 manual total 0.5495 K-product 0.1455
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.25 5.16 5.52
+raw threads=1 500 50 100 4 sym=0 run 2 gxx total 0.5481 K-product 0.1438
+raw threads=1 500 50 100 4 sym=0 run 2 rcbase total 0.5492 K-product 0.1450
+raw threads=1 500 50 100 4 sym=0 run 2 tessera total 0.5500 K-product 0.1447
+raw threads=1 500 50 100 4 sym=0 run 2 manual total 0.5477 K-product 0.1447
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.23 5.16 5.52
+raw threads=1 500 50 100 4 sym=0 run 3 gxx total 0.5511 K-product 0.1445
+raw threads=1 500 50 100 4 sym=0 run 3 rcbase total 0.5518 K-product 0.1444
+raw threads=1 500 50 100 4 sym=0 run 3 tessera total 0.5530 K-product 0.1453
+raw threads=1 500 50 100 4 sym=0 run 3 manual total 0.5478 K-product 0.1454
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.29 5.17 5.52
+raw threads=1 500 50 100 4 sym=0 run 4 gxx total 0.5495 K-product 0.1453
+raw threads=1 500 50 100 4 sym=0 run 4 rcbase total 0.5496 K-product 0.1453
+raw threads=1 500 50 100 4 sym=0 run 4 tessera total 0.5523 K-product 0.1463
+raw threads=1 500 50 100 4 sym=0 run 4 manual total 0.5500 K-product 0.1456
+# chiplet 64-71,160-167 busy: max 4%, mean 0.3% (waited 0s); load 5.51 5.22 5.54
+raw threads=1 500 50 100 4 sym=0 run 5 gxx total 0.5510 K-product 0.1454
+raw threads=1 500 50 100 4 sym=0 run 5 rcbase total 0.5522 K-product 0.1456
+raw threads=1 500 50 100 4 sym=0 run 5 tessera total 0.5521 K-product 0.1459
+raw threads=1 500 50 100 4 sym=0 run 5 manual total 0.5490 K-product 0.1452
+threads=1 500 50 100 4     sym=0 gxx      total 0.5495 [0.5474, 0.5511] s  K-product 0.1445 [0.1432, 0.1454] s  sum(K) 2.0867973388e+05
+threads=1 500 50 100 4     sym=0 rcbase   total 0.5496 [0.5491, 0.5522] s  K-product 0.145 [0.1444, 0.1456] s   sum(K) 2.0867973388e+05
+threads=1 500 50 100 4     sym=0 tessera  total 0.5521 [0.548, 0.553] s    K-product 0.1453 [0.1443, 0.1463] s  sum(K) 2.0867973388e+05
+threads=1 500 50 100 4     sym=0 manual   total 0.549 [0.5477, 0.55] s     K-product 0.1454 [0.1447, 0.1456] s  sum(K) 2.0867973388e+05
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.39 5.20 5.53
+raw threads=1 1000 100 100 2 sym=1 run 1 gxx total 1.2593 K-product 0.5558
+raw threads=1 1000 100 100 2 sym=1 run 1 rcbase total 1.2568 K-product 0.5555
+raw threads=1 1000 100 100 2 sym=1 run 1 tessera total 0.9990 K-product 0.2988
+raw threads=1 1000 100 100 2 sym=1 run 1 manual total 1.0057 K-product 0.2996
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.40 5.21 5.53
+raw threads=1 1000 100 100 2 sym=1 run 2 gxx total 1.2625 K-product 0.5567
+raw threads=1 1000 100 100 2 sym=1 run 2 rcbase total 1.2658 K-product 0.5596
+raw threads=1 1000 100 100 2 sym=1 run 2 tessera total 1.0151 K-product 0.3004
+raw threads=1 1000 100 100 2 sym=1 run 2 manual total 1.0076 K-product 0.3012
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.33 5.20 5.52
+raw threads=1 1000 100 100 2 sym=1 run 3 gxx total 1.2624 K-product 0.5576
+raw threads=1 1000 100 100 2 sym=1 run 3 rcbase total 1.2663 K-product 0.5601
+raw threads=1 1000 100 100 2 sym=1 run 3 tessera total 1.0082 K-product 0.3021
+raw threads=1 1000 100 100 2 sym=1 run 3 manual total 1.0102 K-product 0.2997
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.42 5.23 5.53
+raw threads=1 1000 100 100 2 sym=1 run 4 gxx total 1.2606 K-product 0.5574
+raw threads=1 1000 100 100 2 sym=1 run 4 rcbase total 1.2657 K-product 0.5586
+raw threads=1 1000 100 100 2 sym=1 run 4 tessera total 1.0116 K-product 0.3001
+raw threads=1 1000 100 100 2 sym=1 run 4 manual total 1.0082 K-product 0.3007
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.42 5.23 5.53
+raw threads=1 1000 100 100 2 sym=1 run 5 gxx total 1.2627 K-product 0.5585
+raw threads=1 1000 100 100 2 sym=1 run 5 rcbase total 1.2629 K-product 0.5574
+raw threads=1 1000 100 100 2 sym=1 run 5 tessera total 1.0059 K-product 0.3009
+raw threads=1 1000 100 100 2 sym=1 run 5 manual total 1.0020 K-product 0.3002
+threads=1 1000 100 100 2   sym=1 gxx      total 1.262 [1.259, 1.263] s     K-product 0.5574 [0.5558, 0.5585] s  sum(K) 1.3823950205e+08
+threads=1 1000 100 100 2   sym=1 rcbase   total 1.266 [1.257, 1.266] s     K-product 0.5586 [0.5555, 0.5601] s  sum(K) 1.3823950205e+08
+threads=1 1000 100 100 2   sym=1 tessera  total 1.008 [0.999, 1.015] s     K-product 0.3004 [0.2988, 0.3021] s  sum(K) 1.3823950205e+08
+threads=1 1000 100 100 2   sym=1 manual   total 1.008 [1.002, 1.01] s      K-product 0.3002 [0.2996, 0.3012] s  sum(K) 1.3823950205e+08
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.43 5.24 5.53
+raw threads=1 1000 100 100 2 sym=0 run 1 gxx total 1.9676 K-product 0.5631
+raw threads=1 1000 100 100 2 sym=0 run 1 rcbase total 1.9738 K-product 0.5621
+raw threads=1 1000 100 100 2 sym=0 run 1 tessera total 1.9736 K-product 0.5621
+raw threads=1 1000 100 100 2 sym=0 run 1 manual total 1.9717 K-product 0.5642
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.37 5.23 5.52
+raw threads=1 1000 100 100 2 sym=0 run 2 gxx total 1.9673 K-product 0.5624
+raw threads=1 1000 100 100 2 sym=0 run 2 rcbase total 1.9675 K-product 0.5633
+raw threads=1 1000 100 100 2 sym=0 run 2 tessera total 1.9716 K-product 0.5656
+raw threads=1 1000 100 100 2 sym=0 run 2 manual total 1.9741 K-product 0.5632
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.20 5.21 5.51
+raw threads=1 1000 100 100 2 sym=0 run 3 gxx total 1.9708 K-product 0.5637
+raw threads=1 1000 100 100 2 sym=0 run 3 rcbase total 1.9774 K-product 0.5639
+raw threads=1 1000 100 100 2 sym=0 run 3 tessera total 1.9892 K-product 0.5680
+raw threads=1 1000 100 100 2 sym=0 run 3 manual total 2.0124 K-product 0.5644
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.32 5.23 5.51
+raw threads=1 1000 100 100 2 sym=0 run 4 gxx total 1.9637 K-product 0.5635
+raw threads=1 1000 100 100 2 sym=0 run 4 rcbase total 1.9601 K-product 0.5616
+raw threads=1 1000 100 100 2 sym=0 run 4 tessera total 1.9683 K-product 0.5622
+raw threads=1 1000 100 100 2 sym=0 run 4 manual total 1.9634 K-product 0.5619
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.32 5.24 5.51
+raw threads=1 1000 100 100 2 sym=0 run 5 gxx total 1.9591 K-product 0.5616
+raw threads=1 1000 100 100 2 sym=0 run 5 rcbase total 1.9730 K-product 0.5619
+raw threads=1 1000 100 100 2 sym=0 run 5 tessera total 1.9691 K-product 0.5626
+raw threads=1 1000 100 100 2 sym=0 run 5 manual total 1.9660 K-product 0.5620
+threads=1 1000 100 100 2   sym=0 gxx      total 1.967 [1.959, 1.971] s     K-product 0.5631 [0.5616, 0.5637] s  sum(K) 1.5804676649e+06
+threads=1 1000 100 100 2   sym=0 rcbase   total 1.973 [1.96, 1.977] s      K-product 0.5621 [0.5616, 0.5639] s  sum(K) 1.5804676649e+06
+threads=1 1000 100 100 2   sym=0 tessera  total 1.972 [1.968, 1.989] s     K-product 0.5626 [0.5621, 0.568] s   sum(K) 1.5804676649e+06
+threads=1 1000 100 100 2   sym=0 manual   total 1.972 [1.963, 2.012] s     K-product 0.5632 [0.5619, 0.5644] s  sum(K) 1.5804676649e+06
+# chiplet 64-71,160-167 busy: max 1%, mean 0.1% (waited 0s); load 5.25 5.22 5.50
+raw threads=1 2000 100 100 1 sym=1 run 1 gxx total 2.5720 K-product 1.1362
+raw threads=1 2000 100 100 1 sym=1 run 1 rcbase total 2.5005 K-product 1.1148
+raw threads=1 2000 100 100 1 sym=1 run 1 tessera total 1.9773 K-product 0.5883
+raw threads=1 2000 100 100 1 sym=1 run 1 manual total 1.9827 K-product 0.5912
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 5.24 5.22 5.50
+raw threads=1 2000 100 100 1 sym=1 run 2 gxx total 2.5027 K-product 1.1119
+raw threads=1 2000 100 100 1 sym=1 run 2 rcbase total 2.5056 K-product 1.1130
+raw threads=1 2000 100 100 1 sym=1 run 2 tessera total 2.0049 K-product 0.5896
+raw threads=1 2000 100 100 1 sym=1 run 2 manual total 1.9819 K-product 0.5904
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.30 5.24 5.49
+raw threads=1 2000 100 100 1 sym=1 run 3 gxx total 2.5154 K-product 1.1192
+raw threads=1 2000 100 100 1 sym=1 run 3 rcbase total 2.5131 K-product 1.1171
+raw threads=1 2000 100 100 1 sym=1 run 3 tessera total 1.9913 K-product 0.5908
+raw threads=1 2000 100 100 1 sym=1 run 3 manual total 1.9858 K-product 0.5908
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.12 5.20 5.47
+raw threads=1 2000 100 100 1 sym=1 run 4 gxx total 2.5088 K-product 1.1151
+raw threads=1 2000 100 100 1 sym=1 run 4 rcbase total 2.5128 K-product 1.1158
+raw threads=1 2000 100 100 1 sym=1 run 4 tessera total 1.9848 K-product 0.5913
+raw threads=1 2000 100 100 1 sym=1 run 4 manual total 1.9907 K-product 0.5954
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.44 5.27 5.49
+raw threads=1 2000 100 100 1 sym=1 run 5 gxx total 2.5102 K-product 1.1165
+raw threads=1 2000 100 100 1 sym=1 run 5 rcbase total 2.5685 K-product 1.1378
+raw threads=1 2000 100 100 1 sym=1 run 5 tessera total 1.9892 K-product 0.5908
+raw threads=1 2000 100 100 1 sym=1 run 5 manual total 1.9859 K-product 0.5907
+threads=1 2000 100 100 1   sym=1 gxx      total 2.51 [2.503, 2.572] s      K-product 1.117 [1.112, 1.136] s     sum(K) 2.7777908209e+08
+threads=1 2000 100 100 1   sym=1 rcbase   total 2.513 [2.501, 2.568] s     K-product 1.116 [1.113, 1.138] s     sum(K) 2.7777908209e+08
+threads=1 2000 100 100 1   sym=1 tessera  total 1.989 [1.977, 2.005] s     K-product 0.5908 [0.5883, 0.5913] s  sum(K) 2.7777908209e+08
+threads=1 2000 100 100 1   sym=1 manual   total 1.986 [1.982, 1.991] s     K-product 0.5908 [0.5904, 0.5954] s  sum(K) 2.7777908209e+08
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.50 5.30 5.49
+raw threads=1 2000 100 100 1 sym=0 run 1 gxx total 3.9130 K-product 1.1203
+raw threads=1 2000 100 100 1 sym=0 run 1 rcbase total 3.9151 K-product 1.1236
+raw threads=1 2000 100 100 1 sym=0 run 1 tessera total 3.9704 K-product 1.1425
+raw threads=1 2000 100 100 1 sym=0 run 1 manual total 3.9134 K-product 1.1213
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.36 5.28 5.48
+raw threads=1 2000 100 100 1 sym=0 run 2 gxx total 3.9097 K-product 1.1170
+raw threads=1 2000 100 100 1 sym=0 run 2 rcbase total 3.9093 K-product 1.1187
+raw threads=1 2000 100 100 1 sym=0 run 2 tessera total 3.9071 K-product 1.1185
+raw threads=1 2000 100 100 1 sym=0 run 2 manual total 3.9178 K-product 1.1229
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.52 5.34 5.49
+raw threads=1 2000 100 100 1 sym=0 run 3 gxx total 3.9190 K-product 1.1209
+raw threads=1 2000 100 100 1 sym=0 run 3 rcbase total 3.9163 K-product 1.1253
+raw threads=1 2000 100 100 1 sym=0 run 3 tessera total 3.9105 K-product 1.1189
+raw threads=1 2000 100 100 1 sym=0 run 3 manual total 4.0154 K-product 1.1245
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.46 5.33 5.48
+raw threads=1 2000 100 100 1 sym=0 run 4 gxx total 3.9341 K-product 1.1292
+raw threads=1 2000 100 100 1 sym=0 run 4 rcbase total 3.9204 K-product 1.1242
+raw threads=1 2000 100 100 1 sym=0 run 4 tessera total 3.9150 K-product 1.1178
+raw threads=1 2000 100 100 1 sym=0 run 4 manual total 3.9137 K-product 1.1202
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.49 5.35 5.48
+raw threads=1 2000 100 100 1 sym=0 run 5 gxx total 3.9154 K-product 1.1188
+raw threads=1 2000 100 100 1 sym=0 run 5 rcbase total 3.9145 K-product 1.1210
+raw threads=1 2000 100 100 1 sym=0 run 5 tessera total 3.9102 K-product 1.1196
+raw threads=1 2000 100 100 1 sym=0 run 5 manual total 3.9180 K-product 1.1183
+threads=1 2000 100 100 1   sym=0 gxx      total 3.915 [3.91, 3.934] s      K-product 1.12 [1.117, 1.129] s      sum(K) 2.1906070058e+06
+threads=1 2000 100 100 1   sym=0 rcbase   total 3.915 [3.909, 3.92] s      K-product 1.124 [1.119, 1.125] s     sum(K) 2.1906070058e+06
+threads=1 2000 100 100 1   sym=0 tessera  total 3.91 [3.907, 3.97] s       K-product 1.119 [1.118, 1.143] s     sum(K) 2.1906070058e+06
+threads=1 2000 100 100 1   sym=0 manual   total 3.918 [3.913, 4.015] s     K-product 1.121 [1.118, 1.125] s     sum(K) 2.1906070058e+06
+== K across arms (1000 100 100 2), max |difference| from rcbase
+sym=1 tessera  max |K - K_rcbase| 8.73e-11 (max |K| 1.45e+05)
+sym=1 manual   max |K - K_rcbase| 8.73e-11 (max |K| 1.45e+05)
+sym=1 gxx      max |K - K_rcbase| 0.00e+00 (max |K| 1.45e+05)
+sym=0 tessera  max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)
+sym=0 manual   max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)
+sym=0 gxx      max |K - K_rcbase| 0.00e+00 (max |K| 7.05e+03)

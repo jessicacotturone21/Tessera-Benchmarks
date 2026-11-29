@@ -20,10 +20,10 @@ EXPS=("$@")
                                  mfem_kernel_headroom mfem_spd_factor mfem_rap_fusion)
 mkdir -p results
 for exp in "${EXPS[@]}"; do
-  tessera_wait_quiet
   arms=(gxx); [[ $exp == mfem_defgrad_kernel ]] && arms=(gxx rcbase annotated)
   out="results/$(date +%F_%H%M%S)_$exp.txt"
   { tessera_header; echo "# $exp, $(date), CPU $CPU, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$out"
+  tessera_wait_quiet | tee -a "$out"
   for arm in "${arms[@]}"; do
     [[ -x build/${exp}_$arm ]] || { echo "run ./build.sh first" >&2; exit 1; }
     echo "== $arm ==" | tee -a "$out"

@@ -1,0 +1,74 @@
+# measured: 2026-11-12 04:24:27 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.93 6.02 6.64; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 4%, mean 0.7% (waited 0s); load 6.10 6.05 6.65
+rcbase 1 solver gmres ilu iterations 289
+rcbase 1 time pde 0.109711 gram 0.051295 dense_solve 0.001497 mpfr 0.002079
+rcbase 1 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 1 result surrogate_misfit 1.868527930972e-12
+tessera 1 solver cg icc iterations 136
+tessera 1 time pde 0.037311 gram 0.052292 dense_solve 0.001087 mpfr 0.002156
+tessera 1 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 1 result surrogate_misfit 1.875853283940e-12
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 6.49 6.13 6.67
+rcbase 2 solver gmres ilu iterations 289
+rcbase 2 time pde 0.110976 gram 0.052131 dense_solve 0.001270 mpfr 0.002067
+rcbase 2 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 2 result surrogate_misfit 1.868527930972e-12
+tessera 2 solver cg icc iterations 136
+tessera 2 time pde 0.037351 gram 0.052040 dense_solve 0.001254 mpfr 0.002142
+tessera 2 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 2 result surrogate_misfit 1.875853283940e-12
+# chiplet 64-71,160-167 busy: max 3%, mean 0.4% (waited 0s); load 6.53 6.15 6.68
+rcbase 3 solver gmres ilu iterations 289
+rcbase 3 time pde 0.112028 gram 0.052850 dense_solve 0.001291 mpfr 0.002066
+rcbase 3 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 3 result surrogate_misfit 1.868527930972e-12
+tessera 3 solver cg icc iterations 136
+tessera 3 time pde 0.037516 gram 0.052213 dense_solve 0.001068 mpfr 0.002158
+tessera 3 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 3 result surrogate_misfit 1.875853283940e-12
+# chiplet 64-71,160-167 busy: max 4%, mean 0.5% (waited 0s); load 6.81 6.21 6.69
+rcbase 4 solver gmres ilu iterations 289
+rcbase 4 time pde 0.109903 gram 0.051121 dense_solve 0.001453 mpfr 0.002076
+rcbase 4 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 4 result surrogate_misfit 1.868527930972e-12
+tessera 4 solver cg icc iterations 136
+tessera 4 time pde 0.037094 gram 0.052190 dense_solve 0.001083 mpfr 0.002164
+tessera 4 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 4 result surrogate_misfit 1.875853283940e-12
+# chiplet 64-71,160-167 busy: max 3%, mean 0.5% (waited 0s); load 7.07 6.28 6.71
+rcbase 5 solver gmres ilu iterations 289
+rcbase 5 time pde 0.110784 gram 0.052376 dense_solve 0.001277 mpfr 0.002085
+rcbase 5 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786678e-01
+rcbase 5 result surrogate_misfit 1.868527930972e-12
+tessera 5 solver cg icc iterations 136
+tessera 5 time pde 0.036922 gram 0.051666 dense_solve 0.001134 mpfr 0.002165
+tessera 5 result max_pde_error 3.559923e-05 coefficients 325 c00 2.227930786680e-01
+tessera 5 result surrogate_misfit 1.875853283940e-12

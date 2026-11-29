@@ -31,7 +31,7 @@ run() {
 # Alternate the arms so any drift in machine load hits both alike.
 for n in "${SIZES[@]}"; do
   for ((r = 1; r <= RUNS; r++)); do
-    tessera_wait_quiet
+    tessera_wait_quiet | tee -a "$RAW"
     for arm in "${ARMS[@]}"; do
       echo "$n $arm $r $(run "$arm" "$n")" | tee -a "$RAW"
     done

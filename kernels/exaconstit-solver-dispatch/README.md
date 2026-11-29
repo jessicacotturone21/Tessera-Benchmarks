@@ -32,20 +32,21 @@ Kernels and support code are compiled once and linked into both, with no LTO, so
 
 ## Results
 
-ms per solve, 3 reps, tol 1e-8, Jacobi-preconditioned (from the original README, 2026-09-30):
+`results/2026-11-12_050223.txt` (2026-11-12), pinned to CPU 64, median ms per solve over 5 rounds of 3 reps, tol
+1e-8, Jacobi-preconditioned:
 
 | elements | ndof | symmetric C | rw | base | speedup |
 |---|---|---|---|---|---|
-| 6³ | 1029 | yes | 16.3 | 30.8 | 1.89x |
-| 6³ | 1029 | no | 32.7 | 30.7 | 0.94x |
-| 10³ | 3993 | yes | 119.5 | 232.3 | 1.94x |
-| 10³ | 3993 | no | 231.0 | 232.7 | 1.01x |
-| 14³ | 10125 | yes | 463.4 | 1037.6 | 2.24x |
-| 14³ | 10125 | no | 1007.0 | 1037.8 | 1.03x |
+| 6³ | 1029 | yes | 16.1 | 31.2 | 1.94x |
+| 6³ | 1029 | no | 31.0 | 31.2 | 1.01x |
+| 10³ | 3993 | yes | 121.8 | 230.3 | 1.89x |
+| 10³ | 3993 | no | 230.0 | 230.8 | 1.00x |
+| 14³ | 10125 | yes | 470.7 | 1041.4 | 2.21x |
+| 14³ | 10125 | no | 1040.0 | 1041.2 | 1.00x |
 
-Operator applies to converge: CG 85/138/192, GMRES(30) 156/249/404. Three paired rounds at 10³: 1.93x median when
-symmetric, 1.02x when not. The asymmetric rows are the control. The guard fails, both arms run GMRES, and their
-checksums are identical. A 2026-10-30 smoke run after the move gave 1.91x and 1.00x at 6³.
+Operator applies to converge: CG 85/138/192, GMRES(30) 156/249/404. The asymmetric rows are the control: the guard
+fails, both arms run GMRES, and their checksums are identical. When symmetric, CG and GMRES stop at different
+iterates, so the checksums differ in the 7th–8th digit. The 2026-09-30 run (an earlier machine) gave 1.89–2.24x.
 
 **Why it works, unlike [../exaconstit-symmetric-btcb](../exaconstit-symmetric-btcb):** the payoff is structural. CG
 keeps 3 vectors. GMRES(m) keeps m + 1 and orthogonalizes against all of them, which costs O(m²·ndof) per restart cycle

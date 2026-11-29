@@ -31,24 +31,27 @@ No fact is stated: the Cholesky attempt is the check. OpenCV's source is not edi
 ./run.sh      # src/lm.cpp for n = 6 ... 400 unknowns, then the solve microbenchmarks
 ```
 
-## Results (2026-11-10, results/2026-11-10.txt)
+## Results (2026-11-12, results/2026-11-12_141010.txt)
 
-`src/lm.cpp`: `cv::LevMarq` end to end on a smooth least-squares problem with n unknowns and 2n residuals, best
-of 3, one core.
+`src/lm.cpp`: `cv::LevMarq` end to end on a smooth least-squares problem with n unknowns and 2n residuals, pinned to
+CPU 64; each run takes the best of 3 optimizations, and the table gives the median of 5 runs.
 
 | unknowns | geodesic | rcbase ms | tessera ms | manual ms | speedup (rcbase ÷ tessera) |
 |---|---|---|---|---|---|
-| 6 | off / on | 0.078 / 0.140 | 0.064 / 0.111 | 0.064 / 0.110 | 1.2x / 1.3x |
-| 20 | off / on | 0.504 / 0.988 | 0.108 / 0.193 | 0.108 / 0.184 | 4.7x / 5.1x |
-| 50 | off / on | 3.88 / 7.51 | 0.306 / 0.464 | 0.295 / 0.443 | 12.7x / 16.2x |
-| 160 | off / on | 119.9 / 235.7 | 7.31 / 10.08 | 7.17 / 10.01 | 16.4x / 23.4x |
-| 400 | off / on | 2063 / 4010 | 121.0 / 135.6 | 116.1 / 129.0 | 17.1x / 29.6x |
+| 6 | off / on | 0.040 / 0.076 | 0.033 / 0.059 | 0.032 / 0.060 | 1.2x / 1.3x |
+| 20 | off / on | 0.209 / 0.516 | 0.044 / 0.103 | 0.042 / 0.097 | 4.8x / 5.0x |
+| 50 | off / on | 2.22 / 4.34 | 0.139 / 0.245 | 0.132 / 0.227 | 15.9x / 17.7x |
+| 160 | off / on | 53.0 / 103.7 | 2.80 / 4.00 | 2.91 / 3.93 | 18.9x / 25.9x |
+| 400 | off / on | 888 / 1791 | 38.8 / 51.9 | 38.5 / 51.5 | 22.9x / 34.5x |
 
 - Same iterations in every arm. The solution (`sum(x)`) is the same as manual's to 12 digits, and the same as
   gxx's without geodesic acceleration; with it, the two solves' rounding differs from SVD's at about 1e-8.
-- gxx and rcbase are within 3% of each other, so the speedup is the rule's.
-- One solve on its own (`src/micro.cpp`): Cholesky is 3.8-9.2x faster than OpenCV's SVD at 2-6 unknowns, 16-30x at
-  8-12, and 75-90x at 50-500, with the same answer to 1e-14.
+- gxx and rcbase are within 2% of each other in every cell but one (n = 160 without geodesic, where gxx's runs
+  spread from 53 to 72 ms), so the speedup is the rule's.
+- At n = 20 and 50 the slow arms' runs spread by up to 25% (their fastest runs match a run the night before); the arms
+  were interleaved, and the ratios agree with that run's to within 4%.
+- One solve on its own (`src/micro.cpp`): Cholesky is 3.6-7.5x faster than OpenCV's SVD at 2-6 unknowns, 12-21x at
+  8-12, and 81-93x at 50-500, with the same answer to 1e-14.
 
 ## Caveats
 

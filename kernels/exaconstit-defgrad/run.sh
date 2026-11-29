@@ -58,7 +58,7 @@ EOF
 
   echo "== N=$n timing: $ROUNDS rounds, ${SECONDS_PER}s per measurement =="
   for ((r = 1; r <= ROUNDS; r++)); do
-    tessera_wait_quiet
+    tessera_wait_quiet >> "$RAW"
     for arm in "${ARMS[@]}"; do
       run "$arm" options.toml "$SECONDS_PER" | tail -1 | awk -v a="$arm" -v r="$r" -v n="$n" '{ print n, a, r, $3, $4 }' >> "$RAW"
     done

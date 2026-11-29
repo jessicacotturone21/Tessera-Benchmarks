@@ -18,8 +18,9 @@
 #
 # The MFEM functions the rules match are annotated in MFEM's own
 # linalg/densemat.hpp and linalg/kernels.hpp (annotations/mfem.patch), gated on
-# MFEM_ENABLE_TESSERA_ANNOTATIONS. MFEM is $MFEM_DIR (MFEM_USE_LAPACK=YES),
-# OpenBLAS supplies BLAS and LAPACK.
+# MFEM_ENABLE_TESSERA_ANNOTATIONS. MFEM is $MFEM_LAPACK_DIR
+# (MFEM_USE_LAPACK=YES; headers from $MFEM_DIR, see env.sh), OpenBLAS supplies
+# BLAS and LAPACK.
 #
 # rcbase is the control: it holds the compiler fixed so the annotation defines
 # are the only difference. gxx is the independent reference -- it is what
@@ -33,12 +34,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-require "libmfem.a" "$MFEM_DIR/libmfem.a"
+require "libmfem.a" "$MFEM_LAPACK_DIR/libmfem.a"
+MFEM_INC=("-I$MFEM_DIR" "-DMFEM_CONFIG_FILE=\"$MFEM_LAPACK_DIR/config/_config.hpp\"")
 require "OpenBLAS" "$OPENBLAS_DIR/lib"
 require "reactant-clang" "${RC[0]}"
 COMPILE_TIMEOUT="${COMPILE_TIMEOUT:-900}"
 ANNOT_DEFINES=(-DMFEM_ENABLE_TESSERA_ANNOTATIONS -DTESSERA_ENABLE_ANNOTATIONS)
-LINK=(-L"$MFEM_DIR" -lmfem -L"$OPENBLAS_DIR/lib" -lopenblas -Wl,-rpath,"$OPENBLAS_DIR/lib" -lrt -lm)
+LINK=(-L"$MFEM_LAPACK_DIR" -lmfem -L"$OPENBLAS_DIR/lib" -lopenblas -Wl,-rpath,"$OPENBLAS_DIR/lib" -lrt -lm)
 mkdir -p build
 
 # build <name> <arm>: src/<name>.cpp -> build/<name>_<arm>
@@ -47,7 +49,7 @@ build() {
   # -march=native in every Tessera-experiment arm, so codegen flags cannot
   # differ between them; reactant-clang does not vectorize small dense loops
   # at its default target.
-  local flags=(-O2 -std=c++17 -march=native "-I$MFEM_DIR" -Isrc)
+  local flags=(-O2 -std=c++17 -march=native "${MFEM_INC[@]}" -Isrc)
   if [[ $arm == gxx ]]; then
     g++ "${flags[@]}" -c "src/$name.cpp" -o "$obj" > "$log" 2>&1 || { tail -20 "$log" >&2; exit 1; }
   else
@@ -71,7 +73,7 @@ build() {
 # The gate experiments were measured as documented in each file: plain
 # g++ -O2, no -march=native.
 build_plain() {
-  g++ -O2 -std=c++17 "-I$MFEM_DIR" "src/$1.cpp" "${LINK[@]}" -o "build/$1_gxx"
+  g++ -O2 -std=c++17 "${MFEM_INC[@]}" "src/$1.cpp" "${LINK[@]}" -o "build/$1_gxx"
   echo "  built build/$1_gxx"
 }
 

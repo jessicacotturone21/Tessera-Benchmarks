@@ -34,15 +34,17 @@ loop, which is why the choice is made per call.
 ./run.sh      # emboss and two dense convolutions on a 1600x1200 image
 ```
 
-## Results (2026-11-10, results/2026-11-10.txt)
+## Results (2026-11-12, results/2026-11-12_051814.txt)
 
-Best of 3, one core; every output is byte for byte the same as gxx's (raw 16-bit RGBA).
+Pinned to CPU 64, median of 5; every output is byte for byte the same as gxx's (raw 16-bit RGBA).
 
 | operation | gxx s | rcbase s | tessera s | manual s | speedup (rcbase ÷ tessera) |
 |---|---|---|---|---|---|
-| `-emboss 31` (sparse kernel) | 28.38 | 28.78 | 1.63 | 1.66 | 17.7x |
-| `-edge 15` (dense) | 6.58 | 6.62 | 6.61 | 6.56 | 1.0x |
-| `-blur 0x6` (separable kernel list) | 1.28 | 1.29 | 1.28 | 1.28 | 1.0x |
+| `-emboss 31` (sparse kernel) | 17.06 | 17.00 | 0.43 | 0.43 | 39.5x |
+| `-edge 15` (dense) | 4.11 | 4.12 | 4.11 | 4.12 | 1.0x |
+| `-blur 0x6` (separable kernel list) | 0.61 | 0.61 | 0.61 | 0.61 | 1.0x |
+
+The 2026-11-10 run, on a loaded 24-core VM, gave 17.7x for emboss (28.78 s → 1.63 s).
 
 ## Caveats
 

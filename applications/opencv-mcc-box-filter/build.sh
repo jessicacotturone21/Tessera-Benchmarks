@@ -88,7 +88,10 @@ done
 cp "$SRC" build/wiener_filter.manual.cpp
 (cd build && patch -s wiener_filter.manual.cpp < "$HERE/src/wiener_filter.manual.patch")
 cmd=${COMPILE//"$OBJ"/$HERE/build/wiener_manual.o}
-cmd=${cmd//"$SRC"/$HERE/build/wiener_filter.manual.cpp}
+# ninja names the source by whatever path CMake was given (which may reach
+# OPENCV_SRC through a symlink), so match the path's tail, not "$SRC".
+cmd=$(sed "s#[^ ]*/modules/objdetect/src/mcc/wiener_filter\.cpp#$HERE/build/wiener_filter.manual.cpp#" <<< "$cmd")
+grep -q "$HERE/build/wiener_filter.manual.cpp" <<< "$cmd" || { echo "wiener_filter.cpp not found in ninja's compile command" >&2; exit 1; }
 # The copy lives in build/, so its quote includes need the original's directory.
 (cd "$OPENCV_BUILD" && bash -c "$cmd -iquote $OPENCV_SRC/modules/objdetect/src/mcc")
 relink manual "$HERE/build/wiener_manual.o"

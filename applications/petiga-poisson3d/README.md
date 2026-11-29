@@ -22,15 +22,18 @@ MAT_SPD + KSPCG. The demo, `$PETIGA_DIR/demo/Poisson3D.c`, is compiled unmodifie
 
 ## Results
 
-`results/2026-10-30_034310.txt`, medians of 3, plugin built from Enzyme-JaX 8f7fd6ecd:
+`results/2026-11-12_060325.txt` (2026-11-12), pinned to CPU 64, medians of 5, plugin built from Enzyme-JaX
+21add01a1390:
 
 | elements | KSPSolve rcbase | KSPSolve tessera | speedup | total rcbase | total tessera | speedup | iterations |
 |---|---|---|---|---|---|---|---|
-| 96³ | 1.513 s | 0.982 s | 1.54x | 3.348 s | 2.710 s | 1.24x | 37 → 38 |
-| 128³ | 5.843 s | 2.664 s | 2.19x | 10.190 s | 6.812 s | 1.50x | 60 → 45 |
+| 96³ | 1.490 s | 0.980 s | 1.52x | 3.326 s | 2.672 s | 1.24x | 37 → 38 |
+| 128³ | 5.867 s | 2.725 s | 2.15x | 10.230 s | 6.781 s | 1.51x | 60 → 45 |
+
+The 2026-10-30 run (medians of 3) gave the same: 1.54x and 2.19x for the solve, 1.24x and 1.50x in total.
 
 The reconnaissance emulated this rewrite with `-ksp_type cg -pc_type icc` (`../../reconnaissance/option-runs/petiga_results.txt`)
-and estimated 1.34x end to end at 128³; the Tessera build gives 1.50x.
+and estimated 1.34x end to end at 128³; the Tessera build gives 1.51x.
 
 Caveat from the reconnaissance: PETSc 3.18+ clears MAT_SPD when a matrix is reassembled. PetIGA's Poisson.c and
 Laplace.c set it before assembly, so the authors' own statement of the fact is silently lost.

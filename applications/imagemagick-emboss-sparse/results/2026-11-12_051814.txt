@@ -1,0 +1,116 @@
+# measured: 2026-11-12 05:18:14 CST on AMD Ryzen Threadripper PRO 7995WX 96-Cores, 192 threads
+# load: 5.18 5.19 5.24; single-thread runs pinned to CPU 64, 8-thread runs to 64-71
+# repositories:
+#   Tessera-Benchmarks   ac9f44357cb3 main +20 modified
+#   Enzyme-JaX           21add01a1390 tessera/preserving-properties
+#   Reactant             25e6791c0ffc tessera/preserving-properties
+#   petsc                3dea156cdc4d tessera-annotations +2 modified
+#   PetIGA               cc362e1e6fd3 master +1 modified
+#   mfem                 1c19aba72a2b master +8 modified
+#   mpfr                 f32587226978 master +4 modified
+#   mpfi                 918adeef5e93 master +1 modified
+#   fplll                a8dedce38468 
+#   sollya               f7f449cc4f85 master +1 modified
+#   gawk                 027ebff56b83 
+#   libmesh              a8b8c28a9496 devel +1 modified
+#   ExaConstit           371d3cbeced5 exaconstit-dev
+#   exaconstit-mfem      a6bb7b7c2717 exaconstit-dev +2 modified
+#   opencv               370175b3bd5b 
+#   ImageMagick6         06e14ba2eaf1  +6 modified
+#   AMG                  3ada8a128e31  +1 modified
+#   graphviz             6752fbc59ad8 
+#   jburkardt-c          afff376e712b 
+# binaries built:
+#   reactant-clang       2026-11-12 02:34
+#   libClangReactant-24.so 2026-11-12 02:34
+#   enzymexlamlir-opt    2026-11-12 02:31
+#   mlir-translate       2026-11-12 01:56
+# gcc 13.3.0; Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2) (gawk, Sollya: shared files); mpirun (Open MPI) 4.1.6
+# protocol: 5 runs per arm, arms interleaved, median [min, max]; each run waits until every CPU on chiplet 64-71,160-167 is below 50% busy
+# chiplet 64-71,160-167 busy: max 4%, mean 0.4% (waited 0s); load 5.18 5.19 5.24
+raw -emboss 31 run 1 gxx 17.10
+raw -emboss 31 run 1 rcbase 17.11
+raw -emboss 31 run 1 tessera 0.42
+raw -emboss 31 run 1 manual 0.42
+# chiplet 64-71,160-167 busy: max 6%, mean 0.4% (waited 0s); load 5.31 5.22 5.25
+raw -emboss 31 run 2 gxx 17.08
+raw -emboss 31 run 2 rcbase 17.11
+raw -emboss 31 run 2 tessera 0.44
+raw -emboss 31 run 2 manual 0.44
+# chiplet 64-71,160-167 busy: max 4%, mean 1.1% (waited 0s); load 5.29 5.23 5.25
+raw -emboss 31 run 3 gxx 17.06
+raw -emboss 31 run 3 rcbase 17.00
+raw -emboss 31 run 3 tessera 0.43
+raw -emboss 31 run 3 manual 0.43
+# chiplet 64-71,160-167 busy: max 1%, mean 0.0% (waited 0s); load 5.42 5.27 5.26
+raw -emboss 31 run 4 gxx 16.88
+raw -emboss 31 run 4 rcbase 16.91
+raw -emboss 31 run 4 tessera 0.43
+raw -emboss 31 run 4 manual 0.43
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.26 5.25 5.26
+raw -emboss 31 run 5 gxx 16.88
+raw -emboss 31 run 5 rcbase 16.90
+raw -emboss 31 run 5 tessera 0.43
+raw -emboss 31 run 5 manual 0.43
+-emboss 31 gxx      17.06 [16.88, 17.1] s        output vs gxx: identical
+-emboss 31 rcbase   17 [16.9, 17.11] s           output vs gxx: identical
+-emboss 31 tessera  0.43 [0.42, 0.44] s          output vs gxx: identical
+-emboss 31 manual   0.43 [0.42, 0.44] s          output vs gxx: identical
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.23 5.24 5.25
+raw -edge 15 run 1 gxx 4.11
+raw -edge 15 run 1 rcbase 4.12
+raw -edge 15 run 1 tessera 4.11
+raw -edge 15 run 1 manual 4.12
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.29 5.25 5.26
+raw -edge 15 run 2 gxx 4.10
+raw -edge 15 run 2 rcbase 4.13
+raw -edge 15 run 2 tessera 4.13
+raw -edge 15 run 2 manual 4.16
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.23 5.24 5.25
+raw -edge 15 run 3 gxx 4.13
+raw -edge 15 run 3 rcbase 4.12
+raw -edge 15 run 3 tessera 4.11
+raw -edge 15 run 3 manual 4.11
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.38 5.27 5.27
+raw -edge 15 run 4 gxx 4.12
+raw -edge 15 run 4 rcbase 4.12
+raw -edge 15 run 4 tessera 4.11
+raw -edge 15 run 4 manual 4.12
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.19 5.24 5.26
+raw -edge 15 run 5 gxx 4.11
+raw -edge 15 run 5 rcbase 4.12
+raw -edge 15 run 5 tessera 4.11
+raw -edge 15 run 5 manual 4.12
+-edge 15   gxx      4.11 [4.1, 4.13] s           output vs gxx: identical
+-edge 15   rcbase   4.12 [4.12, 4.13] s          output vs gxx: identical
+-edge 15   tessera  4.11 [4.11, 4.13] s          output vs gxx: identical
+-edge 15   manual   4.12 [4.11, 4.16] s          output vs gxx: identical
+# chiplet 64-71,160-167 busy: max 1%, mean 0.2% (waited 0s); load 5.27 5.26 5.26
+raw -blur 0x6 run 1 gxx 0.61
+raw -blur 0x6 run 1 rcbase 0.61
+raw -blur 0x6 run 1 tessera 0.61
+raw -blur 0x6 run 1 manual 0.60
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.27 5.26 5.26
+raw -blur 0x6 run 2 gxx 0.61
+raw -blur 0x6 run 2 rcbase 0.61
+raw -blur 0x6 run 2 tessera 0.61
+raw -blur 0x6 run 2 manual 0.61
+# chiplet 64-71,160-167 busy: max 2%, mean 0.2% (waited 0s); load 5.25 5.25 5.26
+raw -blur 0x6 run 3 gxx 0.61
+raw -blur 0x6 run 3 rcbase 0.61
+raw -blur 0x6 run 3 tessera 0.61
+raw -blur 0x6 run 3 manual 0.61
+# chiplet 64-71,160-167 busy: max 0%, mean 0.1% (waited 0s); load 5.31 5.26 5.26
+raw -blur 0x6 run 4 gxx 0.61
+raw -blur 0x6 run 4 rcbase 0.61
+raw -blur 0x6 run 4 tessera 0.62
+raw -blur 0x6 run 4 manual 0.60
+# chiplet 64-71,160-167 busy: max 0%, mean 0.0% (waited 0s); load 5.28 5.26 5.26
+raw -blur 0x6 run 5 gxx 0.61
+raw -blur 0x6 run 5 rcbase 0.61
+raw -blur 0x6 run 5 tessera 0.61
+raw -blur 0x6 run 5 manual 0.62
+-blur 0x6  gxx      0.61 [0.61, 0.61] s          output vs gxx: identical
+-blur 0x6  rcbase   0.61 [0.61, 0.61] s          output vs gxx: identical
+-blur 0x6  tessera  0.61 [0.61, 0.62] s          output vs gxx: identical
+-blur 0x6  manual   0.61 [0.6, 0.62] s           output vs gxx: identical

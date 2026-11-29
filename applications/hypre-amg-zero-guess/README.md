@@ -30,19 +30,27 @@ patches are kept here.
 ./run.sh      # problem 1 at 80³ and 120³, problem 2 (time-dependent) at 60³
 ```
 
-## Results (2026-11-10, results/2026-11-10.txt)
+## Results (2026-11-12, results/2026-11-12_225835.txt)
 
-Solve-phase CPU time, best of 3, one core. Iterations and final residuals are identical in every arm.
+Pinned to CPU 64, median of 5. Iterations and final residuals are identical in every arm. Solve phase: the proxy
+app's own CPU time for the PCG solve. Whole run: wall time of the process (problem generation, AMG setup, the solve);
+the binary is built without MPI, so there is no MPI start-up in it.
 
-| problem | gxx s | rcbase s | tessera s | manual s | speedup (rcbase ÷ tessera) |
-|---|---|---|---|---|---|
-| 1, 80³ | 3.75 | 3.77 | 3.26 | 3.22 | 1.15x |
-| 1, 120³ | 12.47 | 12.32 | 10.95 | 10.95 | 1.13x |
-| 2, 60³ (214 iterations) | 20.69 | 20.88 | 18.67 | 19.46 | 1.12x |
+| problem | | gxx s | rcbase s | tessera s | manual s | speedup (rcbase ÷ tessera) | manual's |
+|---|---|---|---|---|---|---|---|
+| 1, 80³ (21 iterations) | solve | 0.983 | 0.850 | 0.798 | 0.742 | 1.06x | 1.15x |
+| | whole run | 1.880 | 1.747 | 1.701 | 1.640 | 1.03x | 1.07x |
+| 1, 120³ (21 iterations) | solve | 3.709 | 3.269 | 3.013 | 2.821 | 1.08x | 1.16x |
+| | whole run | 6.872 | 6.440 | 6.208 | 6.000 | 1.04x | 1.07x |
+| 2, 60³ (214 iterations) | solve | 6.409 | 5.772 | 5.575 | 5.261 | 1.04x | 1.10x |
+| | whole run | 6.502 | 5.863 | 5.668 | 5.353 | 1.03x | 1.10x |
+
+The earlier run of the same day (`results/2026-11-12_053313.txt`, solve phase only) gave 1.02–1.08x.
 
 ## Caveats
 
-- The machine was loaded (load average 10-11 on 24 cores) during these runs; in quieter runs problem 1 gave
-  1.16-1.19x, and problem 2 1.06x for tessera against 1.10x for manual. The helper checks every sweep, not only the
-  first, so it can cost slightly more than the hand version.
+- Tessera gets about half of the hand version's gain here. The helper checks every sweep, not only the first, so it
+  costs more than the hand version. The 2026-11-10 run, on a loaded 24-core VM, gave 1.12-1.15x for tessera, close to
+  manual; why the gap to manual is wider on this machine has not been looked into.
+- gxx is 12-16% slower than rcbase on this machine (it was equal on the VM). Quote rcbase vs tessera.
 - AMG's figures of merit include the setup phase, which this doesn't change.

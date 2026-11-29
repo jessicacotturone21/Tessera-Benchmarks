@@ -26,6 +26,23 @@ measurable.
 ./run.sh [rounds] [benchmark ...]
 ```
 
+## Results
+
+`results/2026-11-12_042506.txt` (2026-11-12), pinned to CPU 64, median ns per op over 5 rounds; speedup = rcbase /
+annotated:
+
+| rule | 53 bits | 256 bits | 1024 bits |
+|---|---|---|---|
+| `mul(rop, x, x) -> sqr` | 1.14x (4.1 → 3.6) | 1.25x (17.5 → 14.0) | 0.98x (103.6 → 105.7) |
+| `pow_ui(rop, x, 2) -> sqr` | 1.46x (5.1 → 3.5) | 1.11x (15.4 → 13.9) | 1.01x (107.0 → 106.4) |
+| `add(mul(...), z) -> fma` | 0.44x (9.3 → 21.1) | 0.58x (34.4 → 59.8) | 0.53x (162.7 → 305.5) |
+
+The sqr rules gain at low precision and nothing at 1024 bits. fma is about twice as slow at every precision (see
+`src/mpfr_fma_bench.c`: it forms the exact double-width product). At 256 bits its final value differs from the other
+arms in the last digits (…720 → …754), as expected: fma rounds once where mul then add rounds twice. The four
+nested-producer rules (div_shift, mul_shift, mul_neg, add_zero), which do not fire (below), measure 0.87–1.05x: the
+annotated arm calls the same functions as rcbase, so that spread is noise and code layout, not a rewrite.
+
 ## The nested-producer rules no longer fire
 
 Every rule whose pattern nests a call that produces an operand (`set_ui_2exp(...)` inside `div`, `mul`, `add`) stopped

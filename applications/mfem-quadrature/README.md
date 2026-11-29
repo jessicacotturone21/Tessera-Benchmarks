@@ -28,7 +28,7 @@ trilinear hex, MFEM's usual "linear" mesh, need not be affine), and `Integration
 
 Gauss–Legendre with n points per direction is exact to degree 2n − 1. That makes every rewrite exact: the solutions
 agree to solver tolerance, and in the examples the iteration counts match. mg-abs-l1-jacobi's counts differ (47 vs 45
-at p = 2) with the same L² error to every printed digit: its smoother is |A|·1, computed by `AbsMult` from the partially
+at p = 2 on one rank, up to 60 vs 47 on eight) with the same L² error to every printed digit at p = 1–2: its smoother is |A|·1, computed by `AbsMult` from the partially
 assembled operator's values at the quadrature points, and a sum of absolute values there depends on the points even
 though A does not.
 
@@ -60,26 +60,35 @@ Where several integrators reach one add, the fact holds there only if every one 
 `examples` runs every serial program against MFEM built with `-march=native` and against `$MFEM_NOARCH_DIR` (built
 without it), from the same objects. The long modes are resumable; see the top of `run.sh`.
 
-## Results (2026-10-18, earlier version)
+## Results (2026-11-12)
 
-Measured before the facts moved into MFEM's header, when each program stated them in its own lines
-(`TESSERA_GUARANTEES("affine_coefficients(a)")` before each add). The rewrites, and so the rules each integrator ends
-up with, are the same; the numbers are to be rerun with the current build.
+With the facts stated by MFEM's integrator constructors and the programs unmodified; pinned to CPU 64 (8-rank runs to
+CPUs 64–71), medians of 3 interleaved rounds, wall time of the whole run, rcbase → annotated.
 
-MFEM's examples, wall time of the whole run, `results/2026-10-18_examples.txt` (native MFEM; noarch is within a few
-percent of it):
+MFEM's examples, `results/2026-11-12_071742_examples.txt`, MFEM built with -march=native (without it, in brackets):
 
 | program | configurations | speedup | note |
 |---|---|---|---|
-| ex1 | fichera/beam, p = 1–4, PA | 1.22–2.12x | largest at p = 2 |
-| ex1 | fichera, p = 2–3, sparse | 1.12–1.19x | |
-| ex26 | multigrid, 4 configurations | 1.33–1.41x | |
-| ex14 | fichera/beam, p = 1–4 | 1.06–1.14x | |
+| ex1 | fichera/beam, p = 1–4, PA | 1.24–1.76x (1.24–2.18x) | largest at p = 2 |
+| ex1 | fichera, p = 2–3, sparse | 1.16–1.22x (1.17–1.22x) | |
+| ex26 | multigrid, 4 configurations | 1.31–1.37x (1.31–1.38x) | |
+| ex14 | fichera/beam, p = 1–4 | 1.02–1.11x (1.02–1.14x) | 1.02x at p = 1 |
 
-Miniapp, wall time, 1 and 8 ranks (`results/2026-10-18_mg-abs-l1-jacobi.txt`): mg-abs-l1-jacobi 1.18–2.02x. On the
+Every configuration takes the same number of iterations in both arms, and the solutions agree to 6.5e-8 or better.
+
+Miniapp mg-abs-l1-jacobi, 1 and 8 ranks (`results/2026-11-12_065125_mg-abs-l1-jacobi.txt`): **1.18–1.64x**. On the
 **Kershaw** mesh, which is not affine, the check fails and both arms run MFEM's rule: 1.01x. That is the check's cost
-and the control. (`results/2026-10-18_abs-l1-jacobi.txt`, 1.17–2.30x, was measured with a fact stated before
-abs-l1-jacobi's one add, which is false under `-i maxwell`; it is withdrawn.)
+and the control. The annotated arm needs fewer multigrid iterations in five of the six affine configurations (35 → 30,
+47 → 45, 92 → 88, 39 → 32, 60 → 47), because the AbsMult smoother sums |values| at the quadrature points, so it changes
+with the rule; the L2 errors are identical at p = 1–2 and of the same size (1e-10) at p = 4 and 8.
+
+Miniapp abs-l1-jacobi (`results/2026-11-12_060942_abs-l1-jacobi.txt`): **no rewrite**, 0.97–1.05x, as expected. Its
+mass, diffusion and SumIntegrator integrators reach one add through a merge, and a fact survives a merge only if every
+incoming value has it. (The 2026-10-18 run, 1.17–2.30x, stated a fact before that add which is false under
+`-i maxwell`; it is withdrawn.)
+
+The 2026-10-18 runs (an earlier machine, facts stated in each program's own lines) gave ex1 PA 1.22–2.12x, ex1 sparse
+1.12–1.19x, ex26 1.33–1.41x, ex14 1.06–1.14x and mg-abs-l1-jacobi 1.18–2.02x.
 
 With partial assembly every CG iteration applies the operator at the quadrature points, so fewer points speed up the
 solve itself. With a sparse matrix only assembly is faster, which is why ex1 gains less without `-pa`.

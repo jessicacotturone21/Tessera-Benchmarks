@@ -24,7 +24,7 @@ RAW="results/$(date +%F_%H%M%S).txt"
 { tessera_header; echo "# MPFR microbenchmarks, $(date), CPU $CPU, $ROUNDS rounds, load $(cut -d' ' -f1-3 /proc/loadavg)"; } | tee "$RAW"
 for b in "${BENCHES[@]}"; do
   for ((r = 1; r <= ROUNDS; r++)); do
-    tessera_wait_quiet
+    tessera_wait_quiet | tee -a "$RAW"
     for arm in gxx rcbase annotated; do
       taskset -c "$CPU" "build/${b}_$arm" | sed "s/^/$b $arm $r /" | tee -a "$RAW"
     done
