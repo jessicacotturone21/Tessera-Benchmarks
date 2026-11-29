@@ -29,10 +29,12 @@
 // dist[0..n-1], FLT_MAX where unreachable. Reads the graph, writes dist.
 __attribute__((tessera_op("gv.dijkstra_f(vertex, graph, n, dist)"),
                tessera_unchanged("graph"))) void
-dijkstra_f(int vertex, __attribute__((noescape)) vtx_data *graph, int n, float *dist);
+dijkstra_f(int vertex, __attribute__((noescape)) vtx_data *graph, int n,
+           float *dist);
 
 #if TESSERA_GRAPH_BFS == 2
-#pragma optimize "gv.dijkstra_f(vertex, graph, n, dist) -> w = tl.uniform_length(graph, n); tl.sssp_given_length(w, vertex, graph, n, dist)"
+#pragma optimize                                                               \
+    "gv.dijkstra_f(vertex, graph, n, dist) -> w = tl.uniform_length(graph, n); tl.sssp_given_length(w, vertex, graph, n, dist)"
 // stress.c's all-pairs loop, kept out of line so that its loop sees the graph
 // as a parameter. The hoisting pass moves the check only if nothing in the
 // loop may write the graph; it knows the loop's stores into the distance
@@ -41,7 +43,8 @@ dijkstra_f(int vertex, __attribute__((noescape)) vtx_data *graph, int n, float *
 __attribute__((noinline)) static float *
 compute_weighted_apsp_packed(vtx_data *graph, int n);
 #else
-#pragma optimize "gv.dijkstra_f(vertex, graph, n, dist) -> tl.sssp_checked(vertex, graph, n, dist)"
+#pragma optimize                                                               \
+    "gv.dijkstra_f(vertex, graph, n, dist) -> tl.sssp_checked(vertex, graph, n, dist)"
 #endif
 
 // The original, through a volatile pointer so the rule above does not turn
@@ -52,7 +55,8 @@ static void (*volatile tl_dijkstra_f_orig)(int, vtx_data *, int,
 // The length every edge of the n-vertex graph has, if they all have the same
 // length w > 0, no edge is a self-loop, and n sums of w stay below FLT_MAX;
 // otherwise 0. Reads only. O(vertices + edges).
-__attribute__((pure_tessera_op("tl.uniform_length(graph, n)"), noinline)) static float
+__attribute__((pure_tessera_op("tl.uniform_length(graph, n)"),
+               noinline)) static float
 tl_uniform_length(vtx_data *graph, int n) {
   float w = 0;
   for (int i = 0; i < n; i++) {
@@ -76,8 +80,7 @@ tl_uniform_length(vtx_data *graph, int n) {
 
 // Breadth-first search with every edge of length w: the same dist as
 // dijkstra_f, as w is added once per edge along a path with fewest edges.
-static void tl_bfs_f(int vertex, vtx_data *graph, int n, float w,
-                     float *dist) {
+static void tl_bfs_f(int vertex, vtx_data *graph, int n, float w, float *dist) {
   int *queue = (int *)malloc(sizeof(int) * (size_t)n);
   for (int i = 0; i < n; i++)
     dist[i] = FLT_MAX;
@@ -101,7 +104,8 @@ static void tl_bfs_f(int vertex, vtx_data *graph, int n, float w,
 // Per call: check, then BFS or the original.
 __attribute__((tessera_op("tl.sssp_checked(vertex, graph, n, dist)"),
                tessera_unchanged("graph"), noinline)) static void
-tl_sssp_checked(int vertex, __attribute__((noescape)) vtx_data *graph, int n, float *dist) {
+tl_sssp_checked(int vertex, __attribute__((noescape)) vtx_data *graph, int n,
+                float *dist) {
   float w = tl_uniform_length(graph, n);
   if (w > 0)
     tl_bfs_f(vertex, graph, n, w, dist);
@@ -112,7 +116,8 @@ tl_sssp_checked(int vertex, __attribute__((noescape)) vtx_data *graph, int n, fl
 // With the check's result w (0: lengths differ): BFS or the original.
 __attribute__((tessera_op("tl.sssp_given_length(w, vertex, graph, n, dist)"),
                tessera_unchanged("graph"), noinline)) static void
-tl_sssp_given_length(float w, int vertex, __attribute__((noescape)) vtx_data *graph, int n,
+tl_sssp_given_length(float w, int vertex,
+                     __attribute__((noescape)) vtx_data *graph, int n,
                      float *dist) {
   if (w > 0)
     tl_bfs_f(vertex, graph, n, w, dist);

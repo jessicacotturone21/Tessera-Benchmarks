@@ -41,5 +41,6 @@ tl_solve_spd_first(cv::InputArray A, cv::InputArray b, cv::OutputArray x,
   return tl_cv_solve(A, b, x, flags);
 }
 
-#pragma optimize "if flags == 1, cv.solve(A, b, x, flags) -> tl.solve_spd_first(A, b, x, flags)"
+#pragma optimize                                                               \
+    "if flags == 1, cv.solve(A, b, x, flags) -> tl.solve_spd_first(A, b, x, flags)"
 #endif

@@ -23,18 +23,16 @@
 
 // Begin demo
 
-#include <dolfin.h>
-#include "TentativeVelocity.h"
 #include "PressureUpdate.h"
+#include "TentativeVelocity.h"
 #include "VelocityUpdate.h"
+#include <dolfin.h>
 
 using namespace dolfin;
 
 // Define noslip domain
-class NoslipDomain : public SubDomain
-{
-  bool inside(const Array<double>& x, bool on_boundary) const
-  {
+class NoslipDomain : public SubDomain {
+  bool inside(const Array<double> &x, bool on_boundary) const {
     return (on_boundary &&
             (x[0] < DOLFIN_EPS || x[1] < DOLFIN_EPS ||
              (x[0] > 0.5 - DOLFIN_EPS && x[1] > 0.5 - DOLFIN_EPS)));
@@ -42,38 +40,35 @@ class NoslipDomain : public SubDomain
 };
 
 // Define inflow domain
-class InflowDomain : public SubDomain
-{
-  bool inside(const Array<double>& x, bool on_boundary) const
-  { return x[1] > 1.0 - DOLFIN_EPS; }
+class InflowDomain : public SubDomain {
+  bool inside(const Array<double> &x, bool on_boundary) const {
+    return x[1] > 1.0 - DOLFIN_EPS;
+  }
 };
 
 // Define inflow domain
-class OutflowDomain : public SubDomain
-{
-  bool inside(const Array<double>& x, bool on_boundary) const
-  { return x[0] > 1.0 - DOLFIN_EPS; }
+class OutflowDomain : public SubDomain {
+  bool inside(const Array<double> &x, bool on_boundary) const {
+    return x[0] > 1.0 - DOLFIN_EPS;
+  }
 };
 
 // Define pressure boundary value at inflow
-class InflowPressure : public Expression
-{
+class InflowPressure : public Expression {
 public:
-
   // Constructor
   InflowPressure() : t(0) {}
 
   // Evaluate pressure at inflow
-  void eval(Array<double>& values, const Array<double>& x) const
-  { values[0] = sin(3.0*t); }
+  void eval(Array<double> &values, const Array<double> &x) const {
+    values[0] = sin(3.0 * t);
+  }
 
   // Current time
   double t;
-
 };
 
-int main()
-{
+int main() {
   // Print log messages only from the root process in parallel
   parameters["std_out_all_processes"] = false;
 
@@ -96,14 +91,14 @@ int main()
   // Define subdomains for boundary conditions
   auto noslip_domain = std::make_shared<NoslipDomain>();
   auto inflow_domain = std::make_shared<InflowDomain>();
-  auto outflow_domain = std::make_shared<OutflowDomain>() ;
+  auto outflow_domain = std::make_shared<OutflowDomain>();
 
   // Define boundary conditions
   DirichletBC noslip(V, zero_vector, noslip_domain);
   DirichletBC inflow(Q, p_in, inflow_domain);
   DirichletBC outflow(Q, zero, outflow_domain);
-  std::vector<DirichletBC*> bcu = {&noslip};
-  std::vector<DirichletBC*> bcp = {{&inflow, &outflow}};
+  std::vector<DirichletBC *> bcu = {&noslip};
+  std::vector<DirichletBC *> bcp = {{&inflow, &outflow}};
 
   // Create functions
   auto u0 = std::make_shared<Function>(V);
@@ -123,9 +118,15 @@ int main()
   VelocityUpdate::LinearForm L3(V);
 
   // Set coefficients
-  a1.k = k; L1.k = k; L1.u0 = u0; L1.f = f;
-  L2.k = k; L2.u1 = u1;
-  L3.k = k; L3.u1 = u1; L3.p1 = p1;
+  a1.k = k;
+  L1.k = k;
+  L1.u0 = u0;
+  L1.f = f;
+  L2.k = k;
+  L2.u1 = u1;
+  L3.k = k;
+  L3.u1 = u1;
+  L3.p1 = p1;
 
   // Assemble matrices
   Matrix A1, A2, A3;
@@ -137,7 +138,8 @@ int main()
   Vector b1, b2, b3;
 
   // Use amg preconditioner if available
-  const std::string prec(has_krylov_solver_preconditioner("amg") ? "amg" : "default");
+  const std::string prec(has_krylov_solver_preconditioner("amg") ? "amg"
+                                                                 : "default");
 
   // Create files for storing solution
   File ufile("results/velocity.pvd");
@@ -145,8 +147,7 @@ int main()
 
   // Time-stepping
   double t = dt;
-  while (t < T + DOLFIN_EPS)
-  {
+  while (t < T + DOLFIN_EPS) {
     // Update pressure boundary condition
     p_in->t = t;
 
@@ -161,8 +162,7 @@ int main()
     // Pressure correction
     begin("Computing pressure correction");
     assemble(b2, L2);
-    for (std::size_t i = 0; i < bcp.size(); i++)
-    {
+    for (std::size_t i = 0; i < bcp.size(); i++) {
       bcp[i]->apply(A2, b2);
       bcp[i]->apply(*p1->vector());
     }

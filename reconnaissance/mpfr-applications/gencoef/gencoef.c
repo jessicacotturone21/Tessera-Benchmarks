@@ -1,22 +1,24 @@
-// This is part of SLEEF, written by Naoki Shibata. http://shibatch.sourceforge.net
+// This is part of SLEEF, written by Naoki Shibata.
+// http://shibatch.sourceforge.net
 
-// Since the original code for simplex algorithm is developed by Haruhiko Okumura and
-// the code is distributed under the Creative Commons Attribution 4.0 International License,
-// the contents under this directory are also distributed under the same license.
+// Since the original code for simplex algorithm is developed by Haruhiko
+// Okumura and the code is distributed under the Creative Commons
+// Attribution 4.0 International License, the contents under this directory are
+// also distributed under the same license.
 
+#include <float.h>
+#include <math.h>
+#include <mpfr.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <string.h>
-#include <math.h>
-#include <float.h>
 #include <time.h>
-#include <mpfr.h>
 
-//#include "sp.h"
+// #include "sp.h"
 #include "dp.h"
-//#include "ld.h"
-//#include "qp.h"
+// #include "ld.h"
+// #include "qp.h"
 
 #undef VERBOSE
 
@@ -24,7 +26,7 @@
 
 #define EPS 1e-50
 
-#define PREC2 (PREC_TARGET*4)
+#define PREC2 (PREC_TARGET * 4)
 
 #ifndef P
 #define P 1
@@ -46,8 +48,11 @@ char *mpfrToStr(mpfr_t m) {
   char *s = mpfr_get_str(NULL, &e, 10, 0, fra, GMP_RNDN);
 
   char *ret = malloc(strlen(s) + 20);
-  
-  if (mpfr_sgn(m) == -1) ret[0] = '-'; else ret[0] = '+';
+
+  if (mpfr_sgn(m) == -1)
+    ret[0] = '-';
+  else
+    ret[0] = '+';
   ret[1] = '0';
   ret[2] = '.';
 
@@ -67,27 +72,28 @@ double countULP(mpfr_t d, mpfr_t c) {
   mpfr_inits(fry, frw, NULL);
 
   double c2 = mpfr_get_d(c, GMP_RNDN);
-  if (c2 == 0 && mpfr_cmp_d(d, 0) != 0) return 10000;
+  if (c2 == 0 && mpfr_cmp_d(d, 0) != 0)
+    return 10000;
 
   long e;
   mpfr_get_d_2exp(&e, c, GMP_RNDN);
-  mpfr_set_ui_2exp(frw, 1, e-PREC_TARGET, GMP_RNDN);
+  mpfr_set_ui_2exp(frw, 1, e - PREC_TARGET, GMP_RNDN);
 
   mpfr_sub(fry, d, c, GMP_RNDN);
   mpfr_div(fry, fry, frw, GMP_RNDN);
   double u = fabs(mpfr_get_d(fry, GMP_RNDN));
 
   mpfr_clears(fry, frw, NULL);
-  
+
   return u;
 }
 
 void func(mpfr_t s, mpfr_t x, mpfr_t *coef, int n) {
   mpfr_set_prec(s, PREC_TARGET);
-  mpfr_set(s, coef[n-1], GMP_RNDN);
-  
-  for(int i=n-1;i>0;i--) {
-    if (i == L-1) {
+  mpfr_set(s, coef[n - 1], GMP_RNDN);
+
+  for (int i = n - 1; i > 0; i--) {
+    if (i == L - 1) {
       mpfr_t t;
       mpfr_init2(t, PREC2);
       mpfr_set(t, s, GMP_RNDN);
@@ -96,16 +102,15 @@ void func(mpfr_t s, mpfr_t x, mpfr_t *coef, int n) {
       mpfr_clear(t);
     }
     mpfr_mul(s, s, x, GMP_RNDN);
-    mpfr_add(s, s, coef[i-1], GMP_RNDN);
+    mpfr_add(s, s, coef[i - 1], GMP_RNDN);
   }
 }
 
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
   int i, j;
   int n, m;
   double p;
-  
+
   mpfr_set_default_prec(PREC);
 
 #if 0
@@ -179,50 +184,52 @@ int main(int argc, char **argv)
     exit(0);
   }
 #endif
-  
-  m = N+1;
+
+  m = N + 1;
   n = argc >= 2 ? atoi(argv[1]) : S;
   p = argc >= 3 ? atof(argv[2]) : P;
 
-  mpfr_t **x, *result;  // x[m][n], result[m]
+  mpfr_t **x, *result; // x[m][n], result[m]
 
   x = calloc(sizeof(mpfr_t *), m);
   result = calloc(sizeof(mpfr_t), m);
-  for(i=0;i<m;i++) {
+  for (i = 0; i < m; i++) {
     x[i] = calloc(sizeof(mpfr_t), n);
-    for(j=0;j<n;j++) mpfr_zinit(x[i][j]);
+    for (j = 0; j < n; j++)
+      mpfr_zinit(x[i][j]);
     mpfr_zinit(result[i]);
   }
-  
+
   mpfr_t fra, frb, frc, frd;
-  
+
   mpfr_init(fra);
   mpfr_init(frb);
   mpfr_init(frc);
   mpfr_init(frd);
 
-  for(i=0;i<n;i++) {
-    double b = 1.0 - pow((double)i / (n-1), p);
+  for (i = 0; i < n; i++) {
+    double b = 1.0 - pow((double)i / (n - 1), p);
     double a = ((double)MAX - MIN) * b + MIN;
     mpfr_set_d(fra, a, GMP_RNDN);
     CFUNC(frd, fra);
 
-    for(j=0;j<m-1;j++) {
-      mpfr_set_d(frb, (double)j*PMUL+PADD, GMP_RNDN);
+    for (j = 0; j < m - 1; j++) {
+      mpfr_set_d(frb, (double)j * PMUL + PADD, GMP_RNDN);
       mpfr_pow(x[j][i], frd, frb, GMP_RNDN);
-      //printf("%g ", mpfr_get_d(x[j][i], GMP_RNDN));
+      // printf("%g ", mpfr_get_d(x[j][i], GMP_RNDN));
     }
 
-    TARGET(x[m-1][i], fra);
-    //printf(" : %g\n", mpfr_get_d(x[m-1][i], GMP_RNDN));
+    TARGET(x[m - 1][i], fra);
+    // printf(" : %g\n", mpfr_get_d(x[m-1][i], GMP_RNDN));
   }
-  
-  for(i=0;i<m-1;i++) mpfr_set_d(result[i], 0, GMP_RNDN);
-  
-  regressMinRelError_fr(n, m-1, x, result);
 
-  for(i=m-2;i>=0;i--) {
-    mpfr_set_prec(fra, PREC_TARGET+4);
+  for (i = 0; i < m - 1; i++)
+    mpfr_set_d(result[i], 0, GMP_RNDN);
+
+  regressMinRelError_fr(n, m - 1, x, result);
+
+  for (i = m - 2; i >= 0; i--) {
+    mpfr_set_prec(fra, PREC_TARGET + 4);
     mpfr_set(fra, result[i], GMP_RNDN);
 
     char *s;
@@ -230,21 +237,21 @@ int main(int argc, char **argv)
     free(s);
   }
   printf("\n");
-  
+
   mpfr_set_prec(fra, PREC);
-  
+
   double emax = 0;
 
-  for(i=0;i<=n*10;i++) {
-    double a = i * (double)(MAX - MIN) / (n*10.0) + MIN;
+  for (i = 0; i <= n * 10; i++) {
+    double a = i * (double)(MAX - MIN) / (n * 10.0) + MIN;
     mpfr_set_d(fra, a, GMP_RNDN);
 
     CFUNC(frd, fra);
 
     mpfr_set_d(frb, 0, GMP_RNDN);
 
-    for(j=m-1;j>=0;j--) {
-      mpfr_set_d(frc, (double)j*PMUL+PADD, GMP_RNDN);
+    for (j = m - 1; j >= 0; j--) {
+      mpfr_set_d(frc, (double)j * PMUL + PADD, GMP_RNDN);
       mpfr_pow(frc, frd, frc, GMP_RNDN);
       mpfr_mul(frc, frc, result[j], GMP_RNDN);
       mpfr_add(frb, frb, frc, GMP_RNDN);
@@ -253,17 +260,18 @@ int main(int argc, char **argv)
     TARGET(frc, fra);
     double u = countULP(frb, frc);
 
-    if (u > emax) emax = u;
+    if (u > emax)
+      emax = u;
   }
 
   printf("Phase 1 : Max error = %g ULP\n\n", emax);
   fflush(stdout);
 
   //
-  
+
   mpfr_t bestcoef[N], curcoef[N];
-  
-  for(i=0;i<N;i++) {
+
+  for (i = 0; i < N; i++) {
     mpfr_init2(bestcoef[i], i >= L ? PREC_TARGET : PREC2);
     mpfr_set(bestcoef[i], result[i], GMP_RNDN);
 
@@ -276,11 +284,13 @@ int main(int argc, char **argv)
   mpfr_set_default_prec(PREC2);
 
   static mpfr_t a[Q], v[Q], am[Q], aa[Q];
-  
-  for(i=0;i<Q;i++) {
+
+  for (i = 0; i < Q; i++) {
     mpfr_inits(a[i], v[i], am[i], aa[i], NULL);
 
-    mpfr_set_d(fra, ((double)MAX - (double)MIN) * i / (double)(Q-1) + (double)MIN, GMP_RNDN);
+    mpfr_set_d(fra,
+               ((double)MAX - (double)MIN) * i / (double)(Q - 1) + (double)MIN,
+               GMP_RNDN);
 
     TARGET(v[i], fra);
     CFUNC(a[i], fra);
@@ -293,7 +303,7 @@ int main(int argc, char **argv)
 
   double best = 1e+100, bestsum = 1e+100, bestworstx;
 
-  for(int k=0;k<10000;k++) {
+  for (int k = 0; k < 10000; k++) {
     double emax = 0, esum = 0, worstx = 0;
 
 #ifdef FIXCOEF0
@@ -308,60 +318,71 @@ int main(int argc, char **argv)
     mpfr_set_d(curcoef[2], FIXCOEF2, GMP_RNDN);
 #endif
 
-    for(i=0;i<Q;i++) {
-      if (mpfr_cmp_d(v[i], 0) == 0) continue;
+    for (i = 0; i < Q; i++) {
+      if (mpfr_cmp_d(v[i], 0) == 0)
+        continue;
 
       mpfr_set_d(frb, 0, GMP_RNDN);
-      for(j=N-1;j>=0;j--) {
-	mpfr_set_d(frc, (double)j*PMUL+PADD, GMP_RNDN);
-	mpfr_pow(frc, a[i], frc, GMP_RNDN);
-	mpfr_mul(frc, frc, curcoef[j], GMP_RNDN);
-	mpfr_add(frb, frb, frc, GMP_RNDN);
+      for (j = N - 1; j >= 0; j--) {
+        mpfr_set_d(frc, (double)j * PMUL + PADD, GMP_RNDN);
+        mpfr_pow(frc, a[i], frc, GMP_RNDN);
+        mpfr_mul(frc, frc, curcoef[j], GMP_RNDN);
+        mpfr_add(frb, frb, frc, GMP_RNDN);
       }
 
       double e = countULP(frb, v[i]);
 
-      //printf("c = %.20g, t = %.20g, ulp = %g\n", mpfr_get_d(v[i], GMP_RNDN), mpfr_get_d(frb, GMP_RNDN), e);
-      
-      if (!isfinite(e)) continue;
-      if (e > emax) { emax = e; worstx = mpfr_get_d(a[i], GMP_RNDN); }
+      // printf("c = %.20g, t = %.20g, ulp = %g\n", mpfr_get_d(v[i], GMP_RNDN),
+      // mpfr_get_d(frb, GMP_RNDN), e);
+
+      if (!isfinite(e))
+        continue;
+      if (e > emax) {
+        emax = e;
+        worstx = mpfr_get_d(a[i], GMP_RNDN);
+      }
       esum += e;
     }
     mpfr_set_prec(frb, PREC);
-    
-    //printf("emax = %g\n", emax);
-    
+
+    // printf("emax = %g\n", emax);
+
     if (emax < best || (emax == best && esum < bestsum)) {
-      for(i=0;i<N;i++) {
-	mpfr_set(bestcoef[i], curcoef[i], GMP_RNDN);
+      for (i = 0; i < N; i++) {
+        mpfr_set(bestcoef[i], curcoef[i], GMP_RNDN);
       }
-      if (best == 1e+100 || k > 10) printf("Max error = %g ULP, Sum error = %g (Max error at %g)\n", emax, esum, worstx);
-      if ((best - emax) / best > 0.0001) k = 0;
+      if (best == 1e+100 || k > 10)
+        printf("Max error = %g ULP, Sum error = %g (Max error at %g)\n", emax,
+               esum, worstx);
+      if ((best - emax) / best > 0.0001)
+        k = 0;
       best = emax;
       bestsum = esum;
       bestworstx = worstx;
     }
 
-    for(i=0;i<N;i++) {
+    for (i = 0; i < N; i++) {
       mpfr_set(curcoef[i], bestcoef[i], GMP_RNDN);
     }
 
-    for(i=0;i<N;i++) {
+    for (i = 0; i < N; i++) {
       static int tab[] = {0, 0, 0, 0, 0, 0, 1, -1};
-      //static int tab[] = {0, 0, 0, 0, 2, -2, 1, -1};
+      // static int tab[] = {0, 0, 0, 0, 2, -2, 1, -1};
       int r = tab[random() & 7];
       if (r > 0) {
-	for(int j=0;j<r;j++) mpfr_nextabove(curcoef[i]);
+        for (int j = 0; j < r; j++)
+          mpfr_nextabove(curcoef[i]);
       } else if (r < 0) {
-	for(int j=0;j>r;j--) mpfr_nextbelow(curcoef[i]);
+        for (int j = 0; j > r; j--)
+          mpfr_nextbelow(curcoef[i]);
       }
     }
   }
 
   printf("\n");
-  
-  for(i=N-1;i>=0;i--) {
-    mpfr_set_prec(fra, i >= L ? PREC_TARGET+4 : PREC2);
+
+  for (i = N - 1; i >= 0; i--) {
+    mpfr_set_prec(fra, i >= L ? PREC_TARGET + 4 : PREC2);
     mpfr_set(fra, bestcoef[i], GMP_RNDN);
 
     char *s;

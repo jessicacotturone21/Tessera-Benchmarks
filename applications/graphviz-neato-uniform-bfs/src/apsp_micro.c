@@ -17,9 +17,9 @@
 #define TESSERA_GRAPH_BFS 1
 #include "graph_bfs_tessera.h"
 #include <cgraph/cgraph.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
 #include <time.h>
 
 static double now(void) {
@@ -112,7 +112,8 @@ int main(int argc, char **argv) {
       sink += tl_uniform_length(graph, n);
     best[4] = fmin(best[4], now() - t0);
   }
-  const char *base = strrchr(argv[1], '/') ? strrchr(argv[1], '/') + 1 : argv[1];
+  const char *base =
+      strrchr(argv[1], '/') ? strrchr(argv[1], '/') + 1 : argv[1];
   printf("%-10s n=%d m=%zu sources=%d %-7s dijkstra %.4f  per-call %.4f  "
          "amortized %.4f  bfs-only %.4f  check-only %.4f s (%.1f us/check)  "
          "distances %s\n",

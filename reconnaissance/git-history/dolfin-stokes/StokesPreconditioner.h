@@ -36,255 +36,180 @@
 #include <stdexcept>
 #include <ufc.h>
 
-class stokespreconditioner_finite_element_0: public ufc::finite_element
-{
+class stokespreconditioner_finite_element_0 : public ufc::finite_element {
 public:
-
-  stokespreconditioner_finite_element_0() : ufc::finite_element()
-  {
+  stokespreconditioner_finite_element_0() : ufc::finite_element() {
     // Do nothing
   }
 
-  ~stokespreconditioner_finite_element_0() override
-  {
+  ~stokespreconditioner_finite_element_0() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "FiniteElement('Q', hexahedron, 1)";
   }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t space_dimension() const final override
-  {
-    return 8;
-  }
+  std::size_t space_dimension() const final override { return 8; }
 
-  std::size_t value_rank() const final override
-  {
-    return 0;
-  }
+  std::size_t value_rank() const final override { return 0; }
 
-  std::size_t value_dimension(std::size_t i) const final override
-  {
+  std::size_t value_dimension(std::size_t i) const final override { return 1; }
+
+  std::size_t value_size() const final override { return 1; }
+
+  std::size_t reference_value_rank() const final override { return 0; }
+
+  std::size_t reference_value_dimension(std::size_t i) const final override {
     return 1;
   }
 
-  std::size_t value_size() const final override
-  {
-    return 1;
-  }
+  std::size_t reference_value_size() const final override { return 1; }
 
-  std::size_t reference_value_rank() const final override
-  {
-    return 0;
-  }
+  std::size_t degree() const final override { return 1; }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    return 1;
-  }
+  const char *family() const final override { return "Q"; }
 
-  std::size_t reference_value_size() const final override
-  {
-    return 1;
-  }
-
-  std::size_t degree() const final override
-  {
-    return 1;
-  }
-
-  const char * family() const final override
-  {
-    return "Q";
-  }
-
-  void evaluate_reference_basis(double * reference_values,
+  void evaluate_reference_basis(double *reference_values,
                                 std::size_t num_points,
-                                const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis: Function is not supported/implemented.");
+                                const double *X) const final override {
+    throw std::runtime_error(
+        "evaluate_reference_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis_derivatives: Function is not supported/implemented.");
+  void evaluate_reference_basis_derivatives(
+      double *reference_values, std::size_t order, std::size_t num_points,
+      const double *X) const final override {
+    throw std::runtime_error("evaluate_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void transform_reference_basis_derivatives(double * values,
-                                             std::size_t order,
-                                             std::size_t num_points,
-                                             const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
-  {
-    throw std::runtime_error("transform_reference_basis_derivatives: Function is not supported/implemented.");
+  void transform_reference_basis_derivatives(
+      double *values, std::size_t order, std::size_t num_points,
+      const double *reference_values, const double *X, const double *J,
+      const double *detJ, const double *K,
+      int cell_orientation) const final override {
+    throw std::runtime_error("transform_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    throw std::runtime_error("evaluate_basis: Function is not supported/implemented.");
+  void evaluate_basis(
+      std::size_t i, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    throw std::runtime_error("evaluate_basis_all: Function is not supported/implemented.");
+  void evaluate_basis_all(
+      double *values, const double *x, const double *coordinate_dofs,
+      int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis_all: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives(
+      std::size_t i, std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr
+        << "*** FFC warning: "
+        << "evaluate_basis_derivatives: Function is not supported/implemented."
+        << std::endl;
   }
 
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives_all: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives_all(
+      std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr << "*** FFC warning: "
+              << "evaluate_basis_derivatives_all: Function is not "
+                 "supported/implemented."
+              << std::endl;
   }
 
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
+  double evaluate_dof(
+      std::size_t i, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[1];
     // Declare variable for physical coordinates
     double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 5:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 6:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 7:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
+    switch (i) {
+    case 0: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 1: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 2: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 3: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 4: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 5: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 6: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 7: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
     }
     return 0.0;
   }
 
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
+  void evaluate_dofs(
+      double *values, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[1];
     // Declare variable for physical coordinates
@@ -331,13 +256,10 @@ public:
     values[7] = vals[0];
   }
 
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
+  void interpolate_vertex_values(
+      double *vertex_values, const double *dof_values,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Evaluate function and change variables
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
@@ -349,11 +271,9 @@ public:
     vertex_values[7] = dof_values[7];
   }
 
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
+  void tabulate_dof_coordinates(
+      double *dof_coordinates, const double *coordinate_dofs,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     dof_coordinates[0] = coordinate_dofs[0];
     dof_coordinates[1] = coordinate_dofs[1];
     dof_coordinates[2] = coordinate_dofs[2];
@@ -380,429 +300,319 @@ public:
     dof_coordinates[3 * 7 + 2] = coordinate_dofs[23];
   }
 
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[24] = { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0 };
+  void tabulate_reference_dof_coordinates(
+      double *reference_dof_coordinates) const final override {
+    static const double dof_X[24] = {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0,
+                                     0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0,
+                                     0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0};
     std::copy_n(dof_X, 24, reference_dof_coordinates);
   }
 
-  std::size_t num_sub_elements() const final override
-  {
-    return 0;
-  }
+  std::size_t num_sub_elements() const final override { return 0; }
 
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
+  ufc::finite_element *create_sub_element(std::size_t i) const final override {
     return nullptr;
   }
 
-  ufc::finite_element * create() const final override
-  {
+  ufc::finite_element *create() const final override {
     return new stokespreconditioner_finite_element_0();
   }
-
 };
 
-
-class stokespreconditioner_finite_element_1: public ufc::finite_element
-{
+class stokespreconditioner_finite_element_1 : public ufc::finite_element {
 public:
-
-  stokespreconditioner_finite_element_1() : ufc::finite_element()
-  {
+  stokespreconditioner_finite_element_1() : ufc::finite_element() {
     // Do nothing
   }
 
-  ~stokespreconditioner_finite_element_1() override
-  {
+  ~stokespreconditioner_finite_element_1() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "VectorElement(FiniteElement('Q', hexahedron, 1), dim=3)";
   }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t space_dimension() const final override
-  {
-    return 24;
-  }
+  std::size_t space_dimension() const final override { return 24; }
 
-  std::size_t value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t value_rank() const final override { return 1; }
 
-  std::size_t value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 3 };
+  std::size_t value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {3};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t value_size() const final override
-  {
-    return 3;
-  }
+  std::size_t value_size() const final override { return 3; }
 
-  std::size_t reference_value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t reference_value_rank() const final override { return 1; }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 3 };
+  std::size_t reference_value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {3};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t reference_value_size() const final override
-  {
-    return 3;
-  }
+  std::size_t reference_value_size() const final override { return 3; }
 
-  std::size_t degree() const final override
-  {
-    return 1;
-  }
+  std::size_t degree() const final override { return 1; }
 
-  const char * family() const final override
-  {
-    return "Q";
-  }
+  const char *family() const final override { return "Q"; }
 
-  void evaluate_reference_basis(double * reference_values,
+  void evaluate_reference_basis(double *reference_values,
                                 std::size_t num_points,
-                                const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis: Function is not supported/implemented.");
+                                const double *X) const final override {
+    throw std::runtime_error(
+        "evaluate_reference_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis_derivatives: Function is not supported/implemented.");
+  void evaluate_reference_basis_derivatives(
+      double *reference_values, std::size_t order, std::size_t num_points,
+      const double *X) const final override {
+    throw std::runtime_error("evaluate_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void transform_reference_basis_derivatives(double * values,
-                                             std::size_t order,
-                                             std::size_t num_points,
-                                             const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
-  {
-    throw std::runtime_error("transform_reference_basis_derivatives: Function is not supported/implemented.");
+  void transform_reference_basis_derivatives(
+      double *values, std::size_t order, std::size_t num_points,
+      const double *reference_values, const double *X, const double *J,
+      const double *detJ, const double *K,
+      int cell_orientation) const final override {
+    throw std::runtime_error("transform_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    throw std::runtime_error("evaluate_basis: Function is not supported/implemented.");
+  void evaluate_basis(
+      std::size_t i, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    throw std::runtime_error("evaluate_basis_all: Function is not supported/implemented.");
+  void evaluate_basis_all(
+      double *values, const double *x, const double *coordinate_dofs,
+      int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis_all: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives(
+      std::size_t i, std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr
+        << "*** FFC warning: "
+        << "evaluate_basis_derivatives: Function is not supported/implemented."
+        << std::endl;
   }
 
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives_all: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives_all(
+      std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr << "*** FFC warning: "
+              << "evaluate_basis_derivatives_all: Function is not "
+                 "supported/implemented."
+              << std::endl;
   }
 
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
+  double evaluate_dof(
+      std::size_t i, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[3];
     // Declare variable for physical coordinates
     double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 5:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 6:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 7:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 8:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 9:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 10:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 11:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 12:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 13:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 14:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 15:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 16:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 17:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 18:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 19:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 20:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 21:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 22:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 23:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
+    switch (i) {
+    case 0: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 1: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 2: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 3: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 4: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 5: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 6: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 7: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 8: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 9: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 10: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 11: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 12: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 13: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 14: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 15: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 16: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 17: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 18: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 19: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 20: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 21: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 22: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 23: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
     }
     return 0.0;
   }
 
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
+  void evaluate_dofs(
+      double *values, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[3];
     // Declare variable for physical coordinates
@@ -929,13 +739,10 @@ public:
     values[23] = vals[2];
   }
 
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
+  void interpolate_vertex_values(
+      double *vertex_values, const double *dof_values,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Evaluate function and change variables
     vertex_values[0] = dof_values[0];
     vertex_values[3] = dof_values[1];
@@ -965,11 +772,9 @@ public:
     vertex_values[23] = dof_values[23];
   }
 
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
+  void tabulate_dof_coordinates(
+      double *dof_coordinates, const double *coordinate_dofs,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     dof_coordinates[0] = coordinate_dofs[0];
     dof_coordinates[1] = coordinate_dofs[1];
     dof_coordinates[2] = coordinate_dofs[2];
@@ -1044,460 +849,372 @@ public:
     dof_coordinates[3 * 23 + 2] = coordinate_dofs[23];
   }
 
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[72] = { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0 };
+  void tabulate_reference_dof_coordinates(
+      double *reference_dof_coordinates) const final override {
+    static const double dof_X[72] = {
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+        1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+        1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+        1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0};
     std::copy_n(dof_X, 72, reference_dof_coordinates);
   }
 
-  std::size_t num_sub_elements() const final override
-  {
-    return 3;
-  }
+  std::size_t num_sub_elements() const final override { return 3; }
 
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::finite_element *create_sub_element(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_finite_element_0();
+      return new stokespreconditioner_finite_element_0();
     case 1:
-        return new stokespreconditioner_finite_element_0();
+      return new stokespreconditioner_finite_element_0();
     case 2:
-        return new stokespreconditioner_finite_element_0();
+      return new stokespreconditioner_finite_element_0();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::finite_element * create() const final override
-  {
+  ufc::finite_element *create() const final override {
     return new stokespreconditioner_finite_element_1();
   }
-
 };
 
-
-class stokespreconditioner_finite_element_2: public ufc::finite_element
-{
+class stokespreconditioner_finite_element_2 : public ufc::finite_element {
 public:
-
-  stokespreconditioner_finite_element_2() : ufc::finite_element()
-  {
+  stokespreconditioner_finite_element_2() : ufc::finite_element() {
     // Do nothing
   }
 
-  ~stokespreconditioner_finite_element_2() override
-  {
+  ~stokespreconditioner_finite_element_2() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "FiniteElement('Q', hexahedron, 2)";
   }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t space_dimension() const final override
-  {
-    return 27;
-  }
+  std::size_t space_dimension() const final override { return 27; }
 
-  std::size_t value_rank() const final override
-  {
-    return 0;
-  }
+  std::size_t value_rank() const final override { return 0; }
 
-  std::size_t value_dimension(std::size_t i) const final override
-  {
+  std::size_t value_dimension(std::size_t i) const final override { return 1; }
+
+  std::size_t value_size() const final override { return 1; }
+
+  std::size_t reference_value_rank() const final override { return 0; }
+
+  std::size_t reference_value_dimension(std::size_t i) const final override {
     return 1;
   }
 
-  std::size_t value_size() const final override
-  {
-    return 1;
-  }
+  std::size_t reference_value_size() const final override { return 1; }
 
-  std::size_t reference_value_rank() const final override
-  {
-    return 0;
-  }
+  std::size_t degree() const final override { return 2; }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    return 1;
-  }
+  const char *family() const final override { return "Q"; }
 
-  std::size_t reference_value_size() const final override
-  {
-    return 1;
-  }
-
-  std::size_t degree() const final override
-  {
-    return 2;
-  }
-
-  const char * family() const final override
-  {
-    return "Q";
-  }
-
-  void evaluate_reference_basis(double * reference_values,
+  void evaluate_reference_basis(double *reference_values,
                                 std::size_t num_points,
-                                const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis: Function is not supported/implemented.");
+                                const double *X) const final override {
+    throw std::runtime_error(
+        "evaluate_reference_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis_derivatives: Function is not supported/implemented.");
+  void evaluate_reference_basis_derivatives(
+      double *reference_values, std::size_t order, std::size_t num_points,
+      const double *X) const final override {
+    throw std::runtime_error("evaluate_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void transform_reference_basis_derivatives(double * values,
-                                             std::size_t order,
-                                             std::size_t num_points,
-                                             const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
-  {
-    throw std::runtime_error("transform_reference_basis_derivatives: Function is not supported/implemented.");
+  void transform_reference_basis_derivatives(
+      double *values, std::size_t order, std::size_t num_points,
+      const double *reference_values, const double *X, const double *J,
+      const double *detJ, const double *K,
+      int cell_orientation) const final override {
+    throw std::runtime_error("transform_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    throw std::runtime_error("evaluate_basis: Function is not supported/implemented.");
+  void evaluate_basis(
+      std::size_t i, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    throw std::runtime_error("evaluate_basis_all: Function is not supported/implemented.");
+  void evaluate_basis_all(
+      double *values, const double *x, const double *coordinate_dofs,
+      int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis_all: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives(
+      std::size_t i, std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr
+        << "*** FFC warning: "
+        << "evaluate_basis_derivatives: Function is not supported/implemented."
+        << std::endl;
   }
 
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives_all: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives_all(
+      std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr << "*** FFC warning: "
+              << "evaluate_basis_derivatives_all: Function is not "
+                 "supported/implemented."
+              << std::endl;
   }
 
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
+  double evaluate_dof(
+      std::size_t i, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[1];
     // Declare variable for physical coordinates
     double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 5:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 6:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 7:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 8:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 9:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 10:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 11:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 12:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 13:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 14:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 15:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 16:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 17:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 18:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 19:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 20:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 21:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 22:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 23:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 24:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 25:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 26:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
+    switch (i) {
+    case 0: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 1: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 2: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 3: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 4: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 5: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 6: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 7: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 8: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 9: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 10: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 11: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 12: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 13: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 14: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 15: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 16: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 17: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 18: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 19: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 20: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 21: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 22: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 23: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 24: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 25: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 26: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
     }
     return 0.0;
   }
 
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
+  void evaluate_dofs(
+      double *values, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[1];
     // Declare variable for physical coordinates
@@ -1542,9 +1259,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
     y[0] = coordinate_dofs[12];
@@ -1587,9 +1307,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[16] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[17] = vals[0];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -1602,9 +1325,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[19] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[20] = vals[0];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -1617,35 +1343,50 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[22] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[23] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[24] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[25] = vals[0];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[26] = vals[0];
   }
 
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
+  void interpolate_vertex_values(
+      double *vertex_values, const double *dof_values,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Evaluate function and change variables
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
@@ -1657,1030 +1398,973 @@ public:
     vertex_values[7] = dof_values[13];
   }
 
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
+  void tabulate_dof_coordinates(
+      double *dof_coordinates, const double *coordinate_dofs,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     dof_coordinates[0] = coordinate_dofs[0];
     dof_coordinates[1] = coordinate_dofs[1];
     dof_coordinates[2] = coordinate_dofs[2];
     dof_coordinates[3] = coordinate_dofs[3];
     dof_coordinates[3 + 1] = coordinate_dofs[4];
     dof_coordinates[3 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 2] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 2 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 2 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 2] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 2 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 2 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 3] = coordinate_dofs[6];
     dof_coordinates[3 * 3 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 3 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 4] = coordinate_dofs[9];
     dof_coordinates[3 * 4 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 4 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 5] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 5 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 5 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 6] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 6 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 6 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 7] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 7 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 7 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 8] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 8 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 8 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 5] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 5 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 5 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 6] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 6 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 6 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 7] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 7 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 7 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 8] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 8 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 8 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 9] = coordinate_dofs[12];
     dof_coordinates[3 * 9 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 9 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 10] = coordinate_dofs[15];
     dof_coordinates[3 * 10 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 10 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 11] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 11 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 11 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 11] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 11 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 11 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 12] = coordinate_dofs[18];
     dof_coordinates[3 * 12 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 12 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 13] = coordinate_dofs[21];
     dof_coordinates[3 * 13 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 13 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 14] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 14 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 14 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 15] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 15 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 15 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 16] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 16 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 16 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 17] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 17 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 17 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 18] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 18 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 18 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 19] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 19 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 19 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 20] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 20 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 20 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 21] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 21 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 21 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 22] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 22 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 22 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 23] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 23 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 23 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 24] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 24 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 24 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 25] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 25 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 25 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 26] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 26 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 26 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 14] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 14 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 14 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 15] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 15 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 15 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 16] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 16 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 16 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 17] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 17 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 17 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 18] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 18 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 18 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 19] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 19 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 19 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 20] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 20 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 20 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 21] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 21 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 21 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 22] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 22 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 22 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 23] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 23 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 23 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 24] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 24 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 24 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 25] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 25 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 25 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 26] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 26 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 26 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
   }
 
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[81] = { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5 };
+  void tabulate_reference_dof_coordinates(
+      double *reference_dof_coordinates) const final override {
+    static const double dof_X[81] = {
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0,
+        1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0,
+        0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
+        1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0,
+        0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5,
+        1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5};
     std::copy_n(dof_X, 81, reference_dof_coordinates);
   }
 
-  std::size_t num_sub_elements() const final override
-  {
-    return 0;
-  }
+  std::size_t num_sub_elements() const final override { return 0; }
 
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
+  ufc::finite_element *create_sub_element(std::size_t i) const final override {
     return nullptr;
   }
 
-  ufc::finite_element * create() const final override
-  {
+  ufc::finite_element *create() const final override {
     return new stokespreconditioner_finite_element_2();
   }
-
 };
 
-
-class stokespreconditioner_finite_element_3: public ufc::finite_element
-{
+class stokespreconditioner_finite_element_3 : public ufc::finite_element {
 public:
-
-  stokespreconditioner_finite_element_3() : ufc::finite_element()
-  {
+  stokespreconditioner_finite_element_3() : ufc::finite_element() {
     // Do nothing
   }
 
-  ~stokespreconditioner_finite_element_3() override
-  {
+  ~stokespreconditioner_finite_element_3() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "VectorElement(FiniteElement('Q', hexahedron, 2), dim=3)";
   }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t space_dimension() const final override
-  {
-    return 81;
-  }
+  std::size_t space_dimension() const final override { return 81; }
 
-  std::size_t value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t value_rank() const final override { return 1; }
 
-  std::size_t value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 3 };
+  std::size_t value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {3};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t value_size() const final override
-  {
-    return 3;
-  }
+  std::size_t value_size() const final override { return 3; }
 
-  std::size_t reference_value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t reference_value_rank() const final override { return 1; }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 3 };
+  std::size_t reference_value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {3};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t reference_value_size() const final override
-  {
-    return 3;
-  }
+  std::size_t reference_value_size() const final override { return 3; }
 
-  std::size_t degree() const final override
-  {
-    return 2;
-  }
+  std::size_t degree() const final override { return 2; }
 
-  const char * family() const final override
-  {
-    return "Q";
-  }
+  const char *family() const final override { return "Q"; }
 
-  void evaluate_reference_basis(double * reference_values,
+  void evaluate_reference_basis(double *reference_values,
                                 std::size_t num_points,
-                                const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis: Function is not supported/implemented.");
+                                const double *X) const final override {
+    throw std::runtime_error(
+        "evaluate_reference_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis_derivatives: Function is not supported/implemented.");
+  void evaluate_reference_basis_derivatives(
+      double *reference_values, std::size_t order, std::size_t num_points,
+      const double *X) const final override {
+    throw std::runtime_error("evaluate_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void transform_reference_basis_derivatives(double * values,
-                                             std::size_t order,
-                                             std::size_t num_points,
-                                             const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
-  {
-    throw std::runtime_error("transform_reference_basis_derivatives: Function is not supported/implemented.");
+  void transform_reference_basis_derivatives(
+      double *values, std::size_t order, std::size_t num_points,
+      const double *reference_values, const double *X, const double *J,
+      const double *detJ, const double *K,
+      int cell_orientation) const final override {
+    throw std::runtime_error("transform_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    throw std::runtime_error("evaluate_basis: Function is not supported/implemented.");
+  void evaluate_basis(
+      std::size_t i, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    throw std::runtime_error("evaluate_basis_all: Function is not supported/implemented.");
+  void evaluate_basis_all(
+      double *values, const double *x, const double *coordinate_dofs,
+      int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis_all: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives(
+      std::size_t i, std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr
+        << "*** FFC warning: "
+        << "evaluate_basis_derivatives: Function is not supported/implemented."
+        << std::endl;
   }
 
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives_all: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives_all(
+      std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr << "*** FFC warning: "
+              << "evaluate_basis_derivatives_all: Function is not "
+                 "supported/implemented."
+              << std::endl;
   }
 
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
+  double evaluate_dof(
+      std::size_t i, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[3];
     // Declare variable for physical coordinates
     double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 5:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 6:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 7:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 8:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 9:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 10:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 11:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 12:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 13:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 14:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 15:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 16:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 17:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 18:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 19:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 20:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 21:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 22:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 23:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 24:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 25:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 26:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 27:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 28:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 29:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 30:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 31:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 32:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 33:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 34:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 35:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 36:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 37:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 38:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 39:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 40:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 41:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 42:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 43:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 44:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 45:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 46:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 47:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 48:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 49:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 50:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 51:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 52:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 53:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 54:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 55:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 56:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 57:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 58:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 59:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 60:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 61:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 62:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 63:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 64:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 65:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 66:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 67:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 68:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 69:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 70:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 71:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 72:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 73:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 74:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 75:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 76:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 77:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 78:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 79:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 80:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
+    switch (i) {
+    case 0: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 1: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 2: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 3: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 4: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 5: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 6: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 7: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 8: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 9: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 10: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 11: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 12: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 13: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 14: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 15: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 16: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 17: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 18: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 19: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 20: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 21: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 22: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 23: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 24: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 25: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 26: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 27: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 28: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 29: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 30: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 31: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 32: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 33: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 34: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 35: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 36: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 37: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 38: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 39: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 40: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 41: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 42: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 43: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 44: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 45: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 46: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 47: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 48: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 49: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 50: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 51: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 52: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 53: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 54: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 55: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 56: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 57: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 58: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 59: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 60: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 61: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 62: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 63: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 64: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 65: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 66: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 67: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 68: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 69: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 70: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 71: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 72: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 73: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 74: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 75: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 76: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 77: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 78: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 79: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 80: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
     }
     return 0.0;
   }
 
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
+  void evaluate_dofs(
+      double *values, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[3];
     // Declare variable for physical coordinates
@@ -2725,9 +2409,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
     y[0] = coordinate_dofs[12];
@@ -2770,9 +2457,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[16] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[17] = vals[0];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -2785,9 +2475,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[19] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[20] = vals[0];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -2800,24 +2493,42 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[22] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[23] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[24] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[25] = vals[0];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[26] = vals[0];
     y[0] = coordinate_dofs[0];
@@ -2860,9 +2571,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[34] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[35] = vals[1];
     y[0] = coordinate_dofs[12];
@@ -2905,9 +2619,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[43] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[44] = vals[1];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -2920,9 +2637,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[46] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[47] = vals[1];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -2935,24 +2655,42 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[49] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[50] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[51] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[52] = vals[1];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[53] = vals[1];
     y[0] = coordinate_dofs[0];
@@ -2995,9 +2733,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[61] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[62] = vals[2];
     y[0] = coordinate_dofs[12];
@@ -3040,9 +2781,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[70] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[71] = vals[2];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -3055,9 +2799,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[73] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[74] = vals[2];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -3070,35 +2817,50 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[76] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[77] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[78] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[79] = vals[2];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[80] = vals[2];
   }
 
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
+  void interpolate_vertex_values(
+      double *vertex_values, const double *dof_values,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Evaluate function and change variables
     vertex_values[0] = dof_values[0];
     vertex_values[3] = dof_values[1];
@@ -3128,1274 +2890,1381 @@ public:
     vertex_values[23] = dof_values[67];
   }
 
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
+  void tabulate_dof_coordinates(
+      double *dof_coordinates, const double *coordinate_dofs,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     dof_coordinates[0] = coordinate_dofs[0];
     dof_coordinates[1] = coordinate_dofs[1];
     dof_coordinates[2] = coordinate_dofs[2];
     dof_coordinates[3] = coordinate_dofs[3];
     dof_coordinates[3 + 1] = coordinate_dofs[4];
     dof_coordinates[3 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 2] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 2 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 2 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 2] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 2 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 2 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 3] = coordinate_dofs[6];
     dof_coordinates[3 * 3 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 3 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 4] = coordinate_dofs[9];
     dof_coordinates[3 * 4 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 4 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 5] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 5 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 5 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 6] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 6 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 6 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 7] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 7 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 7 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 8] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 8 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 8 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 5] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 5 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 5 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 6] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 6 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 6 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 7] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 7 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 7 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 8] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 8 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 8 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 9] = coordinate_dofs[12];
     dof_coordinates[3 * 9 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 9 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 10] = coordinate_dofs[15];
     dof_coordinates[3 * 10 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 10 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 11] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 11 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 11 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 11] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 11 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 11 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 12] = coordinate_dofs[18];
     dof_coordinates[3 * 12 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 12 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 13] = coordinate_dofs[21];
     dof_coordinates[3 * 13 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 13 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 14] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 14 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 14 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 15] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 15 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 15 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 16] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 16 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 16 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 17] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 17 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 17 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 18] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 18 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 18 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 19] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 19 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 19 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 20] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 20 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 20 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 21] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 21 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 21 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 22] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 22 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 22 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 23] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 23 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 23 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 24] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 24 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 24 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 25] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 25 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 25 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 26] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 26 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 26 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 14] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 14 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 14 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 15] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 15 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 15 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 16] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 16 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 16 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 17] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 17 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 17 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 18] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 18 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 18 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 19] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 19 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 19 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 20] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 20 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 20 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 21] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 21 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 21 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 22] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 22 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 22 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 23] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 23 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 23 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 24] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 24 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 24 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 25] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 25 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 25 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 26] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 26 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 26 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     dof_coordinates[3 * 27] = coordinate_dofs[0];
     dof_coordinates[3 * 27 + 1] = coordinate_dofs[1];
     dof_coordinates[3 * 27 + 2] = coordinate_dofs[2];
     dof_coordinates[3 * 28] = coordinate_dofs[3];
     dof_coordinates[3 * 28 + 1] = coordinate_dofs[4];
     dof_coordinates[3 * 28 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 29] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 29 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 29 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 29] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 29 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 29 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 30] = coordinate_dofs[6];
     dof_coordinates[3 * 30 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 30 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 31] = coordinate_dofs[9];
     dof_coordinates[3 * 31 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 31 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 32] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 32 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 32 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 33] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 33 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 33 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 34] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 34 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 34 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 35] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 35 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 35 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 32] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 32 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 32 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 33] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 33 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 33 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 34] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 34 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 34 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 35] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 35 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 35 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 36] = coordinate_dofs[12];
     dof_coordinates[3 * 36 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 36 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 37] = coordinate_dofs[15];
     dof_coordinates[3 * 37 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 37 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 38] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 38 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 38 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 38] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 38 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 38 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 39] = coordinate_dofs[18];
     dof_coordinates[3 * 39 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 39 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 40] = coordinate_dofs[21];
     dof_coordinates[3 * 40 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 40 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 41] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 41 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 41 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 42] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 42 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 42 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 43] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 43 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 43 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 44] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 44 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 44 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 45] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 45 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 45 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 46] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 46 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 46 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 47] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 47 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 47 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 48] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 48 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 48 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 49] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 49 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 49 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 50] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 50 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 50 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 51] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 51 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 51 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 52] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 52 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 52 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 53] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 53 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 53 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 41] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 41 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 41 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 42] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 42 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 42 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 43] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 43 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 43 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 44] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 44 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 44 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 45] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 45 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 45 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 46] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 46 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 46 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 47] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 47 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 47 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 48] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 48 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 48 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 49] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 49 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 49 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 50] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 50 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 50 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 51] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 51 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 51 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 52] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 52 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 52 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 53] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 53 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 53 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     dof_coordinates[3 * 54] = coordinate_dofs[0];
     dof_coordinates[3 * 54 + 1] = coordinate_dofs[1];
     dof_coordinates[3 * 54 + 2] = coordinate_dofs[2];
     dof_coordinates[3 * 55] = coordinate_dofs[3];
     dof_coordinates[3 * 55 + 1] = coordinate_dofs[4];
     dof_coordinates[3 * 55 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 56] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 56 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 56 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 56] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 56 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 56 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 57] = coordinate_dofs[6];
     dof_coordinates[3 * 57 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 57 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 58] = coordinate_dofs[9];
     dof_coordinates[3 * 58 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 58 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 59] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 59 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 59 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 60] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 60 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 60 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 61] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 61 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 61 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 62] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 62 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 62 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 59] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 59 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 59 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 60] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 60 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 60 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 61] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 61 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 61 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 62] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 62 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 62 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 63] = coordinate_dofs[12];
     dof_coordinates[3 * 63 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 63 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 64] = coordinate_dofs[15];
     dof_coordinates[3 * 64 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 64 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 65] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 65 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 65 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 65] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 65 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 65 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 66] = coordinate_dofs[18];
     dof_coordinates[3 * 66 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 66 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 67] = coordinate_dofs[21];
     dof_coordinates[3 * 67 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 67 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 68] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 68 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 68 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 69] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 69 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 69 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 70] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 70 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 70 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 71] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 71 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 71 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 72] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 72 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 72 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 73] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 73 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 73 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 74] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 74 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 74 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 75] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 75 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 75 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 76] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 76 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 76 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 77] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 77 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 77 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 78] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 78 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 78 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 79] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 79 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 79 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 80] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 80 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 80 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 68] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 68 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 68 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 69] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 69 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 69 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 70] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 70 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 70 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 71] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 71 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 71 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 72] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 72 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 72 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 73] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 73 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 73 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 74] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 74 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 74 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 75] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 75 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 75 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 76] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 76 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 76 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 77] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 77 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 77 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 78] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 78 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 78 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 79] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 79 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 79 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 80] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 80 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 80 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
   }
 
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[243] = { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5 };
+  void tabulate_reference_dof_coordinates(
+      double *reference_dof_coordinates) const final override {
+    static const double dof_X[243] = {
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0,
+        1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0,
+        0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
+        1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0,
+        0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5,
+        1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0,
+        0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
+        0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0,
+        0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5,
+        1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0,
+        1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5,
+        0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+        0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5,
+        0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0,
+        0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0,
+        1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0,
+        0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5,
+        0.5, 1.0, 0.5, 0.5, 0.5};
     std::copy_n(dof_X, 243, reference_dof_coordinates);
   }
 
-  std::size_t num_sub_elements() const final override
-  {
-    return 3;
-  }
+  std::size_t num_sub_elements() const final override { return 3; }
 
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::finite_element *create_sub_element(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_finite_element_2();
+      return new stokespreconditioner_finite_element_2();
     case 1:
-        return new stokespreconditioner_finite_element_2();
+      return new stokespreconditioner_finite_element_2();
     case 2:
-        return new stokespreconditioner_finite_element_2();
+      return new stokespreconditioner_finite_element_2();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::finite_element * create() const final override
-  {
+  ufc::finite_element *create() const final override {
     return new stokespreconditioner_finite_element_3();
   }
-
 };
 
-
-class stokespreconditioner_finite_element_4: public ufc::finite_element
-{
+class stokespreconditioner_finite_element_4 : public ufc::finite_element {
 public:
-
-  stokespreconditioner_finite_element_4() : ufc::finite_element()
-  {
+  stokespreconditioner_finite_element_4() : ufc::finite_element() {
     // Do nothing
   }
 
-  ~stokespreconditioner_finite_element_4() override
-  {
+  ~stokespreconditioner_finite_element_4() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "MixedElement(VectorElement(FiniteElement('Q', hexahedron, 2), dim=3), FiniteElement('Q', hexahedron, 1))";
+  const char *signature() const final override {
+    return "MixedElement(VectorElement(FiniteElement('Q', hexahedron, 2), "
+           "dim=3), FiniteElement('Q', hexahedron, 1))";
   }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t space_dimension() const final override
-  {
-    return 89;
-  }
+  std::size_t space_dimension() const final override { return 89; }
 
-  std::size_t value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t value_rank() const final override { return 1; }
 
-  std::size_t value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 4 };
+  std::size_t value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {4};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t value_size() const final override
-  {
-    return 4;
-  }
+  std::size_t value_size() const final override { return 4; }
 
-  std::size_t reference_value_rank() const final override
-  {
-    return 1;
-  }
+  std::size_t reference_value_rank() const final override { return 1; }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    static const int return_values[1] = { 4 };
+  std::size_t reference_value_dimension(std::size_t i) const final override {
+    static const int return_values[1] = {4};
     if (i >= 1)
-        return 1;
+      return 1;
     return return_values[i];
   }
 
-  std::size_t reference_value_size() const final override
-  {
-    return 4;
-  }
+  std::size_t reference_value_size() const final override { return 4; }
 
-  std::size_t degree() const final override
-  {
-    return 2;
-  }
+  std::size_t degree() const final override { return 2; }
 
-  const char * family() const final override
-  {
-    return "Mixed";
-  }
+  const char *family() const final override { return "Mixed"; }
 
-  void evaluate_reference_basis(double * reference_values,
+  void evaluate_reference_basis(double *reference_values,
                                 std::size_t num_points,
-                                const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis: Function is not supported/implemented.");
+                                const double *X) const final override {
+    throw std::runtime_error(
+        "evaluate_reference_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    throw std::runtime_error("evaluate_reference_basis_derivatives: Function is not supported/implemented.");
+  void evaluate_reference_basis_derivatives(
+      double *reference_values, std::size_t order, std::size_t num_points,
+      const double *X) const final override {
+    throw std::runtime_error("evaluate_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void transform_reference_basis_derivatives(double * values,
-                                             std::size_t order,
-                                             std::size_t num_points,
-                                             const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
-  {
-    throw std::runtime_error("transform_reference_basis_derivatives: Function is not supported/implemented.");
+  void transform_reference_basis_derivatives(
+      double *values, std::size_t order, std::size_t num_points,
+      const double *reference_values, const double *X, const double *J,
+      const double *detJ, const double *K,
+      int cell_orientation) const final override {
+    throw std::runtime_error("transform_reference_basis_derivatives: Function "
+                             "is not supported/implemented.");
   }
 
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    throw std::runtime_error("evaluate_basis: Function is not supported/implemented.");
+  void evaluate_basis(
+      std::size_t i, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    throw std::runtime_error("evaluate_basis_all: Function is not supported/implemented.");
+  void evaluate_basis_all(
+      double *values, const double *x, const double *coordinate_dofs,
+      int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    throw std::runtime_error(
+        "evaluate_basis_all: Function is not supported/implemented.");
   }
 
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives(
+      std::size_t i, std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr
+        << "*** FFC warning: "
+        << "evaluate_basis_derivatives: Function is not supported/implemented."
+        << std::endl;
   }
 
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    std::cerr << "*** FFC warning: " << "evaluate_basis_derivatives_all: Function is not supported/implemented." << std::endl;
+  void evaluate_basis_derivatives_all(
+      std::size_t n, double *values, const double *x,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
+    std::cerr << "*** FFC warning: "
+              << "evaluate_basis_derivatives_all: Function is not "
+                 "supported/implemented."
+              << std::endl;
   }
 
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
+  double evaluate_dof(
+      std::size_t i, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[4];
     // Declare variable for physical coordinates
     double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 5:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 6:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 7:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 8:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 9:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 10:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 11:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 12:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 13:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 14:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 15:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 16:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 17:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 18:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 19:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 20:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 21:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 22:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 23:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 24:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 25:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 26:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 27:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 28:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 29:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 30:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 31:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 32:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 33:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 34:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 35:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 36:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 37:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 38:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 39:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 40:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 41:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 42:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 43:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 44:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 45:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 46:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 47:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 48:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 49:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 50:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 51:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 52:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 53:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 54:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 55:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 56:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 57:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 58:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 59:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 60:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 61:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 62:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 63:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 64:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 65:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 66:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 67:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 68:
-        {
-            y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 69:
-        {
-            y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 70:
-        {
-            y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 71:
-        {
-            y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 72:
-        {
-            y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-            y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-            y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 73:
-        {
-            y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-            y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-            y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 74:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 75:
-        {
-            y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-            y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-            y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 76:
-        {
-            y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-            y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-            y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 77:
-        {
-            y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 78:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 79:
-        {
-            y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-            y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-            y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 80:
-        {
-            y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-            y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-            y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 81:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 82:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 83:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 84:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 85:
-        {
-            y[0] = coordinate_dofs[12];
-            y[1] = coordinate_dofs[13];
-            y[2] = coordinate_dofs[14];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 86:
-        {
-            y[0] = coordinate_dofs[15];
-            y[1] = coordinate_dofs[16];
-            y[2] = coordinate_dofs[17];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 87:
-        {
-            y[0] = coordinate_dofs[18];
-            y[1] = coordinate_dofs[19];
-            y[2] = coordinate_dofs[20];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
-    case 88:
-        {
-            y[0] = coordinate_dofs[21];
-            y[1] = coordinate_dofs[22];
-            y[2] = coordinate_dofs[23];
-            f.evaluate(vals, y, c);
-            return vals[3];
-        }
-        break;
+    switch (i) {
+    case 0: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 1: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 2: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 3: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 4: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 5: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 6: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 7: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 8: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 9: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 10: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 11: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 12: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 13: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 14: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 15: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 16: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 17: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 18: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 19: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 20: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 21: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 22: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 23: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 24: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 25: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 26: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[0];
+    } break;
+    case 27: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 28: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 29: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 30: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 31: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 32: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 33: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 34: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 35: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 36: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 37: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 38: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 39: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 40: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 41: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 42: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 43: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 44: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 45: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 46: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 47: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 48: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 49: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 50: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 51: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 52: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 53: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[1];
+    } break;
+    case 54: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 55: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 56: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 57: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 58: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 59: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 60: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 61: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 62: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 63: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 64: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 65: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 66: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 67: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 68: {
+      y[0] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 69: {
+      y[0] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 70: {
+      y[0] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 71: {
+      y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 72: {
+      y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+      y[1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+      y[2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 73: {
+      y[0] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+      y[1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+      y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 74: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 75: {
+      y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+      y[1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+      y[2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 76: {
+      y[0] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+      y[1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+      y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 77: {
+      y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 78: {
+      y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+             0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+      y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+             0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+      y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+             0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 79: {
+      y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+             0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+      y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+             0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+      y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+             0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 80: {
+      y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+             0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+             0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+             0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+      y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+             0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+             0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+             0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+      y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+             0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+             0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+             0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[2];
+    } break;
+    case 81: {
+      y[0] = coordinate_dofs[0];
+      y[1] = coordinate_dofs[1];
+      y[2] = coordinate_dofs[2];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 82: {
+      y[0] = coordinate_dofs[3];
+      y[1] = coordinate_dofs[4];
+      y[2] = coordinate_dofs[5];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 83: {
+      y[0] = coordinate_dofs[6];
+      y[1] = coordinate_dofs[7];
+      y[2] = coordinate_dofs[8];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 84: {
+      y[0] = coordinate_dofs[9];
+      y[1] = coordinate_dofs[10];
+      y[2] = coordinate_dofs[11];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 85: {
+      y[0] = coordinate_dofs[12];
+      y[1] = coordinate_dofs[13];
+      y[2] = coordinate_dofs[14];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 86: {
+      y[0] = coordinate_dofs[15];
+      y[1] = coordinate_dofs[16];
+      y[2] = coordinate_dofs[17];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 87: {
+      y[0] = coordinate_dofs[18];
+      y[1] = coordinate_dofs[19];
+      y[2] = coordinate_dofs[20];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
+    case 88: {
+      y[0] = coordinate_dofs[21];
+      y[1] = coordinate_dofs[22];
+      y[2] = coordinate_dofs[23];
+      f.evaluate(vals, y, c);
+      return vals[3];
+    } break;
     }
     return 0.0;
   }
 
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
+  void evaluate_dofs(
+      double *values, const ufc::function &f, const double *coordinate_dofs,
+      int cell_orientation, const ufc::cell &c,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Declare variables for result of evaluation
     double vals[4];
     // Declare variable for physical coordinates
@@ -4440,9 +4309,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
     y[0] = coordinate_dofs[12];
@@ -4485,9 +4357,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[16] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[17] = vals[0];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -4500,9 +4375,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[19] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[20] = vals[0];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -4515,24 +4393,42 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[22] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[23] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[24] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[25] = vals[0];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[26] = vals[0];
     y[0] = coordinate_dofs[0];
@@ -4575,9 +4471,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[34] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[35] = vals[1];
     y[0] = coordinate_dofs[12];
@@ -4620,9 +4519,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[43] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[44] = vals[1];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -4635,9 +4537,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[46] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[47] = vals[1];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -4650,24 +4555,42 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[49] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[50] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[51] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[52] = vals[1];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[53] = vals[1];
     y[0] = coordinate_dofs[0];
@@ -4710,9 +4633,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[61] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     f.evaluate(vals, y, c);
     values[62] = vals[2];
     y[0] = coordinate_dofs[12];
@@ -4755,9 +4681,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[70] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[71] = vals[2];
     y[0] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
@@ -4770,9 +4699,12 @@ public:
     y[2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[73] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
     f.evaluate(vals, y, c);
     values[74] = vals[2];
     y[0] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
@@ -4785,24 +4717,42 @@ public:
     y[2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[76] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[77] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+           0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+           0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+           0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
     f.evaluate(vals, y, c);
     values[78] = vals[2];
-    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    y[0] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+           0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    y[1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+           0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    y[2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+           0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[79] = vals[2];
-    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    y[0] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+           0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+           0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+           0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    y[1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+           0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+           0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+           0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    y[2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+           0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+           0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+           0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     f.evaluate(vals, y, c);
     values[80] = vals[2];
     y[0] = coordinate_dofs[0];
@@ -4847,13 +4797,10 @@ public:
     values[88] = vals[3];
   }
 
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
+  void interpolate_vertex_values(
+      double *vertex_values, const double *dof_values,
+      const double *coordinate_dofs, int cell_orientation,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     // Evaluate function and change variables
     vertex_values[0] = dof_values[0];
     vertex_values[4] = dof_values[1];
@@ -4892,254 +4839,504 @@ public:
     vertex_values[31] = dof_values[88];
   }
 
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
+  void tabulate_dof_coordinates(
+      double *dof_coordinates, const double *coordinate_dofs,
+      const ufc::coordinate_mapping *cm = nullptr) const final override {
     dof_coordinates[0] = coordinate_dofs[0];
     dof_coordinates[1] = coordinate_dofs[1];
     dof_coordinates[2] = coordinate_dofs[2];
     dof_coordinates[3] = coordinate_dofs[3];
     dof_coordinates[3 + 1] = coordinate_dofs[4];
     dof_coordinates[3 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 2] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 2 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 2 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 2] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 2 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 2 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 3] = coordinate_dofs[6];
     dof_coordinates[3 * 3 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 3 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 4] = coordinate_dofs[9];
     dof_coordinates[3 * 4 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 4 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 5] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 5 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 5 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 6] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 6 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 6 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 7] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 7 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 7 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 8] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 8 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 8 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 5] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 5 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 5 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 6] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 6 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 6 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 7] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 7 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 7 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 8] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 8 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 8 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 9] = coordinate_dofs[12];
     dof_coordinates[3 * 9 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 9 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 10] = coordinate_dofs[15];
     dof_coordinates[3 * 10 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 10 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 11] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 11 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 11 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 11] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 11 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 11 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 12] = coordinate_dofs[18];
     dof_coordinates[3 * 12 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 12 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 13] = coordinate_dofs[21];
     dof_coordinates[3 * 13 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 13 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 14] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 14 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 14 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 15] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 15 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 15 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 16] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 16 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 16 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 17] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 17 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 17 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 18] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 18 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 18 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 19] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 19 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 19 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 20] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 20 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 20 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 21] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 21 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 21 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 22] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 22 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 22 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 23] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 23 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 23 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 24] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 24 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 24 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 25] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 25 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 25 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 26] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 26 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 26 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 14] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 14 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 14 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 15] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 15 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 15 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 16] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 16 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 16 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 17] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 17 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 17 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 18] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 18 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 18 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 19] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 19 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 19 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 20] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 20 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 20 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 21] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 21 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 21 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 22] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 22 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 22 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 23] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 23 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 23 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 24] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 24 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 24 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 25] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 25 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 25 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 26] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 26 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 26 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     dof_coordinates[3 * 27] = coordinate_dofs[0];
     dof_coordinates[3 * 27 + 1] = coordinate_dofs[1];
     dof_coordinates[3 * 27 + 2] = coordinate_dofs[2];
     dof_coordinates[3 * 28] = coordinate_dofs[3];
     dof_coordinates[3 * 28 + 1] = coordinate_dofs[4];
     dof_coordinates[3 * 28 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 29] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 29 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 29 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 29] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 29 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 29 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 30] = coordinate_dofs[6];
     dof_coordinates[3 * 30 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 30 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 31] = coordinate_dofs[9];
     dof_coordinates[3 * 31 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 31 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 32] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 32 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 32 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 33] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 33 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 33 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 34] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 34 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 34 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 35] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 35 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 35 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 32] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 32 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 32 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 33] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 33 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 33 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 34] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 34 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 34 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 35] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 35 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 35 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 36] = coordinate_dofs[12];
     dof_coordinates[3 * 36 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 36 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 37] = coordinate_dofs[15];
     dof_coordinates[3 * 37 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 37 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 38] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 38 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 38 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 38] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 38 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 38 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 39] = coordinate_dofs[18];
     dof_coordinates[3 * 39 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 39 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 40] = coordinate_dofs[21];
     dof_coordinates[3 * 40 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 40 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 41] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 41 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 41 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 42] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 42 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 42 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 43] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 43 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 43 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 44] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 44 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 44 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 45] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 45 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 45 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 46] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 46 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 46 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 47] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 47 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 47 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 48] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 48 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 48 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 49] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 49 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 49 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 50] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 50 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 50 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 51] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 51 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 51 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 52] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 52 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 52 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 53] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 53 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 53 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 41] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 41 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 41 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 42] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 42 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 42 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 43] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 43 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 43 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 44] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 44 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 44 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 45] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 45 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 45 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 46] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 46 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 46 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 47] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 47 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 47 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 48] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 48 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 48 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 49] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 49 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 49 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 50] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 50 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 50 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 51] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 51 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 51 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 52] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 52 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 52 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 53] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 53 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 53 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     dof_coordinates[3 * 54] = coordinate_dofs[0];
     dof_coordinates[3 * 54 + 1] = coordinate_dofs[1];
     dof_coordinates[3 * 54 + 2] = coordinate_dofs[2];
     dof_coordinates[3 * 55] = coordinate_dofs[3];
     dof_coordinates[3 * 55 + 1] = coordinate_dofs[4];
     dof_coordinates[3 * 55 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 56] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
-    dof_coordinates[3 * 56 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
-    dof_coordinates[3 * 56 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
+    dof_coordinates[3 * 56] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[3];
+    dof_coordinates[3 * 56 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[4];
+    dof_coordinates[3 * 56 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[5];
     dof_coordinates[3 * 57] = coordinate_dofs[6];
     dof_coordinates[3 * 57 + 1] = coordinate_dofs[7];
     dof_coordinates[3 * 57 + 2] = coordinate_dofs[8];
     dof_coordinates[3 * 58] = coordinate_dofs[9];
     dof_coordinates[3 * 58 + 1] = coordinate_dofs[10];
     dof_coordinates[3 * 58 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 59] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 59 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 59 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 60] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
-    dof_coordinates[3 * 60 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
-    dof_coordinates[3 * 60 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
-    dof_coordinates[3 * 61] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
-    dof_coordinates[3 * 61 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
-    dof_coordinates[3 * 61 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
-    dof_coordinates[3 * 62] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 62 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 62 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
+    dof_coordinates[3 * 59] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 59 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 59 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 60] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[6];
+    dof_coordinates[3 * 60 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[7];
+    dof_coordinates[3 * 60 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[8];
+    dof_coordinates[3 * 61] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[9];
+    dof_coordinates[3 * 61 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[10];
+    dof_coordinates[3 * 61 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[11];
+    dof_coordinates[3 * 62] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
+    dof_coordinates[3 * 62 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
+    dof_coordinates[3 * 62 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
     dof_coordinates[3 * 63] = coordinate_dofs[12];
     dof_coordinates[3 * 63 + 1] = coordinate_dofs[13];
     dof_coordinates[3 * 63 + 2] = coordinate_dofs[14];
     dof_coordinates[3 * 64] = coordinate_dofs[15];
     dof_coordinates[3 * 64 + 1] = coordinate_dofs[16];
     dof_coordinates[3 * 64 + 2] = coordinate_dofs[17];
-    dof_coordinates[3 * 65] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 65 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 65 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 65] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 65 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 65 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[17];
     dof_coordinates[3 * 66] = coordinate_dofs[18];
     dof_coordinates[3 * 66 + 1] = coordinate_dofs[19];
     dof_coordinates[3 * 66 + 2] = coordinate_dofs[20];
     dof_coordinates[3 * 67] = coordinate_dofs[21];
     dof_coordinates[3 * 67 + 1] = coordinate_dofs[22];
     dof_coordinates[3 * 67 + 2] = coordinate_dofs[23];
-    dof_coordinates[3 * 68] = 0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 68 + 1] = 0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 68 + 2] = 0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 69] = 0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 69 + 1] = 0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 69 + 2] = 0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 70] = 0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 70 + 1] = 0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 70 + 2] = 0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 71] = 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 71 + 1] = 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 71 + 2] = 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 72] = 0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
-    dof_coordinates[3 * 72 + 1] = 0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
-    dof_coordinates[3 * 72 + 2] = 0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
-    dof_coordinates[3 * 73] = 0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
-    dof_coordinates[3 * 73 + 1] = 0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
-    dof_coordinates[3 * 73 + 2] = 0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
-    dof_coordinates[3 * 74] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
-    dof_coordinates[3 * 74 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
-    dof_coordinates[3 * 74 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
-    dof_coordinates[3 * 75] = 0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
-    dof_coordinates[3 * 75 + 1] = 0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
-    dof_coordinates[3 * 75 + 2] = 0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
-    dof_coordinates[3 * 76] = 0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
-    dof_coordinates[3 * 76 + 1] = 0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
-    dof_coordinates[3 * 76 + 2] = 0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
-    dof_coordinates[3 * 77] = 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 77 + 1] = 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 77 + 2] = 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 78] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
-    dof_coordinates[3 * 78 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
-    dof_coordinates[3 * 78 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
-    dof_coordinates[3 * 79] = 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] + 0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
-    dof_coordinates[3 * 79 + 1] = 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] + 0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
-    dof_coordinates[3 * 79 + 2] = 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] + 0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
-    dof_coordinates[3 * 80] = 0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] + 0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] + 0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] + 0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
-    dof_coordinates[3 * 80 + 1] = 0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] + 0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] + 0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] + 0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
-    dof_coordinates[3 * 80 + 2] = 0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] + 0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] + 0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] + 0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
+    dof_coordinates[3 * 68] =
+        0.5 * coordinate_dofs[18] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 68 + 1] =
+        0.5 * coordinate_dofs[19] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 68 + 2] =
+        0.5 * coordinate_dofs[20] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 69] =
+        0.5 * coordinate_dofs[12] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 69 + 1] =
+        0.5 * coordinate_dofs[13] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 69 + 2] =
+        0.5 * coordinate_dofs[14] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 70] =
+        0.5 * coordinate_dofs[15] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 70 + 1] =
+        0.5 * coordinate_dofs[16] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 70 + 2] =
+        0.5 * coordinate_dofs[17] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 71] =
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 71 + 1] =
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 71 + 2] =
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 72] =
+        0.5 * coordinate_dofs[0] + 0.5 * coordinate_dofs[12];
+    dof_coordinates[3 * 72 + 1] =
+        0.5 * coordinate_dofs[1] + 0.5 * coordinate_dofs[13];
+    dof_coordinates[3 * 72 + 2] =
+        0.5 * coordinate_dofs[2] + 0.5 * coordinate_dofs[14];
+    dof_coordinates[3 * 73] =
+        0.5 * coordinate_dofs[3] + 0.5 * coordinate_dofs[15];
+    dof_coordinates[3 * 73 + 1] =
+        0.5 * coordinate_dofs[4] + 0.5 * coordinate_dofs[16];
+    dof_coordinates[3 * 73 + 2] =
+        0.5 * coordinate_dofs[5] + 0.5 * coordinate_dofs[17];
+    dof_coordinates[3 * 74] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[15];
+    dof_coordinates[3 * 74 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[16];
+    dof_coordinates[3 * 74 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[17];
+    dof_coordinates[3 * 75] =
+        0.5 * coordinate_dofs[6] + 0.5 * coordinate_dofs[18];
+    dof_coordinates[3 * 75 + 1] =
+        0.5 * coordinate_dofs[7] + 0.5 * coordinate_dofs[19];
+    dof_coordinates[3 * 75 + 2] =
+        0.5 * coordinate_dofs[8] + 0.5 * coordinate_dofs[20];
+    dof_coordinates[3 * 76] =
+        0.5 * coordinate_dofs[9] + 0.5 * coordinate_dofs[21];
+    dof_coordinates[3 * 76 + 1] =
+        0.5 * coordinate_dofs[10] + 0.5 * coordinate_dofs[22];
+    dof_coordinates[3 * 76 + 2] =
+        0.5 * coordinate_dofs[11] + 0.5 * coordinate_dofs[23];
+    dof_coordinates[3 * 77] =
+        0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[18] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 77 + 1] =
+        0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[19] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 77 + 2] =
+        0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[20] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 78] =
+        0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[6] +
+        0.25 * coordinate_dofs[12] + 0.25 * coordinate_dofs[18];
+    dof_coordinates[3 * 78 + 1] =
+        0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[7] +
+        0.25 * coordinate_dofs[13] + 0.25 * coordinate_dofs[19];
+    dof_coordinates[3 * 78 + 2] =
+        0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[8] +
+        0.25 * coordinate_dofs[14] + 0.25 * coordinate_dofs[20];
+    dof_coordinates[3 * 79] =
+        0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[9] +
+        0.25 * coordinate_dofs[15] + 0.25 * coordinate_dofs[21];
+    dof_coordinates[3 * 79 + 1] =
+        0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[10] +
+        0.25 * coordinate_dofs[16] + 0.25 * coordinate_dofs[22];
+    dof_coordinates[3 * 79 + 2] =
+        0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[11] +
+        0.25 * coordinate_dofs[17] + 0.25 * coordinate_dofs[23];
+    dof_coordinates[3 * 80] =
+        0.125 * coordinate_dofs[0] + 0.125 * coordinate_dofs[3] +
+        0.125 * coordinate_dofs[6] + 0.125 * coordinate_dofs[9] +
+        0.125 * coordinate_dofs[12] + 0.125 * coordinate_dofs[15] +
+        0.125 * coordinate_dofs[18] + 0.125 * coordinate_dofs[21];
+    dof_coordinates[3 * 80 + 1] =
+        0.125 * coordinate_dofs[1] + 0.125 * coordinate_dofs[4] +
+        0.125 * coordinate_dofs[7] + 0.125 * coordinate_dofs[10] +
+        0.125 * coordinate_dofs[13] + 0.125 * coordinate_dofs[16] +
+        0.125 * coordinate_dofs[19] + 0.125 * coordinate_dofs[22];
+    dof_coordinates[3 * 80 + 2] =
+        0.125 * coordinate_dofs[2] + 0.125 * coordinate_dofs[5] +
+        0.125 * coordinate_dofs[8] + 0.125 * coordinate_dofs[11] +
+        0.125 * coordinate_dofs[14] + 0.125 * coordinate_dofs[17] +
+        0.125 * coordinate_dofs[20] + 0.125 * coordinate_dofs[23];
     dof_coordinates[3 * 81] = coordinate_dofs[0];
     dof_coordinates[3 * 81 + 1] = coordinate_dofs[1];
     dof_coordinates[3 * 81 + 2] = coordinate_dofs[2];
@@ -5166,116 +5363,104 @@ public:
     dof_coordinates[3 * 88 + 2] = coordinate_dofs[23];
   }
 
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[267] = { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0 };
+  void tabulate_reference_dof_coordinates(
+      double *reference_dof_coordinates) const final override {
+    static const double dof_X[267] = {
+        0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0,
+        1.0, 0.0, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0,
+        0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
+        1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0,
+        0.0, 0.5, 0.0, 1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5,
+        1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0,
+        0.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
+        0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0,
+        0.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5,
+        1.0, 0.5, 0.0, 1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0,
+        1.0, 0.5, 0.0, 0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5,
+        0.5, 0.0, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+        0.0, 0.0, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 0.5,
+        0.0, 0.0, 0.5, 1.0, 0.0, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0,
+        0.0, 0.5, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 0.5, 0.0,
+        1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.5, 0.0, 1.0, 0.5, 0.0,
+        0.5, 0.5, 1.0, 0.0, 0.5, 1.0, 1.0, 0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5,
+        0.5, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0,
+        0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0,
+        1.0};
     std::copy_n(dof_X, 267, reference_dof_coordinates);
   }
 
-  std::size_t num_sub_elements() const final override
-  {
-    return 2;
-  }
+  std::size_t num_sub_elements() const final override { return 2; }
 
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::finite_element *create_sub_element(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_finite_element_3();
+      return new stokespreconditioner_finite_element_3();
     case 1:
-        return new stokespreconditioner_finite_element_0();
+      return new stokespreconditioner_finite_element_0();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::finite_element * create() const final override
-  {
+  ufc::finite_element *create() const final override {
     return new stokespreconditioner_finite_element_4();
   }
-
 };
 
-
-class stokespreconditioner_dofmap_0: public ufc::dofmap
-{
+class stokespreconditioner_dofmap_0 : public ufc::dofmap {
 public:
-
-  stokespreconditioner_dofmap_0() : ufc::dofmap()
-  {
+  stokespreconditioner_dofmap_0() : ufc::dofmap() {
     // Do nothing
   }
 
-  ~stokespreconditioner_dofmap_0() override
-  {
+  ~stokespreconditioner_dofmap_0() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "FFC dofmap for FiniteElement('Q', hexahedron, 1)";
   }
 
-  bool needs_mesh_entities(std::size_t d) const final override
-  {
-    static const bool return_values[4] = { true, false, false, false };
+  bool needs_mesh_entities(std::size_t d) const final override {
+    static const bool return_values[4] = {true, false, false, false};
     if (d >= 4)
-        return false;
+      return false;
     return return_values[d];
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
+  std::size_t global_dimension(const std::vector<std::size_t>
+                                   &num_global_entities) const final override {
     return num_global_entities[0];
   }
 
-  std::size_t num_global_support_dofs() const final override
-  {
-    return 0;
-  }
+  std::size_t num_global_support_dofs() const final override { return 0; }
 
-  std::size_t num_element_support_dofs() const final override
-  {
-    return 8;
-  }
+  std::size_t num_element_support_dofs() const final override { return 8; }
 
-  std::size_t num_element_dofs() const final override
-  {
-    return 8;
-  }
+  std::size_t num_element_dofs() const final override { return 8; }
 
-  std::size_t num_facet_dofs() const final override
-  {
-    return 4;
-  }
+  std::size_t num_facet_dofs() const final override { return 4; }
 
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 0, 0, 0 };
+  std::size_t num_entity_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {1, 0, 0, 0};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 2, 4, 8 };
+  std::size_t num_entity_closure_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {1, 2, 4, 8};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
+  void tabulate_dofs(std::size_t *dofs,
+                     const std::vector<std::size_t> &num_global_entities,
+                     const std::vector<std::vector<std::size_t>>
+                         &entity_indices) const final override {
     dofs[0] = entity_indices[0][0];
     dofs[1] = entity_indices[0][1];
     dofs[2] = entity_indices[0][2];
@@ -5286,330 +5471,288 @@ public:
     dofs[7] = entity_indices[0][7];
   }
 
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
+  void tabulate_facet_dofs(std::size_t *dofs,
+                           std::size_t facet) const final override {
+    switch (facet) {
     case 0:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 3;
+      break;
+    case 1:
+      dofs[0] = 4;
+      dofs[1] = 5;
+      dofs[2] = 6;
+      dofs[3] = 7;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 4;
+      dofs[3] = 5;
+      break;
+    case 3:
+      dofs[0] = 2;
+      dofs[1] = 3;
+      dofs[2] = 6;
+      dofs[3] = 7;
+      break;
+    case 4:
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 4;
+      dofs[3] = 6;
+      break;
+    case 5:
+      dofs[0] = 1;
+      dofs[1] = 3;
+      dofs[2] = 5;
+      dofs[3] = 7;
+      break;
+    }
+  }
+
+  void tabulate_entity_dofs(std::size_t *dofs, std::size_t d,
+                            std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        break;
+      case 1:
+        dofs[0] = 1;
+        break;
+      case 2:
+        dofs[0] = 2;
+        break;
+      case 3:
+        dofs[0] = 3;
+        break;
+      case 4:
+        dofs[0] = 4;
+        break;
+      case 5:
+        dofs[0] = 5;
+        break;
+      case 6:
+        dofs[0] = 6;
+        break;
+      case 7:
+        dofs[0] = 7;
+        break;
+      }
+      break;
+    }
+  }
+
+  void tabulate_entity_closure_dofs(std::size_t *dofs, std::size_t d,
+                                    std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        break;
+      case 1:
+        dofs[0] = 1;
+        break;
+      case 2:
+        dofs[0] = 2;
+        break;
+      case 3:
+        dofs[0] = 3;
+        break;
+      case 4:
+        dofs[0] = 4;
+        break;
+      case 5:
+        dofs[0] = 5;
+        break;
+      case 6:
+        dofs[0] = 6;
+        break;
+      case 7:
+        dofs[0] = 7;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        break;
+      case 1:
+        dofs[0] = 2;
+        dofs[1] = 3;
+        break;
+      case 2:
+        dofs[0] = 4;
+        dofs[1] = 5;
+        break;
+      case 3:
+        dofs[0] = 6;
+        dofs[1] = 7;
+        break;
+      case 4:
+        dofs[0] = 0;
+        dofs[1] = 2;
+        break;
+      case 5:
+        dofs[0] = 1;
+        dofs[1] = 3;
+        break;
+      case 6:
+        dofs[0] = 4;
+        dofs[1] = 6;
+        break;
+      case 7:
+        dofs[0] = 5;
+        dofs[1] = 7;
+        break;
+      case 8:
+        dofs[0] = 0;
+        dofs[1] = 4;
+        break;
+      case 9:
+        dofs[0] = 1;
+        dofs[1] = 5;
+        break;
+      case 10:
+        dofs[0] = 2;
+        dofs[1] = 6;
+        break;
+      case 11:
+        dofs[0] = 3;
+        dofs[1] = 7;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
         dofs[3] = 3;
         break;
-    case 1:
+      case 1:
         dofs[0] = 4;
         dofs[1] = 5;
         dofs[2] = 6;
         dofs[3] = 7;
         break;
-    case 2:
+      case 2:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 4;
         dofs[3] = 5;
         break;
-    case 3:
+      case 3:
         dofs[0] = 2;
         dofs[1] = 3;
         dofs[2] = 6;
         dofs[3] = 7;
         break;
-    case 4:
+      case 4:
         dofs[0] = 0;
         dofs[1] = 2;
         dofs[2] = 4;
         dofs[3] = 6;
         break;
-    case 5:
+      case 5:
         dofs[0] = 1;
         dofs[1] = 3;
         dofs[2] = 5;
         dofs[3] = 7;
         break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 2;
-            break;
-        case 3:
-            dofs[0] = 3;
-            break;
-        case 4:
-            dofs[0] = 4;
-            break;
-        case 5:
-            dofs[0] = 5;
-            break;
-        case 6:
-            dofs[0] = 6;
-            break;
-        case 7:
-            dofs[0] = 7;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 2;
-            break;
-        case 3:
-            dofs[0] = 3;
-            break;
-        case 4:
-            dofs[0] = 4;
-            break;
-        case 5:
-            dofs[0] = 5;
-            break;
-        case 6:
-            dofs[0] = 6;
-            break;
-        case 7:
-            dofs[0] = 7;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            break;
-        case 1:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            break;
-        case 2:
-            dofs[0] = 4;
-            dofs[1] = 5;
-            break;
-        case 3:
-            dofs[0] = 6;
-            dofs[1] = 7;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            break;
-        case 6:
-            dofs[0] = 4;
-            dofs[1] = 6;
-            break;
-        case 7:
-            dofs[0] = 5;
-            dofs[1] = 7;
-            break;
-        case 8:
-            dofs[0] = 0;
-            dofs[1] = 4;
-            break;
-        case 9:
-            dofs[0] = 1;
-            dofs[1] = 5;
-            break;
-        case 10:
-            dofs[0] = 2;
-            dofs[1] = 6;
-            break;
-        case 11:
-            dofs[0] = 3;
-            dofs[1] = 7;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            break;
-        case 1:
-            dofs[0] = 4;
-            dofs[1] = 5;
-            dofs[2] = 6;
-            dofs[3] = 7;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 4;
-            dofs[3] = 5;
-            break;
-        case 3:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 7;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 4;
-            dofs[3] = 6;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            dofs[2] = 5;
-            dofs[3] = 7;
-            break;
-        }
-        break;
+      }
+      break;
     case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            break;
-        }
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 3;
+        dofs[4] = 4;
+        dofs[5] = 5;
+        dofs[6] = 6;
+        dofs[7] = 7;
         break;
+      }
+      break;
     }
   }
 
+  std::size_t num_sub_dofmaps() const final override { return 0; }
 
-  std::size_t num_sub_dofmaps() const final override
-  {
-    return 0;
-  }
-
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
+  ufc::dofmap *create_sub_dofmap(std::size_t i) const final override {
     return nullptr;
   }
 
-  ufc::dofmap * create() const final override
-  {
+  ufc::dofmap *create() const final override {
     return new stokespreconditioner_dofmap_0();
   }
-
 };
 
-
-class stokespreconditioner_dofmap_1: public ufc::dofmap
-{
+class stokespreconditioner_dofmap_1 : public ufc::dofmap {
 public:
-
-  stokespreconditioner_dofmap_1() : ufc::dofmap()
-  {
+  stokespreconditioner_dofmap_1() : ufc::dofmap() {
     // Do nothing
   }
 
-  ~stokespreconditioner_dofmap_1() override
-  {
+  ~stokespreconditioner_dofmap_1() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "FFC dofmap for VectorElement(FiniteElement('Q', hexahedron, 1), dim=3)";
+  const char *signature() const final override {
+    return "FFC dofmap for VectorElement(FiniteElement('Q', hexahedron, 1), "
+           "dim=3)";
   }
 
-  bool needs_mesh_entities(std::size_t d) const final override
-  {
-    static const bool return_values[4] = { true, false, false, false };
+  bool needs_mesh_entities(std::size_t d) const final override {
+    static const bool return_values[4] = {true, false, false, false};
     if (d >= 4)
-        return false;
+      return false;
     return return_values[d];
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
+  std::size_t global_dimension(const std::vector<std::size_t>
+                                   &num_global_entities) const final override {
     return 3 * num_global_entities[0];
   }
 
-  std::size_t num_global_support_dofs() const final override
-  {
-    return 0;
-  }
+  std::size_t num_global_support_dofs() const final override { return 0; }
 
-  std::size_t num_element_support_dofs() const final override
-  {
-    return 24;
-  }
+  std::size_t num_element_support_dofs() const final override { return 24; }
 
-  std::size_t num_element_dofs() const final override
-  {
-    return 24;
-  }
+  std::size_t num_element_dofs() const final override { return 24; }
 
-  std::size_t num_facet_dofs() const final override
-  {
-    return 12;
-  }
+  std::size_t num_facet_dofs() const final override { return 12; }
 
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 0, 0, 0 };
+  std::size_t num_entity_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {3, 0, 0, 0};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 6, 12, 24 };
+  std::size_t num_entity_closure_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {3, 6, 12, 24};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
+  void tabulate_dofs(std::size_t *dofs,
+                     const std::vector<std::size_t> &num_global_entities,
+                     const std::vector<std::vector<std::size_t>>
+                         &entity_indices) const final override {
     std::size_t offset = 0;
     dofs[0] = offset + entity_indices[0][0];
     dofs[1] = offset + entity_indices[0][1];
@@ -5640,12 +5783,296 @@ public:
     offset += num_global_entities[0];
   }
 
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
+  void tabulate_facet_dofs(std::size_t *dofs,
+                           std::size_t facet) const final override {
+    switch (facet) {
     case 0:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 3;
+      dofs[4] = 8;
+      dofs[5] = 9;
+      dofs[6] = 10;
+      dofs[7] = 11;
+      dofs[8] = 16;
+      dofs[9] = 17;
+      dofs[10] = 18;
+      dofs[11] = 19;
+      break;
+    case 1:
+      dofs[0] = 4;
+      dofs[1] = 5;
+      dofs[2] = 6;
+      dofs[3] = 7;
+      dofs[4] = 12;
+      dofs[5] = 13;
+      dofs[6] = 14;
+      dofs[7] = 15;
+      dofs[8] = 20;
+      dofs[9] = 21;
+      dofs[10] = 22;
+      dofs[11] = 23;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 4;
+      dofs[3] = 5;
+      dofs[4] = 8;
+      dofs[5] = 9;
+      dofs[6] = 12;
+      dofs[7] = 13;
+      dofs[8] = 16;
+      dofs[9] = 17;
+      dofs[10] = 20;
+      dofs[11] = 21;
+      break;
+    case 3:
+      dofs[0] = 2;
+      dofs[1] = 3;
+      dofs[2] = 6;
+      dofs[3] = 7;
+      dofs[4] = 10;
+      dofs[5] = 11;
+      dofs[6] = 14;
+      dofs[7] = 15;
+      dofs[8] = 18;
+      dofs[9] = 19;
+      dofs[10] = 22;
+      dofs[11] = 23;
+      break;
+    case 4:
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 4;
+      dofs[3] = 6;
+      dofs[4] = 8;
+      dofs[5] = 10;
+      dofs[6] = 12;
+      dofs[7] = 14;
+      dofs[8] = 16;
+      dofs[9] = 18;
+      dofs[10] = 20;
+      dofs[11] = 22;
+      break;
+    case 5:
+      dofs[0] = 1;
+      dofs[1] = 3;
+      dofs[2] = 5;
+      dofs[3] = 7;
+      dofs[4] = 9;
+      dofs[5] = 11;
+      dofs[6] = 13;
+      dofs[7] = 15;
+      dofs[8] = 17;
+      dofs[9] = 19;
+      dofs[10] = 21;
+      dofs[11] = 23;
+      break;
+    }
+  }
+
+  void tabulate_entity_dofs(std::size_t *dofs, std::size_t d,
+                            std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 8;
+        dofs[2] = 16;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 9;
+        dofs[2] = 17;
+        break;
+      case 2:
+        dofs[0] = 2;
+        dofs[1] = 10;
+        dofs[2] = 18;
+        break;
+      case 3:
+        dofs[0] = 3;
+        dofs[1] = 11;
+        dofs[2] = 19;
+        break;
+      case 4:
+        dofs[0] = 4;
+        dofs[1] = 12;
+        dofs[2] = 20;
+        break;
+      case 5:
+        dofs[0] = 5;
+        dofs[1] = 13;
+        dofs[2] = 21;
+        break;
+      case 6:
+        dofs[0] = 6;
+        dofs[1] = 14;
+        dofs[2] = 22;
+        break;
+      case 7:
+        dofs[0] = 7;
+        dofs[1] = 15;
+        dofs[2] = 23;
+        break;
+      }
+      break;
+    }
+  }
+
+  void tabulate_entity_closure_dofs(std::size_t *dofs, std::size_t d,
+                                    std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 8;
+        dofs[2] = 16;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 9;
+        dofs[2] = 17;
+        break;
+      case 2:
+        dofs[0] = 2;
+        dofs[1] = 10;
+        dofs[2] = 18;
+        break;
+      case 3:
+        dofs[0] = 3;
+        dofs[1] = 11;
+        dofs[2] = 19;
+        break;
+      case 4:
+        dofs[0] = 4;
+        dofs[1] = 12;
+        dofs[2] = 20;
+        break;
+      case 5:
+        dofs[0] = 5;
+        dofs[1] = 13;
+        dofs[2] = 21;
+        break;
+      case 6:
+        dofs[0] = 6;
+        dofs[1] = 14;
+        dofs[2] = 22;
+        break;
+      case 7:
+        dofs[0] = 7;
+        dofs[1] = 15;
+        dofs[2] = 23;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 8;
+        dofs[3] = 9;
+        dofs[4] = 16;
+        dofs[5] = 17;
+        break;
+      case 1:
+        dofs[0] = 2;
+        dofs[1] = 3;
+        dofs[2] = 10;
+        dofs[3] = 11;
+        dofs[4] = 18;
+        dofs[5] = 19;
+        break;
+      case 2:
+        dofs[0] = 4;
+        dofs[1] = 5;
+        dofs[2] = 12;
+        dofs[3] = 13;
+        dofs[4] = 20;
+        dofs[5] = 21;
+        break;
+      case 3:
+        dofs[0] = 6;
+        dofs[1] = 7;
+        dofs[2] = 14;
+        dofs[3] = 15;
+        dofs[4] = 22;
+        dofs[5] = 23;
+        break;
+      case 4:
+        dofs[0] = 0;
+        dofs[1] = 2;
+        dofs[2] = 8;
+        dofs[3] = 10;
+        dofs[4] = 16;
+        dofs[5] = 18;
+        break;
+      case 5:
+        dofs[0] = 1;
+        dofs[1] = 3;
+        dofs[2] = 9;
+        dofs[3] = 11;
+        dofs[4] = 17;
+        dofs[5] = 19;
+        break;
+      case 6:
+        dofs[0] = 4;
+        dofs[1] = 6;
+        dofs[2] = 12;
+        dofs[3] = 14;
+        dofs[4] = 20;
+        dofs[5] = 22;
+        break;
+      case 7:
+        dofs[0] = 5;
+        dofs[1] = 7;
+        dofs[2] = 13;
+        dofs[3] = 15;
+        dofs[4] = 21;
+        dofs[5] = 23;
+        break;
+      case 8:
+        dofs[0] = 0;
+        dofs[1] = 4;
+        dofs[2] = 8;
+        dofs[3] = 12;
+        dofs[4] = 16;
+        dofs[5] = 20;
+        break;
+      case 9:
+        dofs[0] = 1;
+        dofs[1] = 5;
+        dofs[2] = 9;
+        dofs[3] = 13;
+        dofs[4] = 17;
+        dofs[5] = 21;
+        break;
+      case 10:
+        dofs[0] = 2;
+        dofs[1] = 6;
+        dofs[2] = 10;
+        dofs[3] = 14;
+        dofs[4] = 18;
+        dofs[5] = 22;
+        break;
+      case 11:
+        dofs[0] = 3;
+        dofs[1] = 7;
+        dofs[2] = 11;
+        dofs[3] = 15;
+        dofs[4] = 19;
+        dofs[5] = 23;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -5659,7 +6086,7 @@ public:
         dofs[10] = 18;
         dofs[11] = 19;
         break;
-    case 1:
+      case 1:
         dofs[0] = 4;
         dofs[1] = 5;
         dofs[2] = 6;
@@ -5673,7 +6100,7 @@ public:
         dofs[10] = 22;
         dofs[11] = 23;
         break;
-    case 2:
+      case 2:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 4;
@@ -5687,7 +6114,7 @@ public:
         dofs[10] = 20;
         dofs[11] = 21;
         break;
-    case 3:
+      case 3:
         dofs[0] = 2;
         dofs[1] = 3;
         dofs[2] = 6;
@@ -5701,7 +6128,7 @@ public:
         dofs[10] = 22;
         dofs[11] = 23;
         break;
-    case 4:
+      case 4:
         dofs[0] = 0;
         dofs[1] = 2;
         dofs[2] = 4;
@@ -5715,7 +6142,7 @@ public:
         dofs[10] = 20;
         dofs[11] = 22;
         break;
-    case 5:
+      case 5:
         dofs[0] = 1;
         dofs[1] = 3;
         dofs[2] = 5;
@@ -5729,443 +6156,116 @@ public:
         dofs[10] = 21;
         dofs[11] = 23;
         break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 8;
-            dofs[2] = 16;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 9;
-            dofs[2] = 17;
-            break;
-        case 2:
-            dofs[0] = 2;
-            dofs[1] = 10;
-            dofs[2] = 18;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 11;
-            dofs[2] = 19;
-            break;
-        case 4:
-            dofs[0] = 4;
-            dofs[1] = 12;
-            dofs[2] = 20;
-            break;
-        case 5:
-            dofs[0] = 5;
-            dofs[1] = 13;
-            dofs[2] = 21;
-            break;
-        case 6:
-            dofs[0] = 6;
-            dofs[1] = 14;
-            dofs[2] = 22;
-            break;
-        case 7:
-            dofs[0] = 7;
-            dofs[1] = 15;
-            dofs[2] = 23;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 8;
-            dofs[2] = 16;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 9;
-            dofs[2] = 17;
-            break;
-        case 2:
-            dofs[0] = 2;
-            dofs[1] = 10;
-            dofs[2] = 18;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 11;
-            dofs[2] = 19;
-            break;
-        case 4:
-            dofs[0] = 4;
-            dofs[1] = 12;
-            dofs[2] = 20;
-            break;
-        case 5:
-            dofs[0] = 5;
-            dofs[1] = 13;
-            dofs[2] = 21;
-            break;
-        case 6:
-            dofs[0] = 6;
-            dofs[1] = 14;
-            dofs[2] = 22;
-            break;
-        case 7:
-            dofs[0] = 7;
-            dofs[1] = 15;
-            dofs[2] = 23;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 8;
-            dofs[3] = 9;
-            dofs[4] = 16;
-            dofs[5] = 17;
-            break;
-        case 1:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            dofs[2] = 10;
-            dofs[3] = 11;
-            dofs[4] = 18;
-            dofs[5] = 19;
-            break;
-        case 2:
-            dofs[0] = 4;
-            dofs[1] = 5;
-            dofs[2] = 12;
-            dofs[3] = 13;
-            dofs[4] = 20;
-            dofs[5] = 21;
-            break;
-        case 3:
-            dofs[0] = 6;
-            dofs[1] = 7;
-            dofs[2] = 14;
-            dofs[3] = 15;
-            dofs[4] = 22;
-            dofs[5] = 23;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 8;
-            dofs[3] = 10;
-            dofs[4] = 16;
-            dofs[5] = 18;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            dofs[2] = 9;
-            dofs[3] = 11;
-            dofs[4] = 17;
-            dofs[5] = 19;
-            break;
-        case 6:
-            dofs[0] = 4;
-            dofs[1] = 6;
-            dofs[2] = 12;
-            dofs[3] = 14;
-            dofs[4] = 20;
-            dofs[5] = 22;
-            break;
-        case 7:
-            dofs[0] = 5;
-            dofs[1] = 7;
-            dofs[2] = 13;
-            dofs[3] = 15;
-            dofs[4] = 21;
-            dofs[5] = 23;
-            break;
-        case 8:
-            dofs[0] = 0;
-            dofs[1] = 4;
-            dofs[2] = 8;
-            dofs[3] = 12;
-            dofs[4] = 16;
-            dofs[5] = 20;
-            break;
-        case 9:
-            dofs[0] = 1;
-            dofs[1] = 5;
-            dofs[2] = 9;
-            dofs[3] = 13;
-            dofs[4] = 17;
-            dofs[5] = 21;
-            break;
-        case 10:
-            dofs[0] = 2;
-            dofs[1] = 6;
-            dofs[2] = 10;
-            dofs[3] = 14;
-            dofs[4] = 18;
-            dofs[5] = 22;
-            break;
-        case 11:
-            dofs[0] = 3;
-            dofs[1] = 7;
-            dofs[2] = 11;
-            dofs[3] = 15;
-            dofs[4] = 19;
-            dofs[5] = 23;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 8;
-            dofs[5] = 9;
-            dofs[6] = 10;
-            dofs[7] = 11;
-            dofs[8] = 16;
-            dofs[9] = 17;
-            dofs[10] = 18;
-            dofs[11] = 19;
-            break;
-        case 1:
-            dofs[0] = 4;
-            dofs[1] = 5;
-            dofs[2] = 6;
-            dofs[3] = 7;
-            dofs[4] = 12;
-            dofs[5] = 13;
-            dofs[6] = 14;
-            dofs[7] = 15;
-            dofs[8] = 20;
-            dofs[9] = 21;
-            dofs[10] = 22;
-            dofs[11] = 23;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 4;
-            dofs[3] = 5;
-            dofs[4] = 8;
-            dofs[5] = 9;
-            dofs[6] = 12;
-            dofs[7] = 13;
-            dofs[8] = 16;
-            dofs[9] = 17;
-            dofs[10] = 20;
-            dofs[11] = 21;
-            break;
-        case 3:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 7;
-            dofs[4] = 10;
-            dofs[5] = 11;
-            dofs[6] = 14;
-            dofs[7] = 15;
-            dofs[8] = 18;
-            dofs[9] = 19;
-            dofs[10] = 22;
-            dofs[11] = 23;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 4;
-            dofs[3] = 6;
-            dofs[4] = 8;
-            dofs[5] = 10;
-            dofs[6] = 12;
-            dofs[7] = 14;
-            dofs[8] = 16;
-            dofs[9] = 18;
-            dofs[10] = 20;
-            dofs[11] = 22;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            dofs[2] = 5;
-            dofs[3] = 7;
-            dofs[4] = 9;
-            dofs[5] = 11;
-            dofs[6] = 13;
-            dofs[7] = 15;
-            dofs[8] = 17;
-            dofs[9] = 19;
-            dofs[10] = 21;
-            dofs[11] = 23;
-            break;
-        }
-        break;
+      }
+      break;
     case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 9;
-            dofs[10] = 10;
-            dofs[11] = 11;
-            dofs[12] = 12;
-            dofs[13] = 13;
-            dofs[14] = 14;
-            dofs[15] = 15;
-            dofs[16] = 16;
-            dofs[17] = 17;
-            dofs[18] = 18;
-            dofs[19] = 19;
-            dofs[20] = 20;
-            dofs[21] = 21;
-            dofs[22] = 22;
-            dofs[23] = 23;
-            break;
-        }
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 3;
+        dofs[4] = 4;
+        dofs[5] = 5;
+        dofs[6] = 6;
+        dofs[7] = 7;
+        dofs[8] = 8;
+        dofs[9] = 9;
+        dofs[10] = 10;
+        dofs[11] = 11;
+        dofs[12] = 12;
+        dofs[13] = 13;
+        dofs[14] = 14;
+        dofs[15] = 15;
+        dofs[16] = 16;
+        dofs[17] = 17;
+        dofs[18] = 18;
+        dofs[19] = 19;
+        dofs[20] = 20;
+        dofs[21] = 21;
+        dofs[22] = 22;
+        dofs[23] = 23;
         break;
+      }
+      break;
     }
   }
 
+  std::size_t num_sub_dofmaps() const final override { return 3; }
 
-  std::size_t num_sub_dofmaps() const final override
-  {
-    return 3;
-  }
-
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::dofmap *create_sub_dofmap(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_dofmap_0();
+      return new stokespreconditioner_dofmap_0();
     case 1:
-        return new stokespreconditioner_dofmap_0();
+      return new stokespreconditioner_dofmap_0();
     case 2:
-        return new stokespreconditioner_dofmap_0();
+      return new stokespreconditioner_dofmap_0();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::dofmap * create() const final override
-  {
+  ufc::dofmap *create() const final override {
     return new stokespreconditioner_dofmap_1();
   }
-
 };
 
-
-class stokespreconditioner_dofmap_2: public ufc::dofmap
-{
+class stokespreconditioner_dofmap_2 : public ufc::dofmap {
 public:
-
-  stokespreconditioner_dofmap_2() : ufc::dofmap()
-  {
+  stokespreconditioner_dofmap_2() : ufc::dofmap() {
     // Do nothing
   }
 
-  ~stokespreconditioner_dofmap_2() override
-  {
+  ~stokespreconditioner_dofmap_2() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
+  const char *signature() const final override {
     return "FFC dofmap for FiniteElement('Q', hexahedron, 2)";
   }
 
-  bool needs_mesh_entities(std::size_t d) const final override
-  {
-    static const bool return_values[4] = { true, true, true, true };
+  bool needs_mesh_entities(std::size_t d) const final override {
+    static const bool return_values[4] = {true, true, true, true};
     if (d >= 4)
-        return false;
+      return false;
     return return_values[d];
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
+  std::size_t topological_dimension() const final override { return 3; }
+
+  std::size_t global_dimension(const std::vector<std::size_t>
+                                   &num_global_entities) const final override {
+    return num_global_entities[0] + num_global_entities[1] +
+           num_global_entities[2] + num_global_entities[3];
   }
 
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return num_global_entities[0] + num_global_entities[1] + num_global_entities[2] + num_global_entities[3];
-  }
+  std::size_t num_global_support_dofs() const final override { return 0; }
 
-  std::size_t num_global_support_dofs() const final override
-  {
-    return 0;
-  }
+  std::size_t num_element_support_dofs() const final override { return 27; }
 
-  std::size_t num_element_support_dofs() const final override
-  {
-    return 27;
-  }
+  std::size_t num_element_dofs() const final override { return 27; }
 
-  std::size_t num_element_dofs() const final override
-  {
-    return 27;
-  }
+  std::size_t num_facet_dofs() const final override { return 9; }
 
-  std::size_t num_facet_dofs() const final override
-  {
-    return 9;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 1, 1, 1 };
+  std::size_t num_entity_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {1, 1, 1, 1};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 3, 9, 27 };
+  std::size_t num_entity_closure_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {1, 3, 9, 27};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
+  void tabulate_dofs(std::size_t *dofs,
+                     const std::vector<std::size_t> &num_global_entities,
+                     const std::vector<std::vector<std::size_t>>
+                         &entity_indices) const final override {
     std::size_t offset = 0;
     dofs[0] = offset + entity_indices[0][0];
     dofs[1] = offset + entity_indices[0][1];
@@ -6200,12 +6300,279 @@ public:
     offset += num_global_entities[3];
   }
 
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
+  void tabulate_facet_dofs(std::size_t *dofs,
+                           std::size_t facet) const final override {
+    switch (facet) {
     case 0:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 3;
+      dofs[4] = 4;
+      dofs[5] = 5;
+      dofs[6] = 6;
+      dofs[7] = 7;
+      dofs[8] = 8;
+      break;
+    case 1:
+      dofs[0] = 9;
+      dofs[1] = 10;
+      dofs[2] = 11;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 15;
+      dofs[7] = 16;
+      dofs[8] = 17;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 9;
+      dofs[4] = 10;
+      dofs[5] = 11;
+      dofs[6] = 18;
+      dofs[7] = 19;
+      dofs[8] = 20;
+      break;
+    case 3:
+      dofs[0] = 3;
+      dofs[1] = 4;
+      dofs[2] = 5;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 21;
+      dofs[7] = 22;
+      dofs[8] = 23;
+      break;
+    case 4:
+      dofs[0] = 0;
+      dofs[1] = 3;
+      dofs[2] = 6;
+      dofs[3] = 9;
+      dofs[4] = 12;
+      dofs[5] = 15;
+      dofs[6] = 18;
+      dofs[7] = 21;
+      dofs[8] = 24;
+      break;
+    case 5:
+      dofs[0] = 1;
+      dofs[1] = 4;
+      dofs[2] = 7;
+      dofs[3] = 10;
+      dofs[4] = 13;
+      dofs[5] = 16;
+      dofs[6] = 19;
+      dofs[7] = 22;
+      dofs[8] = 25;
+      break;
+    }
+  }
+
+  void tabulate_entity_dofs(std::size_t *dofs, std::size_t d,
+                            std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        break;
+      case 1:
+        dofs[0] = 1;
+        break;
+      case 2:
+        dofs[0] = 3;
+        break;
+      case 3:
+        dofs[0] = 4;
+        break;
+      case 4:
+        dofs[0] = 9;
+        break;
+      case 5:
+        dofs[0] = 10;
+        break;
+      case 6:
+        dofs[0] = 12;
+        break;
+      case 7:
+        dofs[0] = 13;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 2;
+        break;
+      case 1:
+        dofs[0] = 5;
+        break;
+      case 2:
+        dofs[0] = 11;
+        break;
+      case 3:
+        dofs[0] = 14;
+        break;
+      case 4:
+        dofs[0] = 6;
+        break;
+      case 5:
+        dofs[0] = 7;
+        break;
+      case 6:
+        dofs[0] = 15;
+        break;
+      case 7:
+        dofs[0] = 16;
+        break;
+      case 8:
+        dofs[0] = 18;
+        break;
+      case 9:
+        dofs[0] = 19;
+        break;
+      case 10:
+        dofs[0] = 21;
+        break;
+      case 11:
+        dofs[0] = 22;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
+        dofs[0] = 8;
+        break;
+      case 1:
+        dofs[0] = 17;
+        break;
+      case 2:
+        dofs[0] = 20;
+        break;
+      case 3:
+        dofs[0] = 23;
+        break;
+      case 4:
+        dofs[0] = 24;
+        break;
+      case 5:
+        dofs[0] = 25;
+        break;
+      }
+      break;
+    case 3:
+      switch (i) {
+      case 0:
+        dofs[0] = 26;
+        break;
+      }
+      break;
+    }
+  }
+
+  void tabulate_entity_closure_dofs(std::size_t *dofs, std::size_t d,
+                                    std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        break;
+      case 1:
+        dofs[0] = 1;
+        break;
+      case 2:
+        dofs[0] = 3;
+        break;
+      case 3:
+        dofs[0] = 4;
+        break;
+      case 4:
+        dofs[0] = 9;
+        break;
+      case 5:
+        dofs[0] = 10;
+        break;
+      case 6:
+        dofs[0] = 12;
+        break;
+      case 7:
+        dofs[0] = 13;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        break;
+      case 1:
+        dofs[0] = 3;
+        dofs[1] = 4;
+        dofs[2] = 5;
+        break;
+      case 2:
+        dofs[0] = 9;
+        dofs[1] = 10;
+        dofs[2] = 11;
+        break;
+      case 3:
+        dofs[0] = 12;
+        dofs[1] = 13;
+        dofs[2] = 14;
+        break;
+      case 4:
+        dofs[0] = 0;
+        dofs[1] = 3;
+        dofs[2] = 6;
+        break;
+      case 5:
+        dofs[0] = 1;
+        dofs[1] = 4;
+        dofs[2] = 7;
+        break;
+      case 6:
+        dofs[0] = 9;
+        dofs[1] = 12;
+        dofs[2] = 15;
+        break;
+      case 7:
+        dofs[0] = 10;
+        dofs[1] = 13;
+        dofs[2] = 16;
+        break;
+      case 8:
+        dofs[0] = 0;
+        dofs[1] = 9;
+        dofs[2] = 18;
+        break;
+      case 9:
+        dofs[0] = 1;
+        dofs[1] = 10;
+        dofs[2] = 19;
+        break;
+      case 10:
+        dofs[0] = 3;
+        dofs[1] = 12;
+        dofs[2] = 21;
+        break;
+      case 11:
+        dofs[0] = 4;
+        dofs[1] = 13;
+        dofs[2] = 22;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -6216,7 +6583,7 @@ public:
         dofs[7] = 7;
         dofs[8] = 8;
         break;
-    case 1:
+      case 1:
         dofs[0] = 9;
         dofs[1] = 10;
         dofs[2] = 11;
@@ -6227,7 +6594,7 @@ public:
         dofs[7] = 16;
         dofs[8] = 17;
         break;
-    case 2:
+      case 2:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -6238,7 +6605,7 @@ public:
         dofs[7] = 19;
         dofs[8] = 20;
         break;
-    case 3:
+      case 3:
         dofs[0] = 3;
         dofs[1] = 4;
         dofs[2] = 5;
@@ -6249,7 +6616,7 @@ public:
         dofs[7] = 22;
         dofs[8] = 23;
         break;
-    case 4:
+      case 4:
         dofs[0] = 0;
         dofs[1] = 3;
         dofs[2] = 6;
@@ -6260,7 +6627,7 @@ public:
         dofs[7] = 21;
         dofs[8] = 24;
         break;
-    case 5:
+      case 5:
         dofs[0] = 1;
         dofs[1] = 4;
         dofs[2] = 7;
@@ -6271,422 +6638,111 @@ public:
         dofs[7] = 22;
         dofs[8] = 25;
         break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 3;
-            break;
-        case 3:
-            dofs[0] = 4;
-            break;
-        case 4:
-            dofs[0] = 9;
-            break;
-        case 5:
-            dofs[0] = 10;
-            break;
-        case 6:
-            dofs[0] = 12;
-            break;
-        case 7:
-            dofs[0] = 13;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 2;
-            break;
-        case 1:
-            dofs[0] = 5;
-            break;
-        case 2:
-            dofs[0] = 11;
-            break;
-        case 3:
-            dofs[0] = 14;
-            break;
-        case 4:
-            dofs[0] = 6;
-            break;
-        case 5:
-            dofs[0] = 7;
-            break;
-        case 6:
-            dofs[0] = 15;
-            break;
-        case 7:
-            dofs[0] = 16;
-            break;
-        case 8:
-            dofs[0] = 18;
-            break;
-        case 9:
-            dofs[0] = 19;
-            break;
-        case 10:
-            dofs[0] = 21;
-            break;
-        case 11:
-            dofs[0] = 22;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 8;
-            break;
-        case 1:
-            dofs[0] = 17;
-            break;
-        case 2:
-            dofs[0] = 20;
-            break;
-        case 3:
-            dofs[0] = 23;
-            break;
-        case 4:
-            dofs[0] = 24;
-            break;
-        case 5:
-            dofs[0] = 25;
-            break;
-        }
-        break;
+      }
+      break;
     case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 26;
-            break;
-        }
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 3;
+        dofs[4] = 4;
+        dofs[5] = 5;
+        dofs[6] = 6;
+        dofs[7] = 7;
+        dofs[8] = 8;
+        dofs[9] = 9;
+        dofs[10] = 10;
+        dofs[11] = 11;
+        dofs[12] = 12;
+        dofs[13] = 13;
+        dofs[14] = 14;
+        dofs[15] = 15;
+        dofs[16] = 16;
+        dofs[17] = 17;
+        dofs[18] = 18;
+        dofs[19] = 19;
+        dofs[20] = 20;
+        dofs[21] = 21;
+        dofs[22] = 22;
+        dofs[23] = 23;
+        dofs[24] = 24;
+        dofs[25] = 25;
+        dofs[26] = 26;
         break;
+      }
+      break;
     }
   }
 
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 3;
-            break;
-        case 3:
-            dofs[0] = 4;
-            break;
-        case 4:
-            dofs[0] = 9;
-            break;
-        case 5:
-            dofs[0] = 10;
-            break;
-        case 6:
-            dofs[0] = 12;
-            break;
-        case 7:
-            dofs[0] = 13;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            break;
-        case 1:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            break;
-        case 2:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            break;
-        case 3:
-            dofs[0] = 12;
-            dofs[1] = 13;
-            dofs[2] = 14;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            break;
-        case 6:
-            dofs[0] = 9;
-            dofs[1] = 12;
-            dofs[2] = 15;
-            break;
-        case 7:
-            dofs[0] = 10;
-            dofs[1] = 13;
-            dofs[2] = 16;
-            break;
-        case 8:
-            dofs[0] = 0;
-            dofs[1] = 9;
-            dofs[2] = 18;
-            break;
-        case 9:
-            dofs[0] = 1;
-            dofs[1] = 10;
-            dofs[2] = 19;
-            break;
-        case 10:
-            dofs[0] = 3;
-            dofs[1] = 12;
-            dofs[2] = 21;
-            break;
-        case 11:
-            dofs[0] = 4;
-            dofs[1] = 13;
-            dofs[2] = 22;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            break;
-        case 1:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 15;
-            dofs[7] = 16;
-            dofs[8] = 17;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 9;
-            dofs[4] = 10;
-            dofs[5] = 11;
-            dofs[6] = 18;
-            dofs[7] = 19;
-            dofs[8] = 20;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 21;
-            dofs[7] = 22;
-            dofs[8] = 23;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 9;
-            dofs[4] = 12;
-            dofs[5] = 15;
-            dofs[6] = 18;
-            dofs[7] = 21;
-            dofs[8] = 24;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            dofs[3] = 10;
-            dofs[4] = 13;
-            dofs[5] = 16;
-            dofs[6] = 19;
-            dofs[7] = 22;
-            dofs[8] = 25;
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 9;
-            dofs[10] = 10;
-            dofs[11] = 11;
-            dofs[12] = 12;
-            dofs[13] = 13;
-            dofs[14] = 14;
-            dofs[15] = 15;
-            dofs[16] = 16;
-            dofs[17] = 17;
-            dofs[18] = 18;
-            dofs[19] = 19;
-            dofs[20] = 20;
-            dofs[21] = 21;
-            dofs[22] = 22;
-            dofs[23] = 23;
-            dofs[24] = 24;
-            dofs[25] = 25;
-            dofs[26] = 26;
-            break;
-        }
-        break;
-    }
-  }
+  std::size_t num_sub_dofmaps() const final override { return 0; }
 
-
-  std::size_t num_sub_dofmaps() const final override
-  {
-    return 0;
-  }
-
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
+  ufc::dofmap *create_sub_dofmap(std::size_t i) const final override {
     return nullptr;
   }
 
-  ufc::dofmap * create() const final override
-  {
+  ufc::dofmap *create() const final override {
     return new stokespreconditioner_dofmap_2();
   }
-
 };
 
-
-class stokespreconditioner_dofmap_3: public ufc::dofmap
-{
+class stokespreconditioner_dofmap_3 : public ufc::dofmap {
 public:
-
-  stokespreconditioner_dofmap_3() : ufc::dofmap()
-  {
+  stokespreconditioner_dofmap_3() : ufc::dofmap() {
     // Do nothing
   }
 
-  ~stokespreconditioner_dofmap_3() override
-  {
+  ~stokespreconditioner_dofmap_3() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "FFC dofmap for VectorElement(FiniteElement('Q', hexahedron, 2), dim=3)";
+  const char *signature() const final override {
+    return "FFC dofmap for VectorElement(FiniteElement('Q', hexahedron, 2), "
+           "dim=3)";
   }
 
-  bool needs_mesh_entities(std::size_t d) const final override
-  {
-    static const bool return_values[4] = { true, true, true, true };
+  bool needs_mesh_entities(std::size_t d) const final override {
+    static const bool return_values[4] = {true, true, true, true};
     if (d >= 4)
-        return false;
+      return false;
     return return_values[d];
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
+  std::size_t topological_dimension() const final override { return 3; }
+
+  std::size_t global_dimension(const std::vector<std::size_t>
+                                   &num_global_entities) const final override {
+    return 3 * num_global_entities[0] + 3 * num_global_entities[1] +
+           3 * num_global_entities[2] + 3 * num_global_entities[3];
   }
 
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return 3 * num_global_entities[0] + 3 * num_global_entities[1] + 3 * num_global_entities[2] + 3 * num_global_entities[3];
-  }
+  std::size_t num_global_support_dofs() const final override { return 0; }
 
-  std::size_t num_global_support_dofs() const final override
-  {
-    return 0;
-  }
+  std::size_t num_element_support_dofs() const final override { return 81; }
 
-  std::size_t num_element_support_dofs() const final override
-  {
-    return 81;
-  }
+  std::size_t num_element_dofs() const final override { return 81; }
 
-  std::size_t num_element_dofs() const final override
-  {
-    return 81;
-  }
+  std::size_t num_facet_dofs() const final override { return 27; }
 
-  std::size_t num_facet_dofs() const final override
-  {
-    return 27;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 3, 3, 3 };
+  std::size_t num_entity_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {3, 3, 3, 3};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 9, 27, 81 };
+  std::size_t num_entity_closure_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {3, 9, 27, 81};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
+  void tabulate_dofs(std::size_t *dofs,
+                     const std::vector<std::size_t> &num_global_entities,
+                     const std::vector<std::vector<std::size_t>>
+                         &entity_indices) const final override {
     std::size_t offset = 0;
     dofs[0] = offset + entity_indices[0][0];
     dofs[1] = offset + entity_indices[0][1];
@@ -6783,12 +6839,529 @@ public:
     offset += num_global_entities[3];
   }
 
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
+  void tabulate_facet_dofs(std::size_t *dofs,
+                           std::size_t facet) const final override {
+    switch (facet) {
     case 0:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 3;
+      dofs[4] = 4;
+      dofs[5] = 5;
+      dofs[6] = 6;
+      dofs[7] = 7;
+      dofs[8] = 8;
+      dofs[9] = 27;
+      dofs[10] = 28;
+      dofs[11] = 29;
+      dofs[12] = 30;
+      dofs[13] = 31;
+      dofs[14] = 32;
+      dofs[15] = 33;
+      dofs[16] = 34;
+      dofs[17] = 35;
+      dofs[18] = 54;
+      dofs[19] = 55;
+      dofs[20] = 56;
+      dofs[21] = 57;
+      dofs[22] = 58;
+      dofs[23] = 59;
+      dofs[24] = 60;
+      dofs[25] = 61;
+      dofs[26] = 62;
+      break;
+    case 1:
+      dofs[0] = 9;
+      dofs[1] = 10;
+      dofs[2] = 11;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 15;
+      dofs[7] = 16;
+      dofs[8] = 17;
+      dofs[9] = 36;
+      dofs[10] = 37;
+      dofs[11] = 38;
+      dofs[12] = 39;
+      dofs[13] = 40;
+      dofs[14] = 41;
+      dofs[15] = 42;
+      dofs[16] = 43;
+      dofs[17] = 44;
+      dofs[18] = 63;
+      dofs[19] = 64;
+      dofs[20] = 65;
+      dofs[21] = 66;
+      dofs[22] = 67;
+      dofs[23] = 68;
+      dofs[24] = 69;
+      dofs[25] = 70;
+      dofs[26] = 71;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 9;
+      dofs[4] = 10;
+      dofs[5] = 11;
+      dofs[6] = 18;
+      dofs[7] = 19;
+      dofs[8] = 20;
+      dofs[9] = 27;
+      dofs[10] = 28;
+      dofs[11] = 29;
+      dofs[12] = 36;
+      dofs[13] = 37;
+      dofs[14] = 38;
+      dofs[15] = 45;
+      dofs[16] = 46;
+      dofs[17] = 47;
+      dofs[18] = 54;
+      dofs[19] = 55;
+      dofs[20] = 56;
+      dofs[21] = 63;
+      dofs[22] = 64;
+      dofs[23] = 65;
+      dofs[24] = 72;
+      dofs[25] = 73;
+      dofs[26] = 74;
+      break;
+    case 3:
+      dofs[0] = 3;
+      dofs[1] = 4;
+      dofs[2] = 5;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 21;
+      dofs[7] = 22;
+      dofs[8] = 23;
+      dofs[9] = 30;
+      dofs[10] = 31;
+      dofs[11] = 32;
+      dofs[12] = 39;
+      dofs[13] = 40;
+      dofs[14] = 41;
+      dofs[15] = 48;
+      dofs[16] = 49;
+      dofs[17] = 50;
+      dofs[18] = 57;
+      dofs[19] = 58;
+      dofs[20] = 59;
+      dofs[21] = 66;
+      dofs[22] = 67;
+      dofs[23] = 68;
+      dofs[24] = 75;
+      dofs[25] = 76;
+      dofs[26] = 77;
+      break;
+    case 4:
+      dofs[0] = 0;
+      dofs[1] = 3;
+      dofs[2] = 6;
+      dofs[3] = 9;
+      dofs[4] = 12;
+      dofs[5] = 15;
+      dofs[6] = 18;
+      dofs[7] = 21;
+      dofs[8] = 24;
+      dofs[9] = 27;
+      dofs[10] = 30;
+      dofs[11] = 33;
+      dofs[12] = 36;
+      dofs[13] = 39;
+      dofs[14] = 42;
+      dofs[15] = 45;
+      dofs[16] = 48;
+      dofs[17] = 51;
+      dofs[18] = 54;
+      dofs[19] = 57;
+      dofs[20] = 60;
+      dofs[21] = 63;
+      dofs[22] = 66;
+      dofs[23] = 69;
+      dofs[24] = 72;
+      dofs[25] = 75;
+      dofs[26] = 78;
+      break;
+    case 5:
+      dofs[0] = 1;
+      dofs[1] = 4;
+      dofs[2] = 7;
+      dofs[3] = 10;
+      dofs[4] = 13;
+      dofs[5] = 16;
+      dofs[6] = 19;
+      dofs[7] = 22;
+      dofs[8] = 25;
+      dofs[9] = 28;
+      dofs[10] = 31;
+      dofs[11] = 34;
+      dofs[12] = 37;
+      dofs[13] = 40;
+      dofs[14] = 43;
+      dofs[15] = 46;
+      dofs[16] = 49;
+      dofs[17] = 52;
+      dofs[18] = 55;
+      dofs[19] = 58;
+      dofs[20] = 61;
+      dofs[21] = 64;
+      dofs[22] = 67;
+      dofs[23] = 70;
+      dofs[24] = 73;
+      dofs[25] = 76;
+      dofs[26] = 79;
+      break;
+    }
+  }
+
+  void tabulate_entity_dofs(std::size_t *dofs, std::size_t d,
+                            std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 27;
+        dofs[2] = 54;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 28;
+        dofs[2] = 55;
+        break;
+      case 2:
+        dofs[0] = 3;
+        dofs[1] = 30;
+        dofs[2] = 57;
+        break;
+      case 3:
+        dofs[0] = 4;
+        dofs[1] = 31;
+        dofs[2] = 58;
+        break;
+      case 4:
+        dofs[0] = 9;
+        dofs[1] = 36;
+        dofs[2] = 63;
+        break;
+      case 5:
+        dofs[0] = 10;
+        dofs[1] = 37;
+        dofs[2] = 64;
+        break;
+      case 6:
+        dofs[0] = 12;
+        dofs[1] = 39;
+        dofs[2] = 66;
+        break;
+      case 7:
+        dofs[0] = 13;
+        dofs[1] = 40;
+        dofs[2] = 67;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 2;
+        dofs[1] = 29;
+        dofs[2] = 56;
+        break;
+      case 1:
+        dofs[0] = 5;
+        dofs[1] = 32;
+        dofs[2] = 59;
+        break;
+      case 2:
+        dofs[0] = 11;
+        dofs[1] = 38;
+        dofs[2] = 65;
+        break;
+      case 3:
+        dofs[0] = 14;
+        dofs[1] = 41;
+        dofs[2] = 68;
+        break;
+      case 4:
+        dofs[0] = 6;
+        dofs[1] = 33;
+        dofs[2] = 60;
+        break;
+      case 5:
+        dofs[0] = 7;
+        dofs[1] = 34;
+        dofs[2] = 61;
+        break;
+      case 6:
+        dofs[0] = 15;
+        dofs[1] = 42;
+        dofs[2] = 69;
+        break;
+      case 7:
+        dofs[0] = 16;
+        dofs[1] = 43;
+        dofs[2] = 70;
+        break;
+      case 8:
+        dofs[0] = 18;
+        dofs[1] = 45;
+        dofs[2] = 72;
+        break;
+      case 9:
+        dofs[0] = 19;
+        dofs[1] = 46;
+        dofs[2] = 73;
+        break;
+      case 10:
+        dofs[0] = 21;
+        dofs[1] = 48;
+        dofs[2] = 75;
+        break;
+      case 11:
+        dofs[0] = 22;
+        dofs[1] = 49;
+        dofs[2] = 76;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
+        dofs[0] = 8;
+        dofs[1] = 35;
+        dofs[2] = 62;
+        break;
+      case 1:
+        dofs[0] = 17;
+        dofs[1] = 44;
+        dofs[2] = 71;
+        break;
+      case 2:
+        dofs[0] = 20;
+        dofs[1] = 47;
+        dofs[2] = 74;
+        break;
+      case 3:
+        dofs[0] = 23;
+        dofs[1] = 50;
+        dofs[2] = 77;
+        break;
+      case 4:
+        dofs[0] = 24;
+        dofs[1] = 51;
+        dofs[2] = 78;
+        break;
+      case 5:
+        dofs[0] = 25;
+        dofs[1] = 52;
+        dofs[2] = 79;
+        break;
+      }
+      break;
+    case 3:
+      switch (i) {
+      case 0:
+        dofs[0] = 26;
+        dofs[1] = 53;
+        dofs[2] = 80;
+        break;
+      }
+      break;
+    }
+  }
+
+  void tabulate_entity_closure_dofs(std::size_t *dofs, std::size_t d,
+                                    std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 27;
+        dofs[2] = 54;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 28;
+        dofs[2] = 55;
+        break;
+      case 2:
+        dofs[0] = 3;
+        dofs[1] = 30;
+        dofs[2] = 57;
+        break;
+      case 3:
+        dofs[0] = 4;
+        dofs[1] = 31;
+        dofs[2] = 58;
+        break;
+      case 4:
+        dofs[0] = 9;
+        dofs[1] = 36;
+        dofs[2] = 63;
+        break;
+      case 5:
+        dofs[0] = 10;
+        dofs[1] = 37;
+        dofs[2] = 64;
+        break;
+      case 6:
+        dofs[0] = 12;
+        dofs[1] = 39;
+        dofs[2] = 66;
+        break;
+      case 7:
+        dofs[0] = 13;
+        dofs[1] = 40;
+        dofs[2] = 67;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 27;
+        dofs[4] = 28;
+        dofs[5] = 29;
+        dofs[6] = 54;
+        dofs[7] = 55;
+        dofs[8] = 56;
+        break;
+      case 1:
+        dofs[0] = 3;
+        dofs[1] = 4;
+        dofs[2] = 5;
+        dofs[3] = 30;
+        dofs[4] = 31;
+        dofs[5] = 32;
+        dofs[6] = 57;
+        dofs[7] = 58;
+        dofs[8] = 59;
+        break;
+      case 2:
+        dofs[0] = 9;
+        dofs[1] = 10;
+        dofs[2] = 11;
+        dofs[3] = 36;
+        dofs[4] = 37;
+        dofs[5] = 38;
+        dofs[6] = 63;
+        dofs[7] = 64;
+        dofs[8] = 65;
+        break;
+      case 3:
+        dofs[0] = 12;
+        dofs[1] = 13;
+        dofs[2] = 14;
+        dofs[3] = 39;
+        dofs[4] = 40;
+        dofs[5] = 41;
+        dofs[6] = 66;
+        dofs[7] = 67;
+        dofs[8] = 68;
+        break;
+      case 4:
+        dofs[0] = 0;
+        dofs[1] = 3;
+        dofs[2] = 6;
+        dofs[3] = 27;
+        dofs[4] = 30;
+        dofs[5] = 33;
+        dofs[6] = 54;
+        dofs[7] = 57;
+        dofs[8] = 60;
+        break;
+      case 5:
+        dofs[0] = 1;
+        dofs[1] = 4;
+        dofs[2] = 7;
+        dofs[3] = 28;
+        dofs[4] = 31;
+        dofs[5] = 34;
+        dofs[6] = 55;
+        dofs[7] = 58;
+        dofs[8] = 61;
+        break;
+      case 6:
+        dofs[0] = 9;
+        dofs[1] = 12;
+        dofs[2] = 15;
+        dofs[3] = 36;
+        dofs[4] = 39;
+        dofs[5] = 42;
+        dofs[6] = 63;
+        dofs[7] = 66;
+        dofs[8] = 69;
+        break;
+      case 7:
+        dofs[0] = 10;
+        dofs[1] = 13;
+        dofs[2] = 16;
+        dofs[3] = 37;
+        dofs[4] = 40;
+        dofs[5] = 43;
+        dofs[6] = 64;
+        dofs[7] = 67;
+        dofs[8] = 70;
+        break;
+      case 8:
+        dofs[0] = 0;
+        dofs[1] = 9;
+        dofs[2] = 18;
+        dofs[3] = 27;
+        dofs[4] = 36;
+        dofs[5] = 45;
+        dofs[6] = 54;
+        dofs[7] = 63;
+        dofs[8] = 72;
+        break;
+      case 9:
+        dofs[0] = 1;
+        dofs[1] = 10;
+        dofs[2] = 19;
+        dofs[3] = 28;
+        dofs[4] = 37;
+        dofs[5] = 46;
+        dofs[6] = 55;
+        dofs[7] = 64;
+        dofs[8] = 73;
+        break;
+      case 10:
+        dofs[0] = 3;
+        dofs[1] = 12;
+        dofs[2] = 21;
+        dofs[3] = 30;
+        dofs[4] = 39;
+        dofs[5] = 48;
+        dofs[6] = 57;
+        dofs[7] = 66;
+        dofs[8] = 75;
+        break;
+      case 11:
+        dofs[0] = 4;
+        dofs[1] = 13;
+        dofs[2] = 22;
+        dofs[3] = 31;
+        dofs[4] = 40;
+        dofs[5] = 49;
+        dofs[6] = 58;
+        dofs[7] = 67;
+        dofs[8] = 76;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -6817,7 +7390,7 @@ public:
         dofs[25] = 61;
         dofs[26] = 62;
         break;
-    case 1:
+      case 1:
         dofs[0] = 9;
         dofs[1] = 10;
         dofs[2] = 11;
@@ -6846,7 +7419,7 @@ public:
         dofs[25] = 70;
         dofs[26] = 71;
         break;
-    case 2:
+      case 2:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -6875,7 +7448,7 @@ public:
         dofs[25] = 73;
         dofs[26] = 74;
         break;
-    case 3:
+      case 3:
         dofs[0] = 3;
         dofs[1] = 4;
         dofs[2] = 5;
@@ -6904,7 +7477,7 @@ public:
         dofs[25] = 76;
         dofs[26] = 77;
         break;
-    case 4:
+      case 4:
         dofs[0] = 0;
         dofs[1] = 3;
         dofs[2] = 6;
@@ -6933,7 +7506,7 @@ public:
         dofs[25] = 75;
         dofs[26] = 78;
         break;
-    case 5:
+      case 5:
         dofs[0] = 1;
         dofs[1] = 4;
         dofs[2] = 7;
@@ -6962,736 +7535,174 @@ public:
         dofs[25] = 76;
         dofs[26] = 79;
         break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 27;
-            dofs[2] = 54;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 28;
-            dofs[2] = 55;
-            break;
-        case 2:
-            dofs[0] = 3;
-            dofs[1] = 30;
-            dofs[2] = 57;
-            break;
-        case 3:
-            dofs[0] = 4;
-            dofs[1] = 31;
-            dofs[2] = 58;
-            break;
-        case 4:
-            dofs[0] = 9;
-            dofs[1] = 36;
-            dofs[2] = 63;
-            break;
-        case 5:
-            dofs[0] = 10;
-            dofs[1] = 37;
-            dofs[2] = 64;
-            break;
-        case 6:
-            dofs[0] = 12;
-            dofs[1] = 39;
-            dofs[2] = 66;
-            break;
-        case 7:
-            dofs[0] = 13;
-            dofs[1] = 40;
-            dofs[2] = 67;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 2;
-            dofs[1] = 29;
-            dofs[2] = 56;
-            break;
-        case 1:
-            dofs[0] = 5;
-            dofs[1] = 32;
-            dofs[2] = 59;
-            break;
-        case 2:
-            dofs[0] = 11;
-            dofs[1] = 38;
-            dofs[2] = 65;
-            break;
-        case 3:
-            dofs[0] = 14;
-            dofs[1] = 41;
-            dofs[2] = 68;
-            break;
-        case 4:
-            dofs[0] = 6;
-            dofs[1] = 33;
-            dofs[2] = 60;
-            break;
-        case 5:
-            dofs[0] = 7;
-            dofs[1] = 34;
-            dofs[2] = 61;
-            break;
-        case 6:
-            dofs[0] = 15;
-            dofs[1] = 42;
-            dofs[2] = 69;
-            break;
-        case 7:
-            dofs[0] = 16;
-            dofs[1] = 43;
-            dofs[2] = 70;
-            break;
-        case 8:
-            dofs[0] = 18;
-            dofs[1] = 45;
-            dofs[2] = 72;
-            break;
-        case 9:
-            dofs[0] = 19;
-            dofs[1] = 46;
-            dofs[2] = 73;
-            break;
-        case 10:
-            dofs[0] = 21;
-            dofs[1] = 48;
-            dofs[2] = 75;
-            break;
-        case 11:
-            dofs[0] = 22;
-            dofs[1] = 49;
-            dofs[2] = 76;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 8;
-            dofs[1] = 35;
-            dofs[2] = 62;
-            break;
-        case 1:
-            dofs[0] = 17;
-            dofs[1] = 44;
-            dofs[2] = 71;
-            break;
-        case 2:
-            dofs[0] = 20;
-            dofs[1] = 47;
-            dofs[2] = 74;
-            break;
-        case 3:
-            dofs[0] = 23;
-            dofs[1] = 50;
-            dofs[2] = 77;
-            break;
-        case 4:
-            dofs[0] = 24;
-            dofs[1] = 51;
-            dofs[2] = 78;
-            break;
-        case 5:
-            dofs[0] = 25;
-            dofs[1] = 52;
-            dofs[2] = 79;
-            break;
-        }
-        break;
+      }
+      break;
     case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 26;
-            dofs[1] = 53;
-            dofs[2] = 80;
-            break;
-        }
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 3;
+        dofs[4] = 4;
+        dofs[5] = 5;
+        dofs[6] = 6;
+        dofs[7] = 7;
+        dofs[8] = 8;
+        dofs[9] = 9;
+        dofs[10] = 10;
+        dofs[11] = 11;
+        dofs[12] = 12;
+        dofs[13] = 13;
+        dofs[14] = 14;
+        dofs[15] = 15;
+        dofs[16] = 16;
+        dofs[17] = 17;
+        dofs[18] = 18;
+        dofs[19] = 19;
+        dofs[20] = 20;
+        dofs[21] = 21;
+        dofs[22] = 22;
+        dofs[23] = 23;
+        dofs[24] = 24;
+        dofs[25] = 25;
+        dofs[26] = 26;
+        dofs[27] = 27;
+        dofs[28] = 28;
+        dofs[29] = 29;
+        dofs[30] = 30;
+        dofs[31] = 31;
+        dofs[32] = 32;
+        dofs[33] = 33;
+        dofs[34] = 34;
+        dofs[35] = 35;
+        dofs[36] = 36;
+        dofs[37] = 37;
+        dofs[38] = 38;
+        dofs[39] = 39;
+        dofs[40] = 40;
+        dofs[41] = 41;
+        dofs[42] = 42;
+        dofs[43] = 43;
+        dofs[44] = 44;
+        dofs[45] = 45;
+        dofs[46] = 46;
+        dofs[47] = 47;
+        dofs[48] = 48;
+        dofs[49] = 49;
+        dofs[50] = 50;
+        dofs[51] = 51;
+        dofs[52] = 52;
+        dofs[53] = 53;
+        dofs[54] = 54;
+        dofs[55] = 55;
+        dofs[56] = 56;
+        dofs[57] = 57;
+        dofs[58] = 58;
+        dofs[59] = 59;
+        dofs[60] = 60;
+        dofs[61] = 61;
+        dofs[62] = 62;
+        dofs[63] = 63;
+        dofs[64] = 64;
+        dofs[65] = 65;
+        dofs[66] = 66;
+        dofs[67] = 67;
+        dofs[68] = 68;
+        dofs[69] = 69;
+        dofs[70] = 70;
+        dofs[71] = 71;
+        dofs[72] = 72;
+        dofs[73] = 73;
+        dofs[74] = 74;
+        dofs[75] = 75;
+        dofs[76] = 76;
+        dofs[77] = 77;
+        dofs[78] = 78;
+        dofs[79] = 79;
+        dofs[80] = 80;
         break;
+      }
+      break;
     }
   }
 
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
+  std::size_t num_sub_dofmaps() const final override { return 3; }
+
+  ufc::dofmap *create_sub_dofmap(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 27;
-            dofs[2] = 54;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 28;
-            dofs[2] = 55;
-            break;
-        case 2:
-            dofs[0] = 3;
-            dofs[1] = 30;
-            dofs[2] = 57;
-            break;
-        case 3:
-            dofs[0] = 4;
-            dofs[1] = 31;
-            dofs[2] = 58;
-            break;
-        case 4:
-            dofs[0] = 9;
-            dofs[1] = 36;
-            dofs[2] = 63;
-            break;
-        case 5:
-            dofs[0] = 10;
-            dofs[1] = 37;
-            dofs[2] = 64;
-            break;
-        case 6:
-            dofs[0] = 12;
-            dofs[1] = 39;
-            dofs[2] = 66;
-            break;
-        case 7:
-            dofs[0] = 13;
-            dofs[1] = 40;
-            dofs[2] = 67;
-            break;
-        }
-        break;
+      return new stokespreconditioner_dofmap_2();
     case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 27;
-            dofs[4] = 28;
-            dofs[5] = 29;
-            dofs[6] = 54;
-            dofs[7] = 55;
-            dofs[8] = 56;
-            break;
-        case 1:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            dofs[3] = 30;
-            dofs[4] = 31;
-            dofs[5] = 32;
-            dofs[6] = 57;
-            dofs[7] = 58;
-            dofs[8] = 59;
-            break;
-        case 2:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            dofs[3] = 36;
-            dofs[4] = 37;
-            dofs[5] = 38;
-            dofs[6] = 63;
-            dofs[7] = 64;
-            dofs[8] = 65;
-            break;
-        case 3:
-            dofs[0] = 12;
-            dofs[1] = 13;
-            dofs[2] = 14;
-            dofs[3] = 39;
-            dofs[4] = 40;
-            dofs[5] = 41;
-            dofs[6] = 66;
-            dofs[7] = 67;
-            dofs[8] = 68;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 27;
-            dofs[4] = 30;
-            dofs[5] = 33;
-            dofs[6] = 54;
-            dofs[7] = 57;
-            dofs[8] = 60;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            dofs[3] = 28;
-            dofs[4] = 31;
-            dofs[5] = 34;
-            dofs[6] = 55;
-            dofs[7] = 58;
-            dofs[8] = 61;
-            break;
-        case 6:
-            dofs[0] = 9;
-            dofs[1] = 12;
-            dofs[2] = 15;
-            dofs[3] = 36;
-            dofs[4] = 39;
-            dofs[5] = 42;
-            dofs[6] = 63;
-            dofs[7] = 66;
-            dofs[8] = 69;
-            break;
-        case 7:
-            dofs[0] = 10;
-            dofs[1] = 13;
-            dofs[2] = 16;
-            dofs[3] = 37;
-            dofs[4] = 40;
-            dofs[5] = 43;
-            dofs[6] = 64;
-            dofs[7] = 67;
-            dofs[8] = 70;
-            break;
-        case 8:
-            dofs[0] = 0;
-            dofs[1] = 9;
-            dofs[2] = 18;
-            dofs[3] = 27;
-            dofs[4] = 36;
-            dofs[5] = 45;
-            dofs[6] = 54;
-            dofs[7] = 63;
-            dofs[8] = 72;
-            break;
-        case 9:
-            dofs[0] = 1;
-            dofs[1] = 10;
-            dofs[2] = 19;
-            dofs[3] = 28;
-            dofs[4] = 37;
-            dofs[5] = 46;
-            dofs[6] = 55;
-            dofs[7] = 64;
-            dofs[8] = 73;
-            break;
-        case 10:
-            dofs[0] = 3;
-            dofs[1] = 12;
-            dofs[2] = 21;
-            dofs[3] = 30;
-            dofs[4] = 39;
-            dofs[5] = 48;
-            dofs[6] = 57;
-            dofs[7] = 66;
-            dofs[8] = 75;
-            break;
-        case 11:
-            dofs[0] = 4;
-            dofs[1] = 13;
-            dofs[2] = 22;
-            dofs[3] = 31;
-            dofs[4] = 40;
-            dofs[5] = 49;
-            dofs[6] = 58;
-            dofs[7] = 67;
-            dofs[8] = 76;
-            break;
-        }
-        break;
+      return new stokespreconditioner_dofmap_2();
     case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 27;
-            dofs[10] = 28;
-            dofs[11] = 29;
-            dofs[12] = 30;
-            dofs[13] = 31;
-            dofs[14] = 32;
-            dofs[15] = 33;
-            dofs[16] = 34;
-            dofs[17] = 35;
-            dofs[18] = 54;
-            dofs[19] = 55;
-            dofs[20] = 56;
-            dofs[21] = 57;
-            dofs[22] = 58;
-            dofs[23] = 59;
-            dofs[24] = 60;
-            dofs[25] = 61;
-            dofs[26] = 62;
-            break;
-        case 1:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 15;
-            dofs[7] = 16;
-            dofs[8] = 17;
-            dofs[9] = 36;
-            dofs[10] = 37;
-            dofs[11] = 38;
-            dofs[12] = 39;
-            dofs[13] = 40;
-            dofs[14] = 41;
-            dofs[15] = 42;
-            dofs[16] = 43;
-            dofs[17] = 44;
-            dofs[18] = 63;
-            dofs[19] = 64;
-            dofs[20] = 65;
-            dofs[21] = 66;
-            dofs[22] = 67;
-            dofs[23] = 68;
-            dofs[24] = 69;
-            dofs[25] = 70;
-            dofs[26] = 71;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 9;
-            dofs[4] = 10;
-            dofs[5] = 11;
-            dofs[6] = 18;
-            dofs[7] = 19;
-            dofs[8] = 20;
-            dofs[9] = 27;
-            dofs[10] = 28;
-            dofs[11] = 29;
-            dofs[12] = 36;
-            dofs[13] = 37;
-            dofs[14] = 38;
-            dofs[15] = 45;
-            dofs[16] = 46;
-            dofs[17] = 47;
-            dofs[18] = 54;
-            dofs[19] = 55;
-            dofs[20] = 56;
-            dofs[21] = 63;
-            dofs[22] = 64;
-            dofs[23] = 65;
-            dofs[24] = 72;
-            dofs[25] = 73;
-            dofs[26] = 74;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 21;
-            dofs[7] = 22;
-            dofs[8] = 23;
-            dofs[9] = 30;
-            dofs[10] = 31;
-            dofs[11] = 32;
-            dofs[12] = 39;
-            dofs[13] = 40;
-            dofs[14] = 41;
-            dofs[15] = 48;
-            dofs[16] = 49;
-            dofs[17] = 50;
-            dofs[18] = 57;
-            dofs[19] = 58;
-            dofs[20] = 59;
-            dofs[21] = 66;
-            dofs[22] = 67;
-            dofs[23] = 68;
-            dofs[24] = 75;
-            dofs[25] = 76;
-            dofs[26] = 77;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 9;
-            dofs[4] = 12;
-            dofs[5] = 15;
-            dofs[6] = 18;
-            dofs[7] = 21;
-            dofs[8] = 24;
-            dofs[9] = 27;
-            dofs[10] = 30;
-            dofs[11] = 33;
-            dofs[12] = 36;
-            dofs[13] = 39;
-            dofs[14] = 42;
-            dofs[15] = 45;
-            dofs[16] = 48;
-            dofs[17] = 51;
-            dofs[18] = 54;
-            dofs[19] = 57;
-            dofs[20] = 60;
-            dofs[21] = 63;
-            dofs[22] = 66;
-            dofs[23] = 69;
-            dofs[24] = 72;
-            dofs[25] = 75;
-            dofs[26] = 78;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            dofs[3] = 10;
-            dofs[4] = 13;
-            dofs[5] = 16;
-            dofs[6] = 19;
-            dofs[7] = 22;
-            dofs[8] = 25;
-            dofs[9] = 28;
-            dofs[10] = 31;
-            dofs[11] = 34;
-            dofs[12] = 37;
-            dofs[13] = 40;
-            dofs[14] = 43;
-            dofs[15] = 46;
-            dofs[16] = 49;
-            dofs[17] = 52;
-            dofs[18] = 55;
-            dofs[19] = 58;
-            dofs[20] = 61;
-            dofs[21] = 64;
-            dofs[22] = 67;
-            dofs[23] = 70;
-            dofs[24] = 73;
-            dofs[25] = 76;
-            dofs[26] = 79;
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 9;
-            dofs[10] = 10;
-            dofs[11] = 11;
-            dofs[12] = 12;
-            dofs[13] = 13;
-            dofs[14] = 14;
-            dofs[15] = 15;
-            dofs[16] = 16;
-            dofs[17] = 17;
-            dofs[18] = 18;
-            dofs[19] = 19;
-            dofs[20] = 20;
-            dofs[21] = 21;
-            dofs[22] = 22;
-            dofs[23] = 23;
-            dofs[24] = 24;
-            dofs[25] = 25;
-            dofs[26] = 26;
-            dofs[27] = 27;
-            dofs[28] = 28;
-            dofs[29] = 29;
-            dofs[30] = 30;
-            dofs[31] = 31;
-            dofs[32] = 32;
-            dofs[33] = 33;
-            dofs[34] = 34;
-            dofs[35] = 35;
-            dofs[36] = 36;
-            dofs[37] = 37;
-            dofs[38] = 38;
-            dofs[39] = 39;
-            dofs[40] = 40;
-            dofs[41] = 41;
-            dofs[42] = 42;
-            dofs[43] = 43;
-            dofs[44] = 44;
-            dofs[45] = 45;
-            dofs[46] = 46;
-            dofs[47] = 47;
-            dofs[48] = 48;
-            dofs[49] = 49;
-            dofs[50] = 50;
-            dofs[51] = 51;
-            dofs[52] = 52;
-            dofs[53] = 53;
-            dofs[54] = 54;
-            dofs[55] = 55;
-            dofs[56] = 56;
-            dofs[57] = 57;
-            dofs[58] = 58;
-            dofs[59] = 59;
-            dofs[60] = 60;
-            dofs[61] = 61;
-            dofs[62] = 62;
-            dofs[63] = 63;
-            dofs[64] = 64;
-            dofs[65] = 65;
-            dofs[66] = 66;
-            dofs[67] = 67;
-            dofs[68] = 68;
-            dofs[69] = 69;
-            dofs[70] = 70;
-            dofs[71] = 71;
-            dofs[72] = 72;
-            dofs[73] = 73;
-            dofs[74] = 74;
-            dofs[75] = 75;
-            dofs[76] = 76;
-            dofs[77] = 77;
-            dofs[78] = 78;
-            dofs[79] = 79;
-            dofs[80] = 80;
-            break;
-        }
-        break;
-    }
-  }
-
-
-  std::size_t num_sub_dofmaps() const final override
-  {
-    return 3;
-  }
-
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new stokespreconditioner_dofmap_2();
-    case 1:
-        return new stokespreconditioner_dofmap_2();
-    case 2:
-        return new stokespreconditioner_dofmap_2();
+      return new stokespreconditioner_dofmap_2();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::dofmap * create() const final override
-  {
+  ufc::dofmap *create() const final override {
     return new stokespreconditioner_dofmap_3();
   }
-
 };
 
-
-class stokespreconditioner_dofmap_4: public ufc::dofmap
-{
+class stokespreconditioner_dofmap_4 : public ufc::dofmap {
 public:
-
-  stokespreconditioner_dofmap_4() : ufc::dofmap()
-  {
+  stokespreconditioner_dofmap_4() : ufc::dofmap() {
     // Do nothing
   }
 
-  ~stokespreconditioner_dofmap_4() override
-  {
+  ~stokespreconditioner_dofmap_4() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "FFC dofmap for MixedElement(VectorElement(FiniteElement('Q', hexahedron, 2), dim=3), FiniteElement('Q', hexahedron, 1))";
+  const char *signature() const final override {
+    return "FFC dofmap for MixedElement(VectorElement(FiniteElement('Q', "
+           "hexahedron, 2), dim=3), FiniteElement('Q', hexahedron, 1))";
   }
 
-  bool needs_mesh_entities(std::size_t d) const final override
-  {
-    static const bool return_values[4] = { true, true, true, true };
+  bool needs_mesh_entities(std::size_t d) const final override {
+    static const bool return_values[4] = {true, true, true, true};
     if (d >= 4)
-        return false;
+      return false;
     return return_values[d];
   }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
+  std::size_t topological_dimension() const final override { return 3; }
+
+  std::size_t global_dimension(const std::vector<std::size_t>
+                                   &num_global_entities) const final override {
+    return 4 * num_global_entities[0] + 3 * num_global_entities[1] +
+           3 * num_global_entities[2] + 3 * num_global_entities[3];
   }
 
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return 4 * num_global_entities[0] + 3 * num_global_entities[1] + 3 * num_global_entities[2] + 3 * num_global_entities[3];
-  }
+  std::size_t num_global_support_dofs() const final override { return 0; }
 
-  std::size_t num_global_support_dofs() const final override
-  {
-    return 0;
-  }
+  std::size_t num_element_support_dofs() const final override { return 89; }
 
-  std::size_t num_element_support_dofs() const final override
-  {
-    return 89;
-  }
+  std::size_t num_element_dofs() const final override { return 89; }
 
-  std::size_t num_element_dofs() const final override
-  {
-    return 89;
-  }
+  std::size_t num_facet_dofs() const final override { return 31; }
 
-  std::size_t num_facet_dofs() const final override
-  {
-    return 31;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 4, 3, 3, 3 };
+  std::size_t num_entity_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {4, 3, 3, 3};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 4, 11, 31, 89 };
+  std::size_t num_entity_closure_dofs(std::size_t d) const final override {
+    static const std::size_t return_values[4] = {4, 11, 31, 89};
     if (d >= 4)
-        return 0;
+      return 0;
     return return_values[d];
   }
 
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
+  void tabulate_dofs(std::size_t *dofs,
+                     const std::vector<std::size_t> &num_global_entities,
+                     const std::vector<std::vector<std::size_t>>
+                         &entity_indices) const final override {
     std::size_t offset = 0;
     dofs[0] = offset + entity_indices[0][0];
     dofs[1] = offset + entity_indices[0][1];
@@ -7797,12 +7808,593 @@ public:
     offset += num_global_entities[0];
   }
 
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
+  void tabulate_facet_dofs(std::size_t *dofs,
+                           std::size_t facet) const final override {
+    switch (facet) {
     case 0:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 3;
+      dofs[4] = 4;
+      dofs[5] = 5;
+      dofs[6] = 6;
+      dofs[7] = 7;
+      dofs[8] = 8;
+      dofs[9] = 27;
+      dofs[10] = 28;
+      dofs[11] = 29;
+      dofs[12] = 30;
+      dofs[13] = 31;
+      dofs[14] = 32;
+      dofs[15] = 33;
+      dofs[16] = 34;
+      dofs[17] = 35;
+      dofs[18] = 54;
+      dofs[19] = 55;
+      dofs[20] = 56;
+      dofs[21] = 57;
+      dofs[22] = 58;
+      dofs[23] = 59;
+      dofs[24] = 60;
+      dofs[25] = 61;
+      dofs[26] = 62;
+      dofs[27] = 81;
+      dofs[28] = 82;
+      dofs[29] = 83;
+      dofs[30] = 84;
+      break;
+    case 1:
+      dofs[0] = 9;
+      dofs[1] = 10;
+      dofs[2] = 11;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 15;
+      dofs[7] = 16;
+      dofs[8] = 17;
+      dofs[9] = 36;
+      dofs[10] = 37;
+      dofs[11] = 38;
+      dofs[12] = 39;
+      dofs[13] = 40;
+      dofs[14] = 41;
+      dofs[15] = 42;
+      dofs[16] = 43;
+      dofs[17] = 44;
+      dofs[18] = 63;
+      dofs[19] = 64;
+      dofs[20] = 65;
+      dofs[21] = 66;
+      dofs[22] = 67;
+      dofs[23] = 68;
+      dofs[24] = 69;
+      dofs[25] = 70;
+      dofs[26] = 71;
+      dofs[27] = 85;
+      dofs[28] = 86;
+      dofs[29] = 87;
+      dofs[30] = 88;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 9;
+      dofs[4] = 10;
+      dofs[5] = 11;
+      dofs[6] = 18;
+      dofs[7] = 19;
+      dofs[8] = 20;
+      dofs[9] = 27;
+      dofs[10] = 28;
+      dofs[11] = 29;
+      dofs[12] = 36;
+      dofs[13] = 37;
+      dofs[14] = 38;
+      dofs[15] = 45;
+      dofs[16] = 46;
+      dofs[17] = 47;
+      dofs[18] = 54;
+      dofs[19] = 55;
+      dofs[20] = 56;
+      dofs[21] = 63;
+      dofs[22] = 64;
+      dofs[23] = 65;
+      dofs[24] = 72;
+      dofs[25] = 73;
+      dofs[26] = 74;
+      dofs[27] = 81;
+      dofs[28] = 82;
+      dofs[29] = 85;
+      dofs[30] = 86;
+      break;
+    case 3:
+      dofs[0] = 3;
+      dofs[1] = 4;
+      dofs[2] = 5;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 21;
+      dofs[7] = 22;
+      dofs[8] = 23;
+      dofs[9] = 30;
+      dofs[10] = 31;
+      dofs[11] = 32;
+      dofs[12] = 39;
+      dofs[13] = 40;
+      dofs[14] = 41;
+      dofs[15] = 48;
+      dofs[16] = 49;
+      dofs[17] = 50;
+      dofs[18] = 57;
+      dofs[19] = 58;
+      dofs[20] = 59;
+      dofs[21] = 66;
+      dofs[22] = 67;
+      dofs[23] = 68;
+      dofs[24] = 75;
+      dofs[25] = 76;
+      dofs[26] = 77;
+      dofs[27] = 83;
+      dofs[28] = 84;
+      dofs[29] = 87;
+      dofs[30] = 88;
+      break;
+    case 4:
+      dofs[0] = 0;
+      dofs[1] = 3;
+      dofs[2] = 6;
+      dofs[3] = 9;
+      dofs[4] = 12;
+      dofs[5] = 15;
+      dofs[6] = 18;
+      dofs[7] = 21;
+      dofs[8] = 24;
+      dofs[9] = 27;
+      dofs[10] = 30;
+      dofs[11] = 33;
+      dofs[12] = 36;
+      dofs[13] = 39;
+      dofs[14] = 42;
+      dofs[15] = 45;
+      dofs[16] = 48;
+      dofs[17] = 51;
+      dofs[18] = 54;
+      dofs[19] = 57;
+      dofs[20] = 60;
+      dofs[21] = 63;
+      dofs[22] = 66;
+      dofs[23] = 69;
+      dofs[24] = 72;
+      dofs[25] = 75;
+      dofs[26] = 78;
+      dofs[27] = 81;
+      dofs[28] = 83;
+      dofs[29] = 85;
+      dofs[30] = 87;
+      break;
+    case 5:
+      dofs[0] = 1;
+      dofs[1] = 4;
+      dofs[2] = 7;
+      dofs[3] = 10;
+      dofs[4] = 13;
+      dofs[5] = 16;
+      dofs[6] = 19;
+      dofs[7] = 22;
+      dofs[8] = 25;
+      dofs[9] = 28;
+      dofs[10] = 31;
+      dofs[11] = 34;
+      dofs[12] = 37;
+      dofs[13] = 40;
+      dofs[14] = 43;
+      dofs[15] = 46;
+      dofs[16] = 49;
+      dofs[17] = 52;
+      dofs[18] = 55;
+      dofs[19] = 58;
+      dofs[20] = 61;
+      dofs[21] = 64;
+      dofs[22] = 67;
+      dofs[23] = 70;
+      dofs[24] = 73;
+      dofs[25] = 76;
+      dofs[26] = 79;
+      dofs[27] = 82;
+      dofs[28] = 84;
+      dofs[29] = 86;
+      dofs[30] = 88;
+      break;
+    }
+  }
+
+  void tabulate_entity_dofs(std::size_t *dofs, std::size_t d,
+                            std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 27;
+        dofs[2] = 54;
+        dofs[3] = 81;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 28;
+        dofs[2] = 55;
+        dofs[3] = 82;
+        break;
+      case 2:
+        dofs[0] = 3;
+        dofs[1] = 30;
+        dofs[2] = 57;
+        dofs[3] = 83;
+        break;
+      case 3:
+        dofs[0] = 4;
+        dofs[1] = 31;
+        dofs[2] = 58;
+        dofs[3] = 84;
+        break;
+      case 4:
+        dofs[0] = 9;
+        dofs[1] = 36;
+        dofs[2] = 63;
+        dofs[3] = 85;
+        break;
+      case 5:
+        dofs[0] = 10;
+        dofs[1] = 37;
+        dofs[2] = 64;
+        dofs[3] = 86;
+        break;
+      case 6:
+        dofs[0] = 12;
+        dofs[1] = 39;
+        dofs[2] = 66;
+        dofs[3] = 87;
+        break;
+      case 7:
+        dofs[0] = 13;
+        dofs[1] = 40;
+        dofs[2] = 67;
+        dofs[3] = 88;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 2;
+        dofs[1] = 29;
+        dofs[2] = 56;
+        break;
+      case 1:
+        dofs[0] = 5;
+        dofs[1] = 32;
+        dofs[2] = 59;
+        break;
+      case 2:
+        dofs[0] = 11;
+        dofs[1] = 38;
+        dofs[2] = 65;
+        break;
+      case 3:
+        dofs[0] = 14;
+        dofs[1] = 41;
+        dofs[2] = 68;
+        break;
+      case 4:
+        dofs[0] = 6;
+        dofs[1] = 33;
+        dofs[2] = 60;
+        break;
+      case 5:
+        dofs[0] = 7;
+        dofs[1] = 34;
+        dofs[2] = 61;
+        break;
+      case 6:
+        dofs[0] = 15;
+        dofs[1] = 42;
+        dofs[2] = 69;
+        break;
+      case 7:
+        dofs[0] = 16;
+        dofs[1] = 43;
+        dofs[2] = 70;
+        break;
+      case 8:
+        dofs[0] = 18;
+        dofs[1] = 45;
+        dofs[2] = 72;
+        break;
+      case 9:
+        dofs[0] = 19;
+        dofs[1] = 46;
+        dofs[2] = 73;
+        break;
+      case 10:
+        dofs[0] = 21;
+        dofs[1] = 48;
+        dofs[2] = 75;
+        break;
+      case 11:
+        dofs[0] = 22;
+        dofs[1] = 49;
+        dofs[2] = 76;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
+        dofs[0] = 8;
+        dofs[1] = 35;
+        dofs[2] = 62;
+        break;
+      case 1:
+        dofs[0] = 17;
+        dofs[1] = 44;
+        dofs[2] = 71;
+        break;
+      case 2:
+        dofs[0] = 20;
+        dofs[1] = 47;
+        dofs[2] = 74;
+        break;
+      case 3:
+        dofs[0] = 23;
+        dofs[1] = 50;
+        dofs[2] = 77;
+        break;
+      case 4:
+        dofs[0] = 24;
+        dofs[1] = 51;
+        dofs[2] = 78;
+        break;
+      case 5:
+        dofs[0] = 25;
+        dofs[1] = 52;
+        dofs[2] = 79;
+        break;
+      }
+      break;
+    case 3:
+      switch (i) {
+      case 0:
+        dofs[0] = 26;
+        dofs[1] = 53;
+        dofs[2] = 80;
+        break;
+      }
+      break;
+    }
+  }
+
+  void tabulate_entity_closure_dofs(std::size_t *dofs, std::size_t d,
+                                    std::size_t i) const final override {
+    switch (d) {
+    case 0:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 27;
+        dofs[2] = 54;
+        dofs[3] = 81;
+        break;
+      case 1:
+        dofs[0] = 1;
+        dofs[1] = 28;
+        dofs[2] = 55;
+        dofs[3] = 82;
+        break;
+      case 2:
+        dofs[0] = 3;
+        dofs[1] = 30;
+        dofs[2] = 57;
+        dofs[3] = 83;
+        break;
+      case 3:
+        dofs[0] = 4;
+        dofs[1] = 31;
+        dofs[2] = 58;
+        dofs[3] = 84;
+        break;
+      case 4:
+        dofs[0] = 9;
+        dofs[1] = 36;
+        dofs[2] = 63;
+        dofs[3] = 85;
+        break;
+      case 5:
+        dofs[0] = 10;
+        dofs[1] = 37;
+        dofs[2] = 64;
+        dofs[3] = 86;
+        break;
+      case 6:
+        dofs[0] = 12;
+        dofs[1] = 39;
+        dofs[2] = 66;
+        dofs[3] = 87;
+        break;
+      case 7:
+        dofs[0] = 13;
+        dofs[1] = 40;
+        dofs[2] = 67;
+        dofs[3] = 88;
+        break;
+      }
+      break;
+    case 1:
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 27;
+        dofs[4] = 28;
+        dofs[5] = 29;
+        dofs[6] = 54;
+        dofs[7] = 55;
+        dofs[8] = 56;
+        dofs[9] = 81;
+        dofs[10] = 82;
+        break;
+      case 1:
+        dofs[0] = 3;
+        dofs[1] = 4;
+        dofs[2] = 5;
+        dofs[3] = 30;
+        dofs[4] = 31;
+        dofs[5] = 32;
+        dofs[6] = 57;
+        dofs[7] = 58;
+        dofs[8] = 59;
+        dofs[9] = 83;
+        dofs[10] = 84;
+        break;
+      case 2:
+        dofs[0] = 9;
+        dofs[1] = 10;
+        dofs[2] = 11;
+        dofs[3] = 36;
+        dofs[4] = 37;
+        dofs[5] = 38;
+        dofs[6] = 63;
+        dofs[7] = 64;
+        dofs[8] = 65;
+        dofs[9] = 85;
+        dofs[10] = 86;
+        break;
+      case 3:
+        dofs[0] = 12;
+        dofs[1] = 13;
+        dofs[2] = 14;
+        dofs[3] = 39;
+        dofs[4] = 40;
+        dofs[5] = 41;
+        dofs[6] = 66;
+        dofs[7] = 67;
+        dofs[8] = 68;
+        dofs[9] = 87;
+        dofs[10] = 88;
+        break;
+      case 4:
+        dofs[0] = 0;
+        dofs[1] = 3;
+        dofs[2] = 6;
+        dofs[3] = 27;
+        dofs[4] = 30;
+        dofs[5] = 33;
+        dofs[6] = 54;
+        dofs[7] = 57;
+        dofs[8] = 60;
+        dofs[9] = 81;
+        dofs[10] = 83;
+        break;
+      case 5:
+        dofs[0] = 1;
+        dofs[1] = 4;
+        dofs[2] = 7;
+        dofs[3] = 28;
+        dofs[4] = 31;
+        dofs[5] = 34;
+        dofs[6] = 55;
+        dofs[7] = 58;
+        dofs[8] = 61;
+        dofs[9] = 82;
+        dofs[10] = 84;
+        break;
+      case 6:
+        dofs[0] = 9;
+        dofs[1] = 12;
+        dofs[2] = 15;
+        dofs[3] = 36;
+        dofs[4] = 39;
+        dofs[5] = 42;
+        dofs[6] = 63;
+        dofs[7] = 66;
+        dofs[8] = 69;
+        dofs[9] = 85;
+        dofs[10] = 87;
+        break;
+      case 7:
+        dofs[0] = 10;
+        dofs[1] = 13;
+        dofs[2] = 16;
+        dofs[3] = 37;
+        dofs[4] = 40;
+        dofs[5] = 43;
+        dofs[6] = 64;
+        dofs[7] = 67;
+        dofs[8] = 70;
+        dofs[9] = 86;
+        dofs[10] = 88;
+        break;
+      case 8:
+        dofs[0] = 0;
+        dofs[1] = 9;
+        dofs[2] = 18;
+        dofs[3] = 27;
+        dofs[4] = 36;
+        dofs[5] = 45;
+        dofs[6] = 54;
+        dofs[7] = 63;
+        dofs[8] = 72;
+        dofs[9] = 81;
+        dofs[10] = 85;
+        break;
+      case 9:
+        dofs[0] = 1;
+        dofs[1] = 10;
+        dofs[2] = 19;
+        dofs[3] = 28;
+        dofs[4] = 37;
+        dofs[5] = 46;
+        dofs[6] = 55;
+        dofs[7] = 64;
+        dofs[8] = 73;
+        dofs[9] = 82;
+        dofs[10] = 86;
+        break;
+      case 10:
+        dofs[0] = 3;
+        dofs[1] = 12;
+        dofs[2] = 21;
+        dofs[3] = 30;
+        dofs[4] = 39;
+        dofs[5] = 48;
+        dofs[6] = 57;
+        dofs[7] = 66;
+        dofs[8] = 75;
+        dofs[9] = 83;
+        dofs[10] = 87;
+        break;
+      case 11:
+        dofs[0] = 4;
+        dofs[1] = 13;
+        dofs[2] = 22;
+        dofs[3] = 31;
+        dofs[4] = 40;
+        dofs[5] = 49;
+        dofs[6] = 58;
+        dofs[7] = 67;
+        dofs[8] = 76;
+        dofs[9] = 84;
+        dofs[10] = 88;
+        break;
+      }
+      break;
+    case 2:
+      switch (i) {
+      case 0:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -7835,7 +8427,7 @@ public:
         dofs[29] = 83;
         dofs[30] = 84;
         break;
-    case 1:
+      case 1:
         dofs[0] = 9;
         dofs[1] = 10;
         dofs[2] = 11;
@@ -7868,7 +8460,7 @@ public:
         dofs[29] = 87;
         dofs[30] = 88;
         break;
-    case 2:
+      case 2:
         dofs[0] = 0;
         dofs[1] = 1;
         dofs[2] = 2;
@@ -7901,7 +8493,7 @@ public:
         dofs[29] = 85;
         dofs[30] = 86;
         break;
-    case 3:
+      case 3:
         dofs[0] = 3;
         dofs[1] = 4;
         dofs[2] = 5;
@@ -7934,7 +8526,7 @@ public:
         dofs[29] = 87;
         dofs[30] = 88;
         break;
-    case 4:
+      case 4:
         dofs[0] = 0;
         dofs[1] = 3;
         dofs[2] = 6;
@@ -7967,7 +8559,7 @@ public:
         dofs[29] = 85;
         dofs[30] = 87;
         break;
-    case 5:
+      case 5:
         dofs[0] = 1;
         dofs[1] = 4;
         dofs[2] = 7;
@@ -8000,911 +8592,300 @@ public:
         dofs[29] = 86;
         dofs[30] = 88;
         break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 27;
-            dofs[2] = 54;
-            dofs[3] = 81;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 28;
-            dofs[2] = 55;
-            dofs[3] = 82;
-            break;
-        case 2:
-            dofs[0] = 3;
-            dofs[1] = 30;
-            dofs[2] = 57;
-            dofs[3] = 83;
-            break;
-        case 3:
-            dofs[0] = 4;
-            dofs[1] = 31;
-            dofs[2] = 58;
-            dofs[3] = 84;
-            break;
-        case 4:
-            dofs[0] = 9;
-            dofs[1] = 36;
-            dofs[2] = 63;
-            dofs[3] = 85;
-            break;
-        case 5:
-            dofs[0] = 10;
-            dofs[1] = 37;
-            dofs[2] = 64;
-            dofs[3] = 86;
-            break;
-        case 6:
-            dofs[0] = 12;
-            dofs[1] = 39;
-            dofs[2] = 66;
-            dofs[3] = 87;
-            break;
-        case 7:
-            dofs[0] = 13;
-            dofs[1] = 40;
-            dofs[2] = 67;
-            dofs[3] = 88;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 2;
-            dofs[1] = 29;
-            dofs[2] = 56;
-            break;
-        case 1:
-            dofs[0] = 5;
-            dofs[1] = 32;
-            dofs[2] = 59;
-            break;
-        case 2:
-            dofs[0] = 11;
-            dofs[1] = 38;
-            dofs[2] = 65;
-            break;
-        case 3:
-            dofs[0] = 14;
-            dofs[1] = 41;
-            dofs[2] = 68;
-            break;
-        case 4:
-            dofs[0] = 6;
-            dofs[1] = 33;
-            dofs[2] = 60;
-            break;
-        case 5:
-            dofs[0] = 7;
-            dofs[1] = 34;
-            dofs[2] = 61;
-            break;
-        case 6:
-            dofs[0] = 15;
-            dofs[1] = 42;
-            dofs[2] = 69;
-            break;
-        case 7:
-            dofs[0] = 16;
-            dofs[1] = 43;
-            dofs[2] = 70;
-            break;
-        case 8:
-            dofs[0] = 18;
-            dofs[1] = 45;
-            dofs[2] = 72;
-            break;
-        case 9:
-            dofs[0] = 19;
-            dofs[1] = 46;
-            dofs[2] = 73;
-            break;
-        case 10:
-            dofs[0] = 21;
-            dofs[1] = 48;
-            dofs[2] = 75;
-            break;
-        case 11:
-            dofs[0] = 22;
-            dofs[1] = 49;
-            dofs[2] = 76;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 8;
-            dofs[1] = 35;
-            dofs[2] = 62;
-            break;
-        case 1:
-            dofs[0] = 17;
-            dofs[1] = 44;
-            dofs[2] = 71;
-            break;
-        case 2:
-            dofs[0] = 20;
-            dofs[1] = 47;
-            dofs[2] = 74;
-            break;
-        case 3:
-            dofs[0] = 23;
-            dofs[1] = 50;
-            dofs[2] = 77;
-            break;
-        case 4:
-            dofs[0] = 24;
-            dofs[1] = 51;
-            dofs[2] = 78;
-            break;
-        case 5:
-            dofs[0] = 25;
-            dofs[1] = 52;
-            dofs[2] = 79;
-            break;
-        }
-        break;
+      }
+      break;
     case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 26;
-            dofs[1] = 53;
-            dofs[2] = 80;
-            break;
-        }
+      switch (i) {
+      case 0:
+        dofs[0] = 0;
+        dofs[1] = 1;
+        dofs[2] = 2;
+        dofs[3] = 3;
+        dofs[4] = 4;
+        dofs[5] = 5;
+        dofs[6] = 6;
+        dofs[7] = 7;
+        dofs[8] = 8;
+        dofs[9] = 9;
+        dofs[10] = 10;
+        dofs[11] = 11;
+        dofs[12] = 12;
+        dofs[13] = 13;
+        dofs[14] = 14;
+        dofs[15] = 15;
+        dofs[16] = 16;
+        dofs[17] = 17;
+        dofs[18] = 18;
+        dofs[19] = 19;
+        dofs[20] = 20;
+        dofs[21] = 21;
+        dofs[22] = 22;
+        dofs[23] = 23;
+        dofs[24] = 24;
+        dofs[25] = 25;
+        dofs[26] = 26;
+        dofs[27] = 27;
+        dofs[28] = 28;
+        dofs[29] = 29;
+        dofs[30] = 30;
+        dofs[31] = 31;
+        dofs[32] = 32;
+        dofs[33] = 33;
+        dofs[34] = 34;
+        dofs[35] = 35;
+        dofs[36] = 36;
+        dofs[37] = 37;
+        dofs[38] = 38;
+        dofs[39] = 39;
+        dofs[40] = 40;
+        dofs[41] = 41;
+        dofs[42] = 42;
+        dofs[43] = 43;
+        dofs[44] = 44;
+        dofs[45] = 45;
+        dofs[46] = 46;
+        dofs[47] = 47;
+        dofs[48] = 48;
+        dofs[49] = 49;
+        dofs[50] = 50;
+        dofs[51] = 51;
+        dofs[52] = 52;
+        dofs[53] = 53;
+        dofs[54] = 54;
+        dofs[55] = 55;
+        dofs[56] = 56;
+        dofs[57] = 57;
+        dofs[58] = 58;
+        dofs[59] = 59;
+        dofs[60] = 60;
+        dofs[61] = 61;
+        dofs[62] = 62;
+        dofs[63] = 63;
+        dofs[64] = 64;
+        dofs[65] = 65;
+        dofs[66] = 66;
+        dofs[67] = 67;
+        dofs[68] = 68;
+        dofs[69] = 69;
+        dofs[70] = 70;
+        dofs[71] = 71;
+        dofs[72] = 72;
+        dofs[73] = 73;
+        dofs[74] = 74;
+        dofs[75] = 75;
+        dofs[76] = 76;
+        dofs[77] = 77;
+        dofs[78] = 78;
+        dofs[79] = 79;
+        dofs[80] = 80;
+        dofs[81] = 81;
+        dofs[82] = 82;
+        dofs[83] = 83;
+        dofs[84] = 84;
+        dofs[85] = 85;
+        dofs[86] = 86;
+        dofs[87] = 87;
+        dofs[88] = 88;
         break;
+      }
+      break;
     }
   }
 
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
+  std::size_t num_sub_dofmaps() const final override { return 2; }
+
+  ufc::dofmap *create_sub_dofmap(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 27;
-            dofs[2] = 54;
-            dofs[3] = 81;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 28;
-            dofs[2] = 55;
-            dofs[3] = 82;
-            break;
-        case 2:
-            dofs[0] = 3;
-            dofs[1] = 30;
-            dofs[2] = 57;
-            dofs[3] = 83;
-            break;
-        case 3:
-            dofs[0] = 4;
-            dofs[1] = 31;
-            dofs[2] = 58;
-            dofs[3] = 84;
-            break;
-        case 4:
-            dofs[0] = 9;
-            dofs[1] = 36;
-            dofs[2] = 63;
-            dofs[3] = 85;
-            break;
-        case 5:
-            dofs[0] = 10;
-            dofs[1] = 37;
-            dofs[2] = 64;
-            dofs[3] = 86;
-            break;
-        case 6:
-            dofs[0] = 12;
-            dofs[1] = 39;
-            dofs[2] = 66;
-            dofs[3] = 87;
-            break;
-        case 7:
-            dofs[0] = 13;
-            dofs[1] = 40;
-            dofs[2] = 67;
-            dofs[3] = 88;
-            break;
-        }
-        break;
+      return new stokespreconditioner_dofmap_3();
     case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 27;
-            dofs[4] = 28;
-            dofs[5] = 29;
-            dofs[6] = 54;
-            dofs[7] = 55;
-            dofs[8] = 56;
-            dofs[9] = 81;
-            dofs[10] = 82;
-            break;
-        case 1:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            dofs[3] = 30;
-            dofs[4] = 31;
-            dofs[5] = 32;
-            dofs[6] = 57;
-            dofs[7] = 58;
-            dofs[8] = 59;
-            dofs[9] = 83;
-            dofs[10] = 84;
-            break;
-        case 2:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            dofs[3] = 36;
-            dofs[4] = 37;
-            dofs[5] = 38;
-            dofs[6] = 63;
-            dofs[7] = 64;
-            dofs[8] = 65;
-            dofs[9] = 85;
-            dofs[10] = 86;
-            break;
-        case 3:
-            dofs[0] = 12;
-            dofs[1] = 13;
-            dofs[2] = 14;
-            dofs[3] = 39;
-            dofs[4] = 40;
-            dofs[5] = 41;
-            dofs[6] = 66;
-            dofs[7] = 67;
-            dofs[8] = 68;
-            dofs[9] = 87;
-            dofs[10] = 88;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 27;
-            dofs[4] = 30;
-            dofs[5] = 33;
-            dofs[6] = 54;
-            dofs[7] = 57;
-            dofs[8] = 60;
-            dofs[9] = 81;
-            dofs[10] = 83;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            dofs[3] = 28;
-            dofs[4] = 31;
-            dofs[5] = 34;
-            dofs[6] = 55;
-            dofs[7] = 58;
-            dofs[8] = 61;
-            dofs[9] = 82;
-            dofs[10] = 84;
-            break;
-        case 6:
-            dofs[0] = 9;
-            dofs[1] = 12;
-            dofs[2] = 15;
-            dofs[3] = 36;
-            dofs[4] = 39;
-            dofs[5] = 42;
-            dofs[6] = 63;
-            dofs[7] = 66;
-            dofs[8] = 69;
-            dofs[9] = 85;
-            dofs[10] = 87;
-            break;
-        case 7:
-            dofs[0] = 10;
-            dofs[1] = 13;
-            dofs[2] = 16;
-            dofs[3] = 37;
-            dofs[4] = 40;
-            dofs[5] = 43;
-            dofs[6] = 64;
-            dofs[7] = 67;
-            dofs[8] = 70;
-            dofs[9] = 86;
-            dofs[10] = 88;
-            break;
-        case 8:
-            dofs[0] = 0;
-            dofs[1] = 9;
-            dofs[2] = 18;
-            dofs[3] = 27;
-            dofs[4] = 36;
-            dofs[5] = 45;
-            dofs[6] = 54;
-            dofs[7] = 63;
-            dofs[8] = 72;
-            dofs[9] = 81;
-            dofs[10] = 85;
-            break;
-        case 9:
-            dofs[0] = 1;
-            dofs[1] = 10;
-            dofs[2] = 19;
-            dofs[3] = 28;
-            dofs[4] = 37;
-            dofs[5] = 46;
-            dofs[6] = 55;
-            dofs[7] = 64;
-            dofs[8] = 73;
-            dofs[9] = 82;
-            dofs[10] = 86;
-            break;
-        case 10:
-            dofs[0] = 3;
-            dofs[1] = 12;
-            dofs[2] = 21;
-            dofs[3] = 30;
-            dofs[4] = 39;
-            dofs[5] = 48;
-            dofs[6] = 57;
-            dofs[7] = 66;
-            dofs[8] = 75;
-            dofs[9] = 83;
-            dofs[10] = 87;
-            break;
-        case 11:
-            dofs[0] = 4;
-            dofs[1] = 13;
-            dofs[2] = 22;
-            dofs[3] = 31;
-            dofs[4] = 40;
-            dofs[5] = 49;
-            dofs[6] = 58;
-            dofs[7] = 67;
-            dofs[8] = 76;
-            dofs[9] = 84;
-            dofs[10] = 88;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 27;
-            dofs[10] = 28;
-            dofs[11] = 29;
-            dofs[12] = 30;
-            dofs[13] = 31;
-            dofs[14] = 32;
-            dofs[15] = 33;
-            dofs[16] = 34;
-            dofs[17] = 35;
-            dofs[18] = 54;
-            dofs[19] = 55;
-            dofs[20] = 56;
-            dofs[21] = 57;
-            dofs[22] = 58;
-            dofs[23] = 59;
-            dofs[24] = 60;
-            dofs[25] = 61;
-            dofs[26] = 62;
-            dofs[27] = 81;
-            dofs[28] = 82;
-            dofs[29] = 83;
-            dofs[30] = 84;
-            break;
-        case 1:
-            dofs[0] = 9;
-            dofs[1] = 10;
-            dofs[2] = 11;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 15;
-            dofs[7] = 16;
-            dofs[8] = 17;
-            dofs[9] = 36;
-            dofs[10] = 37;
-            dofs[11] = 38;
-            dofs[12] = 39;
-            dofs[13] = 40;
-            dofs[14] = 41;
-            dofs[15] = 42;
-            dofs[16] = 43;
-            dofs[17] = 44;
-            dofs[18] = 63;
-            dofs[19] = 64;
-            dofs[20] = 65;
-            dofs[21] = 66;
-            dofs[22] = 67;
-            dofs[23] = 68;
-            dofs[24] = 69;
-            dofs[25] = 70;
-            dofs[26] = 71;
-            dofs[27] = 85;
-            dofs[28] = 86;
-            dofs[29] = 87;
-            dofs[30] = 88;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 9;
-            dofs[4] = 10;
-            dofs[5] = 11;
-            dofs[6] = 18;
-            dofs[7] = 19;
-            dofs[8] = 20;
-            dofs[9] = 27;
-            dofs[10] = 28;
-            dofs[11] = 29;
-            dofs[12] = 36;
-            dofs[13] = 37;
-            dofs[14] = 38;
-            dofs[15] = 45;
-            dofs[16] = 46;
-            dofs[17] = 47;
-            dofs[18] = 54;
-            dofs[19] = 55;
-            dofs[20] = 56;
-            dofs[21] = 63;
-            dofs[22] = 64;
-            dofs[23] = 65;
-            dofs[24] = 72;
-            dofs[25] = 73;
-            dofs[26] = 74;
-            dofs[27] = 81;
-            dofs[28] = 82;
-            dofs[29] = 85;
-            dofs[30] = 86;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 4;
-            dofs[2] = 5;
-            dofs[3] = 12;
-            dofs[4] = 13;
-            dofs[5] = 14;
-            dofs[6] = 21;
-            dofs[7] = 22;
-            dofs[8] = 23;
-            dofs[9] = 30;
-            dofs[10] = 31;
-            dofs[11] = 32;
-            dofs[12] = 39;
-            dofs[13] = 40;
-            dofs[14] = 41;
-            dofs[15] = 48;
-            dofs[16] = 49;
-            dofs[17] = 50;
-            dofs[18] = 57;
-            dofs[19] = 58;
-            dofs[20] = 59;
-            dofs[21] = 66;
-            dofs[22] = 67;
-            dofs[23] = 68;
-            dofs[24] = 75;
-            dofs[25] = 76;
-            dofs[26] = 77;
-            dofs[27] = 83;
-            dofs[28] = 84;
-            dofs[29] = 87;
-            dofs[30] = 88;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 9;
-            dofs[4] = 12;
-            dofs[5] = 15;
-            dofs[6] = 18;
-            dofs[7] = 21;
-            dofs[8] = 24;
-            dofs[9] = 27;
-            dofs[10] = 30;
-            dofs[11] = 33;
-            dofs[12] = 36;
-            dofs[13] = 39;
-            dofs[14] = 42;
-            dofs[15] = 45;
-            dofs[16] = 48;
-            dofs[17] = 51;
-            dofs[18] = 54;
-            dofs[19] = 57;
-            dofs[20] = 60;
-            dofs[21] = 63;
-            dofs[22] = 66;
-            dofs[23] = 69;
-            dofs[24] = 72;
-            dofs[25] = 75;
-            dofs[26] = 78;
-            dofs[27] = 81;
-            dofs[28] = 83;
-            dofs[29] = 85;
-            dofs[30] = 87;
-            break;
-        case 5:
-            dofs[0] = 1;
-            dofs[1] = 4;
-            dofs[2] = 7;
-            dofs[3] = 10;
-            dofs[4] = 13;
-            dofs[5] = 16;
-            dofs[6] = 19;
-            dofs[7] = 22;
-            dofs[8] = 25;
-            dofs[9] = 28;
-            dofs[10] = 31;
-            dofs[11] = 34;
-            dofs[12] = 37;
-            dofs[13] = 40;
-            dofs[14] = 43;
-            dofs[15] = 46;
-            dofs[16] = 49;
-            dofs[17] = 52;
-            dofs[18] = 55;
-            dofs[19] = 58;
-            dofs[20] = 61;
-            dofs[21] = 64;
-            dofs[22] = 67;
-            dofs[23] = 70;
-            dofs[24] = 73;
-            dofs[25] = 76;
-            dofs[26] = 79;
-            dofs[27] = 82;
-            dofs[28] = 84;
-            dofs[29] = 86;
-            dofs[30] = 88;
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 9;
-            dofs[10] = 10;
-            dofs[11] = 11;
-            dofs[12] = 12;
-            dofs[13] = 13;
-            dofs[14] = 14;
-            dofs[15] = 15;
-            dofs[16] = 16;
-            dofs[17] = 17;
-            dofs[18] = 18;
-            dofs[19] = 19;
-            dofs[20] = 20;
-            dofs[21] = 21;
-            dofs[22] = 22;
-            dofs[23] = 23;
-            dofs[24] = 24;
-            dofs[25] = 25;
-            dofs[26] = 26;
-            dofs[27] = 27;
-            dofs[28] = 28;
-            dofs[29] = 29;
-            dofs[30] = 30;
-            dofs[31] = 31;
-            dofs[32] = 32;
-            dofs[33] = 33;
-            dofs[34] = 34;
-            dofs[35] = 35;
-            dofs[36] = 36;
-            dofs[37] = 37;
-            dofs[38] = 38;
-            dofs[39] = 39;
-            dofs[40] = 40;
-            dofs[41] = 41;
-            dofs[42] = 42;
-            dofs[43] = 43;
-            dofs[44] = 44;
-            dofs[45] = 45;
-            dofs[46] = 46;
-            dofs[47] = 47;
-            dofs[48] = 48;
-            dofs[49] = 49;
-            dofs[50] = 50;
-            dofs[51] = 51;
-            dofs[52] = 52;
-            dofs[53] = 53;
-            dofs[54] = 54;
-            dofs[55] = 55;
-            dofs[56] = 56;
-            dofs[57] = 57;
-            dofs[58] = 58;
-            dofs[59] = 59;
-            dofs[60] = 60;
-            dofs[61] = 61;
-            dofs[62] = 62;
-            dofs[63] = 63;
-            dofs[64] = 64;
-            dofs[65] = 65;
-            dofs[66] = 66;
-            dofs[67] = 67;
-            dofs[68] = 68;
-            dofs[69] = 69;
-            dofs[70] = 70;
-            dofs[71] = 71;
-            dofs[72] = 72;
-            dofs[73] = 73;
-            dofs[74] = 74;
-            dofs[75] = 75;
-            dofs[76] = 76;
-            dofs[77] = 77;
-            dofs[78] = 78;
-            dofs[79] = 79;
-            dofs[80] = 80;
-            dofs[81] = 81;
-            dofs[82] = 82;
-            dofs[83] = 83;
-            dofs[84] = 84;
-            dofs[85] = 85;
-            dofs[86] = 86;
-            dofs[87] = 87;
-            dofs[88] = 88;
-            break;
-        }
-        break;
-    }
-  }
-
-
-  std::size_t num_sub_dofmaps() const final override
-  {
-    return 2;
-  }
-
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new stokespreconditioner_dofmap_3();
-    case 1:
-        return new stokespreconditioner_dofmap_0();
+      return new stokespreconditioner_dofmap_0();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::dofmap * create() const final override
-  {
+  ufc::dofmap *create() const final override {
     return new stokespreconditioner_dofmap_4();
   }
-
 };
 
-
-class stokespreconditioner_coordinate_mapping_1: public ufc::coordinate_mapping
-{
+class stokespreconditioner_coordinate_mapping_1
+    : public ufc::coordinate_mapping {
 public:
-
-  stokespreconditioner_coordinate_mapping_1() : ufc::coordinate_mapping()
-  {
+  stokespreconditioner_coordinate_mapping_1() : ufc::coordinate_mapping() {
     // Do nothing
   }
 
-  ~stokespreconditioner_coordinate_mapping_1() override
-  {
+  ~stokespreconditioner_coordinate_mapping_1() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "FFC coordinate_mapping from VectorElement(FiniteElement('Q', hexahedron, 1), dim=3)";
+  const char *signature() const final override {
+    return "FFC coordinate_mapping from VectorElement(FiniteElement('Q', "
+           "hexahedron, 1), dim=3)";
   }
 
-  ufc::coordinate_mapping * create() const final override
-  {
+  ufc::coordinate_mapping *create() const final override {
     return new stokespreconditioner_coordinate_mapping_1();
   }
 
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t geometric_dimension() const final override { return 3; }
 
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
+  std::size_t topological_dimension() const final override { return 3; }
 
-  ufc::shape cell_shape() const final override
-  {
+  ufc::shape cell_shape() const final override {
     return ufc::shape::hexahedron;
   }
 
-  ufc::finite_element * create_coordinate_finite_element() const final override
-  {
+  ufc::finite_element *create_coordinate_finite_element() const final override {
     return new stokespreconditioner_finite_element_1();
   }
 
-  ufc::dofmap * create_coordinate_dofmap() const final override
-  {
+  ufc::dofmap *create_coordinate_dofmap() const final override {
     return new stokespreconditioner_dofmap_1();
   }
 
   void compute_physical_coordinates(
-      double * x, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs) const final override
-  {
+      double *x, std::size_t num_points, const double *X,
+      const double *coordinate_dofs) const final override {
     stokespreconditioner_finite_element_0 xelement;
     double phi[8];
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Compute basis values of coordinate element
-        xelement.evaluate_reference_basis(phi, 1, &X[3 * ip]);
-        // Compute x
-        for (std::size_t i = 0; i < 3; ++i)
-            for (std::size_t d = 0; d < 8; ++d)
-                x[3 * ip + i] += coordinate_dofs[3 * d + i] * phi[d];
+    for (std::size_t ip = 0; ip < num_points; ++ip) {
+      // Compute basis values of coordinate element
+      xelement.evaluate_reference_basis(phi, 1, &X[3 * ip]);
+      // Compute x
+      for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t d = 0; d < 8; ++d)
+          x[3 * ip + i] += coordinate_dofs[3 * d + i] * phi[d];
     }
   }
 
-  void compute_reference_coordinates(
-      double * X, std::size_t num_points,
-      const double * x,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
-    const double phi_X0[8] = { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
-    const double dphi_X0[3][8] =
-        { { -1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0 },
-          { -1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
-          { -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 } };
+  void
+  compute_reference_coordinates(double *X, std::size_t num_points,
+                                const double *x, const double *coordinate_dofs,
+                                int cell_orientation) const final override {
+    const double phi_X0[8] = {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    const double dphi_X0[3][8] = {{-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+                                  {-1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+                                  {-1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
     double J[9];
     double detJ[1];
     double K[9];
     double x0[3] = {};
     for (std::size_t i = 0; i < 3; ++i)
+      for (std::size_t k = 0; k < 8; ++k)
+        x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
+    for (std::size_t i = 0; i < 3; ++i) {
+      for (std::size_t j = 0; j < 3; ++j) {
+        J[3 * i + j] = 0.0;
         for (std::size_t k = 0; k < 8; ++k)
-            x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
-    for (std::size_t i = 0; i < 3; ++i)
-    {
-        for (std::size_t j = 0; j < 3; ++j)
-        {
-            J[3 * i + j] = 0.0;
-            for (std::size_t k = 0; k < 8; ++k)
-                J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
-        }
+          J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
+      }
     }
     compute_jacobian_determinants(detJ, 1, J, cell_orientation);
     compute_jacobian_inverses(K, 1, J, detJ);
     for (std::size_t ip = 0; ip < num_points; ++ip)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t i = 0; i < 3; ++i)
-                X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
+      for (std::size_t j = 0; j < 3; ++j)
+        for (std::size_t i = 0; i < 3; ++i)
+          X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
   }
 
-  void compute_reference_geometry(
-      double * X, double * J, double * detJ, double * K, std::size_t num_points,
-      const double * x,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
-    const double phi_X0[8] = { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
-    const double dphi_X0[3][8] =
-        { { -1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0 },
-          { -1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
-          { -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 } };
+  void compute_reference_geometry(double *X, double *J, double *detJ, double *K,
+                                  std::size_t num_points, const double *x,
+                                  const double *coordinate_dofs,
+                                  int cell_orientation) const final override {
+    const double phi_X0[8] = {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    const double dphi_X0[3][8] = {{-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+                                  {-1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+                                  {-1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
     double x0[3] = {};
     for (std::size_t i = 0; i < 3; ++i)
+      for (std::size_t k = 0; k < 8; ++k)
+        x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
+    for (std::size_t i = 0; i < 3; ++i) {
+      for (std::size_t j = 0; j < 3; ++j) {
+        J[3 * i + j] = 0.0;
         for (std::size_t k = 0; k < 8; ++k)
-            x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
-    for (std::size_t i = 0; i < 3; ++i)
-    {
-        for (std::size_t j = 0; j < 3; ++j)
-        {
-            J[3 * i + j] = 0.0;
-            for (std::size_t k = 0; k < 8; ++k)
-                J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
-        }
+          J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
+      }
     }
     compute_jacobian_determinants(detJ, 1, J, cell_orientation);
     compute_jacobian_inverses(K, 1, J, detJ);
     for (std::size_t ip = 0; ip < num_points; ++ip)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t i = 0; i < 3; ++i)
-                X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
+      for (std::size_t j = 0; j < 3; ++j)
+        for (std::size_t i = 0; i < 3; ++i)
+          X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
   }
 
-  void compute_jacobians(
-      double * J, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs) const final override
-  {
+  void compute_jacobians(double *J, std::size_t num_points, const double *X,
+                         const double *coordinate_dofs) const final override {
     stokespreconditioner_finite_element_0 xelement;
     double dphi[24];
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Compute basis derivatives of coordinate element
-        xelement.evaluate_reference_basis_derivatives(dphi, 1, 1, &X[3 * ip]);
-        // Compute J
-        for (std::size_t i = 0; i < 3; ++i)
-            for (std::size_t j = 0; j < 3; ++j)
-                for (std::size_t d = 0; d < 8; ++d)
-                    J[3 * 3 * ip + 3 * i + j] += coordinate_dofs[3 * d + i] * dphi[3 * d + j];
+    for (std::size_t ip = 0; ip < num_points; ++ip) {
+      // Compute basis derivatives of coordinate element
+      xelement.evaluate_reference_basis_derivatives(dphi, 1, 1, &X[3 * ip]);
+      // Compute J
+      for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 3; ++j)
+          for (std::size_t d = 0; d < 8; ++d)
+            J[3 * 3 * ip + 3 * i + j] +=
+                coordinate_dofs[3 * d + i] * dphi[3 * d + j];
     }
   }
 
-  void compute_jacobian_determinants(
-      double * detJ, std::size_t num_points,
-      const double * J,
-      int cell_orientation) const final override
-  {
+  void
+  compute_jacobian_determinants(double *detJ, std::size_t num_points,
+                                const double *J,
+                                int cell_orientation) const final override {
     for (std::size_t ip = 0; ip < num_points; ++ip)
-        detJ[ip] = J[3 * 3 * ip] * (J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2 + 2] - J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2 + 1]) + J[3 * 3 * ip + 1] * (J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2] - J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 2]) + J[3 * 3 * ip + 2] * (J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 1] - J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2]);
+      detJ[ip] =
+          J[3 * 3 * ip] * (J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2 + 2] -
+                           J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2 + 1]) +
+          J[3 * 3 * ip + 1] * (J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2] -
+                               J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 2]) +
+          J[3 * 3 * ip + 2] * (J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 1] -
+                               J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2]);
   }
 
-  void compute_jacobian_inverses(
-      double * K, std::size_t num_points,
-      const double * J, const double * detJ) const final override
-  {
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        K[3 * 3 * ip] = (J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip + 3 + 1] - J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2 + 1]) / detJ[ip];
-        K[3 * 3 * ip + 1] = (J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 * 2 + 1] - J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 * 2 + 2]) / detJ[ip];
-        K[3 * 3 * ip + 2] = (J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 + 2] - J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 + 1]) / detJ[ip];
-        K[3 * 3 * ip + 3] = (J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2] - J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip + 3]) / detJ[ip];
-        K[3 * 3 * ip + 3 + 1] = (J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip] - J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 * 2]) / detJ[ip];
-        K[3 * 3 * ip + 3 + 2] = (J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3] - J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip]) / detJ[ip];
-        K[3 * 3 * ip + 3 * 2] = (J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 1] - J[3 * 3 * ip + 3 * 2] * J[3 * 3 * ip + 3 + 1]) / detJ[ip];
-        K[3 * 3 * ip + 3 * 2 + 1] = (J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 * 2] - J[3 * 3 * ip] * J[3 * 3 * ip + 3 * 2 + 1]) / detJ[ip];
-        K[3 * 3 * ip + 3 * 2 + 2] = (J[3 * 3 * ip] * J[3 * 3 * ip + 3 + 1] - J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3]) / detJ[ip];
+  void compute_jacobian_inverses(double *K, std::size_t num_points,
+                                 const double *J,
+                                 const double *detJ) const final override {
+    for (std::size_t ip = 0; ip < num_points; ++ip) {
+      K[3 * 3 * ip] = (J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip + 3 + 1] -
+                       J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2 + 1]) /
+                      detJ[ip];
+      K[3 * 3 * ip + 1] = (J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 * 2 + 1] -
+                           J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 * 2 + 2]) /
+                          detJ[ip];
+      K[3 * 3 * ip + 2] = (J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 + 2] -
+                           J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 + 1]) /
+                          detJ[ip];
+      K[3 * 3 * ip + 3] = (J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2] -
+                           J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip + 3]) /
+                          detJ[ip];
+      K[3 * 3 * ip + 3 + 1] = (J[3 * 3 * ip + 3 * 2 + 2] * J[3 * 3 * ip] -
+                               J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3 * 2]) /
+                              detJ[ip];
+      K[3 * 3 * ip + 3 + 2] = (J[3 * 3 * ip + 2] * J[3 * 3 * ip + 3] -
+                               J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip]) /
+                              detJ[ip];
+      K[3 * 3 * ip + 3 * 2] = (J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 1] -
+                               J[3 * 3 * ip + 3 * 2] * J[3 * 3 * ip + 3 + 1]) /
+                              detJ[ip];
+      K[3 * 3 * ip + 3 * 2 + 1] = (J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3 * 2] -
+                                   J[3 * 3 * ip] * J[3 * 3 * ip + 3 * 2 + 1]) /
+                                  detJ[ip];
+      K[3 * 3 * ip + 3 * 2 + 2] = (J[3 * 3 * ip] * J[3 * 3 * ip + 3 + 1] -
+                                   J[3 * 3 * ip + 1] * J[3 * 3 * ip + 3]) /
+                                  detJ[ip];
     }
   }
 
-  void compute_geometry(
-      double * x, double * J, double * detJ, double * K, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
+  void compute_geometry(double *x, double *J, double *detJ, double *K,
+                        std::size_t num_points, const double *X,
+                        const double *coordinate_dofs,
+                        int cell_orientation) const final override {
     compute_physical_coordinates(x, num_points, X, coordinate_dofs);
     compute_jacobians(J, num_points, X, coordinate_dofs);
     compute_jacobian_determinants(detJ, num_points, J, cell_orientation);
@@ -8912,66 +8893,53 @@ public:
   }
 
   void compute_midpoint_geometry(
-      double * x, double * J,
-      const double * coordinate_dofs) const final override
-  {
-    const double phi_Xm[8] = { 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125 };
-    const double dphi_Xm[3][8] =
-        { { -0.25, -0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25 },
-          { -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25 },
-          { -0.25, 0.25, -0.25, 0.25, -0.25, 0.25, -0.25, 0.25 } };
+      double *x, double *J,
+      const double *coordinate_dofs) const final override {
+    const double phi_Xm[8] = {0.125, 0.125, 0.125, 0.125,
+                              0.125, 0.125, 0.125, 0.125};
+    const double dphi_Xm[3][8] = {
+        {-0.25, -0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25},
+        {-0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25},
+        {-0.25, 0.25, -0.25, 0.25, -0.25, 0.25, -0.25, 0.25}};
     // Compute x
     for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t d = 0; d < 8; ++d)
-            x[i] += coordinate_dofs[3 * d + i] * phi_Xm[d];
+      for (std::size_t d = 0; d < 8; ++d)
+        x[i] += coordinate_dofs[3 * d + i] * phi_Xm[d];
     // Compute J
     for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t d = 0; d < 8; ++d)
-                J[3 * i + j] += coordinate_dofs[3 * d + i] * dphi_Xm[j][d];
+      for (std::size_t j = 0; j < 3; ++j)
+        for (std::size_t d = 0; d < 8; ++d)
+          J[3 * i + j] += coordinate_dofs[3 * d + i] * dphi_Xm[j][d];
   }
-
 };
 
-
-class stokespreconditioner_cell_integral_0_otherwise: public ufc::cell_integral
-{
+class stokespreconditioner_cell_integral_0_otherwise
+    : public ufc::cell_integral {
 public:
+  stokespreconditioner_cell_integral_0_otherwise() : ufc::cell_integral() {}
 
-  stokespreconditioner_cell_integral_0_otherwise() : ufc::cell_integral()
-  {
+  ~stokespreconditioner_cell_integral_0_otherwise() override {}
 
+  const std::vector<bool> &enabled_coefficients() const final override {
+    static const std::vector<bool> enabled({});
+    return enabled;
   }
 
-  ~stokespreconditioner_cell_integral_0_otherwise() override
-  {
-
-  }
-
-  const std::vector<bool> & enabled_coefficients() const final override
-  {
-static const std::vector<bool> enabled({});
-return enabled;
-  }
-
-  void tabulate_tensor(double * A,
-                       const double * const * w,
-                       const double * coordinate_dofs,
-                       int cell_orientation,
-                       std::size_t local_facet) const final override
-  {
+  void tabulate_tensor(double *A, const double *const *w,
+                       const double *coordinate_dofs, int cell_orientation,
+                       std::size_t local_facet) const final override {
     // This function was generated using 'uflacs' representation
     // with the following integrals metadata:
-    // 
+    //
     // num_cells:         None
     // optimize:          True
     // precision:         16
     // quadrature_degree: 7
     // quadrature_rule:   'default'
     // representation:    'uflacs'
-    // 
+    //
     // and the following integral 0 metadata:
-    // 
+    //
     // estimated_polynomial_degree: 7
     // optimize:                    True
     // precision:                   16
@@ -8979,466 +8947,2536 @@ return enabled;
     // quadrature_rule:             'default'
     // representation:              'uflacs'
     // Quadrature rules
-    alignas(32) static const double weights64[64] = { 0.005261434686316424, 0.009863939474383809, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.01849254200709766, 0.03466912086923913, 0.03466912086923913, 0.01849254200709766, 0.01849254200709766, 0.03466912086923913, 0.03466912086923913, 0.01849254200709766, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.01849254200709766, 0.03466912086923913, 0.03466912086923913, 0.01849254200709766, 0.01849254200709766, 0.03466912086923913, 0.03466912086923913, 0.01849254200709766, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.009863939474383809, 0.01849254200709766, 0.01849254200709766, 0.009863939474383809, 0.005261434686316424, 0.009863939474383809, 0.009863939474383809, 0.005261434686316424 };
+    alignas(32) static const double weights64[64] = {
+        0.005261434686316424, 0.009863939474383809, 0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.01849254200709766,
+        0.01849254200709766,  0.009863939474383809, 0.009863939474383809,
+        0.01849254200709766,  0.01849254200709766,  0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.01849254200709766,
+        0.01849254200709766,  0.009863939474383809, 0.01849254200709766,
+        0.03466912086923913,  0.03466912086923913,  0.01849254200709766,
+        0.01849254200709766,  0.03466912086923913,  0.03466912086923913,
+        0.01849254200709766,  0.009863939474383809, 0.01849254200709766,
+        0.01849254200709766,  0.009863939474383809, 0.009863939474383809,
+        0.01849254200709766,  0.01849254200709766,  0.009863939474383809,
+        0.01849254200709766,  0.03466912086923913,  0.03466912086923913,
+        0.01849254200709766,  0.01849254200709766,  0.03466912086923913,
+        0.03466912086923913,  0.01849254200709766,  0.009863939474383809,
+        0.01849254200709766,  0.01849254200709766,  0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.01849254200709766,
+        0.01849254200709766,  0.009863939474383809, 0.009863939474383809,
+        0.01849254200709766,  0.01849254200709766,  0.009863939474383809,
+        0.005261434686316424, 0.009863939474383809, 0.009863939474383809,
+        0.005261434686316424};
     // Precomputed values of basis functions and precomputations
     // FE* dimensions: [entities][points][dofs]
     // PI* dimensions: [entities][dofs][dofs] or [entities][dofs]
     // PM* dimensions: [entities][dofs][dofs]
-    alignas(32) static const double FE29_C0_D001_Q64[1][64][27] =
-        { { { -1.748122225286523, -0.4638113077126144, 2.211933532999137, 0.1304314458191323, 0.03460603530871723, -0.1650374811278495, -0.5637915779868637, -0.1495850263104951, 0.7133766042973588, 0.1304314458191323, 0.03460603530871723, -0.1650374811278495, -0.009731792098050153, -0.002582036401169898, 0.01231382849922005, 0.0420657947103349, 0.01116088507562619, -0.05322667978596109, -0.5637915779868637, -0.1495850263104951, 0.7133766042973588, 0.0420657947103349, 0.01116088507562619, -0.05322667978596109, -0.1818299308887394, -0.04824306722201749, 0.2300729981107569 },
-            { -1.078796824831156, 0.2055140927427527, 0.8732827320884035, 0.08049152832248567, -0.01533388218792937, -0.0651576461345563, -0.3479256515368008, 0.06628090013956786, 0.281644751397233, 0.08049152832248567, -0.01533388218792937, -0.0651576461345563, -0.006005659251642246, 0.001144096445238008, 0.004861562806404238, 0.02595953824685829, -0.00494537138785041, -0.02101416685900788, -0.3479256515368008, 0.06628090013956786, 0.281644751397233, 0.02595953824685829, -0.00494537138785041, -0.02101416685900788, -0.112210433152001, 0.02137643051472093, 0.09083400263728006 },
-            { -0.2055140927427527, 1.078796824831156, -0.8732827320884035, 0.01533388218792937, -0.08049152832248567, 0.0651576461345563, -0.06628090013956786, 0.3479256515368008, -0.281644751397233, 0.01533388218792937, -0.08049152832248567, 0.0651576461345563, -0.001144096445238008, 0.006005659251642246, -0.004861562806404238, 0.00494537138785041, -0.02595953824685829, 0.02101416685900788, -0.06628090013956786, 0.3479256515368008, -0.281644751397233, 0.00494537138785041, -0.02595953824685829, 0.02101416685900788, -0.02137643051472093, 0.112210433152001, -0.09083400263728006 },
-            { 0.4638113077126144, 1.748122225286523, -2.211933532999137, -0.03460603530871723, -0.1304314458191323, 0.1650374811278495, 0.1495850263104951, 0.5637915779868637, -0.7133766042973588, -0.03460603530871723, -0.1304314458191323, 0.1650374811278495, 0.002582036401169898, 0.009731792098050153, -0.01231382849922005, -0.01116088507562619, -0.0420657947103349, 0.05322667978596109, 0.1495850263104951, 0.5637915779868637, -0.7133766042973588, -0.01116088507562619, -0.0420657947103349, 0.05322667978596109, 0.04824306722201749, 0.1818299308887394, -0.2300729981107569 },
-            { -0.496906944828467, -0.1318392138482172, 0.6287461586766843, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -1.92933111624657, -0.5118896007916676, 2.441220717038238, 0.03707537740441563, 0.009836828929431551, -0.04691220633384718, -0.01826178961285462, -0.004845212994258725, 0.02310700260711334, 0.143951860639856, 0.03819326804800069, -0.1821451286878567, -0.1602587888221346, -0.04251981774549605, 0.2027786065676306, 0.07893681709986215, 0.02094349458874807, -0.09988031168861021, -0.6222337424429958, -0.1650908853001384, 0.7873246277431342 },
-            { -0.3066499736479458, 0.05841775733230405, 0.2482322163156417, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -1.190624003372309, 0.2268175120825935, 0.9638064912897158, 0.02287986437375382, -0.004358684101230259, -0.01852118027252356, -0.01126967002942436, 0.002146906589171534, 0.009122763440252826, 0.08883521297337224, -0.01692337961848304, -0.0719118333548892, -0.09889850379556202, 0.0188404672810765, 0.08005803651448552, 0.04871329156383874, -0.009280030947275343, -0.0394332606165634, -0.3839913342102202, 0.07315152293263723, 0.310839811277583 },
-            { -0.05841775733230405, 0.3066499736479458, -0.2482322163156417, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.2268175120825935, 1.190624003372309, -0.9638064912897158, 0.004358684101230259, -0.02287986437375382, 0.01852118027252356, -0.002146906589171534, 0.01126967002942436, -0.009122763440252826, 0.01692337961848304, -0.08883521297337224, 0.0719118333548892, -0.0188404672810765, 0.09889850379556202, -0.08005803651448552, 0.009280030947275343, -0.04871329156383874, 0.0394332606165634, -0.07315152293263723, 0.3839913342102202, -0.310839811277583 },
-            { 0.1318392138482172, 0.496906944828467, -0.6287461586766843, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.5118896007916676, 1.92933111624657, -2.441220717038238, -0.009836828929431551, -0.03707537740441563, 0.04691220633384718, 0.004845212994258725, 0.01826178961285462, -0.02310700260711334, -0.03819326804800069, -0.143951860639856, 0.1821451286878567, 0.04251981774549605, 0.1602587888221346, -0.2027786065676306, -0.02094349458874807, -0.07893681709986215, 0.09988031168861021, 0.1650908853001384, 0.6222337424429958, -0.7873246277431342 },
-            { 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -0.496906944828467, -0.1318392138482172, 0.6287461586766843, -1.92933111624657, -0.5118896007916676, 2.441220717038238, -0.01826178961285462, -0.004845212994258725, 0.02310700260711334, 0.03707537740441563, 0.009836828929431551, -0.04691220633384718, 0.143951860639856, 0.03819326804800069, -0.1821451286878567, 0.07893681709986215, 0.02094349458874807, -0.09988031168861021, -0.1602587888221346, -0.04251981774549605, 0.2027786065676306, -0.6222337424429958, -0.1650908853001384, 0.7873246277431342 },
-            { 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -0.3066499736479458, 0.05841775733230405, 0.2482322163156417, -1.190624003372309, 0.2268175120825935, 0.9638064912897158, -0.01126967002942436, 0.002146906589171534, 0.009122763440252826, 0.02287986437375382, -0.004358684101230259, -0.01852118027252356, 0.08883521297337224, -0.01692337961848304, -0.0719118333548892, 0.04871329156383874, -0.009280030947275343, -0.0394332606165634, -0.09889850379556202, 0.0188404672810765, 0.08005803651448552, -0.3839913342102202, 0.07315152293263723, 0.310839811277583 },
-            { 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.05841775733230405, 0.3066499736479458, -0.2482322163156417, -0.2268175120825935, 1.190624003372309, -0.9638064912897158, -0.002146906589171534, 0.01126967002942436, -0.009122763440252826, 0.004358684101230259, -0.02287986437375382, 0.01852118027252356, 0.01692337961848304, -0.08883521297337224, 0.0719118333548892, 0.009280030947275343, -0.04871329156383874, 0.0394332606165634, -0.0188404672810765, 0.09889850379556202, -0.08005803651448552, -0.07315152293263723, 0.3839913342102202, -0.310839811277583 },
-            { -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.1318392138482172, 0.496906944828467, -0.6287461586766843, 0.5118896007916676, 1.92933111624657, -2.441220717038238, 0.004845212994258725, 0.01826178961285462, -0.02310700260711334, -0.009836828929431551, -0.03707537740441563, 0.04691220633384718, -0.03819326804800069, -0.143951860639856, 0.1821451286878567, -0.02094349458874807, -0.07893681709986215, 0.09988031168861021, 0.04251981774549605, 0.1602587888221346, -0.2027786065676306, 0.1650908853001384, 0.6222337424429958, -0.7873246277431342 },
-            { 0.1304314458191324, 0.03460603530871725, -0.1650374811278496, -1.748122225286523, -0.4638113077126144, 2.211933532999137, -0.563791577986864, -0.1495850263104951, 0.7133766042973591, -0.00973179209805016, -0.0025820364011699, 0.01231382849922006, 0.1304314458191322, 0.03460603530871722, -0.1650374811278495, 0.04206579471033492, 0.0111608850756262, -0.05322667978596111, 0.04206579471033493, 0.0111608850756262, -0.05322667978596114, -0.5637915779868636, -0.149585026310495, 0.7133766042973587, -0.1818299308887395, -0.04824306722201751, 0.230072998110757 },
-            { 0.08049152832248574, -0.01533388218792938, -0.06515764613455635, -1.078796824831156, 0.2055140927427526, 0.8732827320884032, -0.347925651536801, 0.06628090013956789, 0.2816447513972331, -0.006005659251642251, 0.001144096445238008, 0.004861562806404243, 0.08049152832248566, -0.01533388218792937, -0.0651576461345563, 0.02595953824685831, -0.004945371387850413, -0.02101416685900789, 0.02595953824685832, -0.004945371387850415, -0.0210141668590079, -0.3479256515368008, 0.06628090013956785, 0.2816447513972329, -0.112210433152001, 0.02137643051472094, 0.0908340026372801 },
-            { 0.01533388218792938, -0.08049152832248574, 0.06515764613455635, -0.2055140927427526, 1.078796824831156, -0.8732827320884032, -0.06628090013956789, 0.347925651536801, -0.2816447513972331, -0.001144096445238008, 0.006005659251642251, -0.004861562806404243, 0.01533388218792937, -0.08049152832248566, 0.0651576461345563, 0.004945371387850413, -0.02595953824685831, 0.02101416685900789, 0.004945371387850415, -0.02595953824685832, 0.0210141668590079, -0.06628090013956785, 0.3479256515368008, -0.2816447513972329, -0.02137643051472094, 0.112210433152001, -0.0908340026372801 },
-            { -0.03460603530871725, -0.1304314458191324, 0.1650374811278496, 0.4638113077126144, 1.748122225286523, -2.211933532999137, 0.1495850263104951, 0.563791577986864, -0.7133766042973591, 0.0025820364011699, 0.00973179209805016, -0.01231382849922006, -0.03460603530871722, -0.1304314458191322, 0.1650374811278495, -0.0111608850756262, -0.04206579471033492, 0.05322667978596111, -0.0111608850756262, -0.04206579471033493, 0.05322667978596114, 0.149585026310495, 0.5637915779868636, -0.7133766042973587, 0.04824306722201751, 0.1818299308887395, -0.230072998110757 },
-            { -0.496906944828467, -0.1318392138482172, 0.6287461586766843, 0.03707537740441563, 0.009836828929431551, -0.04691220633384718, -0.1602587888221346, -0.04251981774549605, 0.2027786065676306, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -0.01826178961285462, -0.004845212994258725, 0.02310700260711334, 0.07893681709986215, 0.02094349458874807, -0.09988031168861021, -1.92933111624657, -0.5118896007916676, 2.441220717038238, 0.143951860639856, 0.03819326804800069, -0.1821451286878567, -0.6222337424429958, -0.1650908853001384, 0.7873246277431342 },
-            { -0.3066499736479458, 0.05841775733230405, 0.2482322163156417, 0.02287986437375382, -0.004358684101230259, -0.01852118027252356, -0.09889850379556202, 0.0188404672810765, 0.08005803651448552, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -0.01126967002942436, 0.002146906589171534, 0.009122763440252826, 0.04871329156383874, -0.009280030947275343, -0.0394332606165634, -1.190624003372309, 0.2268175120825935, 0.9638064912897158, 0.08883521297337224, -0.01692337961848304, -0.0719118333548892, -0.3839913342102202, 0.07315152293263723, 0.310839811277583 },
-            { -0.05841775733230405, 0.3066499736479458, -0.2482322163156417, 0.004358684101230259, -0.02287986437375382, 0.01852118027252356, -0.0188404672810765, 0.09889850379556202, -0.08005803651448552, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.002146906589171534, 0.01126967002942436, -0.009122763440252826, 0.009280030947275343, -0.04871329156383874, 0.0394332606165634, -0.2268175120825935, 1.190624003372309, -0.9638064912897158, 0.01692337961848304, -0.08883521297337224, 0.0719118333548892, -0.07315152293263723, 0.3839913342102202, -0.310839811277583 },
-            { 0.1318392138482172, 0.496906944828467, -0.6287461586766843, -0.009836828929431551, -0.03707537740441563, 0.04691220633384718, 0.04251981774549605, 0.1602587888221346, -0.2027786065676306, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.004845212994258725, 0.01826178961285462, -0.02310700260711334, -0.02094349458874807, -0.07893681709986215, 0.09988031168861021, 0.5118896007916676, 1.92933111624657, -2.441220717038238, -0.03819326804800069, -0.143951860639856, 0.1821451286878567, 0.1650908853001384, 0.6222337424429958, -0.7873246277431342 },
-            { -0.14124670932451, -0.03747553804549731, 0.1787222473700073, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.03426840159593864, -0.009092082880433746, 0.04336048447637238, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -2.129323969613816, -0.5649516496070677, 2.694275619220884 },
-            { -0.08716581674496794, 0.01660535453404476, 0.07056046221092319, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.02114763046827474, 0.004028688247230147, 0.0171189422210446, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -1.314043093914531, 0.2503292260922173, 1.063713867822314 },
-            { -0.01660535453404476, 0.08716581674496794, -0.07056046221092319, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.004028688247230147, 0.02114763046827474, -0.0171189422210446, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.2503292260922173, 1.314043093914531, -1.063713867822314 },
-            { 0.03747553804549731, 0.14124670932451, -0.1787222473700073, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.009092082880433746, 0.03426840159593864, -0.04336048447637238, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.5649516496070677, 2.129323969613816, -2.694275619220884 },
-            { 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.14124670932451, -0.03747553804549731, 0.1787222473700073, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, -0.03426840159593864, -0.009092082880433746, 0.04336048447637238, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, -2.129323969613816, -0.5649516496070677, 2.694275619220884 },
-            { 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.08716581674496794, 0.01660535453404476, 0.07056046221092319, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, -0.02114763046827474, 0.004028688247230147, 0.0171189422210446, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, -1.314043093914531, 0.2503292260922173, 1.063713867822314 },
-            { 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.01660535453404476, 0.08716581674496794, -0.07056046221092319, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, -0.004028688247230147, 0.02114763046827474, -0.0171189422210446, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, -0.2503292260922173, 1.314043093914531, -1.063713867822314 },
-            { -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.03747553804549731, 0.14124670932451, -0.1787222473700073, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, 0.009092082880433746, 0.03426840159593864, -0.04336048447637238, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, 0.5649516496070677, 2.129323969613816, -2.694275619220884 },
-            { 0.03707537740441567, 0.009836828929431562, -0.04691220633384723, -0.4969069448284669, -0.1318392138482172, 0.6287461586766842, -0.1602587888221346, -0.04251981774549607, 0.2027786065676307, -0.01826178961285464, -0.004845212994258729, 0.02310700260711336, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, 0.07893681709986218, 0.02094349458874808, -0.09988031168861027, 0.1439518606398561, 0.03819326804800073, -0.1821451286878568, -1.92933111624657, -0.5118896007916676, 2.441220717038238, -0.6222337424429961, -0.1650908853001384, 0.7873246277431345 },
-            { 0.02287986437375384, -0.004358684101230264, -0.01852118027252358, -0.3066499736479457, 0.05841775733230404, 0.2482322163156417, -0.09889850379556206, 0.01884046728107651, 0.08005803651448555, -0.01126967002942437, 0.002146906589171536, 0.009122763440252835, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, 0.04871329156383876, -0.009280030947275347, -0.03943326061656342, 0.08883521297337234, -0.01692337961848306, -0.07191183335488928, -1.190624003372309, 0.2268175120825935, 0.9638064912897156, -0.3839913342102204, 0.07315152293263726, 0.3108398112775831 },
-            { 0.004358684101230264, -0.02287986437375384, 0.01852118027252358, -0.05841775733230404, 0.3066499736479457, -0.2482322163156417, -0.01884046728107651, 0.09889850379556206, -0.08005803651448555, -0.002146906589171536, 0.01126967002942437, -0.009122763440252835, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, 0.009280030947275347, -0.04871329156383876, 0.03943326061656342, 0.01692337961848306, -0.08883521297337234, 0.07191183335488928, -0.2268175120825935, 1.190624003372309, -0.9638064912897156, -0.07315152293263726, 0.3839913342102204, -0.3108398112775831 },
-            { -0.009836828929431562, -0.03707537740441567, 0.04691220633384723, 0.1318392138482172, 0.4969069448284669, -0.6287461586766842, 0.04251981774549607, 0.1602587888221346, -0.2027786065676307, 0.004845212994258729, 0.01826178961285464, -0.02310700260711336, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, -0.02094349458874808, -0.07893681709986218, 0.09988031168861027, -0.03819326804800073, -0.1439518606398561, 0.1821451286878568, 0.5118896007916676, 1.92933111624657, -2.441220717038238, 0.1650908853001384, 0.6222337424429961, -0.7873246277431345 },
-            { 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -0.01826178961285462, -0.004845212994258725, 0.02310700260711334, 0.07893681709986215, 0.02094349458874807, -0.09988031168861021, -0.496906944828467, -0.1318392138482172, 0.6287461586766843, 0.03707537740441563, 0.009836828929431551, -0.04691220633384718, -0.1602587888221346, -0.04251981774549605, 0.2027786065676306, -1.92933111624657, -0.5118896007916676, 2.441220717038238, 0.143951860639856, 0.03819326804800069, -0.1821451286878567, -0.6222337424429958, -0.1650908853001384, 0.7873246277431342 },
-            { 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -0.01126967002942436, 0.002146906589171534, 0.009122763440252826, 0.04871329156383874, -0.009280030947275343, -0.0394332606165634, -0.3066499736479458, 0.05841775733230405, 0.2482322163156417, 0.02287986437375382, -0.004358684101230259, -0.01852118027252356, -0.09889850379556202, 0.0188404672810765, 0.08005803651448552, -1.190624003372309, 0.2268175120825935, 0.9638064912897158, 0.08883521297337224, -0.01692337961848304, -0.0719118333548892, -0.3839913342102202, 0.07315152293263723, 0.310839811277583 },
-            { 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.002146906589171534, 0.01126967002942436, -0.009122763440252826, 0.009280030947275343, -0.04871329156383874, 0.0394332606165634, -0.05841775733230405, 0.3066499736479458, -0.2482322163156417, 0.004358684101230259, -0.02287986437375382, 0.01852118027252356, -0.0188404672810765, 0.09889850379556202, -0.08005803651448552, -0.2268175120825935, 1.190624003372309, -0.9638064912897158, 0.01692337961848304, -0.08883521297337224, 0.0719118333548892, -0.07315152293263723, 0.3839913342102202, -0.310839811277583 },
-            { -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.004845212994258725, 0.01826178961285462, -0.02310700260711334, -0.02094349458874807, -0.07893681709986215, 0.09988031168861021, 0.1318392138482172, 0.496906944828467, -0.6287461586766843, -0.009836828929431551, -0.03707537740441563, 0.04691220633384718, 0.04251981774549605, 0.1602587888221346, -0.2027786065676306, 0.5118896007916676, 1.92933111624657, -2.441220717038238, -0.03819326804800069, -0.143951860639856, 0.1821451286878567, 0.1650908853001384, 0.6222337424429958, -0.7873246277431342 },
-            { 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.03426840159593864, -0.009092082880433746, 0.04336048447637238, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -0.14124670932451, -0.03747553804549731, 0.1787222473700073, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -2.129323969613816, -0.5649516496070677, 2.694275619220884 },
-            { 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.02114763046827474, 0.004028688247230147, 0.0171189422210446, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -0.08716581674496794, 0.01660535453404476, 0.07056046221092319, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -1.314043093914531, 0.2503292260922173, 1.063713867822314 },
-            { 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.004028688247230147, 0.02114763046827474, -0.0171189422210446, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.01660535453404476, 0.08716581674496794, -0.07056046221092319, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.2503292260922173, 1.314043093914531, -1.063713867822314 },
-            { -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.009092082880433746, 0.03426840159593864, -0.04336048447637238, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.03747553804549731, 0.14124670932451, -0.1787222473700073, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.5649516496070677, 2.129323969613816, -2.694275619220884 },
-            { -0.03426840159593864, -0.009092082880433746, 0.04336048447637238, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, 0.06957225710897354, 0.01845889210918439, -0.08803114921815793, -0.14124670932451, -0.03747553804549731, 0.1787222473700073, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, 0.2701268755947555, 0.07166998829123125, -0.3417968638859867, -0.5484159040306494, -0.1455055567279687, 0.6939214607586182, -2.129323969613816, -0.5649516496070677, 2.694275619220884 },
-            { -0.02114763046827474, 0.004028688247230147, 0.0171189422210446, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, 0.04293425767365656, -0.008179107326132598, -0.03475515034752396, -0.08716581674496794, 0.01660535453404476, 0.07056046221092319, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, 0.1667000233038164, -0.03175686399970774, -0.1349431593041087, -0.3384370539984426, 0.06447329330423812, 0.2739637606942045, -1.314043093914531, 0.2503292260922173, 1.063713867822314 },
-            { -0.004028688247230147, 0.02114763046827474, -0.0171189422210446, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, 0.008179107326132598, -0.04293425767365656, 0.03475515034752396, -0.01660535453404476, 0.08716581674496794, -0.07056046221092319, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, 0.03175686399970774, -0.1667000233038164, 0.1349431593041087, -0.06447329330423812, 0.3384370539984426, -0.2739637606942045, -0.2503292260922173, 1.314043093914531, -1.063713867822314 },
-            { 0.009092082880433746, 0.03426840159593864, -0.04336048447637238, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, -0.01845889210918439, -0.06957225710897354, 0.08803114921815793, 0.03747553804549731, 0.14124670932451, -0.1787222473700073, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, -0.07166998829123125, -0.2701268755947555, 0.3417968638859867, 0.1455055567279687, 0.5484159040306494, -0.6939214607586182, 0.5649516496070677, 2.129323969613816, -2.694275619220884 },
-            { -0.01826178961285464, -0.004845212994258729, 0.02310700260711336, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, 0.07893681709986218, 0.02094349458874808, -0.09988031168861027, 0.03707537740441567, 0.009836828929431562, -0.04691220633384723, -0.4969069448284669, -0.1318392138482172, 0.6287461586766842, -0.1602587888221346, -0.04251981774549607, 0.2027786065676307, 0.1439518606398561, 0.03819326804800073, -0.1821451286878568, -1.92933111624657, -0.5118896007916676, 2.441220717038238, -0.6222337424429961, -0.1650908853001384, 0.7873246277431345 },
-            { -0.01126967002942437, 0.002146906589171536, 0.009122763440252835, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, 0.04871329156383876, -0.009280030947275347, -0.03943326061656342, 0.02287986437375384, -0.004358684101230264, -0.01852118027252358, -0.3066499736479457, 0.05841775733230404, 0.2482322163156417, -0.09889850379556206, 0.01884046728107651, 0.08005803651448555, 0.08883521297337234, -0.01692337961848306, -0.07191183335488928, -1.190624003372309, 0.2268175120825935, 0.9638064912897156, -0.3839913342102204, 0.07315152293263726, 0.3108398112775831 },
-            { -0.002146906589171536, 0.01126967002942437, -0.009122763440252835, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, 0.009280030947275347, -0.04871329156383876, 0.03943326061656342, 0.004358684101230264, -0.02287986437375384, 0.01852118027252358, -0.05841775733230404, 0.3066499736479457, -0.2482322163156417, -0.01884046728107651, 0.09889850379556206, -0.08005803651448555, 0.01692337961848306, -0.08883521297337234, 0.07191183335488928, -0.2268175120825935, 1.190624003372309, -0.9638064912897156, -0.07315152293263726, 0.3839913342102204, -0.3108398112775831 },
-            { 0.004845212994258729, 0.01826178961285464, -0.02310700260711336, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, -0.02094349458874808, -0.07893681709986218, 0.09988031168861027, -0.009836828929431562, -0.03707537740441567, 0.04691220633384723, 0.1318392138482172, 0.4969069448284669, -0.6287461586766842, 0.04251981774549607, 0.1602587888221346, -0.2027786065676307, -0.03819326804800073, -0.1439518606398561, 0.1821451286878568, 0.5118896007916676, 1.92933111624657, -2.441220717038238, 0.1650908853001384, 0.6222337424429961, -0.7873246277431345 },
-            { 0.1304314458191324, 0.03460603530871725, -0.1650374811278496, -0.00973179209805016, -0.0025820364011699, 0.01231382849922006, 0.04206579471033493, 0.0111608850756262, -0.05322667978596114, -1.748122225286523, -0.4638113077126144, 2.211933532999137, 0.1304314458191322, 0.03460603530871722, -0.1650374811278495, -0.5637915779868636, -0.149585026310495, 0.7133766042973587, -0.563791577986864, -0.1495850263104951, 0.7133766042973591, 0.04206579471033492, 0.0111608850756262, -0.05322667978596111, -0.1818299308887395, -0.04824306722201751, 0.230072998110757 },
-            { 0.08049152832248574, -0.01533388218792938, -0.06515764613455635, -0.006005659251642251, 0.001144096445238008, 0.004861562806404243, 0.02595953824685832, -0.004945371387850415, -0.0210141668590079, -1.078796824831156, 0.2055140927427526, 0.8732827320884032, 0.08049152832248566, -0.01533388218792937, -0.0651576461345563, -0.3479256515368008, 0.06628090013956785, 0.2816447513972329, -0.347925651536801, 0.06628090013956789, 0.2816447513972331, 0.02595953824685831, -0.004945371387850413, -0.02101416685900789, -0.112210433152001, 0.02137643051472094, 0.0908340026372801 },
-            { 0.01533388218792938, -0.08049152832248574, 0.06515764613455635, -0.001144096445238008, 0.006005659251642251, -0.004861562806404243, 0.004945371387850415, -0.02595953824685832, 0.0210141668590079, -0.2055140927427526, 1.078796824831156, -0.8732827320884032, 0.01533388218792937, -0.08049152832248566, 0.0651576461345563, -0.06628090013956785, 0.3479256515368008, -0.2816447513972329, -0.06628090013956789, 0.347925651536801, -0.2816447513972331, 0.004945371387850413, -0.02595953824685831, 0.02101416685900789, -0.02137643051472094, 0.112210433152001, -0.0908340026372801 },
-            { -0.03460603530871725, -0.1304314458191324, 0.1650374811278496, 0.0025820364011699, 0.00973179209805016, -0.01231382849922006, -0.0111608850756262, -0.04206579471033493, 0.05322667978596114, 0.4638113077126144, 1.748122225286523, -2.211933532999137, -0.03460603530871722, -0.1304314458191322, 0.1650374811278495, 0.149585026310495, 0.5637915779868636, -0.7133766042973587, 0.1495850263104951, 0.563791577986864, -0.7133766042973591, -0.0111608850756262, -0.04206579471033492, 0.05322667978596111, 0.04824306722201751, 0.1818299308887395, -0.230072998110757 },
-            { 0.03707537740441567, 0.009836828929431562, -0.04691220633384723, -0.01826178961285464, -0.004845212994258729, 0.02310700260711336, 0.1439518606398561, 0.03819326804800073, -0.1821451286878568, -0.4969069448284669, -0.1318392138482172, 0.6287461586766842, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -1.92933111624657, -0.5118896007916676, 2.441220717038238, -0.1602587888221346, -0.04251981774549607, 0.2027786065676307, 0.07893681709986218, 0.02094349458874808, -0.09988031168861027, -0.6222337424429961, -0.1650908853001384, 0.7873246277431345 },
-            { 0.02287986437375384, -0.004358684101230264, -0.01852118027252358, -0.01126967002942437, 0.002146906589171536, 0.009122763440252835, 0.08883521297337234, -0.01692337961848306, -0.07191183335488928, -0.3066499736479457, 0.05841775733230404, 0.2482322163156417, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -1.190624003372309, 0.2268175120825935, 0.9638064912897156, -0.09889850379556206, 0.01884046728107651, 0.08005803651448555, 0.04871329156383876, -0.009280030947275347, -0.03943326061656342, -0.3839913342102204, 0.07315152293263726, 0.3108398112775831 },
-            { 0.004358684101230264, -0.02287986437375384, 0.01852118027252358, -0.002146906589171536, 0.01126967002942437, -0.009122763440252835, 0.01692337961848306, -0.08883521297337234, 0.07191183335488928, -0.05841775733230404, 0.3066499736479457, -0.2482322163156417, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.2268175120825935, 1.190624003372309, -0.9638064912897156, -0.01884046728107651, 0.09889850379556206, -0.08005803651448555, 0.009280030947275347, -0.04871329156383876, 0.03943326061656342, -0.07315152293263726, 0.3839913342102204, -0.3108398112775831 },
-            { -0.009836828929431562, -0.03707537740441567, 0.04691220633384723, 0.004845212994258729, 0.01826178961285464, -0.02310700260711336, -0.03819326804800073, -0.1439518606398561, 0.1821451286878568, 0.1318392138482172, 0.4969069448284669, -0.6287461586766842, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.5118896007916676, 1.92933111624657, -2.441220717038238, 0.04251981774549607, 0.1602587888221346, -0.2027786065676307, -0.02094349458874808, -0.07893681709986218, 0.09988031168861027, 0.1650908853001384, 0.6222337424429961, -0.7873246277431345 },
-            { -0.01826178961285464, -0.004845212994258729, 0.02310700260711336, 0.03707537740441567, 0.009836828929431562, -0.04691220633384723, 0.1439518606398561, 0.03819326804800073, -0.1821451286878568, 0.2447557036207828, 0.06493851592549255, -0.3096942195462754, -0.4969069448284669, -0.1318392138482172, 0.6287461586766842, -1.92933111624657, -0.5118896007916676, 2.441220717038238, 0.07893681709986218, 0.02094349458874808, -0.09988031168861027, -0.1602587888221346, -0.04251981774549607, 0.2027786065676307, -0.6222337424429961, -0.1650908853001384, 0.7873246277431345 },
-            { -0.01126967002942437, 0.002146906589171536, 0.009122763440252835, 0.02287986437375384, -0.004358684101230264, -0.01852118027252358, 0.08883521297337234, -0.01692337961848306, -0.07191183335488928, 0.1510430289747839, -0.02877415872050639, -0.1222688702542775, -0.3066499736479457, 0.05841775733230404, 0.2482322163156417, -1.190624003372309, 0.2268175120825935, 0.9638064912897156, 0.04871329156383876, -0.009280030947275347, -0.03943326061656342, -0.09889850379556206, 0.01884046728107651, 0.08005803651448555, -0.3839913342102204, 0.07315152293263726, 0.3108398112775831 },
-            { -0.002146906589171536, 0.01126967002942437, -0.009122763440252835, 0.004358684101230264, -0.02287986437375384, 0.01852118027252358, 0.01692337961848306, -0.08883521297337234, 0.07191183335488928, 0.02877415872050639, -0.1510430289747839, 0.1222688702542775, -0.05841775733230404, 0.3066499736479457, -0.2482322163156417, -0.2268175120825935, 1.190624003372309, -0.9638064912897156, 0.009280030947275347, -0.04871329156383876, 0.03943326061656342, -0.01884046728107651, 0.09889850379556206, -0.08005803651448555, -0.07315152293263726, 0.3839913342102204, -0.3108398112775831 },
-            { 0.004845212994258729, 0.01826178961285464, -0.02310700260711336, -0.009836828929431562, -0.03707537740441567, 0.04691220633384723, -0.03819326804800073, -0.1439518606398561, 0.1821451286878568, -0.06493851592549255, -0.2447557036207828, 0.3096942195462754, 0.1318392138482172, 0.4969069448284669, -0.6287461586766842, 0.5118896007916676, 1.92933111624657, -2.441220717038238, -0.02094349458874808, -0.07893681709986218, 0.09988031168861027, 0.04251981774549607, 0.1602587888221346, -0.2027786065676307, 0.1650908853001384, 0.6222337424429961, -0.7873246277431345 },
-            { -0.00973179209805017, -0.002582036401169903, 0.01231382849922007, 0.1304314458191324, 0.03460603530871725, -0.1650374811278496, 0.04206579471033495, 0.01116088507562621, -0.05322667978596116, 0.1304314458191324, 0.03460603530871725, -0.1650374811278496, -1.748122225286523, -0.4638113077126143, 2.211933532999137, -0.5637915779868639, -0.1495850263104951, 0.7133766042973589, 0.04206579471033495, 0.01116088507562621, -0.05322667978596116, -0.5637915779868639, -0.1495850263104951, 0.7133766042973589, -0.1818299308887396, -0.04824306722201752, 0.2300729981107571 },
-            { -0.006005659251642257, 0.00114409644523801, 0.004861562806404248, 0.08049152832248573, -0.01533388218792938, -0.06515764613455635, 0.02595953824685833, -0.004945371387850417, -0.02101416685900791, 0.08049152832248573, -0.01533388218792938, -0.06515764613455635, -1.078796824831156, 0.2055140927427526, 0.8732827320884031, -0.3479256515368009, 0.06628090013956787, 0.2816447513972331, 0.02595953824685833, -0.004945371387850417, -0.02101416685900791, -0.3479256515368009, 0.06628090013956787, 0.2816447513972331, -0.1122104331520011, 0.02137643051472096, 0.09083400263728013 },
-            { -0.00114409644523801, 0.006005659251642257, -0.004861562806404248, 0.01533388218792938, -0.08049152832248573, 0.06515764613455635, 0.004945371387850417, -0.02595953824685833, 0.02101416685900791, 0.01533388218792938, -0.08049152832248573, 0.06515764613455635, -0.2055140927427526, 1.078796824831156, -0.8732827320884031, -0.06628090013956787, 0.3479256515368009, -0.2816447513972331, 0.004945371387850417, -0.02595953824685833, 0.02101416685900791, -0.06628090013956787, 0.3479256515368009, -0.2816447513972331, -0.02137643051472096, 0.1122104331520011, -0.09083400263728013 },
-            { 0.002582036401169903, 0.00973179209805017, -0.01231382849922007, -0.03460603530871725, -0.1304314458191324, 0.1650374811278496, -0.01116088507562621, -0.04206579471033495, 0.05322667978596116, -0.03460603530871725, -0.1304314458191324, 0.1650374811278496, 0.4638113077126143, 1.748122225286523, -2.211933532999137, 0.1495850263104951, 0.5637915779868639, -0.7133766042973589, -0.01116088507562621, -0.04206579471033495, 0.05322667978596116, 0.1495850263104951, 0.5637915779868639, -0.7133766042973589, 0.04824306722201752, 0.1818299308887396, -0.2300729981107571 } } };
-    alignas(32) static const double FE29_C0_D010_Q64[1][64][27] =
-        { { { -1.748122225286523, 0.1304314458191323, -0.5637915779868637, -0.4638113077126144, 0.03460603530871722, -0.149585026310495, 2.211933532999137, -0.1650374811278495, 0.7133766042973587, 0.1304314458191323, -0.009731792098050153, 0.0420657947103349, 0.03460603530871723, -0.002582036401169898, 0.01116088507562619, -0.1650374811278495, 0.01231382849922005, -0.05322667978596109, -0.5637915779868637, 0.0420657947103349, -0.1818299308887394, -0.149585026310495, 0.01116088507562619, -0.04824306722201748, 0.7133766042973588, -0.05322667978596109, 0.2300729981107569 },
-            { -0.496906944828467, 0.2447557036207829, -1.92933111624657, -0.1318392138482172, 0.06493851592549255, -0.5118896007916676, 0.6287461586766842, -0.3096942195462754, 2.441220717038238, 0.03707537740441563, -0.01826178961285462, 0.143951860639856, 0.009836828929431551, -0.004845212994258725, 0.03819326804800069, -0.04691220633384719, 0.02310700260711334, -0.1821451286878567, -0.1602587888221346, 0.07893681709986215, -0.6222337424429958, -0.04251981774549605, 0.02094349458874807, -0.1650908853001384, 0.2027786065676306, -0.09988031168861022, 0.7873246277431342 },
-            { 0.2447557036207829, -0.496906944828467, -1.92933111624657, 0.06493851592549255, -0.1318392138482172, -0.5118896007916676, -0.3096942195462754, 0.6287461586766842, 2.441220717038238, -0.01826178961285462, 0.03707537740441563, 0.143951860639856, -0.004845212994258725, 0.009836828929431551, 0.03819326804800069, 0.02310700260711334, -0.04691220633384719, -0.1821451286878567, 0.07893681709986215, -0.1602587888221346, -0.6222337424429958, 0.02094349458874807, -0.04251981774549605, -0.1650908853001384, -0.09988031168861022, 0.2027786065676306, 0.7873246277431342 },
-            { 0.1304314458191324, -1.748122225286523, -0.563791577986864, 0.03460603530871725, -0.4638113077126143, -0.1495850263104951, -0.1650374811278496, 2.211933532999137, 0.7133766042973591, -0.009731792098050161, 0.1304314458191322, 0.04206579471033492, -0.0025820364011699, 0.03460603530871722, 0.0111608850756262, 0.01231382849922006, -0.1650374811278495, -0.05322667978596111, 0.04206579471033493, -0.5637915779868636, -0.1818299308887395, 0.0111608850756262, -0.149585026310495, -0.0482430672220175, -0.05322667978596114, 0.7133766042973587, 0.230072998110757 },
-            { -1.078796824831156, 0.08049152832248566, -0.3479256515368008, 0.2055140927427527, -0.01533388218792937, 0.06628090013956786, 0.8732827320884035, -0.0651576461345563, 0.281644751397233, 0.08049152832248566, -0.006005659251642246, 0.02595953824685829, -0.01533388218792937, 0.001144096445238008, -0.00494537138785041, -0.0651576461345563, 0.004861562806404238, -0.02101416685900788, -0.3479256515368008, 0.02595953824685829, -0.112210433152001, 0.06628090013956786, -0.00494537138785041, 0.02137643051472093, 0.2816447513972329, -0.02101416685900788, 0.09083400263728005 },
-            { -0.3066499736479458, 0.1510430289747839, -1.190624003372309, 0.05841775733230405, -0.02877415872050639, 0.2268175120825935, 0.2482322163156417, -0.1222688702542775, 0.9638064912897158, 0.02287986437375382, -0.01126967002942436, 0.08883521297337224, -0.00435868410123026, 0.002146906589171534, -0.01692337961848304, -0.01852118027252356, 0.009122763440252825, -0.0719118333548892, -0.09889850379556202, 0.04871329156383874, -0.3839913342102202, 0.0188404672810765, -0.009280030947275343, 0.07315152293263723, 0.08005803651448552, -0.0394332606165634, 0.310839811277583 },
-            { 0.1510430289747839, -0.3066499736479458, -1.190624003372309, -0.02877415872050639, 0.05841775733230405, 0.2268175120825935, -0.1222688702542775, 0.2482322163156417, 0.9638064912897158, -0.01126967002942436, 0.02287986437375382, 0.08883521297337224, 0.002146906589171534, -0.00435868410123026, -0.01692337961848304, 0.009122763440252825, -0.01852118027252356, -0.0719118333548892, 0.04871329156383874, -0.09889850379556202, -0.3839913342102202, -0.009280030947275343, 0.0188404672810765, 0.07315152293263723, -0.0394332606165634, 0.08005803651448552, 0.310839811277583 },
-            { 0.08049152832248574, -1.078796824831156, -0.3479256515368009, -0.01533388218792938, 0.2055140927427526, 0.06628090013956789, -0.06515764613455637, 0.8732827320884033, 0.2816447513972331, -0.006005659251642251, 0.08049152832248566, 0.0259595382468583, 0.001144096445238009, -0.01533388218792936, -0.004945371387850412, 0.004861562806404243, -0.06515764613455628, -0.02101416685900789, 0.02595953824685832, -0.3479256515368008, -0.112210433152001, -0.004945371387850415, 0.06628090013956785, 0.02137643051472094, -0.0210141668590079, 0.2816447513972329, 0.09083400263728009 },
-            { -0.2055140927427527, 0.01533388218792937, -0.06628090013956786, 1.078796824831156, -0.08049152832248566, 0.3479256515368008, -0.8732827320884035, 0.0651576461345563, -0.281644751397233, 0.01533388218792937, -0.001144096445238008, 0.00494537138785041, -0.08049152832248566, 0.006005659251642246, -0.02595953824685829, 0.0651576461345563, -0.004861562806404238, 0.02101416685900788, -0.06628090013956786, 0.00494537138785041, -0.02137643051472093, 0.3479256515368008, -0.02595953824685829, 0.112210433152001, -0.2816447513972329, 0.02101416685900788, -0.09083400263728005 },
-            { -0.05841775733230405, 0.02877415872050639, -0.2268175120825935, 0.3066499736479458, -0.1510430289747839, 1.190624003372309, -0.2482322163156417, 0.1222688702542775, -0.9638064912897158, 0.00435868410123026, -0.002146906589171534, 0.01692337961848304, -0.02287986437375382, 0.01126967002942436, -0.08883521297337224, 0.01852118027252356, -0.009122763440252825, 0.0719118333548892, -0.0188404672810765, 0.009280030947275343, -0.07315152293263723, 0.09889850379556202, -0.04871329156383874, 0.3839913342102202, -0.08005803651448552, 0.0394332606165634, -0.310839811277583 },
-            { 0.02877415872050639, -0.05841775733230405, -0.2268175120825935, -0.1510430289747839, 0.3066499736479458, 1.190624003372309, 0.1222688702542775, -0.2482322163156417, -0.9638064912897158, -0.002146906589171534, 0.00435868410123026, 0.01692337961848304, 0.01126967002942436, -0.02287986437375382, -0.08883521297337224, -0.009122763440252825, 0.01852118027252356, 0.0719118333548892, 0.009280030947275343, -0.0188404672810765, -0.07315152293263723, -0.04871329156383874, 0.09889850379556202, 0.3839913342102202, 0.0394332606165634, -0.08005803651448552, -0.310839811277583 },
-            { 0.01533388218792938, -0.2055140927427526, -0.06628090013956789, -0.08049152832248574, 1.078796824831156, 0.3479256515368009, 0.06515764613455637, -0.8732827320884033, -0.2816447513972331, -0.001144096445238009, 0.01533388218792936, 0.004945371387850412, 0.006005659251642251, -0.08049152832248566, -0.0259595382468583, -0.004861562806404243, 0.06515764613455628, 0.02101416685900789, 0.004945371387850415, -0.06628090013956785, -0.02137643051472094, -0.02595953824685832, 0.3479256515368008, 0.112210433152001, 0.0210141668590079, -0.2816447513972329, -0.09083400263728009 },
-            { 0.4638113077126144, -0.03460603530871722, 0.149585026310495, 1.748122225286523, -0.1304314458191323, 0.5637915779868637, -2.211933532999137, 0.1650374811278495, -0.7133766042973587, -0.03460603530871723, 0.002582036401169898, -0.01116088507562619, -0.1304314458191323, 0.009731792098050153, -0.0420657947103349, 0.1650374811278495, -0.01231382849922005, 0.05322667978596109, 0.149585026310495, -0.01116088507562619, 0.04824306722201748, 0.5637915779868637, -0.0420657947103349, 0.1818299308887394, -0.7133766042973588, 0.05322667978596109, -0.2300729981107569 },
-            { 0.1318392138482172, -0.06493851592549255, 0.5118896007916676, 0.496906944828467, -0.2447557036207829, 1.92933111624657, -0.6287461586766842, 0.3096942195462754, -2.441220717038238, -0.009836828929431551, 0.004845212994258725, -0.03819326804800069, -0.03707537740441563, 0.01826178961285462, -0.143951860639856, 0.04691220633384719, -0.02310700260711334, 0.1821451286878567, 0.04251981774549605, -0.02094349458874807, 0.1650908853001384, 0.1602587888221346, -0.07893681709986215, 0.6222337424429958, -0.2027786065676306, 0.09988031168861022, -0.7873246277431342 },
-            { -0.06493851592549255, 0.1318392138482172, 0.5118896007916676, -0.2447557036207829, 0.496906944828467, 1.92933111624657, 0.3096942195462754, -0.6287461586766842, -2.441220717038238, 0.004845212994258725, -0.009836828929431551, -0.03819326804800069, 0.01826178961285462, -0.03707537740441563, -0.143951860639856, -0.02310700260711334, 0.04691220633384719, 0.1821451286878567, -0.02094349458874807, 0.04251981774549605, 0.1650908853001384, -0.07893681709986215, 0.1602587888221346, 0.6222337424429958, 0.09988031168861022, -0.2027786065676306, -0.7873246277431342 },
-            { -0.03460603530871725, 0.4638113077126143, 0.1495850263104951, -0.1304314458191324, 1.748122225286523, 0.563791577986864, 0.1650374811278496, -2.211933532999137, -0.7133766042973591, 0.0025820364011699, -0.03460603530871722, -0.0111608850756262, 0.009731792098050161, -0.1304314458191322, -0.04206579471033492, -0.01231382849922006, 0.1650374811278495, 0.05322667978596111, -0.0111608850756262, 0.149585026310495, 0.0482430672220175, -0.04206579471033493, 0.5637915779868636, 0.1818299308887395, 0.05322667978596114, -0.7133766042973587, -0.230072998110757 },
-            { -0.496906944828467, 0.03707537740441563, -0.1602587888221346, -0.1318392138482172, 0.009836828929431551, -0.04251981774549605, 0.6287461586766842, -0.04691220633384718, 0.2027786065676306, 0.2447557036207828, -0.01826178961285462, 0.07893681709986215, 0.06493851592549255, -0.004845212994258724, 0.02094349458874806, -0.3096942195462754, 0.02310700260711334, -0.09988031168861021, -1.92933111624657, 0.143951860639856, -0.6222337424429958, -0.5118896007916676, 0.0381932680480007, -0.1650908853001384, 2.441220717038238, -0.1821451286878567, 0.7873246277431342 },
-            { -0.14124670932451, 0.06957225710897355, -0.5484159040306494, -0.03747553804549731, 0.01845889210918439, -0.1455055567279687, 0.1787222473700073, -0.08803114921815793, 0.6939214607586182, 0.06957225710897355, -0.03426840159593864, 0.2701268755947555, 0.01845889210918439, -0.009092082880433746, 0.07166998829123125, -0.08803114921815793, 0.04336048447637238, -0.3417968638859867, -0.5484159040306494, 0.2701268755947555, -2.129323969613816, -0.1455055567279688, 0.07166998829123125, -0.5649516496070678, 0.6939214607586183, -0.3417968638859867, 2.694275619220884 },
-            { 0.06957225710897355, -0.14124670932451, -0.5484159040306494, 0.01845889210918439, -0.03747553804549731, -0.1455055567279687, -0.08803114921815793, 0.1787222473700073, 0.6939214607586182, -0.03426840159593864, 0.06957225710897355, 0.2701268755947555, -0.009092082880433746, 0.01845889210918439, 0.07166998829123125, 0.04336048447637238, -0.08803114921815793, -0.3417968638859867, 0.2701268755947555, -0.5484159040306494, -2.129323969613816, 0.07166998829123125, -0.1455055567279688, -0.5649516496070678, -0.3417968638859867, 0.6939214607586183, 2.694275619220884 },
-            { 0.03707537740441567, -0.496906944828467, -0.1602587888221346, 0.00983682892943156, -0.1318392138482172, -0.04251981774549606, -0.04691220633384723, 0.6287461586766842, 0.2027786065676307, -0.01826178961285464, 0.2447557036207828, 0.07893681709986218, -0.004845212994258729, 0.06493851592549255, 0.02094349458874807, 0.02310700260711336, -0.3096942195462754, -0.09988031168861025, 0.1439518606398561, -1.92933111624657, -0.622233742442996, 0.03819326804800073, -0.5118896007916676, -0.1650908853001384, -0.1821451286878568, 2.441220717038238, 0.7873246277431345 },
-            { -0.3066499736479458, 0.02287986437375382, -0.098898503795562, 0.05841775733230405, -0.00435868410123026, 0.0188404672810765, 0.2482322163156417, -0.01852118027252356, 0.08005803651448552, 0.1510430289747839, -0.01126967002942436, 0.04871329156383874, -0.02877415872050639, 0.002146906589171534, -0.009280030947275343, -0.1222688702542775, 0.009122763440252826, -0.0394332606165634, -1.190624003372309, 0.08883521297337224, -0.3839913342102202, 0.2268175120825935, -0.01692337961848304, 0.07315152293263723, 0.9638064912897158, -0.07191183335488921, 0.310839811277583 },
-            { -0.08716581674496794, 0.04293425767365656, -0.3384370539984425, 0.01660535453404476, -0.0081791073261326, 0.06447329330423812, 0.07056046221092319, -0.03475515034752396, 0.2739637606942045, 0.04293425767365656, -0.02114763046827474, 0.1667000233038164, -0.0081791073261326, 0.004028688247230147, -0.03175686399970775, -0.03475515034752396, 0.0171189422210446, -0.1349431593041087, -0.3384370539984425, 0.1667000233038164, -1.314043093914531, 0.06447329330423812, -0.03175686399970774, 0.2503292260922173, 0.2739637606942045, -0.1349431593041087, 1.063713867822314 },
-            { 0.04293425767365656, -0.08716581674496794, -0.3384370539984425, -0.0081791073261326, 0.01660535453404476, 0.06447329330423812, -0.03475515034752396, 0.07056046221092319, 0.2739637606942045, -0.02114763046827474, 0.04293425767365656, 0.1667000233038164, 0.004028688247230147, -0.0081791073261326, -0.03175686399970775, 0.0171189422210446, -0.03475515034752396, -0.1349431593041087, 0.1667000233038164, -0.3384370539984425, -1.314043093914531, -0.03175686399970774, 0.06447329330423812, 0.2503292260922173, -0.1349431593041087, 0.2739637606942045, 1.063713867822314 },
-            { 0.02287986437375384, -0.3066499736479457, -0.09889850379556206, -0.004358684101230264, 0.05841775733230404, 0.01884046728107651, -0.01852118027252358, 0.2482322163156417, 0.08005803651448555, -0.01126967002942437, 0.1510430289747839, 0.04871329156383876, 0.002146906589171536, -0.02877415872050639, -0.009280030947275348, 0.009122763440252835, -0.1222688702542775, -0.03943326061656341, 0.08883521297337232, -1.190624003372309, -0.3839913342102204, -0.01692337961848306, 0.2268175120825935, 0.07315152293263726, -0.07191183335488927, 0.9638064912897157, 0.3108398112775831 },
-            { -0.05841775733230405, 0.00435868410123026, -0.0188404672810765, 0.3066499736479458, -0.02287986437375382, 0.098898503795562, -0.2482322163156417, 0.01852118027252356, -0.08005803651448552, 0.02877415872050639, -0.002146906589171534, 0.009280030947275343, -0.1510430289747839, 0.01126967002942436, -0.04871329156383874, 0.1222688702542775, -0.009122763440252826, 0.0394332606165634, -0.2268175120825935, 0.01692337961848304, -0.07315152293263723, 1.190624003372309, -0.08883521297337224, 0.3839913342102202, -0.9638064912897158, 0.07191183335488921, -0.310839811277583 },
-            { -0.01660535453404476, 0.0081791073261326, -0.06447329330423812, 0.08716581674496794, -0.04293425767365656, 0.3384370539984425, -0.07056046221092319, 0.03475515034752396, -0.2739637606942045, 0.0081791073261326, -0.004028688247230147, 0.03175686399970775, -0.04293425767365656, 0.02114763046827474, -0.1667000233038164, 0.03475515034752396, -0.0171189422210446, 0.1349431593041087, -0.06447329330423812, 0.03175686399970774, -0.2503292260922173, 0.3384370539984425, -0.1667000233038164, 1.314043093914531, -0.2739637606942045, 0.1349431593041087, -1.063713867822314 },
-            { 0.0081791073261326, -0.01660535453404476, -0.06447329330423812, -0.04293425767365656, 0.08716581674496794, 0.3384370539984425, 0.03475515034752396, -0.07056046221092319, -0.2739637606942045, -0.004028688247230147, 0.0081791073261326, 0.03175686399970775, 0.02114763046827474, -0.04293425767365656, -0.1667000233038164, -0.0171189422210446, 0.03475515034752396, 0.1349431593041087, 0.03175686399970774, -0.06447329330423812, -0.2503292260922173, -0.1667000233038164, 0.3384370539984425, 1.314043093914531, 0.1349431593041087, -0.2739637606942045, -1.063713867822314 },
-            { 0.004358684101230264, -0.05841775733230404, -0.01884046728107651, -0.02287986437375384, 0.3066499736479457, 0.09889850379556206, 0.01852118027252358, -0.2482322163156417, -0.08005803651448555, -0.002146906589171536, 0.02877415872050639, 0.009280030947275348, 0.01126967002942437, -0.1510430289747839, -0.04871329156383876, -0.009122763440252835, 0.1222688702542775, 0.03943326061656341, 0.01692337961848306, -0.2268175120825935, -0.07315152293263726, -0.08883521297337232, 1.190624003372309, 0.3839913342102204, 0.07191183335488927, -0.9638064912897157, -0.3108398112775831 },
-            { 0.1318392138482172, -0.009836828929431551, 0.04251981774549605, 0.496906944828467, -0.03707537740441563, 0.1602587888221346, -0.6287461586766842, 0.04691220633384718, -0.2027786065676306, -0.06493851592549255, 0.004845212994258724, -0.02094349458874806, -0.2447557036207828, 0.01826178961285462, -0.07893681709986215, 0.3096942195462754, -0.02310700260711334, 0.09988031168861021, 0.5118896007916676, -0.0381932680480007, 0.1650908853001384, 1.92933111624657, -0.143951860639856, 0.6222337424429958, -2.441220717038238, 0.1821451286878567, -0.7873246277431342 },
-            { 0.03747553804549731, -0.01845889210918439, 0.1455055567279687, 0.14124670932451, -0.06957225710897355, 0.5484159040306494, -0.1787222473700073, 0.08803114921815793, -0.6939214607586182, -0.01845889210918439, 0.009092082880433746, -0.07166998829123125, -0.06957225710897355, 0.03426840159593864, -0.2701268755947555, 0.08803114921815793, -0.04336048447637238, 0.3417968638859867, 0.1455055567279688, -0.07166998829123125, 0.5649516496070678, 0.5484159040306494, -0.2701268755947555, 2.129323969613816, -0.6939214607586183, 0.3417968638859867, -2.694275619220884 },
-            { -0.01845889210918439, 0.03747553804549731, 0.1455055567279687, -0.06957225710897355, 0.14124670932451, 0.5484159040306494, 0.08803114921815793, -0.1787222473700073, -0.6939214607586182, 0.009092082880433746, -0.01845889210918439, -0.07166998829123125, 0.03426840159593864, -0.06957225710897355, -0.2701268755947555, -0.04336048447637238, 0.08803114921815793, 0.3417968638859867, -0.07166998829123125, 0.1455055567279688, 0.5649516496070678, -0.2701268755947555, 0.5484159040306494, 2.129323969613816, 0.3417968638859867, -0.6939214607586183, -2.694275619220884 },
-            { -0.00983682892943156, 0.1318392138482172, 0.04251981774549606, -0.03707537740441567, 0.496906944828467, 0.1602587888221346, 0.04691220633384723, -0.6287461586766842, -0.2027786065676307, 0.004845212994258729, -0.06493851592549255, -0.02094349458874807, 0.01826178961285464, -0.2447557036207828, -0.07893681709986218, -0.02310700260711336, 0.3096942195462754, 0.09988031168861025, -0.03819326804800073, 0.5118896007916676, 0.1650908853001384, -0.1439518606398561, 1.92933111624657, 0.622233742442996, 0.1821451286878568, -2.441220717038238, -0.7873246277431345 },
-            { 0.2447557036207828, -0.01826178961285462, 0.07893681709986215, 0.06493851592549255, -0.004845212994258724, 0.02094349458874806, -0.3096942195462754, 0.02310700260711334, -0.09988031168861021, -0.496906944828467, 0.03707537740441563, -0.1602587888221346, -0.1318392138482172, 0.009836828929431551, -0.04251981774549605, 0.6287461586766842, -0.04691220633384718, 0.2027786065676306, -1.92933111624657, 0.143951860639856, -0.6222337424429958, -0.5118896007916676, 0.0381932680480007, -0.1650908853001384, 2.441220717038238, -0.1821451286878567, 0.7873246277431342 },
-            { 0.06957225710897355, -0.03426840159593864, 0.2701268755947555, 0.01845889210918439, -0.009092082880433746, 0.07166998829123125, -0.08803114921815793, 0.04336048447637238, -0.3417968638859867, -0.14124670932451, 0.06957225710897355, -0.5484159040306494, -0.03747553804549731, 0.01845889210918439, -0.1455055567279687, 0.1787222473700073, -0.08803114921815793, 0.6939214607586182, -0.5484159040306494, 0.2701268755947555, -2.129323969613816, -0.1455055567279688, 0.07166998829123125, -0.5649516496070678, 0.6939214607586183, -0.3417968638859867, 2.694275619220884 },
-            { -0.03426840159593864, 0.06957225710897355, 0.2701268755947555, -0.009092082880433746, 0.01845889210918439, 0.07166998829123125, 0.04336048447637238, -0.08803114921815793, -0.3417968638859867, 0.06957225710897355, -0.14124670932451, -0.5484159040306494, 0.01845889210918439, -0.03747553804549731, -0.1455055567279687, -0.08803114921815793, 0.1787222473700073, 0.6939214607586182, 0.2701268755947555, -0.5484159040306494, -2.129323969613816, 0.07166998829123125, -0.1455055567279688, -0.5649516496070678, -0.3417968638859867, 0.6939214607586183, 2.694275619220884 },
-            { -0.01826178961285464, 0.2447557036207828, 0.07893681709986218, -0.004845212994258729, 0.06493851592549255, 0.02094349458874807, 0.02310700260711336, -0.3096942195462754, -0.09988031168861025, 0.03707537740441567, -0.496906944828467, -0.1602587888221346, 0.00983682892943156, -0.1318392138482172, -0.04251981774549606, -0.04691220633384723, 0.6287461586766842, 0.2027786065676307, 0.1439518606398561, -1.92933111624657, -0.622233742442996, 0.03819326804800073, -0.5118896007916676, -0.1650908853001384, -0.1821451286878568, 2.441220717038238, 0.7873246277431345 },
-            { 0.1510430289747839, -0.01126967002942436, 0.04871329156383874, -0.02877415872050639, 0.002146906589171534, -0.009280030947275343, -0.1222688702542775, 0.009122763440252826, -0.0394332606165634, -0.3066499736479458, 0.02287986437375382, -0.098898503795562, 0.05841775733230405, -0.00435868410123026, 0.0188404672810765, 0.2482322163156417, -0.01852118027252356, 0.08005803651448552, -1.190624003372309, 0.08883521297337224, -0.3839913342102202, 0.2268175120825935, -0.01692337961848304, 0.07315152293263723, 0.9638064912897158, -0.07191183335488921, 0.310839811277583 },
-            { 0.04293425767365656, -0.02114763046827474, 0.1667000233038164, -0.0081791073261326, 0.004028688247230147, -0.03175686399970775, -0.03475515034752396, 0.0171189422210446, -0.1349431593041087, -0.08716581674496794, 0.04293425767365656, -0.3384370539984425, 0.01660535453404476, -0.0081791073261326, 0.06447329330423812, 0.07056046221092319, -0.03475515034752396, 0.2739637606942045, -0.3384370539984425, 0.1667000233038164, -1.314043093914531, 0.06447329330423812, -0.03175686399970774, 0.2503292260922173, 0.2739637606942045, -0.1349431593041087, 1.063713867822314 },
-            { -0.02114763046827474, 0.04293425767365656, 0.1667000233038164, 0.004028688247230147, -0.0081791073261326, -0.03175686399970775, 0.0171189422210446, -0.03475515034752396, -0.1349431593041087, 0.04293425767365656, -0.08716581674496794, -0.3384370539984425, -0.0081791073261326, 0.01660535453404476, 0.06447329330423812, -0.03475515034752396, 0.07056046221092319, 0.2739637606942045, 0.1667000233038164, -0.3384370539984425, -1.314043093914531, -0.03175686399970774, 0.06447329330423812, 0.2503292260922173, -0.1349431593041087, 0.2739637606942045, 1.063713867822314 },
-            { -0.01126967002942437, 0.1510430289747839, 0.04871329156383876, 0.002146906589171536, -0.02877415872050639, -0.009280030947275348, 0.009122763440252835, -0.1222688702542775, -0.03943326061656341, 0.02287986437375384, -0.3066499736479457, -0.09889850379556206, -0.004358684101230264, 0.05841775733230404, 0.01884046728107651, -0.01852118027252358, 0.2482322163156417, 0.08005803651448555, 0.08883521297337232, -1.190624003372309, -0.3839913342102204, -0.01692337961848306, 0.2268175120825935, 0.07315152293263726, -0.07191183335488927, 0.9638064912897157, 0.3108398112775831 },
-            { 0.02877415872050639, -0.002146906589171534, 0.009280030947275343, -0.1510430289747839, 0.01126967002942436, -0.04871329156383874, 0.1222688702542775, -0.009122763440252826, 0.0394332606165634, -0.05841775733230405, 0.00435868410123026, -0.0188404672810765, 0.3066499736479458, -0.02287986437375382, 0.098898503795562, -0.2482322163156417, 0.01852118027252356, -0.08005803651448552, -0.2268175120825935, 0.01692337961848304, -0.07315152293263723, 1.190624003372309, -0.08883521297337224, 0.3839913342102202, -0.9638064912897158, 0.07191183335488921, -0.310839811277583 },
-            { 0.0081791073261326, -0.004028688247230147, 0.03175686399970775, -0.04293425767365656, 0.02114763046827474, -0.1667000233038164, 0.03475515034752396, -0.0171189422210446, 0.1349431593041087, -0.01660535453404476, 0.0081791073261326, -0.06447329330423812, 0.08716581674496794, -0.04293425767365656, 0.3384370539984425, -0.07056046221092319, 0.03475515034752396, -0.2739637606942045, -0.06447329330423812, 0.03175686399970774, -0.2503292260922173, 0.3384370539984425, -0.1667000233038164, 1.314043093914531, -0.2739637606942045, 0.1349431593041087, -1.063713867822314 },
-            { -0.004028688247230147, 0.0081791073261326, 0.03175686399970775, 0.02114763046827474, -0.04293425767365656, -0.1667000233038164, -0.0171189422210446, 0.03475515034752396, 0.1349431593041087, 0.0081791073261326, -0.01660535453404476, -0.06447329330423812, -0.04293425767365656, 0.08716581674496794, 0.3384370539984425, 0.03475515034752396, -0.07056046221092319, -0.2739637606942045, 0.03175686399970774, -0.06447329330423812, -0.2503292260922173, -0.1667000233038164, 0.3384370539984425, 1.314043093914531, 0.1349431593041087, -0.2739637606942045, -1.063713867822314 },
-            { -0.002146906589171536, 0.02877415872050639, 0.009280030947275348, 0.01126967002942437, -0.1510430289747839, -0.04871329156383876, -0.009122763440252835, 0.1222688702542775, 0.03943326061656341, 0.004358684101230264, -0.05841775733230404, -0.01884046728107651, -0.02287986437375384, 0.3066499736479457, 0.09889850379556206, 0.01852118027252358, -0.2482322163156417, -0.08005803651448555, 0.01692337961848306, -0.2268175120825935, -0.07315152293263726, -0.08883521297337232, 1.190624003372309, 0.3839913342102204, 0.07191183335488927, -0.9638064912897157, -0.3108398112775831 },
-            { -0.06493851592549255, 0.004845212994258724, -0.02094349458874806, -0.2447557036207828, 0.01826178961285462, -0.07893681709986215, 0.3096942195462754, -0.02310700260711334, 0.09988031168861021, 0.1318392138482172, -0.009836828929431551, 0.04251981774549605, 0.496906944828467, -0.03707537740441563, 0.1602587888221346, -0.6287461586766842, 0.04691220633384718, -0.2027786065676306, 0.5118896007916676, -0.0381932680480007, 0.1650908853001384, 1.92933111624657, -0.143951860639856, 0.6222337424429958, -2.441220717038238, 0.1821451286878567, -0.7873246277431342 },
-            { -0.01845889210918439, 0.009092082880433746, -0.07166998829123125, -0.06957225710897355, 0.03426840159593864, -0.2701268755947555, 0.08803114921815793, -0.04336048447637238, 0.3417968638859867, 0.03747553804549731, -0.01845889210918439, 0.1455055567279687, 0.14124670932451, -0.06957225710897355, 0.5484159040306494, -0.1787222473700073, 0.08803114921815793, -0.6939214607586182, 0.1455055567279688, -0.07166998829123125, 0.5649516496070678, 0.5484159040306494, -0.2701268755947555, 2.129323969613816, -0.6939214607586183, 0.3417968638859867, -2.694275619220884 },
-            { 0.009092082880433746, -0.01845889210918439, -0.07166998829123125, 0.03426840159593864, -0.06957225710897355, -0.2701268755947555, -0.04336048447637238, 0.08803114921815793, 0.3417968638859867, -0.01845889210918439, 0.03747553804549731, 0.1455055567279687, -0.06957225710897355, 0.14124670932451, 0.5484159040306494, 0.08803114921815793, -0.1787222473700073, -0.6939214607586182, -0.07166998829123125, 0.1455055567279688, 0.5649516496070678, -0.2701268755947555, 0.5484159040306494, 2.129323969613816, 0.3417968638859867, -0.6939214607586183, -2.694275619220884 },
-            { 0.004845212994258729, -0.06493851592549255, -0.02094349458874807, 0.01826178961285464, -0.2447557036207828, -0.07893681709986218, -0.02310700260711336, 0.3096942195462754, 0.09988031168861025, -0.00983682892943156, 0.1318392138482172, 0.04251981774549606, -0.03707537740441567, 0.496906944828467, 0.1602587888221346, 0.04691220633384723, -0.6287461586766842, -0.2027786065676307, -0.03819326804800073, 0.5118896007916676, 0.1650908853001384, -0.1439518606398561, 1.92933111624657, 0.622233742442996, 0.1821451286878568, -2.441220717038238, -0.7873246277431345 },
-            { 0.1304314458191324, -0.009731792098050161, 0.04206579471033493, 0.03460603530871726, -0.002582036401169901, 0.0111608850756262, -0.1650374811278496, 0.01231382849922006, -0.05322667978596114, -1.748122225286523, 0.1304314458191322, -0.5637915779868636, -0.4638113077126144, 0.03460603530871722, -0.149585026310495, 2.211933532999137, -0.1650374811278494, 0.7133766042973586, -0.563791577986864, 0.04206579471033492, -0.1818299308887395, -0.1495850263104951, 0.0111608850756262, -0.0482430672220175, 0.7133766042973591, -0.05322667978596111, 0.230072998110757 },
-            { 0.03707537740441567, -0.01826178961285464, 0.1439518606398561, 0.00983682892943156, -0.004845212994258729, 0.03819326804800072, -0.04691220633384723, 0.02310700260711336, -0.1821451286878568, -0.4969069448284669, 0.2447557036207828, -1.92933111624657, -0.1318392138482172, 0.06493851592549255, -0.5118896007916676, 0.628746158676684, -0.3096942195462754, 2.441220717038238, -0.1602587888221347, 0.07893681709986219, -0.6222337424429961, -0.04251981774549606, 0.02094349458874807, -0.1650908853001384, 0.2027786065676307, -0.09988031168861025, 0.7873246277431345 },
-            { -0.01826178961285464, 0.03707537740441567, 0.1439518606398561, -0.004845212994258729, 0.00983682892943156, 0.03819326804800072, 0.02310700260711336, -0.04691220633384723, -0.1821451286878568, 0.2447557036207828, -0.4969069448284669, -1.92933111624657, 0.06493851592549255, -0.1318392138482172, -0.5118896007916676, -0.3096942195462754, 0.628746158676684, 2.441220717038238, 0.07893681709986219, -0.1602587888221347, -0.6222337424429961, 0.02094349458874807, -0.04251981774549606, -0.1650908853001384, -0.09988031168861025, 0.2027786065676307, 0.7873246277431345 },
-            { -0.00973179209805017, 0.1304314458191324, 0.04206579471033495, -0.002582036401169903, 0.03460603530871725, 0.01116088507562621, 0.01231382849922007, -0.1650374811278496, -0.05322667978596116, 0.1304314458191324, -1.748122225286523, -0.5637915779868639, 0.03460603530871725, -0.4638113077126143, -0.1495850263104951, -0.1650374811278496, 2.211933532999137, 0.7133766042973589, 0.04206579471033495, -0.563791577986864, -0.1818299308887396, 0.01116088507562621, -0.1495850263104951, -0.04824306722201752, -0.05322667978596116, 0.7133766042973589, 0.2300729981107571 },
-            { 0.08049152832248574, -0.006005659251642251, 0.02595953824685832, -0.01533388218792938, 0.001144096445238009, -0.004945371387850415, -0.06515764613455635, 0.004861562806404243, -0.0210141668590079, -1.078796824831156, 0.08049152832248564, -0.3479256515368008, 0.2055140927427526, -0.01533388218792936, 0.06628090013956785, 0.8732827320884032, -0.06515764613455628, 0.2816447513972329, -0.3479256515368009, 0.0259595382468583, -0.112210433152001, 0.06628090013956789, -0.004945371387850413, 0.02137643051472094, 0.2816447513972331, -0.02101416685900789, 0.0908340026372801 },
-            { 0.02287986437375384, -0.01126967002942437, 0.08883521297337232, -0.004358684101230264, 0.002146906589171536, -0.01692337961848306, -0.01852118027252358, 0.009122763440252835, -0.07191183335488927, -0.3066499736479457, 0.1510430289747839, -1.190624003372309, 0.05841775733230404, -0.02877415872050639, 0.2268175120825935, 0.2482322163156417, -0.1222688702542775, 0.9638064912897156, -0.09889850379556206, 0.04871329156383876, -0.3839913342102204, 0.01884046728107651, -0.009280030947275348, 0.07315152293263726, 0.08005803651448555, -0.03943326061656342, 0.3108398112775831 },
-            { -0.01126967002942437, 0.02287986437375384, 0.08883521297337232, 0.002146906589171536, -0.004358684101230264, -0.01692337961848306, 0.009122763440252835, -0.01852118027252358, -0.07191183335488927, 0.1510430289747839, -0.3066499736479457, -1.190624003372309, -0.02877415872050639, 0.05841775733230404, 0.2268175120825935, -0.1222688702542775, 0.2482322163156417, 0.9638064912897156, 0.04871329156383876, -0.09889850379556206, -0.3839913342102204, -0.009280030947275348, 0.01884046728107651, 0.07315152293263726, -0.03943326061656342, 0.08005803651448555, 0.3108398112775831 },
-            { -0.006005659251642257, 0.08049152832248573, 0.02595953824685833, 0.001144096445238009, -0.01533388218792938, -0.004945371387850417, 0.004861562806404248, -0.06515764613455635, -0.02101416685900791, 0.08049152832248573, -1.078796824831156, -0.3479256515368009, -0.01533388218792938, 0.2055140927427526, 0.06628090013956787, -0.06515764613455635, 0.8732827320884031, 0.2816447513972331, 0.02595953824685833, -0.3479256515368009, -0.1122104331520011, -0.004945371387850417, 0.06628090013956787, 0.02137643051472096, -0.02101416685900791, 0.2816447513972331, 0.09083400263728013 },
-            { 0.01533388218792938, -0.001144096445238009, 0.004945371387850415, -0.08049152832248574, 0.006005659251642251, -0.02595953824685832, 0.06515764613455635, -0.004861562806404243, 0.0210141668590079, -0.2055140927427526, 0.01533388218792936, -0.06628090013956785, 1.078796824831156, -0.08049152832248564, 0.3479256515368008, -0.8732827320884032, 0.06515764613455628, -0.2816447513972329, -0.06628090013956789, 0.004945371387850413, -0.02137643051472094, 0.3479256515368009, -0.0259595382468583, 0.112210433152001, -0.2816447513972331, 0.02101416685900789, -0.0908340026372801 },
-            { 0.004358684101230264, -0.002146906589171536, 0.01692337961848306, -0.02287986437375384, 0.01126967002942437, -0.08883521297337232, 0.01852118027252358, -0.009122763440252835, 0.07191183335488927, -0.05841775733230404, 0.02877415872050639, -0.2268175120825935, 0.3066499736479457, -0.1510430289747839, 1.190624003372309, -0.2482322163156417, 0.1222688702542775, -0.9638064912897156, -0.01884046728107651, 0.009280030947275348, -0.07315152293263726, 0.09889850379556206, -0.04871329156383876, 0.3839913342102204, -0.08005803651448555, 0.03943326061656342, -0.3108398112775831 },
-            { -0.002146906589171536, 0.004358684101230264, 0.01692337961848306, 0.01126967002942437, -0.02287986437375384, -0.08883521297337232, -0.009122763440252835, 0.01852118027252358, 0.07191183335488927, 0.02877415872050639, -0.05841775733230404, -0.2268175120825935, -0.1510430289747839, 0.3066499736479457, 1.190624003372309, 0.1222688702542775, -0.2482322163156417, -0.9638064912897156, 0.009280030947275348, -0.01884046728107651, -0.07315152293263726, -0.04871329156383876, 0.09889850379556206, 0.3839913342102204, 0.03943326061656342, -0.08005803651448555, -0.3108398112775831 },
-            { -0.001144096445238009, 0.01533388218792938, 0.004945371387850417, 0.006005659251642257, -0.08049152832248573, -0.02595953824685833, -0.004861562806404248, 0.06515764613455635, 0.02101416685900791, 0.01533388218792938, -0.2055140927427526, -0.06628090013956787, -0.08049152832248573, 1.078796824831156, 0.3479256515368009, 0.06515764613455635, -0.8732827320884031, -0.2816447513972331, 0.004945371387850417, -0.06628090013956787, -0.02137643051472096, -0.02595953824685833, 0.3479256515368009, 0.1122104331520011, 0.02101416685900791, -0.2816447513972331, -0.09083400263728013 },
-            { -0.03460603530871726, 0.002582036401169901, -0.0111608850756262, -0.1304314458191324, 0.009731792098050161, -0.04206579471033493, 0.1650374811278496, -0.01231382849922006, 0.05322667978596114, 0.4638113077126144, -0.03460603530871722, 0.149585026310495, 1.748122225286523, -0.1304314458191322, 0.5637915779868636, -2.211933532999137, 0.1650374811278494, -0.7133766042973586, 0.1495850263104951, -0.0111608850756262, 0.0482430672220175, 0.563791577986864, -0.04206579471033492, 0.1818299308887395, -0.7133766042973591, 0.05322667978596111, -0.230072998110757 },
-            { -0.00983682892943156, 0.004845212994258729, -0.03819326804800072, -0.03707537740441567, 0.01826178961285464, -0.1439518606398561, 0.04691220633384723, -0.02310700260711336, 0.1821451286878568, 0.1318392138482172, -0.06493851592549255, 0.5118896007916676, 0.4969069448284669, -0.2447557036207828, 1.92933111624657, -0.628746158676684, 0.3096942195462754, -2.441220717038238, 0.04251981774549606, -0.02094349458874807, 0.1650908853001384, 0.1602587888221347, -0.07893681709986219, 0.6222337424429961, -0.2027786065676307, 0.09988031168861025, -0.7873246277431345 },
-            { 0.004845212994258729, -0.00983682892943156, -0.03819326804800072, 0.01826178961285464, -0.03707537740441567, -0.1439518606398561, -0.02310700260711336, 0.04691220633384723, 0.1821451286878568, -0.06493851592549255, 0.1318392138482172, 0.5118896007916676, -0.2447557036207828, 0.4969069448284669, 1.92933111624657, 0.3096942195462754, -0.628746158676684, -2.441220717038238, -0.02094349458874807, 0.04251981774549606, 0.1650908853001384, -0.07893681709986219, 0.1602587888221347, 0.6222337424429961, 0.09988031168861025, -0.2027786065676307, -0.7873246277431345 },
-            { 0.002582036401169903, -0.03460603530871725, -0.01116088507562621, 0.00973179209805017, -0.1304314458191324, -0.04206579471033495, -0.01231382849922007, 0.1650374811278496, 0.05322667978596116, -0.03460603530871725, 0.4638113077126143, 0.1495850263104951, -0.1304314458191324, 1.748122225286523, 0.5637915779868639, 0.1650374811278496, -2.211933532999137, -0.7133766042973589, -0.01116088507562621, 0.1495850263104951, 0.04824306722201752, -0.04206579471033495, 0.563791577986864, 0.1818299308887396, 0.05322667978596116, -0.7133766042973589, -0.2300729981107571 } } };
-    alignas(32) static const double FE29_C0_D100_Q64[1][64][27] =
-        { { { -1.748122225286523, 0.1304314458191323, -0.5637915779868637, 0.1304314458191323, -0.009731792098050153, 0.0420657947103349, -0.5637915779868637, 0.0420657947103349, -0.1818299308887394, -0.4638113077126144, 0.03460603530871722, -0.149585026310495, 0.03460603530871723, -0.002582036401169898, 0.01116088507562619, -0.149585026310495, 0.01116088507562619, -0.04824306722201748, 2.211933532999137, -0.1650374811278495, 0.7133766042973587, -0.1650374811278495, 0.01231382849922005, -0.05322667978596109, 0.7133766042973588, -0.05322667978596109, 0.2300729981107569 },
-            { -0.496906944828467, 0.2447557036207829, -1.92933111624657, 0.03707537740441563, -0.01826178961285462, 0.143951860639856, -0.1602587888221346, 0.07893681709986215, -0.6222337424429958, -0.1318392138482172, 0.06493851592549255, -0.5118896007916676, 0.009836828929431551, -0.004845212994258725, 0.03819326804800069, -0.04251981774549605, 0.02094349458874807, -0.1650908853001384, 0.6287461586766842, -0.3096942195462754, 2.441220717038238, -0.04691220633384719, 0.02310700260711334, -0.1821451286878567, 0.2027786065676306, -0.09988031168861022, 0.7873246277431342 },
-            { 0.2447557036207829, -0.496906944828467, -1.92933111624657, -0.01826178961285462, 0.03707537740441563, 0.143951860639856, 0.07893681709986215, -0.1602587888221346, -0.6222337424429958, 0.06493851592549255, -0.1318392138482172, -0.5118896007916676, -0.004845212994258725, 0.009836828929431551, 0.03819326804800069, 0.02094349458874807, -0.04251981774549605, -0.1650908853001384, -0.3096942195462754, 0.6287461586766842, 2.441220717038238, 0.02310700260711334, -0.04691220633384719, -0.1821451286878567, -0.09988031168861022, 0.2027786065676306, 0.7873246277431342 },
-            { 0.1304314458191324, -1.748122225286523, -0.563791577986864, -0.009731792098050161, 0.1304314458191322, 0.04206579471033492, 0.04206579471033493, -0.5637915779868636, -0.1818299308887395, 0.03460603530871725, -0.4638113077126143, -0.1495850263104951, -0.0025820364011699, 0.03460603530871722, 0.0111608850756262, 0.0111608850756262, -0.149585026310495, -0.0482430672220175, -0.1650374811278496, 2.211933532999137, 0.7133766042973591, 0.01231382849922006, -0.1650374811278495, -0.05322667978596111, -0.05322667978596114, 0.7133766042973587, 0.230072998110757 },
-            { -0.496906944828467, 0.03707537740441563, -0.1602587888221346, 0.2447557036207828, -0.01826178961285462, 0.07893681709986215, -1.92933111624657, 0.143951860639856, -0.6222337424429958, -0.1318392138482172, 0.009836828929431551, -0.04251981774549605, 0.06493851592549255, -0.004845212994258724, 0.02094349458874806, -0.5118896007916676, 0.0381932680480007, -0.1650908853001384, 0.6287461586766842, -0.04691220633384718, 0.2027786065676306, -0.3096942195462754, 0.02310700260711334, -0.09988031168861021, 2.441220717038238, -0.1821451286878567, 0.7873246277431342 },
-            { -0.14124670932451, 0.06957225710897355, -0.5484159040306494, 0.06957225710897355, -0.03426840159593864, 0.2701268755947555, -0.5484159040306494, 0.2701268755947555, -2.129323969613816, -0.03747553804549731, 0.01845889210918439, -0.1455055567279687, 0.01845889210918439, -0.009092082880433746, 0.07166998829123125, -0.1455055567279688, 0.07166998829123125, -0.5649516496070678, 0.1787222473700073, -0.08803114921815793, 0.6939214607586182, -0.08803114921815793, 0.04336048447637238, -0.3417968638859867, 0.6939214607586183, -0.3417968638859867, 2.694275619220884 },
-            { 0.06957225710897355, -0.14124670932451, -0.5484159040306494, -0.03426840159593864, 0.06957225710897355, 0.2701268755947555, 0.2701268755947555, -0.5484159040306494, -2.129323969613816, 0.01845889210918439, -0.03747553804549731, -0.1455055567279687, -0.009092082880433746, 0.01845889210918439, 0.07166998829123125, 0.07166998829123125, -0.1455055567279688, -0.5649516496070678, -0.08803114921815793, 0.1787222473700073, 0.6939214607586182, 0.04336048447637238, -0.08803114921815793, -0.3417968638859867, -0.3417968638859867, 0.6939214607586183, 2.694275619220884 },
-            { 0.03707537740441567, -0.496906944828467, -0.1602587888221346, -0.01826178961285464, 0.2447557036207828, 0.07893681709986218, 0.1439518606398561, -1.92933111624657, -0.622233742442996, 0.00983682892943156, -0.1318392138482172, -0.04251981774549606, -0.004845212994258729, 0.06493851592549255, 0.02094349458874807, 0.03819326804800073, -0.5118896007916676, -0.1650908853001384, -0.04691220633384723, 0.6287461586766842, 0.2027786065676307, 0.02310700260711336, -0.3096942195462754, -0.09988031168861025, -0.1821451286878568, 2.441220717038238, 0.7873246277431345 },
-            { 0.2447557036207828, -0.01826178961285462, 0.07893681709986215, -0.496906944828467, 0.03707537740441563, -0.1602587888221346, -1.92933111624657, 0.143951860639856, -0.6222337424429958, 0.06493851592549255, -0.004845212994258724, 0.02094349458874806, -0.1318392138482172, 0.009836828929431551, -0.04251981774549605, -0.5118896007916676, 0.0381932680480007, -0.1650908853001384, -0.3096942195462754, 0.02310700260711334, -0.09988031168861021, 0.6287461586766842, -0.04691220633384718, 0.2027786065676306, 2.441220717038238, -0.1821451286878567, 0.7873246277431342 },
-            { 0.06957225710897355, -0.03426840159593864, 0.2701268755947555, -0.14124670932451, 0.06957225710897355, -0.5484159040306494, -0.5484159040306494, 0.2701268755947555, -2.129323969613816, 0.01845889210918439, -0.009092082880433746, 0.07166998829123125, -0.03747553804549731, 0.01845889210918439, -0.1455055567279687, -0.1455055567279688, 0.07166998829123125, -0.5649516496070678, -0.08803114921815793, 0.04336048447637238, -0.3417968638859867, 0.1787222473700073, -0.08803114921815793, 0.6939214607586182, 0.6939214607586183, -0.3417968638859867, 2.694275619220884 },
-            { -0.03426840159593864, 0.06957225710897355, 0.2701268755947555, 0.06957225710897355, -0.14124670932451, -0.5484159040306494, 0.2701268755947555, -0.5484159040306494, -2.129323969613816, -0.009092082880433746, 0.01845889210918439, 0.07166998829123125, 0.01845889210918439, -0.03747553804549731, -0.1455055567279687, 0.07166998829123125, -0.1455055567279688, -0.5649516496070678, 0.04336048447637238, -0.08803114921815793, -0.3417968638859867, -0.08803114921815793, 0.1787222473700073, 0.6939214607586182, -0.3417968638859867, 0.6939214607586183, 2.694275619220884 },
-            { -0.01826178961285464, 0.2447557036207828, 0.07893681709986218, 0.03707537740441567, -0.496906944828467, -0.1602587888221346, 0.1439518606398561, -1.92933111624657, -0.622233742442996, -0.004845212994258729, 0.06493851592549255, 0.02094349458874807, 0.00983682892943156, -0.1318392138482172, -0.04251981774549606, 0.03819326804800073, -0.5118896007916676, -0.1650908853001384, 0.02310700260711336, -0.3096942195462754, -0.09988031168861025, -0.04691220633384723, 0.6287461586766842, 0.2027786065676307, -0.1821451286878568, 2.441220717038238, 0.7873246277431345 },
-            { 0.1304314458191324, -0.009731792098050161, 0.04206579471033493, -1.748122225286523, 0.1304314458191322, -0.5637915779868636, -0.563791577986864, 0.04206579471033492, -0.1818299308887395, 0.03460603530871726, -0.002582036401169901, 0.0111608850756262, -0.4638113077126144, 0.03460603530871722, -0.149585026310495, -0.1495850263104951, 0.0111608850756262, -0.0482430672220175, -0.1650374811278496, 0.01231382849922006, -0.05322667978596114, 2.211933532999137, -0.1650374811278494, 0.7133766042973586, 0.7133766042973591, -0.05322667978596111, 0.230072998110757 },
-            { 0.03707537740441567, -0.01826178961285464, 0.1439518606398561, -0.4969069448284669, 0.2447557036207828, -1.92933111624657, -0.1602587888221347, 0.07893681709986219, -0.6222337424429961, 0.00983682892943156, -0.004845212994258729, 0.03819326804800072, -0.1318392138482172, 0.06493851592549255, -0.5118896007916676, -0.04251981774549606, 0.02094349458874807, -0.1650908853001384, -0.04691220633384723, 0.02310700260711336, -0.1821451286878568, 0.628746158676684, -0.3096942195462754, 2.441220717038238, 0.2027786065676307, -0.09988031168861025, 0.7873246277431345 },
-            { -0.01826178961285464, 0.03707537740441567, 0.1439518606398561, 0.2447557036207828, -0.4969069448284669, -1.92933111624657, 0.07893681709986219, -0.1602587888221347, -0.6222337424429961, -0.004845212994258729, 0.00983682892943156, 0.03819326804800072, 0.06493851592549255, -0.1318392138482172, -0.5118896007916676, 0.02094349458874807, -0.04251981774549606, -0.1650908853001384, 0.02310700260711336, -0.04691220633384723, -0.1821451286878568, -0.3096942195462754, 0.628746158676684, 2.441220717038238, -0.09988031168861025, 0.2027786065676307, 0.7873246277431345 },
-            { -0.00973179209805017, 0.1304314458191324, 0.04206579471033495, 0.1304314458191324, -1.748122225286523, -0.5637915779868639, 0.04206579471033495, -0.563791577986864, -0.1818299308887396, -0.002582036401169903, 0.03460603530871725, 0.01116088507562621, 0.03460603530871725, -0.4638113077126143, -0.1495850263104951, 0.01116088507562621, -0.1495850263104951, -0.04824306722201752, 0.01231382849922007, -0.1650374811278496, -0.05322667978596116, -0.1650374811278496, 2.211933532999137, 0.7133766042973589, -0.05322667978596116, 0.7133766042973589, 0.2300729981107571 },
-            { -1.078796824831156, 0.08049152832248566, -0.3479256515368008, 0.08049152832248566, -0.006005659251642246, 0.02595953824685829, -0.3479256515368008, 0.02595953824685829, -0.112210433152001, 0.2055140927427527, -0.01533388218792937, 0.06628090013956786, -0.01533388218792937, 0.001144096445238008, -0.00494537138785041, 0.06628090013956786, -0.00494537138785041, 0.02137643051472093, 0.8732827320884035, -0.0651576461345563, 0.281644751397233, -0.0651576461345563, 0.004861562806404238, -0.02101416685900788, 0.2816447513972329, -0.02101416685900788, 0.09083400263728005 },
-            { -0.3066499736479458, 0.1510430289747839, -1.190624003372309, 0.02287986437375382, -0.01126967002942436, 0.08883521297337224, -0.09889850379556202, 0.04871329156383874, -0.3839913342102202, 0.05841775733230405, -0.02877415872050639, 0.2268175120825935, -0.00435868410123026, 0.002146906589171534, -0.01692337961848304, 0.0188404672810765, -0.009280030947275343, 0.07315152293263723, 0.2482322163156417, -0.1222688702542775, 0.9638064912897158, -0.01852118027252356, 0.009122763440252825, -0.0719118333548892, 0.08005803651448552, -0.0394332606165634, 0.310839811277583 },
-            { 0.1510430289747839, -0.3066499736479458, -1.190624003372309, -0.01126967002942436, 0.02287986437375382, 0.08883521297337224, 0.04871329156383874, -0.09889850379556202, -0.3839913342102202, -0.02877415872050639, 0.05841775733230405, 0.2268175120825935, 0.002146906589171534, -0.00435868410123026, -0.01692337961848304, -0.009280030947275343, 0.0188404672810765, 0.07315152293263723, -0.1222688702542775, 0.2482322163156417, 0.9638064912897158, 0.009122763440252825, -0.01852118027252356, -0.0719118333548892, -0.0394332606165634, 0.08005803651448552, 0.310839811277583 },
-            { 0.08049152832248574, -1.078796824831156, -0.3479256515368009, -0.006005659251642251, 0.08049152832248566, 0.0259595382468583, 0.02595953824685832, -0.3479256515368008, -0.112210433152001, -0.01533388218792938, 0.2055140927427526, 0.06628090013956789, 0.001144096445238009, -0.01533388218792936, -0.004945371387850412, -0.004945371387850415, 0.06628090013956785, 0.02137643051472094, -0.06515764613455637, 0.8732827320884033, 0.2816447513972331, 0.004861562806404243, -0.06515764613455628, -0.02101416685900789, -0.0210141668590079, 0.2816447513972329, 0.09083400263728009 },
-            { -0.3066499736479458, 0.02287986437375382, -0.098898503795562, 0.1510430289747839, -0.01126967002942436, 0.04871329156383874, -1.190624003372309, 0.08883521297337224, -0.3839913342102202, 0.05841775733230405, -0.00435868410123026, 0.0188404672810765, -0.02877415872050639, 0.002146906589171534, -0.009280030947275343, 0.2268175120825935, -0.01692337961848304, 0.07315152293263723, 0.2482322163156417, -0.01852118027252356, 0.08005803651448552, -0.1222688702542775, 0.009122763440252826, -0.0394332606165634, 0.9638064912897158, -0.07191183335488921, 0.310839811277583 },
-            { -0.08716581674496794, 0.04293425767365656, -0.3384370539984425, 0.04293425767365656, -0.02114763046827474, 0.1667000233038164, -0.3384370539984425, 0.1667000233038164, -1.314043093914531, 0.01660535453404476, -0.0081791073261326, 0.06447329330423812, -0.0081791073261326, 0.004028688247230147, -0.03175686399970775, 0.06447329330423812, -0.03175686399970774, 0.2503292260922173, 0.07056046221092319, -0.03475515034752396, 0.2739637606942045, -0.03475515034752396, 0.0171189422210446, -0.1349431593041087, 0.2739637606942045, -0.1349431593041087, 1.063713867822314 },
-            { 0.04293425767365656, -0.08716581674496794, -0.3384370539984425, -0.02114763046827474, 0.04293425767365656, 0.1667000233038164, 0.1667000233038164, -0.3384370539984425, -1.314043093914531, -0.0081791073261326, 0.01660535453404476, 0.06447329330423812, 0.004028688247230147, -0.0081791073261326, -0.03175686399970775, -0.03175686399970774, 0.06447329330423812, 0.2503292260922173, -0.03475515034752396, 0.07056046221092319, 0.2739637606942045, 0.0171189422210446, -0.03475515034752396, -0.1349431593041087, -0.1349431593041087, 0.2739637606942045, 1.063713867822314 },
-            { 0.02287986437375384, -0.3066499736479457, -0.09889850379556206, -0.01126967002942437, 0.1510430289747839, 0.04871329156383876, 0.08883521297337232, -1.190624003372309, -0.3839913342102204, -0.004358684101230264, 0.05841775733230404, 0.01884046728107651, 0.002146906589171536, -0.02877415872050639, -0.009280030947275348, -0.01692337961848306, 0.2268175120825935, 0.07315152293263726, -0.01852118027252358, 0.2482322163156417, 0.08005803651448555, 0.009122763440252835, -0.1222688702542775, -0.03943326061656341, -0.07191183335488927, 0.9638064912897157, 0.3108398112775831 },
-            { 0.1510430289747839, -0.01126967002942436, 0.04871329156383874, -0.3066499736479458, 0.02287986437375382, -0.098898503795562, -1.190624003372309, 0.08883521297337224, -0.3839913342102202, -0.02877415872050639, 0.002146906589171534, -0.009280030947275343, 0.05841775733230405, -0.00435868410123026, 0.0188404672810765, 0.2268175120825935, -0.01692337961848304, 0.07315152293263723, -0.1222688702542775, 0.009122763440252826, -0.0394332606165634, 0.2482322163156417, -0.01852118027252356, 0.08005803651448552, 0.9638064912897158, -0.07191183335488921, 0.310839811277583 },
-            { 0.04293425767365656, -0.02114763046827474, 0.1667000233038164, -0.08716581674496794, 0.04293425767365656, -0.3384370539984425, -0.3384370539984425, 0.1667000233038164, -1.314043093914531, -0.0081791073261326, 0.004028688247230147, -0.03175686399970775, 0.01660535453404476, -0.0081791073261326, 0.06447329330423812, 0.06447329330423812, -0.03175686399970774, 0.2503292260922173, -0.03475515034752396, 0.0171189422210446, -0.1349431593041087, 0.07056046221092319, -0.03475515034752396, 0.2739637606942045, 0.2739637606942045, -0.1349431593041087, 1.063713867822314 },
-            { -0.02114763046827474, 0.04293425767365656, 0.1667000233038164, 0.04293425767365656, -0.08716581674496794, -0.3384370539984425, 0.1667000233038164, -0.3384370539984425, -1.314043093914531, 0.004028688247230147, -0.0081791073261326, -0.03175686399970775, -0.0081791073261326, 0.01660535453404476, 0.06447329330423812, -0.03175686399970774, 0.06447329330423812, 0.2503292260922173, 0.0171189422210446, -0.03475515034752396, -0.1349431593041087, -0.03475515034752396, 0.07056046221092319, 0.2739637606942045, -0.1349431593041087, 0.2739637606942045, 1.063713867822314 },
-            { -0.01126967002942437, 0.1510430289747839, 0.04871329156383876, 0.02287986437375384, -0.3066499736479457, -0.09889850379556206, 0.08883521297337232, -1.190624003372309, -0.3839913342102204, 0.002146906589171536, -0.02877415872050639, -0.009280030947275348, -0.004358684101230264, 0.05841775733230404, 0.01884046728107651, -0.01692337961848306, 0.2268175120825935, 0.07315152293263726, 0.009122763440252835, -0.1222688702542775, -0.03943326061656341, -0.01852118027252358, 0.2482322163156417, 0.08005803651448555, -0.07191183335488927, 0.9638064912897157, 0.3108398112775831 },
-            { 0.08049152832248574, -0.006005659251642251, 0.02595953824685832, -1.078796824831156, 0.08049152832248564, -0.3479256515368008, -0.3479256515368009, 0.0259595382468583, -0.112210433152001, -0.01533388218792938, 0.001144096445238009, -0.004945371387850415, 0.2055140927427526, -0.01533388218792936, 0.06628090013956785, 0.06628090013956789, -0.004945371387850413, 0.02137643051472094, -0.06515764613455635, 0.004861562806404243, -0.0210141668590079, 0.8732827320884032, -0.06515764613455628, 0.2816447513972329, 0.2816447513972331, -0.02101416685900789, 0.0908340026372801 },
-            { 0.02287986437375384, -0.01126967002942437, 0.08883521297337232, -0.3066499736479457, 0.1510430289747839, -1.190624003372309, -0.09889850379556206, 0.04871329156383876, -0.3839913342102204, -0.004358684101230264, 0.002146906589171536, -0.01692337961848306, 0.05841775733230404, -0.02877415872050639, 0.2268175120825935, 0.01884046728107651, -0.009280030947275348, 0.07315152293263726, -0.01852118027252358, 0.009122763440252835, -0.07191183335488927, 0.2482322163156417, -0.1222688702542775, 0.9638064912897156, 0.08005803651448555, -0.03943326061656342, 0.3108398112775831 },
-            { -0.01126967002942437, 0.02287986437375384, 0.08883521297337232, 0.1510430289747839, -0.3066499736479457, -1.190624003372309, 0.04871329156383876, -0.09889850379556206, -0.3839913342102204, 0.002146906589171536, -0.004358684101230264, -0.01692337961848306, -0.02877415872050639, 0.05841775733230404, 0.2268175120825935, -0.009280030947275348, 0.01884046728107651, 0.07315152293263726, 0.009122763440252835, -0.01852118027252358, -0.07191183335488927, -0.1222688702542775, 0.2482322163156417, 0.9638064912897156, -0.03943326061656342, 0.08005803651448555, 0.3108398112775831 },
-            { -0.006005659251642257, 0.08049152832248573, 0.02595953824685833, 0.08049152832248573, -1.078796824831156, -0.3479256515368009, 0.02595953824685833, -0.3479256515368009, -0.1122104331520011, 0.001144096445238009, -0.01533388218792938, -0.004945371387850417, -0.01533388218792938, 0.2055140927427526, 0.06628090013956787, -0.004945371387850417, 0.06628090013956787, 0.02137643051472096, 0.004861562806404248, -0.06515764613455635, -0.02101416685900791, -0.06515764613455635, 0.8732827320884031, 0.2816447513972331, -0.02101416685900791, 0.2816447513972331, 0.09083400263728013 },
-            { -0.2055140927427527, 0.01533388218792937, -0.06628090013956786, 0.01533388218792937, -0.001144096445238008, 0.00494537138785041, -0.06628090013956786, 0.00494537138785041, -0.02137643051472093, 1.078796824831156, -0.08049152832248566, 0.3479256515368008, -0.08049152832248566, 0.006005659251642246, -0.02595953824685829, 0.3479256515368008, -0.02595953824685829, 0.112210433152001, -0.8732827320884035, 0.0651576461345563, -0.281644751397233, 0.0651576461345563, -0.004861562806404238, 0.02101416685900788, -0.2816447513972329, 0.02101416685900788, -0.09083400263728005 },
-            { -0.05841775733230405, 0.02877415872050639, -0.2268175120825935, 0.00435868410123026, -0.002146906589171534, 0.01692337961848304, -0.0188404672810765, 0.009280030947275343, -0.07315152293263723, 0.3066499736479458, -0.1510430289747839, 1.190624003372309, -0.02287986437375382, 0.01126967002942436, -0.08883521297337224, 0.09889850379556202, -0.04871329156383874, 0.3839913342102202, -0.2482322163156417, 0.1222688702542775, -0.9638064912897158, 0.01852118027252356, -0.009122763440252825, 0.0719118333548892, -0.08005803651448552, 0.0394332606165634, -0.310839811277583 },
-            { 0.02877415872050639, -0.05841775733230405, -0.2268175120825935, -0.002146906589171534, 0.00435868410123026, 0.01692337961848304, 0.009280030947275343, -0.0188404672810765, -0.07315152293263723, -0.1510430289747839, 0.3066499736479458, 1.190624003372309, 0.01126967002942436, -0.02287986437375382, -0.08883521297337224, -0.04871329156383874, 0.09889850379556202, 0.3839913342102202, 0.1222688702542775, -0.2482322163156417, -0.9638064912897158, -0.009122763440252825, 0.01852118027252356, 0.0719118333548892, 0.0394332606165634, -0.08005803651448552, -0.310839811277583 },
-            { 0.01533388218792938, -0.2055140927427526, -0.06628090013956789, -0.001144096445238009, 0.01533388218792936, 0.004945371387850412, 0.004945371387850415, -0.06628090013956785, -0.02137643051472094, -0.08049152832248574, 1.078796824831156, 0.3479256515368009, 0.006005659251642251, -0.08049152832248566, -0.0259595382468583, -0.02595953824685832, 0.3479256515368008, 0.112210433152001, 0.06515764613455637, -0.8732827320884033, -0.2816447513972331, -0.004861562806404243, 0.06515764613455628, 0.02101416685900789, 0.0210141668590079, -0.2816447513972329, -0.09083400263728009 },
-            { -0.05841775733230405, 0.00435868410123026, -0.0188404672810765, 0.02877415872050639, -0.002146906589171534, 0.009280030947275343, -0.2268175120825935, 0.01692337961848304, -0.07315152293263723, 0.3066499736479458, -0.02287986437375382, 0.098898503795562, -0.1510430289747839, 0.01126967002942436, -0.04871329156383874, 1.190624003372309, -0.08883521297337224, 0.3839913342102202, -0.2482322163156417, 0.01852118027252356, -0.08005803651448552, 0.1222688702542775, -0.009122763440252826, 0.0394332606165634, -0.9638064912897158, 0.07191183335488921, -0.310839811277583 },
-            { -0.01660535453404476, 0.0081791073261326, -0.06447329330423812, 0.0081791073261326, -0.004028688247230147, 0.03175686399970775, -0.06447329330423812, 0.03175686399970774, -0.2503292260922173, 0.08716581674496794, -0.04293425767365656, 0.3384370539984425, -0.04293425767365656, 0.02114763046827474, -0.1667000233038164, 0.3384370539984425, -0.1667000233038164, 1.314043093914531, -0.07056046221092319, 0.03475515034752396, -0.2739637606942045, 0.03475515034752396, -0.0171189422210446, 0.1349431593041087, -0.2739637606942045, 0.1349431593041087, -1.063713867822314 },
-            { 0.0081791073261326, -0.01660535453404476, -0.06447329330423812, -0.004028688247230147, 0.0081791073261326, 0.03175686399970775, 0.03175686399970774, -0.06447329330423812, -0.2503292260922173, -0.04293425767365656, 0.08716581674496794, 0.3384370539984425, 0.02114763046827474, -0.04293425767365656, -0.1667000233038164, -0.1667000233038164, 0.3384370539984425, 1.314043093914531, 0.03475515034752396, -0.07056046221092319, -0.2739637606942045, -0.0171189422210446, 0.03475515034752396, 0.1349431593041087, 0.1349431593041087, -0.2739637606942045, -1.063713867822314 },
-            { 0.004358684101230264, -0.05841775733230404, -0.01884046728107651, -0.002146906589171536, 0.02877415872050639, 0.009280030947275348, 0.01692337961848306, -0.2268175120825935, -0.07315152293263726, -0.02287986437375384, 0.3066499736479457, 0.09889850379556206, 0.01126967002942437, -0.1510430289747839, -0.04871329156383876, -0.08883521297337232, 1.190624003372309, 0.3839913342102204, 0.01852118027252358, -0.2482322163156417, -0.08005803651448555, -0.009122763440252835, 0.1222688702542775, 0.03943326061656341, 0.07191183335488927, -0.9638064912897157, -0.3108398112775831 },
-            { 0.02877415872050639, -0.002146906589171534, 0.009280030947275343, -0.05841775733230405, 0.00435868410123026, -0.0188404672810765, -0.2268175120825935, 0.01692337961848304, -0.07315152293263723, -0.1510430289747839, 0.01126967002942436, -0.04871329156383874, 0.3066499736479458, -0.02287986437375382, 0.098898503795562, 1.190624003372309, -0.08883521297337224, 0.3839913342102202, 0.1222688702542775, -0.009122763440252826, 0.0394332606165634, -0.2482322163156417, 0.01852118027252356, -0.08005803651448552, -0.9638064912897158, 0.07191183335488921, -0.310839811277583 },
-            { 0.0081791073261326, -0.004028688247230147, 0.03175686399970775, -0.01660535453404476, 0.0081791073261326, -0.06447329330423812, -0.06447329330423812, 0.03175686399970774, -0.2503292260922173, -0.04293425767365656, 0.02114763046827474, -0.1667000233038164, 0.08716581674496794, -0.04293425767365656, 0.3384370539984425, 0.3384370539984425, -0.1667000233038164, 1.314043093914531, 0.03475515034752396, -0.0171189422210446, 0.1349431593041087, -0.07056046221092319, 0.03475515034752396, -0.2739637606942045, -0.2739637606942045, 0.1349431593041087, -1.063713867822314 },
-            { -0.004028688247230147, 0.0081791073261326, 0.03175686399970775, 0.0081791073261326, -0.01660535453404476, -0.06447329330423812, 0.03175686399970774, -0.06447329330423812, -0.2503292260922173, 0.02114763046827474, -0.04293425767365656, -0.1667000233038164, -0.04293425767365656, 0.08716581674496794, 0.3384370539984425, -0.1667000233038164, 0.3384370539984425, 1.314043093914531, -0.0171189422210446, 0.03475515034752396, 0.1349431593041087, 0.03475515034752396, -0.07056046221092319, -0.2739637606942045, 0.1349431593041087, -0.2739637606942045, -1.063713867822314 },
-            { -0.002146906589171536, 0.02877415872050639, 0.009280030947275348, 0.004358684101230264, -0.05841775733230404, -0.01884046728107651, 0.01692337961848306, -0.2268175120825935, -0.07315152293263726, 0.01126967002942437, -0.1510430289747839, -0.04871329156383876, -0.02287986437375384, 0.3066499736479457, 0.09889850379556206, -0.08883521297337232, 1.190624003372309, 0.3839913342102204, -0.009122763440252835, 0.1222688702542775, 0.03943326061656341, 0.01852118027252358, -0.2482322163156417, -0.08005803651448555, 0.07191183335488927, -0.9638064912897157, -0.3108398112775831 },
-            { 0.01533388218792938, -0.001144096445238009, 0.004945371387850415, -0.2055140927427526, 0.01533388218792936, -0.06628090013956785, -0.06628090013956789, 0.004945371387850413, -0.02137643051472094, -0.08049152832248574, 0.006005659251642251, -0.02595953824685832, 1.078796824831156, -0.08049152832248564, 0.3479256515368008, 0.3479256515368009, -0.0259595382468583, 0.112210433152001, 0.06515764613455635, -0.004861562806404243, 0.0210141668590079, -0.8732827320884032, 0.06515764613455628, -0.2816447513972329, -0.2816447513972331, 0.02101416685900789, -0.0908340026372801 },
-            { 0.004358684101230264, -0.002146906589171536, 0.01692337961848306, -0.05841775733230404, 0.02877415872050639, -0.2268175120825935, -0.01884046728107651, 0.009280030947275348, -0.07315152293263726, -0.02287986437375384, 0.01126967002942437, -0.08883521297337232, 0.3066499736479457, -0.1510430289747839, 1.190624003372309, 0.09889850379556206, -0.04871329156383876, 0.3839913342102204, 0.01852118027252358, -0.009122763440252835, 0.07191183335488927, -0.2482322163156417, 0.1222688702542775, -0.9638064912897156, -0.08005803651448555, 0.03943326061656342, -0.3108398112775831 },
-            { -0.002146906589171536, 0.004358684101230264, 0.01692337961848306, 0.02877415872050639, -0.05841775733230404, -0.2268175120825935, 0.009280030947275348, -0.01884046728107651, -0.07315152293263726, 0.01126967002942437, -0.02287986437375384, -0.08883521297337232, -0.1510430289747839, 0.3066499736479457, 1.190624003372309, -0.04871329156383876, 0.09889850379556206, 0.3839913342102204, -0.009122763440252835, 0.01852118027252358, 0.07191183335488927, 0.1222688702542775, -0.2482322163156417, -0.9638064912897156, 0.03943326061656342, -0.08005803651448555, -0.3108398112775831 },
-            { -0.001144096445238009, 0.01533388218792938, 0.004945371387850417, 0.01533388218792938, -0.2055140927427526, -0.06628090013956787, 0.004945371387850417, -0.06628090013956787, -0.02137643051472096, 0.006005659251642257, -0.08049152832248573, -0.02595953824685833, -0.08049152832248573, 1.078796824831156, 0.3479256515368009, -0.02595953824685833, 0.3479256515368009, 0.1122104331520011, -0.004861562806404248, 0.06515764613455635, 0.02101416685900791, 0.06515764613455635, -0.8732827320884031, -0.2816447513972331, 0.02101416685900791, -0.2816447513972331, -0.09083400263728013 },
-            { 0.4638113077126144, -0.03460603530871722, 0.149585026310495, -0.03460603530871723, 0.002582036401169898, -0.01116088507562619, 0.149585026310495, -0.01116088507562619, 0.04824306722201748, 1.748122225286523, -0.1304314458191323, 0.5637915779868637, -0.1304314458191323, 0.009731792098050153, -0.0420657947103349, 0.5637915779868637, -0.0420657947103349, 0.1818299308887394, -2.211933532999137, 0.1650374811278495, -0.7133766042973587, 0.1650374811278495, -0.01231382849922005, 0.05322667978596109, -0.7133766042973588, 0.05322667978596109, -0.2300729981107569 },
-            { 0.1318392138482172, -0.06493851592549255, 0.5118896007916676, -0.009836828929431551, 0.004845212994258725, -0.03819326804800069, 0.04251981774549605, -0.02094349458874807, 0.1650908853001384, 0.496906944828467, -0.2447557036207829, 1.92933111624657, -0.03707537740441563, 0.01826178961285462, -0.143951860639856, 0.1602587888221346, -0.07893681709986215, 0.6222337424429958, -0.6287461586766842, 0.3096942195462754, -2.441220717038238, 0.04691220633384719, -0.02310700260711334, 0.1821451286878567, -0.2027786065676306, 0.09988031168861022, -0.7873246277431342 },
-            { -0.06493851592549255, 0.1318392138482172, 0.5118896007916676, 0.004845212994258725, -0.009836828929431551, -0.03819326804800069, -0.02094349458874807, 0.04251981774549605, 0.1650908853001384, -0.2447557036207829, 0.496906944828467, 1.92933111624657, 0.01826178961285462, -0.03707537740441563, -0.143951860639856, -0.07893681709986215, 0.1602587888221346, 0.6222337424429958, 0.3096942195462754, -0.6287461586766842, -2.441220717038238, -0.02310700260711334, 0.04691220633384719, 0.1821451286878567, 0.09988031168861022, -0.2027786065676306, -0.7873246277431342 },
-            { -0.03460603530871725, 0.4638113077126143, 0.1495850263104951, 0.0025820364011699, -0.03460603530871722, -0.0111608850756262, -0.0111608850756262, 0.149585026310495, 0.0482430672220175, -0.1304314458191324, 1.748122225286523, 0.563791577986864, 0.009731792098050161, -0.1304314458191322, -0.04206579471033492, -0.04206579471033493, 0.5637915779868636, 0.1818299308887395, 0.1650374811278496, -2.211933532999137, -0.7133766042973591, -0.01231382849922006, 0.1650374811278495, 0.05322667978596111, 0.05322667978596114, -0.7133766042973587, -0.230072998110757 },
-            { 0.1318392138482172, -0.009836828929431551, 0.04251981774549605, -0.06493851592549255, 0.004845212994258724, -0.02094349458874806, 0.5118896007916676, -0.0381932680480007, 0.1650908853001384, 0.496906944828467, -0.03707537740441563, 0.1602587888221346, -0.2447557036207828, 0.01826178961285462, -0.07893681709986215, 1.92933111624657, -0.143951860639856, 0.6222337424429958, -0.6287461586766842, 0.04691220633384718, -0.2027786065676306, 0.3096942195462754, -0.02310700260711334, 0.09988031168861021, -2.441220717038238, 0.1821451286878567, -0.7873246277431342 },
-            { 0.03747553804549731, -0.01845889210918439, 0.1455055567279687, -0.01845889210918439, 0.009092082880433746, -0.07166998829123125, 0.1455055567279688, -0.07166998829123125, 0.5649516496070678, 0.14124670932451, -0.06957225710897355, 0.5484159040306494, -0.06957225710897355, 0.03426840159593864, -0.2701268755947555, 0.5484159040306494, -0.2701268755947555, 2.129323969613816, -0.1787222473700073, 0.08803114921815793, -0.6939214607586182, 0.08803114921815793, -0.04336048447637238, 0.3417968638859867, -0.6939214607586183, 0.3417968638859867, -2.694275619220884 },
-            { -0.01845889210918439, 0.03747553804549731, 0.1455055567279687, 0.009092082880433746, -0.01845889210918439, -0.07166998829123125, -0.07166998829123125, 0.1455055567279688, 0.5649516496070678, -0.06957225710897355, 0.14124670932451, 0.5484159040306494, 0.03426840159593864, -0.06957225710897355, -0.2701268755947555, -0.2701268755947555, 0.5484159040306494, 2.129323969613816, 0.08803114921815793, -0.1787222473700073, -0.6939214607586182, -0.04336048447637238, 0.08803114921815793, 0.3417968638859867, 0.3417968638859867, -0.6939214607586183, -2.694275619220884 },
-            { -0.00983682892943156, 0.1318392138482172, 0.04251981774549606, 0.004845212994258729, -0.06493851592549255, -0.02094349458874807, -0.03819326804800073, 0.5118896007916676, 0.1650908853001384, -0.03707537740441567, 0.496906944828467, 0.1602587888221346, 0.01826178961285464, -0.2447557036207828, -0.07893681709986218, -0.1439518606398561, 1.92933111624657, 0.622233742442996, 0.04691220633384723, -0.6287461586766842, -0.2027786065676307, -0.02310700260711336, 0.3096942195462754, 0.09988031168861025, 0.1821451286878568, -2.441220717038238, -0.7873246277431345 },
-            { -0.06493851592549255, 0.004845212994258724, -0.02094349458874806, 0.1318392138482172, -0.009836828929431551, 0.04251981774549605, 0.5118896007916676, -0.0381932680480007, 0.1650908853001384, -0.2447557036207828, 0.01826178961285462, -0.07893681709986215, 0.496906944828467, -0.03707537740441563, 0.1602587888221346, 1.92933111624657, -0.143951860639856, 0.6222337424429958, 0.3096942195462754, -0.02310700260711334, 0.09988031168861021, -0.6287461586766842, 0.04691220633384718, -0.2027786065676306, -2.441220717038238, 0.1821451286878567, -0.7873246277431342 },
-            { -0.01845889210918439, 0.009092082880433746, -0.07166998829123125, 0.03747553804549731, -0.01845889210918439, 0.1455055567279687, 0.1455055567279688, -0.07166998829123125, 0.5649516496070678, -0.06957225710897355, 0.03426840159593864, -0.2701268755947555, 0.14124670932451, -0.06957225710897355, 0.5484159040306494, 0.5484159040306494, -0.2701268755947555, 2.129323969613816, 0.08803114921815793, -0.04336048447637238, 0.3417968638859867, -0.1787222473700073, 0.08803114921815793, -0.6939214607586182, -0.6939214607586183, 0.3417968638859867, -2.694275619220884 },
-            { 0.009092082880433746, -0.01845889210918439, -0.07166998829123125, -0.01845889210918439, 0.03747553804549731, 0.1455055567279687, -0.07166998829123125, 0.1455055567279688, 0.5649516496070678, 0.03426840159593864, -0.06957225710897355, -0.2701268755947555, -0.06957225710897355, 0.14124670932451, 0.5484159040306494, -0.2701268755947555, 0.5484159040306494, 2.129323969613816, -0.04336048447637238, 0.08803114921815793, 0.3417968638859867, 0.08803114921815793, -0.1787222473700073, -0.6939214607586182, 0.3417968638859867, -0.6939214607586183, -2.694275619220884 },
-            { 0.004845212994258729, -0.06493851592549255, -0.02094349458874807, -0.00983682892943156, 0.1318392138482172, 0.04251981774549606, -0.03819326804800073, 0.5118896007916676, 0.1650908853001384, 0.01826178961285464, -0.2447557036207828, -0.07893681709986218, -0.03707537740441567, 0.496906944828467, 0.1602587888221346, -0.1439518606398561, 1.92933111624657, 0.622233742442996, -0.02310700260711336, 0.3096942195462754, 0.09988031168861025, 0.04691220633384723, -0.6287461586766842, -0.2027786065676307, 0.1821451286878568, -2.441220717038238, -0.7873246277431345 },
-            { -0.03460603530871726, 0.002582036401169901, -0.0111608850756262, 0.4638113077126144, -0.03460603530871722, 0.149585026310495, 0.1495850263104951, -0.0111608850756262, 0.0482430672220175, -0.1304314458191324, 0.009731792098050161, -0.04206579471033493, 1.748122225286523, -0.1304314458191322, 0.5637915779868636, 0.563791577986864, -0.04206579471033492, 0.1818299308887395, 0.1650374811278496, -0.01231382849922006, 0.05322667978596114, -2.211933532999137, 0.1650374811278494, -0.7133766042973586, -0.7133766042973591, 0.05322667978596111, -0.230072998110757 },
-            { -0.00983682892943156, 0.004845212994258729, -0.03819326804800072, 0.1318392138482172, -0.06493851592549255, 0.5118896007916676, 0.04251981774549606, -0.02094349458874807, 0.1650908853001384, -0.03707537740441567, 0.01826178961285464, -0.1439518606398561, 0.4969069448284669, -0.2447557036207828, 1.92933111624657, 0.1602587888221347, -0.07893681709986219, 0.6222337424429961, 0.04691220633384723, -0.02310700260711336, 0.1821451286878568, -0.628746158676684, 0.3096942195462754, -2.441220717038238, -0.2027786065676307, 0.09988031168861025, -0.7873246277431345 },
-            { 0.004845212994258729, -0.00983682892943156, -0.03819326804800072, -0.06493851592549255, 0.1318392138482172, 0.5118896007916676, -0.02094349458874807, 0.04251981774549606, 0.1650908853001384, 0.01826178961285464, -0.03707537740441567, -0.1439518606398561, -0.2447557036207828, 0.4969069448284669, 1.92933111624657, -0.07893681709986219, 0.1602587888221347, 0.6222337424429961, -0.02310700260711336, 0.04691220633384723, 0.1821451286878568, 0.3096942195462754, -0.628746158676684, -2.441220717038238, 0.09988031168861025, -0.2027786065676307, -0.7873246277431345 },
-            { 0.002582036401169903, -0.03460603530871725, -0.01116088507562621, -0.03460603530871725, 0.4638113077126143, 0.1495850263104951, -0.01116088507562621, 0.1495850263104951, 0.04824306722201752, 0.00973179209805017, -0.1304314458191324, -0.04206579471033495, -0.1304314458191324, 1.748122225286523, 0.5637915779868639, -0.04206579471033495, 0.563791577986864, 0.1818299308887396, -0.01231382849922007, 0.1650374811278496, 0.05322667978596116, 0.1650374811278496, -2.211933532999137, -0.7133766042973589, 0.05322667978596116, -0.7133766042973589, -0.2300729981107571 } } };
-    alignas(32) static const double FE31_C3_D001_Q64[1][64][8] =
-        { { { -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014 },
-            { -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014 },
-            { -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014 },
-            { -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014 },
-            { -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278 },
-            { -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094 },
-            { -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785, -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785, -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785, -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785, -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769 },
-            { -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278 },
-            { -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278 },
-            { -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338 },
-            { -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338 },
-            { -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338 },
-            { -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338 },
-            { -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901, -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901, -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901, -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901, -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738 },
-            { -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671, -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591 },
-            { -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094 },
-            { -0.3070963115311591, 0.3070963115311591, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.04651867752656094, 0.04651867752656094 },
-            { -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338, -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338, -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338, -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738 },
-            { -0.221103222500738, 0.221103222500738, -0.1089062557068338, 0.1089062557068338, -0.4488872992916901, 0.4488872992916901, -0.221103222500738, 0.221103222500738 },
-            { -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901 },
-            { -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901 },
-            { -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901 },
-            { -0.1089062557068338, 0.1089062557068338, -0.221103222500738, 0.221103222500738, -0.221103222500738, 0.221103222500738, -0.4488872992916901, 0.4488872992916901 },
-            { -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.3070963115311591, 0.3070963115311591, -0.04651867752656094, 0.04651867752656094, -0.6234718442658671, 0.6234718442658671 },
-            { -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014, -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014, -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014, -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769 },
-            { -0.06461106321354769, 0.06461106321354769, -0.004820780989426014, 0.004820780989426014, -0.8659570925834785, 0.8659570925834785, -0.06461106321354769, 0.06461106321354769 },
-            { -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591 },
-            { -0.04651867752656094, 0.04651867752656094, -0.02291316667641278, 0.02291316667641278, -0.6234718442658671, 0.6234718442658671, -0.3070963115311591, 0.3070963115311591 },
-            { -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671 },
-            { -0.02291316667641278, 0.02291316667641278, -0.04651867752656094, 0.04651867752656094, -0.3070963115311591, 0.3070963115311591, -0.6234718442658671, 0.6234718442658671 },
-            { -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785 },
-            { -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785 },
-            { -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785 },
-            { -0.004820780989426014, 0.004820780989426014, -0.06461106321354769, 0.06461106321354769, -0.06461106321354769, 0.06461106321354769, -0.8659570925834785, 0.8659570925834785 } } };
-    alignas(32) static const double FE31_C3_D010_Q64[1][64][8] =
-        { { { -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769 },
-            { -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769 },
-            { -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769 },
-            { -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769 },
-            { -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591 },
-            { -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591 },
-            { -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591 },
-            { -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591 },
-            { -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671 },
-            { -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671 },
-            { -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671 },
-            { -0.3070963115311591, -0.02291316667641278, 0.3070963115311591, 0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, 0.221103222500738, 0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, 0.1089062557068338, 0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, 0.02291316667641278, 0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.04651867752656094, 0.6234718442658671 },
-            { -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785 },
-            { -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785 },
-            { -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785 },
-            { -0.06461106321354769, -0.004820780989426014, 0.06461106321354769, 0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, 0.04651867752656094, 0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, 0.02291316667641278, 0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, 0.004820780989426014, 0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.06461106321354769, 0.8659570925834785 } } };
-    alignas(32) static const double FE31_C3_D100_Q64[1][64][8] =
-        { { { -0.8659570925834785, -0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.8659570925834785, 0.06461106321354769, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.6234718442658671, 0.3070963115311591, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.3070963115311591, 0.6234718442658671, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.06461106321354769, 0.8659570925834785, 0.004820780989426014, 0.06461106321354769 },
-            { -0.6234718442658671, -0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.6234718442658671, 0.04651867752656094, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.4488872992916901, 0.221103222500738, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.221103222500738, 0.4488872992916901, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.04651867752656094, 0.6234718442658671, 0.02291316667641278, 0.3070963115311591 },
-            { -0.3070963115311591, -0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.3070963115311591, 0.02291316667641278, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.221103222500738, 0.1089062557068338, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.1089062557068338, 0.221103222500738, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.02291316667641278, 0.3070963115311591, 0.04651867752656094, 0.6234718442658671 },
-            { -0.06461106321354769, -0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.06461106321354769, 0.004820780989426014, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.04651867752656094, 0.02291316667641278, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.02291316667641278, 0.04651867752656094, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.004820780989426014, 0.06461106321354769, 0.06461106321354769, 0.8659570925834785 },
-            { -0.8659570925834785, -0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.8659570925834785, 0.06461106321354769, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.6234718442658671, 0.3070963115311591, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.3070963115311591, 0.6234718442658671, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.06461106321354769, 0.8659570925834785, 0.004820780989426014, 0.06461106321354769 },
-            { -0.6234718442658671, -0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.6234718442658671, 0.04651867752656094, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.4488872992916901, 0.221103222500738, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.221103222500738, 0.4488872992916901, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.04651867752656094, 0.6234718442658671, 0.02291316667641278, 0.3070963115311591 },
-            { -0.3070963115311591, -0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.3070963115311591, 0.02291316667641278, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.221103222500738, 0.1089062557068338, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.1089062557068338, 0.221103222500738, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.02291316667641278, 0.3070963115311591, 0.04651867752656094, 0.6234718442658671 },
-            { -0.06461106321354769, -0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.06461106321354769, 0.004820780989426014, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.04651867752656094, 0.02291316667641278, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.02291316667641278, 0.04651867752656094, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.004820780989426014, 0.06461106321354769, 0.06461106321354769, 0.8659570925834785 },
-            { -0.8659570925834785, -0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.8659570925834785, 0.06461106321354769, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.6234718442658671, 0.3070963115311591, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.3070963115311591, 0.6234718442658671, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.06461106321354769, 0.8659570925834785, 0.004820780989426014, 0.06461106321354769 },
-            { -0.6234718442658671, -0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.6234718442658671, 0.04651867752656094, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.4488872992916901, 0.221103222500738, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.221103222500738, 0.4488872992916901, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.04651867752656094, 0.6234718442658671, 0.02291316667641278, 0.3070963115311591 },
-            { -0.3070963115311591, -0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.3070963115311591, 0.02291316667641278, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.221103222500738, 0.1089062557068338, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.1089062557068338, 0.221103222500738, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.02291316667641278, 0.3070963115311591, 0.04651867752656094, 0.6234718442658671 },
-            { -0.06461106321354769, -0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.06461106321354769, 0.004820780989426014, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.04651867752656094, 0.02291316667641278, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.02291316667641278, 0.04651867752656094, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.004820780989426014, 0.06461106321354769, 0.06461106321354769, 0.8659570925834785 },
-            { -0.8659570925834785, -0.06461106321354769, -0.06461106321354769, -0.004820780989426014, 0.8659570925834785, 0.06461106321354769, 0.06461106321354769, 0.004820780989426014 },
-            { -0.6234718442658671, -0.3070963115311591, -0.04651867752656094, -0.02291316667641278, 0.6234718442658671, 0.3070963115311591, 0.04651867752656094, 0.02291316667641278 },
-            { -0.3070963115311591, -0.6234718442658671, -0.02291316667641278, -0.04651867752656094, 0.3070963115311591, 0.6234718442658671, 0.02291316667641278, 0.04651867752656094 },
-            { -0.06461106321354769, -0.8659570925834785, -0.004820780989426014, -0.06461106321354769, 0.06461106321354769, 0.8659570925834785, 0.004820780989426014, 0.06461106321354769 },
-            { -0.6234718442658671, -0.04651867752656094, -0.3070963115311591, -0.02291316667641278, 0.6234718442658671, 0.04651867752656094, 0.3070963115311591, 0.02291316667641278 },
-            { -0.4488872992916901, -0.221103222500738, -0.221103222500738, -0.1089062557068338, 0.4488872992916901, 0.221103222500738, 0.221103222500738, 0.1089062557068338 },
-            { -0.221103222500738, -0.4488872992916901, -0.1089062557068338, -0.221103222500738, 0.221103222500738, 0.4488872992916901, 0.1089062557068338, 0.221103222500738 },
-            { -0.04651867752656094, -0.6234718442658671, -0.02291316667641278, -0.3070963115311591, 0.04651867752656094, 0.6234718442658671, 0.02291316667641278, 0.3070963115311591 },
-            { -0.3070963115311591, -0.02291316667641278, -0.6234718442658671, -0.04651867752656094, 0.3070963115311591, 0.02291316667641278, 0.6234718442658671, 0.04651867752656094 },
-            { -0.221103222500738, -0.1089062557068338, -0.4488872992916901, -0.221103222500738, 0.221103222500738, 0.1089062557068338, 0.4488872992916901, 0.221103222500738 },
-            { -0.1089062557068338, -0.221103222500738, -0.221103222500738, -0.4488872992916901, 0.1089062557068338, 0.221103222500738, 0.221103222500738, 0.4488872992916901 },
-            { -0.02291316667641278, -0.3070963115311591, -0.04651867752656094, -0.6234718442658671, 0.02291316667641278, 0.3070963115311591, 0.04651867752656094, 0.6234718442658671 },
-            { -0.06461106321354769, -0.004820780989426014, -0.8659570925834785, -0.06461106321354769, 0.06461106321354769, 0.004820780989426014, 0.8659570925834785, 0.06461106321354769 },
-            { -0.04651867752656094, -0.02291316667641278, -0.6234718442658671, -0.3070963115311591, 0.04651867752656094, 0.02291316667641278, 0.6234718442658671, 0.3070963115311591 },
-            { -0.02291316667641278, -0.04651867752656094, -0.3070963115311591, -0.6234718442658671, 0.02291316667641278, 0.04651867752656094, 0.3070963115311591, 0.6234718442658671 },
-            { -0.004820780989426014, -0.06461106321354769, -0.06461106321354769, -0.8659570925834785, 0.004820780989426014, 0.06461106321354769, 0.06461106321354769, 0.8659570925834785 } } };
-    alignas(32) static const double FE31_C3_Q64[1][64][8] =
-        { { { 0.8058320946447624, 0.06012499793871617, 0.06012499793871616, 0.004486065274831529, 0.06012499793871616, 0.004486065274831529, 0.00448606527483153, 0.0003347157145944845 },
-            { 0.5801830443098588, 0.2857740482736197, 0.04328879995600837, 0.02132226325753931, 0.04328879995600837, 0.02132226325753931, 0.003229877570552553, 0.001590903418873461 },
-            { 0.2857740482736197, 0.5801830443098588, 0.02132226325753931, 0.04328879995600837, 0.02132226325753931, 0.04328879995600837, 0.001590903418873461, 0.003229877570552553 },
-            { 0.06012499793871617, 0.8058320946447624, 0.004486065274831529, 0.06012499793871616, 0.004486065274831529, 0.06012499793871616, 0.0003347157145944845, 0.00448606527483153 },
-            { 0.5801830443098587, 0.04328879995600837, 0.2857740482736197, 0.02132226325753932, 0.04328879995600838, 0.003229877570552553, 0.02132226325753932, 0.001590903418873461 },
-            { 0.4177202262625758, 0.2057516180032913, 0.2057516180032913, 0.1013446935278677, 0.03116707302911426, 0.01535160449744667, 0.01535160449744667, 0.007561562178966105 },
-            { 0.2057516180032913, 0.4177202262625758, 0.1013446935278677, 0.2057516180032913, 0.01535160449744667, 0.03116707302911426, 0.007561562178966105, 0.01535160449744667 },
-            { 0.04328879995600837, 0.5801830443098587, 0.02132226325753932, 0.2857740482736197, 0.003229877570552553, 0.04328879995600838, 0.001590903418873461, 0.02132226325753932 },
-            { 0.2857740482736197, 0.02132226325753932, 0.5801830443098587, 0.04328879995600837, 0.02132226325753932, 0.001590903418873461, 0.04328879995600838, 0.003229877570552553 },
-            { 0.2057516180032913, 0.1013446935278677, 0.4177202262625758, 0.2057516180032913, 0.01535160449744667, 0.007561562178966105, 0.03116707302911426, 0.01535160449744667 },
-            { 0.1013446935278677, 0.2057516180032913, 0.2057516180032913, 0.4177202262625758, 0.007561562178966105, 0.01535160449744667, 0.01535160449744667, 0.03116707302911426 },
-            { 0.02132226325753932, 0.2857740482736197, 0.04328879995600837, 0.5801830443098587, 0.001590903418873461, 0.02132226325753932, 0.003229877570552553, 0.04328879995600838 },
-            { 0.06012499793871616, 0.004486065274831529, 0.8058320946447624, 0.06012499793871617, 0.00448606527483153, 0.0003347157145944845, 0.06012499793871616, 0.004486065274831529 },
-            { 0.04328879995600837, 0.02132226325753931, 0.5801830443098588, 0.2857740482736197, 0.003229877570552553, 0.001590903418873461, 0.04328879995600837, 0.02132226325753931 },
-            { 0.02132226325753931, 0.04328879995600837, 0.2857740482736197, 0.5801830443098588, 0.001590903418873461, 0.003229877570552553, 0.02132226325753931, 0.04328879995600837 },
-            { 0.004486065274831529, 0.06012499793871616, 0.06012499793871617, 0.8058320946447624, 0.0003347157145944845, 0.00448606527483153, 0.004486065274831529, 0.06012499793871616 },
-            { 0.5801830443098587, 0.04328879995600837, 0.04328879995600838, 0.003229877570552553, 0.2857740482736197, 0.02132226325753932, 0.02132226325753932, 0.001590903418873461 },
-            { 0.4177202262625758, 0.2057516180032913, 0.03116707302911426, 0.01535160449744667, 0.2057516180032913, 0.1013446935278677, 0.01535160449744667, 0.007561562178966105 },
-            { 0.2057516180032913, 0.4177202262625758, 0.01535160449744667, 0.03116707302911426, 0.1013446935278677, 0.2057516180032913, 0.007561562178966105, 0.01535160449744667 },
-            { 0.04328879995600837, 0.5801830443098587, 0.003229877570552553, 0.04328879995600838, 0.02132226325753932, 0.2857740482736197, 0.001590903418873461, 0.02132226325753932 },
-            { 0.4177202262625758, 0.03116707302911426, 0.2057516180032913, 0.01535160449744667, 0.2057516180032913, 0.01535160449744667, 0.1013446935278677, 0.007561562178966105 },
-            { 0.3007502358784333, 0.1481370634132568, 0.1481370634132568, 0.07296615908748122, 0.1481370634132568, 0.07296615908748122, 0.07296615908748122, 0.03594009661935264 },
-            { 0.1481370634132568, 0.3007502358784333, 0.07296615908748122, 0.1481370634132568, 0.07296615908748122, 0.1481370634132568, 0.03594009661935264, 0.07296615908748122 },
-            { 0.03116707302911426, 0.4177202262625758, 0.01535160449744667, 0.2057516180032913, 0.01535160449744667, 0.2057516180032913, 0.007561562178966105, 0.1013446935278677 },
-            { 0.2057516180032913, 0.01535160449744667, 0.4177202262625758, 0.03116707302911426, 0.1013446935278677, 0.007561562178966105, 0.2057516180032913, 0.01535160449744667 },
-            { 0.1481370634132568, 0.07296615908748122, 0.3007502358784333, 0.1481370634132568, 0.07296615908748122, 0.03594009661935264, 0.1481370634132568, 0.07296615908748122 },
-            { 0.07296615908748122, 0.1481370634132568, 0.1481370634132568, 0.3007502358784333, 0.03594009661935264, 0.07296615908748122, 0.07296615908748122, 0.1481370634132568 },
-            { 0.01535160449744667, 0.2057516180032913, 0.03116707302911426, 0.4177202262625758, 0.007561562178966105, 0.1013446935278677, 0.01535160449744667, 0.2057516180032913 },
-            { 0.04328879995600838, 0.003229877570552553, 0.5801830443098587, 0.04328879995600837, 0.02132226325753932, 0.001590903418873461, 0.2857740482736197, 0.02132226325753932 },
-            { 0.03116707302911426, 0.01535160449744667, 0.4177202262625758, 0.2057516180032913, 0.01535160449744667, 0.007561562178966105, 0.2057516180032913, 0.1013446935278677 },
-            { 0.01535160449744667, 0.03116707302911426, 0.2057516180032913, 0.4177202262625758, 0.007561562178966105, 0.01535160449744667, 0.1013446935278677, 0.2057516180032913 },
-            { 0.003229877570552553, 0.04328879995600838, 0.04328879995600837, 0.5801830443098587, 0.001590903418873461, 0.02132226325753932, 0.02132226325753932, 0.2857740482736197 },
-            { 0.2857740482736197, 0.02132226325753932, 0.02132226325753932, 0.001590903418873461, 0.5801830443098587, 0.04328879995600837, 0.04328879995600838, 0.003229877570552553 },
-            { 0.2057516180032913, 0.1013446935278677, 0.01535160449744667, 0.007561562178966105, 0.4177202262625758, 0.2057516180032913, 0.03116707302911426, 0.01535160449744667 },
-            { 0.1013446935278677, 0.2057516180032913, 0.007561562178966105, 0.01535160449744667, 0.2057516180032913, 0.4177202262625758, 0.01535160449744667, 0.03116707302911426 },
-            { 0.02132226325753932, 0.2857740482736197, 0.001590903418873461, 0.02132226325753932, 0.04328879995600837, 0.5801830443098587, 0.003229877570552553, 0.04328879995600838 },
-            { 0.2057516180032913, 0.01535160449744667, 0.1013446935278677, 0.007561562178966105, 0.4177202262625758, 0.03116707302911426, 0.2057516180032913, 0.01535160449744667 },
-            { 0.1481370634132568, 0.07296615908748122, 0.07296615908748122, 0.03594009661935264, 0.3007502358784333, 0.1481370634132568, 0.1481370634132568, 0.07296615908748122 },
-            { 0.07296615908748122, 0.1481370634132568, 0.03594009661935264, 0.07296615908748122, 0.1481370634132568, 0.3007502358784333, 0.07296615908748122, 0.1481370634132568 },
-            { 0.01535160449744667, 0.2057516180032913, 0.007561562178966105, 0.1013446935278677, 0.03116707302911426, 0.4177202262625758, 0.01535160449744667, 0.2057516180032913 },
-            { 0.1013446935278677, 0.007561562178966105, 0.2057516180032913, 0.01535160449744667, 0.2057516180032913, 0.01535160449744667, 0.4177202262625758, 0.03116707302911426 },
-            { 0.07296615908748122, 0.03594009661935264, 0.1481370634132568, 0.07296615908748122, 0.1481370634132568, 0.07296615908748122, 0.3007502358784333, 0.1481370634132568 },
-            { 0.03594009661935264, 0.07296615908748122, 0.07296615908748122, 0.1481370634132568, 0.07296615908748122, 0.1481370634132568, 0.1481370634132568, 0.3007502358784333 },
-            { 0.007561562178966105, 0.1013446935278677, 0.01535160449744667, 0.2057516180032913, 0.01535160449744667, 0.2057516180032913, 0.03116707302911426, 0.4177202262625758 },
-            { 0.02132226325753932, 0.001590903418873461, 0.2857740482736197, 0.02132226325753932, 0.04328879995600838, 0.003229877570552553, 0.5801830443098587, 0.04328879995600837 },
-            { 0.01535160449744667, 0.007561562178966105, 0.2057516180032913, 0.1013446935278677, 0.03116707302911426, 0.01535160449744667, 0.4177202262625758, 0.2057516180032913 },
-            { 0.007561562178966105, 0.01535160449744667, 0.1013446935278677, 0.2057516180032913, 0.01535160449744667, 0.03116707302911426, 0.2057516180032913, 0.4177202262625758 },
-            { 0.001590903418873461, 0.02132226325753932, 0.02132226325753932, 0.2857740482736197, 0.003229877570552553, 0.04328879995600838, 0.04328879995600837, 0.5801830443098587 },
-            { 0.06012499793871616, 0.004486065274831529, 0.00448606527483153, 0.0003347157145944845, 0.8058320946447624, 0.06012499793871617, 0.06012499793871616, 0.004486065274831529 },
-            { 0.04328879995600837, 0.02132226325753931, 0.003229877570552553, 0.001590903418873461, 0.5801830443098588, 0.2857740482736197, 0.04328879995600837, 0.02132226325753931 },
-            { 0.02132226325753931, 0.04328879995600837, 0.001590903418873461, 0.003229877570552553, 0.2857740482736197, 0.5801830443098588, 0.02132226325753931, 0.04328879995600837 },
-            { 0.004486065274831529, 0.06012499793871616, 0.0003347157145944845, 0.00448606527483153, 0.06012499793871617, 0.8058320946447624, 0.004486065274831529, 0.06012499793871616 },
-            { 0.04328879995600838, 0.003229877570552553, 0.02132226325753932, 0.001590903418873461, 0.5801830443098587, 0.04328879995600837, 0.2857740482736197, 0.02132226325753932 },
-            { 0.03116707302911426, 0.01535160449744667, 0.01535160449744667, 0.007561562178966105, 0.4177202262625758, 0.2057516180032913, 0.2057516180032913, 0.1013446935278677 },
-            { 0.01535160449744667, 0.03116707302911426, 0.007561562178966105, 0.01535160449744667, 0.2057516180032913, 0.4177202262625758, 0.1013446935278677, 0.2057516180032913 },
-            { 0.003229877570552553, 0.04328879995600838, 0.001590903418873461, 0.02132226325753932, 0.04328879995600837, 0.5801830443098587, 0.02132226325753932, 0.2857740482736197 },
-            { 0.02132226325753932, 0.001590903418873461, 0.04328879995600838, 0.003229877570552553, 0.2857740482736197, 0.02132226325753932, 0.5801830443098587, 0.04328879995600837 },
-            { 0.01535160449744667, 0.007561562178966105, 0.03116707302911426, 0.01535160449744667, 0.2057516180032913, 0.1013446935278677, 0.4177202262625758, 0.2057516180032913 },
-            { 0.007561562178966105, 0.01535160449744667, 0.01535160449744667, 0.03116707302911426, 0.1013446935278677, 0.2057516180032913, 0.2057516180032913, 0.4177202262625758 },
-            { 0.001590903418873461, 0.02132226325753932, 0.003229877570552553, 0.04328879995600838, 0.02132226325753932, 0.2857740482736197, 0.04328879995600837, 0.5801830443098587 },
-            { 0.00448606527483153, 0.0003347157145944845, 0.06012499793871616, 0.004486065274831529, 0.06012499793871616, 0.004486065274831529, 0.8058320946447624, 0.06012499793871617 },
-            { 0.003229877570552553, 0.001590903418873461, 0.04328879995600837, 0.02132226325753931, 0.04328879995600837, 0.02132226325753931, 0.5801830443098588, 0.2857740482736197 },
-            { 0.001590903418873461, 0.003229877570552553, 0.02132226325753931, 0.04328879995600837, 0.02132226325753931, 0.04328879995600837, 0.2857740482736197, 0.5801830443098588 },
-            { 0.0003347157145944845, 0.00448606527483153, 0.004486065274831529, 0.06012499793871616, 0.004486065274831529, 0.06012499793871616, 0.06012499793871617, 0.8058320946447624 } } };
+    alignas(32) static const double FE29_C0_D001_Q64[1][64][27] = {
+        {{-1.748122225286523,    -0.4638113077126144,   2.211933532999137,
+          0.1304314458191323,    0.03460603530871723,   -0.1650374811278495,
+          -0.5637915779868637,   -0.1495850263104951,   0.7133766042973588,
+          0.1304314458191323,    0.03460603530871723,   -0.1650374811278495,
+          -0.009731792098050153, -0.002582036401169898, 0.01231382849922005,
+          0.0420657947103349,    0.01116088507562619,   -0.05322667978596109,
+          -0.5637915779868637,   -0.1495850263104951,   0.7133766042973588,
+          0.0420657947103349,    0.01116088507562619,   -0.05322667978596109,
+          -0.1818299308887394,   -0.04824306722201749,  0.2300729981107569},
+         {-1.078796824831156,    0.2055140927427527,   0.8732827320884035,
+          0.08049152832248567,   -0.01533388218792937, -0.0651576461345563,
+          -0.3479256515368008,   0.06628090013956786,  0.281644751397233,
+          0.08049152832248567,   -0.01533388218792937, -0.0651576461345563,
+          -0.006005659251642246, 0.001144096445238008, 0.004861562806404238,
+          0.02595953824685829,   -0.00494537138785041, -0.02101416685900788,
+          -0.3479256515368008,   0.06628090013956786,  0.281644751397233,
+          0.02595953824685829,   -0.00494537138785041, -0.02101416685900788,
+          -0.112210433152001,    0.02137643051472093,  0.09083400263728006},
+         {-0.2055140927427527,   1.078796824831156,    -0.8732827320884035,
+          0.01533388218792937,   -0.08049152832248567, 0.0651576461345563,
+          -0.06628090013956786,  0.3479256515368008,   -0.281644751397233,
+          0.01533388218792937,   -0.08049152832248567, 0.0651576461345563,
+          -0.001144096445238008, 0.006005659251642246, -0.004861562806404238,
+          0.00494537138785041,   -0.02595953824685829, 0.02101416685900788,
+          -0.06628090013956786,  0.3479256515368008,   -0.281644751397233,
+          0.00494537138785041,   -0.02595953824685829, 0.02101416685900788,
+          -0.02137643051472093,  0.112210433152001,    -0.09083400263728006},
+         {0.4638113077126144,   1.748122225286523,    -2.211933532999137,
+          -0.03460603530871723, -0.1304314458191323,  0.1650374811278495,
+          0.1495850263104951,   0.5637915779868637,   -0.7133766042973588,
+          -0.03460603530871723, -0.1304314458191323,  0.1650374811278495,
+          0.002582036401169898, 0.009731792098050153, -0.01231382849922005,
+          -0.01116088507562619, -0.0420657947103349,  0.05322667978596109,
+          0.1495850263104951,   0.5637915779868637,   -0.7133766042973588,
+          -0.01116088507562619, -0.0420657947103349,  0.05322667978596109,
+          0.04824306722201749,  0.1818299308887394,   -0.2300729981107569},
+         {-0.496906944828467,   -0.1318392138482172,   0.6287461586766843,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          0.03707537740441563,  0.009836828929431551,  -0.04691220633384718,
+          -0.01826178961285462, -0.004845212994258725, 0.02310700260711334,
+          0.143951860639856,    0.03819326804800069,   -0.1821451286878567,
+          -0.1602587888221346,  -0.04251981774549605,  0.2027786065676306,
+          0.07893681709986215,  0.02094349458874807,   -0.09988031168861021,
+          -0.6222337424429958,  -0.1650908853001384,   0.7873246277431342},
+         {-0.3066499736479458,  0.05841775733230405,   0.2482322163156417,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897158,
+          0.02287986437375382,  -0.004358684101230259, -0.01852118027252356,
+          -0.01126967002942436, 0.002146906589171534,  0.009122763440252826,
+          0.08883521297337224,  -0.01692337961848304,  -0.0719118333548892,
+          -0.09889850379556202, 0.0188404672810765,    0.08005803651448552,
+          0.04871329156383874,  -0.009280030947275343, -0.0394332606165634,
+          -0.3839913342102202,  0.07315152293263723,   0.310839811277583},
+         {-0.05841775733230405,  0.3066499736479458,   -0.2482322163156417,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897158,
+          0.004358684101230259,  -0.02287986437375382, 0.01852118027252356,
+          -0.002146906589171534, 0.01126967002942436,  -0.009122763440252826,
+          0.01692337961848304,   -0.08883521297337224, 0.0719118333548892,
+          -0.0188404672810765,   0.09889850379556202,  -0.08005803651448552,
+          0.009280030947275343,  -0.04871329156383874, 0.0394332606165634,
+          -0.07315152293263723,  0.3839913342102202,   -0.310839811277583},
+         {0.1318392138482172,    0.496906944828467,    -0.6287461586766843,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          -0.009836828929431551, -0.03707537740441563, 0.04691220633384718,
+          0.004845212994258725,  0.01826178961285462,  -0.02310700260711334,
+          -0.03819326804800069,  -0.143951860639856,   0.1821451286878567,
+          0.04251981774549605,   0.1602587888221346,   -0.2027786065676306,
+          -0.02094349458874807,  -0.07893681709986215, 0.09988031168861021,
+          0.1650908853001384,    0.6222337424429958,   -0.7873246277431342},
+         {0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -0.496906944828467,   -0.1318392138482172,   0.6287461586766843,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          -0.01826178961285462, -0.004845212994258725, 0.02310700260711334,
+          0.03707537740441563,  0.009836828929431551,  -0.04691220633384718,
+          0.143951860639856,    0.03819326804800069,   -0.1821451286878567,
+          0.07893681709986215,  0.02094349458874807,   -0.09988031168861021,
+          -0.1602587888221346,  -0.04251981774549605,  0.2027786065676306,
+          -0.6222337424429958,  -0.1650908853001384,   0.7873246277431342},
+         {0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -0.3066499736479458,  0.05841775733230405,   0.2482322163156417,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897158,
+          -0.01126967002942436, 0.002146906589171534,  0.009122763440252826,
+          0.02287986437375382,  -0.004358684101230259, -0.01852118027252356,
+          0.08883521297337224,  -0.01692337961848304,  -0.0719118333548892,
+          0.04871329156383874,  -0.009280030947275343, -0.0394332606165634,
+          -0.09889850379556202, 0.0188404672810765,    0.08005803651448552,
+          -0.3839913342102202,  0.07315152293263723,   0.310839811277583},
+         {0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.05841775733230405,  0.3066499736479458,   -0.2482322163156417,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897158,
+          -0.002146906589171534, 0.01126967002942436,  -0.009122763440252826,
+          0.004358684101230259,  -0.02287986437375382, 0.01852118027252356,
+          0.01692337961848304,   -0.08883521297337224, 0.0719118333548892,
+          0.009280030947275343,  -0.04871329156383874, 0.0394332606165634,
+          -0.0188404672810765,   0.09889850379556202,  -0.08005803651448552,
+          -0.07315152293263723,  0.3839913342102202,   -0.310839811277583},
+         {-0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.1318392138482172,    0.496906944828467,    -0.6287461586766843,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          0.004845212994258725,  0.01826178961285462,  -0.02310700260711334,
+          -0.009836828929431551, -0.03707537740441563, 0.04691220633384718,
+          -0.03819326804800069,  -0.143951860639856,   0.1821451286878567,
+          -0.02094349458874807,  -0.07893681709986215, 0.09988031168861021,
+          0.04251981774549605,   0.1602587888221346,   -0.2027786065676306,
+          0.1650908853001384,    0.6222337424429958,   -0.7873246277431342},
+         {0.1304314458191324,   0.03460603530871725,  -0.1650374811278496,
+          -1.748122225286523,   -0.4638113077126144,  2.211933532999137,
+          -0.563791577986864,   -0.1495850263104951,  0.7133766042973591,
+          -0.00973179209805016, -0.0025820364011699,  0.01231382849922006,
+          0.1304314458191322,   0.03460603530871722,  -0.1650374811278495,
+          0.04206579471033492,  0.0111608850756262,   -0.05322667978596111,
+          0.04206579471033493,  0.0111608850756262,   -0.05322667978596114,
+          -0.5637915779868636,  -0.149585026310495,   0.7133766042973587,
+          -0.1818299308887395,  -0.04824306722201751, 0.230072998110757},
+         {0.08049152832248574,   -0.01533388218792938,  -0.06515764613455635,
+          -1.078796824831156,    0.2055140927427526,    0.8732827320884032,
+          -0.347925651536801,    0.06628090013956789,   0.2816447513972331,
+          -0.006005659251642251, 0.001144096445238008,  0.004861562806404243,
+          0.08049152832248566,   -0.01533388218792937,  -0.0651576461345563,
+          0.02595953824685831,   -0.004945371387850413, -0.02101416685900789,
+          0.02595953824685832,   -0.004945371387850415, -0.0210141668590079,
+          -0.3479256515368008,   0.06628090013956785,   0.2816447513972329,
+          -0.112210433152001,    0.02137643051472094,   0.0908340026372801},
+         {0.01533388218792938,   -0.08049152832248574, 0.06515764613455635,
+          -0.2055140927427526,   1.078796824831156,    -0.8732827320884032,
+          -0.06628090013956789,  0.347925651536801,    -0.2816447513972331,
+          -0.001144096445238008, 0.006005659251642251, -0.004861562806404243,
+          0.01533388218792937,   -0.08049152832248566, 0.0651576461345563,
+          0.004945371387850413,  -0.02595953824685831, 0.02101416685900789,
+          0.004945371387850415,  -0.02595953824685832, 0.0210141668590079,
+          -0.06628090013956785,  0.3479256515368008,   -0.2816447513972329,
+          -0.02137643051472094,  0.112210433152001,    -0.0908340026372801},
+         {-0.03460603530871725, -0.1304314458191324,  0.1650374811278496,
+          0.4638113077126144,   1.748122225286523,    -2.211933532999137,
+          0.1495850263104951,   0.563791577986864,    -0.7133766042973591,
+          0.0025820364011699,   0.00973179209805016,  -0.01231382849922006,
+          -0.03460603530871722, -0.1304314458191322,  0.1650374811278495,
+          -0.0111608850756262,  -0.04206579471033492, 0.05322667978596111,
+          -0.0111608850756262,  -0.04206579471033493, 0.05322667978596114,
+          0.149585026310495,    0.5637915779868636,   -0.7133766042973587,
+          0.04824306722201751,  0.1818299308887395,   -0.230072998110757},
+         {-0.496906944828467,   -0.1318392138482172,   0.6287461586766843,
+          0.03707537740441563,  0.009836828929431551,  -0.04691220633384718,
+          -0.1602587888221346,  -0.04251981774549605,  0.2027786065676306,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -0.01826178961285462, -0.004845212994258725, 0.02310700260711334,
+          0.07893681709986215,  0.02094349458874807,   -0.09988031168861021,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          0.143951860639856,    0.03819326804800069,   -0.1821451286878567,
+          -0.6222337424429958,  -0.1650908853001384,   0.7873246277431342},
+         {-0.3066499736479458,  0.05841775733230405,   0.2482322163156417,
+          0.02287986437375382,  -0.004358684101230259, -0.01852118027252356,
+          -0.09889850379556202, 0.0188404672810765,    0.08005803651448552,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -0.01126967002942436, 0.002146906589171534,  0.009122763440252826,
+          0.04871329156383874,  -0.009280030947275343, -0.0394332606165634,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897158,
+          0.08883521297337224,  -0.01692337961848304,  -0.0719118333548892,
+          -0.3839913342102202,  0.07315152293263723,   0.310839811277583},
+         {-0.05841775733230405,  0.3066499736479458,   -0.2482322163156417,
+          0.004358684101230259,  -0.02287986437375382, 0.01852118027252356,
+          -0.0188404672810765,   0.09889850379556202,  -0.08005803651448552,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.002146906589171534, 0.01126967002942436,  -0.009122763440252826,
+          0.009280030947275343,  -0.04871329156383874, 0.0394332606165634,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897158,
+          0.01692337961848304,   -0.08883521297337224, 0.0719118333548892,
+          -0.07315152293263723,  0.3839913342102202,   -0.310839811277583},
+         {0.1318392138482172,    0.496906944828467,    -0.6287461586766843,
+          -0.009836828929431551, -0.03707537740441563, 0.04691220633384718,
+          0.04251981774549605,   0.1602587888221346,   -0.2027786065676306,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.004845212994258725,  0.01826178961285462,  -0.02310700260711334,
+          -0.02094349458874807,  -0.07893681709986215, 0.09988031168861021,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          -0.03819326804800069,  -0.143951860639856,   0.1821451286878567,
+          0.1650908853001384,    0.6222337424429958,   -0.7873246277431342},
+         {-0.14124670932451,    -0.03747553804549731,  0.1787222473700073,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.03426840159593864, -0.009092082880433746, 0.04336048447637238,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -2.129323969613816,   -0.5649516496070677,   2.694275619220884},
+         {-0.08716581674496794, 0.01660535453404476,   0.07056046221092319,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.02114763046827474, 0.004028688247230147,  0.0171189422210446,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -1.314043093914531,   0.2503292260922173,    1.063713867822314},
+         {-0.01660535453404476,  0.08716581674496794,  -0.07056046221092319,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.004028688247230147, 0.02114763046827474,  -0.0171189422210446,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.2503292260922173,   1.314043093914531,    -1.063713867822314},
+         {0.03747553804549731,  0.14124670932451,     -0.1787222473700073,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.009092082880433746, 0.03426840159593864,  -0.04336048447637238,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.5649516496070677,   2.129323969613816,    -2.694275619220884},
+         {0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.14124670932451,    -0.03747553804549731,  0.1787222473700073,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          -0.03426840159593864, -0.009092082880433746, 0.04336048447637238,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          -2.129323969613816,   -0.5649516496070677,   2.694275619220884},
+         {0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.08716581674496794, 0.01660535453404476,   0.07056046221092319,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          -0.02114763046827474, 0.004028688247230147,  0.0171189422210446,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          -1.314043093914531,   0.2503292260922173,    1.063713867822314},
+         {0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.01660535453404476,  0.08716581674496794,  -0.07056046221092319,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          -0.004028688247230147, 0.02114763046827474,  -0.0171189422210446,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          -0.2503292260922173,   1.314043093914531,    -1.063713867822314},
+         {-0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.03747553804549731,  0.14124670932451,     -0.1787222473700073,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          0.009092082880433746, 0.03426840159593864,  -0.04336048447637238,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          0.5649516496070677,   2.129323969613816,    -2.694275619220884},
+         {0.03707537740441567,  0.009836828929431562,  -0.04691220633384723,
+          -0.4969069448284669,  -0.1318392138482172,   0.6287461586766842,
+          -0.1602587888221346,  -0.04251981774549607,  0.2027786065676307,
+          -0.01826178961285464, -0.004845212994258729, 0.02310700260711336,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          0.07893681709986218,  0.02094349458874808,   -0.09988031168861027,
+          0.1439518606398561,   0.03819326804800073,   -0.1821451286878568,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          -0.6222337424429961,  -0.1650908853001384,   0.7873246277431345},
+         {0.02287986437375384,  -0.004358684101230264, -0.01852118027252358,
+          -0.3066499736479457,  0.05841775733230404,   0.2482322163156417,
+          -0.09889850379556206, 0.01884046728107651,   0.08005803651448555,
+          -0.01126967002942437, 0.002146906589171536,  0.009122763440252835,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          0.04871329156383876,  -0.009280030947275347, -0.03943326061656342,
+          0.08883521297337234,  -0.01692337961848306,  -0.07191183335488928,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897156,
+          -0.3839913342102204,  0.07315152293263726,   0.3108398112775831},
+         {0.004358684101230264,  -0.02287986437375384, 0.01852118027252358,
+          -0.05841775733230404,  0.3066499736479457,   -0.2482322163156417,
+          -0.01884046728107651,  0.09889850379556206,  -0.08005803651448555,
+          -0.002146906589171536, 0.01126967002942437,  -0.009122763440252835,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          0.009280030947275347,  -0.04871329156383876, 0.03943326061656342,
+          0.01692337961848306,   -0.08883521297337234, 0.07191183335488928,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897156,
+          -0.07315152293263726,  0.3839913342102204,   -0.3108398112775831},
+         {-0.009836828929431562, -0.03707537740441567, 0.04691220633384723,
+          0.1318392138482172,    0.4969069448284669,   -0.6287461586766842,
+          0.04251981774549607,   0.1602587888221346,   -0.2027786065676307,
+          0.004845212994258729,  0.01826178961285464,  -0.02310700260711336,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          -0.02094349458874808,  -0.07893681709986218, 0.09988031168861027,
+          -0.03819326804800073,  -0.1439518606398561,  0.1821451286878568,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          0.1650908853001384,    0.6222337424429961,   -0.7873246277431345},
+         {0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -0.01826178961285462, -0.004845212994258725, 0.02310700260711334,
+          0.07893681709986215,  0.02094349458874807,   -0.09988031168861021,
+          -0.496906944828467,   -0.1318392138482172,   0.6287461586766843,
+          0.03707537740441563,  0.009836828929431551,  -0.04691220633384718,
+          -0.1602587888221346,  -0.04251981774549605,  0.2027786065676306,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          0.143951860639856,    0.03819326804800069,   -0.1821451286878567,
+          -0.6222337424429958,  -0.1650908853001384,   0.7873246277431342},
+         {0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -0.01126967002942436, 0.002146906589171534,  0.009122763440252826,
+          0.04871329156383874,  -0.009280030947275343, -0.0394332606165634,
+          -0.3066499736479458,  0.05841775733230405,   0.2482322163156417,
+          0.02287986437375382,  -0.004358684101230259, -0.01852118027252356,
+          -0.09889850379556202, 0.0188404672810765,    0.08005803651448552,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897158,
+          0.08883521297337224,  -0.01692337961848304,  -0.0719118333548892,
+          -0.3839913342102202,  0.07315152293263723,   0.310839811277583},
+         {0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.002146906589171534, 0.01126967002942436,  -0.009122763440252826,
+          0.009280030947275343,  -0.04871329156383874, 0.0394332606165634,
+          -0.05841775733230405,  0.3066499736479458,   -0.2482322163156417,
+          0.004358684101230259,  -0.02287986437375382, 0.01852118027252356,
+          -0.0188404672810765,   0.09889850379556202,  -0.08005803651448552,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897158,
+          0.01692337961848304,   -0.08883521297337224, 0.0719118333548892,
+          -0.07315152293263723,  0.3839913342102202,   -0.310839811277583},
+         {-0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.004845212994258725,  0.01826178961285462,  -0.02310700260711334,
+          -0.02094349458874807,  -0.07893681709986215, 0.09988031168861021,
+          0.1318392138482172,    0.496906944828467,    -0.6287461586766843,
+          -0.009836828929431551, -0.03707537740441563, 0.04691220633384718,
+          0.04251981774549605,   0.1602587888221346,   -0.2027786065676306,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          -0.03819326804800069,  -0.143951860639856,   0.1821451286878567,
+          0.1650908853001384,    0.6222337424429958,   -0.7873246277431342},
+         {0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.03426840159593864, -0.009092082880433746, 0.04336048447637238,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -0.14124670932451,    -0.03747553804549731,  0.1787222473700073,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -2.129323969613816,   -0.5649516496070677,   2.694275619220884},
+         {0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.02114763046827474, 0.004028688247230147,  0.0171189422210446,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -0.08716581674496794, 0.01660535453404476,   0.07056046221092319,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -1.314043093914531,   0.2503292260922173,    1.063713867822314},
+         {0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.004028688247230147, 0.02114763046827474,  -0.0171189422210446,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.01660535453404476,  0.08716581674496794,  -0.07056046221092319,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.2503292260922173,   1.314043093914531,    -1.063713867822314},
+         {-0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.009092082880433746, 0.03426840159593864,  -0.04336048447637238,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.03747553804549731,  0.14124670932451,     -0.1787222473700073,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.5649516496070677,   2.129323969613816,    -2.694275619220884},
+         {-0.03426840159593864, -0.009092082880433746, 0.04336048447637238,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          0.06957225710897354,  0.01845889210918439,   -0.08803114921815793,
+          -0.14124670932451,    -0.03747553804549731,  0.1787222473700073,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          0.2701268755947555,   0.07166998829123125,   -0.3417968638859867,
+          -0.5484159040306494,  -0.1455055567279687,   0.6939214607586182,
+          -2.129323969613816,   -0.5649516496070677,   2.694275619220884},
+         {-0.02114763046827474, 0.004028688247230147,  0.0171189422210446,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          0.04293425767365656,  -0.008179107326132598, -0.03475515034752396,
+          -0.08716581674496794, 0.01660535453404476,   0.07056046221092319,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          0.1667000233038164,   -0.03175686399970774,  -0.1349431593041087,
+          -0.3384370539984426,  0.06447329330423812,   0.2739637606942045,
+          -1.314043093914531,   0.2503292260922173,    1.063713867822314},
+         {-0.004028688247230147, 0.02114763046827474,  -0.0171189422210446,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          0.008179107326132598,  -0.04293425767365656, 0.03475515034752396,
+          -0.01660535453404476,  0.08716581674496794,  -0.07056046221092319,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          0.03175686399970774,   -0.1667000233038164,  0.1349431593041087,
+          -0.06447329330423812,  0.3384370539984426,   -0.2739637606942045,
+          -0.2503292260922173,   1.314043093914531,    -1.063713867822314},
+         {0.009092082880433746, 0.03426840159593864,  -0.04336048447637238,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          -0.01845889210918439, -0.06957225710897354, 0.08803114921815793,
+          0.03747553804549731,  0.14124670932451,     -0.1787222473700073,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          -0.07166998829123125, -0.2701268755947555,  0.3417968638859867,
+          0.1455055567279687,   0.5484159040306494,   -0.6939214607586182,
+          0.5649516496070677,   2.129323969613816,    -2.694275619220884},
+         {-0.01826178961285464, -0.004845212994258729, 0.02310700260711336,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          0.07893681709986218,  0.02094349458874808,   -0.09988031168861027,
+          0.03707537740441567,  0.009836828929431562,  -0.04691220633384723,
+          -0.4969069448284669,  -0.1318392138482172,   0.6287461586766842,
+          -0.1602587888221346,  -0.04251981774549607,  0.2027786065676307,
+          0.1439518606398561,   0.03819326804800073,   -0.1821451286878568,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          -0.6222337424429961,  -0.1650908853001384,   0.7873246277431345},
+         {-0.01126967002942437, 0.002146906589171536,  0.009122763440252835,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          0.04871329156383876,  -0.009280030947275347, -0.03943326061656342,
+          0.02287986437375384,  -0.004358684101230264, -0.01852118027252358,
+          -0.3066499736479457,  0.05841775733230404,   0.2482322163156417,
+          -0.09889850379556206, 0.01884046728107651,   0.08005803651448555,
+          0.08883521297337234,  -0.01692337961848306,  -0.07191183335488928,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897156,
+          -0.3839913342102204,  0.07315152293263726,   0.3108398112775831},
+         {-0.002146906589171536, 0.01126967002942437,  -0.009122763440252835,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          0.009280030947275347,  -0.04871329156383876, 0.03943326061656342,
+          0.004358684101230264,  -0.02287986437375384, 0.01852118027252358,
+          -0.05841775733230404,  0.3066499736479457,   -0.2482322163156417,
+          -0.01884046728107651,  0.09889850379556206,  -0.08005803651448555,
+          0.01692337961848306,   -0.08883521297337234, 0.07191183335488928,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897156,
+          -0.07315152293263726,  0.3839913342102204,   -0.3108398112775831},
+         {0.004845212994258729,  0.01826178961285464,  -0.02310700260711336,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          -0.02094349458874808,  -0.07893681709986218, 0.09988031168861027,
+          -0.009836828929431562, -0.03707537740441567, 0.04691220633384723,
+          0.1318392138482172,    0.4969069448284669,   -0.6287461586766842,
+          0.04251981774549607,   0.1602587888221346,   -0.2027786065676307,
+          -0.03819326804800073,  -0.1439518606398561,  0.1821451286878568,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          0.1650908853001384,    0.6222337424429961,   -0.7873246277431345},
+         {0.1304314458191324,   0.03460603530871725,  -0.1650374811278496,
+          -0.00973179209805016, -0.0025820364011699,  0.01231382849922006,
+          0.04206579471033493,  0.0111608850756262,   -0.05322667978596114,
+          -1.748122225286523,   -0.4638113077126144,  2.211933532999137,
+          0.1304314458191322,   0.03460603530871722,  -0.1650374811278495,
+          -0.5637915779868636,  -0.149585026310495,   0.7133766042973587,
+          -0.563791577986864,   -0.1495850263104951,  0.7133766042973591,
+          0.04206579471033492,  0.0111608850756262,   -0.05322667978596111,
+          -0.1818299308887395,  -0.04824306722201751, 0.230072998110757},
+         {0.08049152832248574,   -0.01533388218792938,  -0.06515764613455635,
+          -0.006005659251642251, 0.001144096445238008,  0.004861562806404243,
+          0.02595953824685832,   -0.004945371387850415, -0.0210141668590079,
+          -1.078796824831156,    0.2055140927427526,    0.8732827320884032,
+          0.08049152832248566,   -0.01533388218792937,  -0.0651576461345563,
+          -0.3479256515368008,   0.06628090013956785,   0.2816447513972329,
+          -0.347925651536801,    0.06628090013956789,   0.2816447513972331,
+          0.02595953824685831,   -0.004945371387850413, -0.02101416685900789,
+          -0.112210433152001,    0.02137643051472094,   0.0908340026372801},
+         {0.01533388218792938,   -0.08049152832248574, 0.06515764613455635,
+          -0.001144096445238008, 0.006005659251642251, -0.004861562806404243,
+          0.004945371387850415,  -0.02595953824685832, 0.0210141668590079,
+          -0.2055140927427526,   1.078796824831156,    -0.8732827320884032,
+          0.01533388218792937,   -0.08049152832248566, 0.0651576461345563,
+          -0.06628090013956785,  0.3479256515368008,   -0.2816447513972329,
+          -0.06628090013956789,  0.347925651536801,    -0.2816447513972331,
+          0.004945371387850413,  -0.02595953824685831, 0.02101416685900789,
+          -0.02137643051472094,  0.112210433152001,    -0.0908340026372801},
+         {-0.03460603530871725, -0.1304314458191324,  0.1650374811278496,
+          0.0025820364011699,   0.00973179209805016,  -0.01231382849922006,
+          -0.0111608850756262,  -0.04206579471033493, 0.05322667978596114,
+          0.4638113077126144,   1.748122225286523,    -2.211933532999137,
+          -0.03460603530871722, -0.1304314458191322,  0.1650374811278495,
+          0.149585026310495,    0.5637915779868636,   -0.7133766042973587,
+          0.1495850263104951,   0.563791577986864,    -0.7133766042973591,
+          -0.0111608850756262,  -0.04206579471033492, 0.05322667978596111,
+          0.04824306722201751,  0.1818299308887395,   -0.230072998110757},
+         {0.03707537740441567,  0.009836828929431562,  -0.04691220633384723,
+          -0.01826178961285464, -0.004845212994258729, 0.02310700260711336,
+          0.1439518606398561,   0.03819326804800073,   -0.1821451286878568,
+          -0.4969069448284669,  -0.1318392138482172,   0.6287461586766842,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          -0.1602587888221346,  -0.04251981774549607,  0.2027786065676307,
+          0.07893681709986218,  0.02094349458874808,   -0.09988031168861027,
+          -0.6222337424429961,  -0.1650908853001384,   0.7873246277431345},
+         {0.02287986437375384,  -0.004358684101230264, -0.01852118027252358,
+          -0.01126967002942437, 0.002146906589171536,  0.009122763440252835,
+          0.08883521297337234,  -0.01692337961848306,  -0.07191183335488928,
+          -0.3066499736479457,  0.05841775733230404,   0.2482322163156417,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897156,
+          -0.09889850379556206, 0.01884046728107651,   0.08005803651448555,
+          0.04871329156383876,  -0.009280030947275347, -0.03943326061656342,
+          -0.3839913342102204,  0.07315152293263726,   0.3108398112775831},
+         {0.004358684101230264,  -0.02287986437375384, 0.01852118027252358,
+          -0.002146906589171536, 0.01126967002942437,  -0.009122763440252835,
+          0.01692337961848306,   -0.08883521297337234, 0.07191183335488928,
+          -0.05841775733230404,  0.3066499736479457,   -0.2482322163156417,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897156,
+          -0.01884046728107651,  0.09889850379556206,  -0.08005803651448555,
+          0.009280030947275347,  -0.04871329156383876, 0.03943326061656342,
+          -0.07315152293263726,  0.3839913342102204,   -0.3108398112775831},
+         {-0.009836828929431562, -0.03707537740441567, 0.04691220633384723,
+          0.004845212994258729,  0.01826178961285464,  -0.02310700260711336,
+          -0.03819326804800073,  -0.1439518606398561,  0.1821451286878568,
+          0.1318392138482172,    0.4969069448284669,   -0.6287461586766842,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          0.04251981774549607,   0.1602587888221346,   -0.2027786065676307,
+          -0.02094349458874808,  -0.07893681709986218, 0.09988031168861027,
+          0.1650908853001384,    0.6222337424429961,   -0.7873246277431345},
+         {-0.01826178961285464, -0.004845212994258729, 0.02310700260711336,
+          0.03707537740441567,  0.009836828929431562,  -0.04691220633384723,
+          0.1439518606398561,   0.03819326804800073,   -0.1821451286878568,
+          0.2447557036207828,   0.06493851592549255,   -0.3096942195462754,
+          -0.4969069448284669,  -0.1318392138482172,   0.6287461586766842,
+          -1.92933111624657,    -0.5118896007916676,   2.441220717038238,
+          0.07893681709986218,  0.02094349458874808,   -0.09988031168861027,
+          -0.1602587888221346,  -0.04251981774549607,  0.2027786065676307,
+          -0.6222337424429961,  -0.1650908853001384,   0.7873246277431345},
+         {-0.01126967002942437, 0.002146906589171536,  0.009122763440252835,
+          0.02287986437375384,  -0.004358684101230264, -0.01852118027252358,
+          0.08883521297337234,  -0.01692337961848306,  -0.07191183335488928,
+          0.1510430289747839,   -0.02877415872050639,  -0.1222688702542775,
+          -0.3066499736479457,  0.05841775733230404,   0.2482322163156417,
+          -1.190624003372309,   0.2268175120825935,    0.9638064912897156,
+          0.04871329156383876,  -0.009280030947275347, -0.03943326061656342,
+          -0.09889850379556206, 0.01884046728107651,   0.08005803651448555,
+          -0.3839913342102204,  0.07315152293263726,   0.3108398112775831},
+         {-0.002146906589171536, 0.01126967002942437,  -0.009122763440252835,
+          0.004358684101230264,  -0.02287986437375384, 0.01852118027252358,
+          0.01692337961848306,   -0.08883521297337234, 0.07191183335488928,
+          0.02877415872050639,   -0.1510430289747839,  0.1222688702542775,
+          -0.05841775733230404,  0.3066499736479457,   -0.2482322163156417,
+          -0.2268175120825935,   1.190624003372309,    -0.9638064912897156,
+          0.009280030947275347,  -0.04871329156383876, 0.03943326061656342,
+          -0.01884046728107651,  0.09889850379556206,  -0.08005803651448555,
+          -0.07315152293263726,  0.3839913342102204,   -0.3108398112775831},
+         {0.004845212994258729,  0.01826178961285464,  -0.02310700260711336,
+          -0.009836828929431562, -0.03707537740441567, 0.04691220633384723,
+          -0.03819326804800073,  -0.1439518606398561,  0.1821451286878568,
+          -0.06493851592549255,  -0.2447557036207828,  0.3096942195462754,
+          0.1318392138482172,    0.4969069448284669,   -0.6287461586766842,
+          0.5118896007916676,    1.92933111624657,     -2.441220717038238,
+          -0.02094349458874808,  -0.07893681709986218, 0.09988031168861027,
+          0.04251981774549607,   0.1602587888221346,   -0.2027786065676307,
+          0.1650908853001384,    0.6222337424429961,   -0.7873246277431345},
+         {-0.00973179209805017, -0.002582036401169903, 0.01231382849922007,
+          0.1304314458191324,   0.03460603530871725,   -0.1650374811278496,
+          0.04206579471033495,  0.01116088507562621,   -0.05322667978596116,
+          0.1304314458191324,   0.03460603530871725,   -0.1650374811278496,
+          -1.748122225286523,   -0.4638113077126143,   2.211933532999137,
+          -0.5637915779868639,  -0.1495850263104951,   0.7133766042973589,
+          0.04206579471033495,  0.01116088507562621,   -0.05322667978596116,
+          -0.5637915779868639,  -0.1495850263104951,   0.7133766042973589,
+          -0.1818299308887396,  -0.04824306722201752,  0.2300729981107571},
+         {-0.006005659251642257, 0.00114409644523801,   0.004861562806404248,
+          0.08049152832248573,   -0.01533388218792938,  -0.06515764613455635,
+          0.02595953824685833,   -0.004945371387850417, -0.02101416685900791,
+          0.08049152832248573,   -0.01533388218792938,  -0.06515764613455635,
+          -1.078796824831156,    0.2055140927427526,    0.8732827320884031,
+          -0.3479256515368009,   0.06628090013956787,   0.2816447513972331,
+          0.02595953824685833,   -0.004945371387850417, -0.02101416685900791,
+          -0.3479256515368009,   0.06628090013956787,   0.2816447513972331,
+          -0.1122104331520011,   0.02137643051472096,   0.09083400263728013},
+         {-0.00114409644523801, 0.006005659251642257, -0.004861562806404248,
+          0.01533388218792938,  -0.08049152832248573, 0.06515764613455635,
+          0.004945371387850417, -0.02595953824685833, 0.02101416685900791,
+          0.01533388218792938,  -0.08049152832248573, 0.06515764613455635,
+          -0.2055140927427526,  1.078796824831156,    -0.8732827320884031,
+          -0.06628090013956787, 0.3479256515368009,   -0.2816447513972331,
+          0.004945371387850417, -0.02595953824685833, 0.02101416685900791,
+          -0.06628090013956787, 0.3479256515368009,   -0.2816447513972331,
+          -0.02137643051472096, 0.1122104331520011,   -0.09083400263728013},
+         {0.002582036401169903, 0.00973179209805017,  -0.01231382849922007,
+          -0.03460603530871725, -0.1304314458191324,  0.1650374811278496,
+          -0.01116088507562621, -0.04206579471033495, 0.05322667978596116,
+          -0.03460603530871725, -0.1304314458191324,  0.1650374811278496,
+          0.4638113077126143,   1.748122225286523,    -2.211933532999137,
+          0.1495850263104951,   0.5637915779868639,   -0.7133766042973589,
+          -0.01116088507562621, -0.04206579471033495, 0.05322667978596116,
+          0.1495850263104951,   0.5637915779868639,   -0.7133766042973589,
+          0.04824306722201752,  0.1818299308887396,   -0.2300729981107571}}};
+    alignas(32) static const double FE29_C0_D010_Q64[1][64][27] = {
+        {{-1.748122225286523,  0.1304314458191323,    -0.5637915779868637,
+          -0.4638113077126144, 0.03460603530871722,   -0.149585026310495,
+          2.211933532999137,   -0.1650374811278495,   0.7133766042973587,
+          0.1304314458191323,  -0.009731792098050153, 0.0420657947103349,
+          0.03460603530871723, -0.002582036401169898, 0.01116088507562619,
+          -0.1650374811278495, 0.01231382849922005,   -0.05322667978596109,
+          -0.5637915779868637, 0.0420657947103349,    -0.1818299308887394,
+          -0.149585026310495,  0.01116088507562619,   -0.04824306722201748,
+          0.7133766042973588,  -0.05322667978596109,  0.2300729981107569},
+         {-0.496906944828467,   0.2447557036207829,    -1.92933111624657,
+          -0.1318392138482172,  0.06493851592549255,   -0.5118896007916676,
+          0.6287461586766842,   -0.3096942195462754,   2.441220717038238,
+          0.03707537740441563,  -0.01826178961285462,  0.143951860639856,
+          0.009836828929431551, -0.004845212994258725, 0.03819326804800069,
+          -0.04691220633384719, 0.02310700260711334,   -0.1821451286878567,
+          -0.1602587888221346,  0.07893681709986215,   -0.6222337424429958,
+          -0.04251981774549605, 0.02094349458874807,   -0.1650908853001384,
+          0.2027786065676306,   -0.09988031168861022,  0.7873246277431342},
+         {0.2447557036207829,    -0.496906944828467,   -1.92933111624657,
+          0.06493851592549255,   -0.1318392138482172,  -0.5118896007916676,
+          -0.3096942195462754,   0.6287461586766842,   2.441220717038238,
+          -0.01826178961285462,  0.03707537740441563,  0.143951860639856,
+          -0.004845212994258725, 0.009836828929431551, 0.03819326804800069,
+          0.02310700260711334,   -0.04691220633384719, -0.1821451286878567,
+          0.07893681709986215,   -0.1602587888221346,  -0.6222337424429958,
+          0.02094349458874807,   -0.04251981774549605, -0.1650908853001384,
+          -0.09988031168861022,  0.2027786065676306,   0.7873246277431342},
+         {0.1304314458191324,    -1.748122225286523,  -0.563791577986864,
+          0.03460603530871725,   -0.4638113077126143, -0.1495850263104951,
+          -0.1650374811278496,   2.211933532999137,   0.7133766042973591,
+          -0.009731792098050161, 0.1304314458191322,  0.04206579471033492,
+          -0.0025820364011699,   0.03460603530871722, 0.0111608850756262,
+          0.01231382849922006,   -0.1650374811278495, -0.05322667978596111,
+          0.04206579471033493,   -0.5637915779868636, -0.1818299308887395,
+          0.0111608850756262,    -0.149585026310495,  -0.0482430672220175,
+          -0.05322667978596114,  0.7133766042973587,  0.230072998110757},
+         {-1.078796824831156,   0.08049152832248566,   -0.3479256515368008,
+          0.2055140927427527,   -0.01533388218792937,  0.06628090013956786,
+          0.8732827320884035,   -0.0651576461345563,   0.281644751397233,
+          0.08049152832248566,  -0.006005659251642246, 0.02595953824685829,
+          -0.01533388218792937, 0.001144096445238008,  -0.00494537138785041,
+          -0.0651576461345563,  0.004861562806404238,  -0.02101416685900788,
+          -0.3479256515368008,  0.02595953824685829,   -0.112210433152001,
+          0.06628090013956786,  -0.00494537138785041,  0.02137643051472093,
+          0.2816447513972329,   -0.02101416685900788,  0.09083400263728005},
+         {-0.3066499736479458,  0.1510430289747839,    -1.190624003372309,
+          0.05841775733230405,  -0.02877415872050639,  0.2268175120825935,
+          0.2482322163156417,   -0.1222688702542775,   0.9638064912897158,
+          0.02287986437375382,  -0.01126967002942436,  0.08883521297337224,
+          -0.00435868410123026, 0.002146906589171534,  -0.01692337961848304,
+          -0.01852118027252356, 0.009122763440252825,  -0.0719118333548892,
+          -0.09889850379556202, 0.04871329156383874,   -0.3839913342102202,
+          0.0188404672810765,   -0.009280030947275343, 0.07315152293263723,
+          0.08005803651448552,  -0.0394332606165634,   0.310839811277583},
+         {0.1510430289747839,    -0.3066499736479458,  -1.190624003372309,
+          -0.02877415872050639,  0.05841775733230405,  0.2268175120825935,
+          -0.1222688702542775,   0.2482322163156417,   0.9638064912897158,
+          -0.01126967002942436,  0.02287986437375382,  0.08883521297337224,
+          0.002146906589171534,  -0.00435868410123026, -0.01692337961848304,
+          0.009122763440252825,  -0.01852118027252356, -0.0719118333548892,
+          0.04871329156383874,   -0.09889850379556202, -0.3839913342102202,
+          -0.009280030947275343, 0.0188404672810765,   0.07315152293263723,
+          -0.0394332606165634,   0.08005803651448552,  0.310839811277583},
+         {0.08049152832248574,   -1.078796824831156,   -0.3479256515368009,
+          -0.01533388218792938,  0.2055140927427526,   0.06628090013956789,
+          -0.06515764613455637,  0.8732827320884033,   0.2816447513972331,
+          -0.006005659251642251, 0.08049152832248566,  0.0259595382468583,
+          0.001144096445238009,  -0.01533388218792936, -0.004945371387850412,
+          0.004861562806404243,  -0.06515764613455628, -0.02101416685900789,
+          0.02595953824685832,   -0.3479256515368008,  -0.112210433152001,
+          -0.004945371387850415, 0.06628090013956785,  0.02137643051472094,
+          -0.0210141668590079,   0.2816447513972329,   0.09083400263728009},
+         {-0.2055140927427527,  0.01533388218792937,   -0.06628090013956786,
+          1.078796824831156,    -0.08049152832248566,  0.3479256515368008,
+          -0.8732827320884035,  0.0651576461345563,    -0.281644751397233,
+          0.01533388218792937,  -0.001144096445238008, 0.00494537138785041,
+          -0.08049152832248566, 0.006005659251642246,  -0.02595953824685829,
+          0.0651576461345563,   -0.004861562806404238, 0.02101416685900788,
+          -0.06628090013956786, 0.00494537138785041,   -0.02137643051472093,
+          0.3479256515368008,   -0.02595953824685829,  0.112210433152001,
+          -0.2816447513972329,  0.02101416685900788,   -0.09083400263728005},
+         {-0.05841775733230405, 0.02877415872050639,   -0.2268175120825935,
+          0.3066499736479458,   -0.1510430289747839,   1.190624003372309,
+          -0.2482322163156417,  0.1222688702542775,    -0.9638064912897158,
+          0.00435868410123026,  -0.002146906589171534, 0.01692337961848304,
+          -0.02287986437375382, 0.01126967002942436,   -0.08883521297337224,
+          0.01852118027252356,  -0.009122763440252825, 0.0719118333548892,
+          -0.0188404672810765,  0.009280030947275343,  -0.07315152293263723,
+          0.09889850379556202,  -0.04871329156383874,  0.3839913342102202,
+          -0.08005803651448552, 0.0394332606165634,    -0.310839811277583},
+         {0.02877415872050639,   -0.05841775733230405, -0.2268175120825935,
+          -0.1510430289747839,   0.3066499736479458,   1.190624003372309,
+          0.1222688702542775,    -0.2482322163156417,  -0.9638064912897158,
+          -0.002146906589171534, 0.00435868410123026,  0.01692337961848304,
+          0.01126967002942436,   -0.02287986437375382, -0.08883521297337224,
+          -0.009122763440252825, 0.01852118027252356,  0.0719118333548892,
+          0.009280030947275343,  -0.0188404672810765,  -0.07315152293263723,
+          -0.04871329156383874,  0.09889850379556202,  0.3839913342102202,
+          0.0394332606165634,    -0.08005803651448552, -0.310839811277583},
+         {0.01533388218792938,   -0.2055140927427526,  -0.06628090013956789,
+          -0.08049152832248574,  1.078796824831156,    0.3479256515368009,
+          0.06515764613455637,   -0.8732827320884033,  -0.2816447513972331,
+          -0.001144096445238009, 0.01533388218792936,  0.004945371387850412,
+          0.006005659251642251,  -0.08049152832248566, -0.0259595382468583,
+          -0.004861562806404243, 0.06515764613455628,  0.02101416685900789,
+          0.004945371387850415,  -0.06628090013956785, -0.02137643051472094,
+          -0.02595953824685832,  0.3479256515368008,   0.112210433152001,
+          0.0210141668590079,    -0.2816447513972329,  -0.09083400263728009},
+         {0.4638113077126144,   -0.03460603530871722, 0.149585026310495,
+          1.748122225286523,    -0.1304314458191323,  0.5637915779868637,
+          -2.211933532999137,   0.1650374811278495,   -0.7133766042973587,
+          -0.03460603530871723, 0.002582036401169898, -0.01116088507562619,
+          -0.1304314458191323,  0.009731792098050153, -0.0420657947103349,
+          0.1650374811278495,   -0.01231382849922005, 0.05322667978596109,
+          0.149585026310495,    -0.01116088507562619, 0.04824306722201748,
+          0.5637915779868637,   -0.0420657947103349,  0.1818299308887394,
+          -0.7133766042973588,  0.05322667978596109,  -0.2300729981107569},
+         {0.1318392138482172,    -0.06493851592549255, 0.5118896007916676,
+          0.496906944828467,     -0.2447557036207829,  1.92933111624657,
+          -0.6287461586766842,   0.3096942195462754,   -2.441220717038238,
+          -0.009836828929431551, 0.004845212994258725, -0.03819326804800069,
+          -0.03707537740441563,  0.01826178961285462,  -0.143951860639856,
+          0.04691220633384719,   -0.02310700260711334, 0.1821451286878567,
+          0.04251981774549605,   -0.02094349458874807, 0.1650908853001384,
+          0.1602587888221346,    -0.07893681709986215, 0.6222337424429958,
+          -0.2027786065676306,   0.09988031168861022,  -0.7873246277431342},
+         {-0.06493851592549255, 0.1318392138482172,    0.5118896007916676,
+          -0.2447557036207829,  0.496906944828467,     1.92933111624657,
+          0.3096942195462754,   -0.6287461586766842,   -2.441220717038238,
+          0.004845212994258725, -0.009836828929431551, -0.03819326804800069,
+          0.01826178961285462,  -0.03707537740441563,  -0.143951860639856,
+          -0.02310700260711334, 0.04691220633384719,   0.1821451286878567,
+          -0.02094349458874807, 0.04251981774549605,   0.1650908853001384,
+          -0.07893681709986215, 0.1602587888221346,    0.6222337424429958,
+          0.09988031168861022,  -0.2027786065676306,   -0.7873246277431342},
+         {-0.03460603530871725, 0.4638113077126143,   0.1495850263104951,
+          -0.1304314458191324,  1.748122225286523,    0.563791577986864,
+          0.1650374811278496,   -2.211933532999137,   -0.7133766042973591,
+          0.0025820364011699,   -0.03460603530871722, -0.0111608850756262,
+          0.009731792098050161, -0.1304314458191322,  -0.04206579471033492,
+          -0.01231382849922006, 0.1650374811278495,   0.05322667978596111,
+          -0.0111608850756262,  0.149585026310495,    0.0482430672220175,
+          -0.04206579471033493, 0.5637915779868636,   0.1818299308887395,
+          0.05322667978596114,  -0.7133766042973587,  -0.230072998110757},
+         {-0.496906944828467,  0.03707537740441563,   -0.1602587888221346,
+          -0.1318392138482172, 0.009836828929431551,  -0.04251981774549605,
+          0.6287461586766842,  -0.04691220633384718,  0.2027786065676306,
+          0.2447557036207828,  -0.01826178961285462,  0.07893681709986215,
+          0.06493851592549255, -0.004845212994258724, 0.02094349458874806,
+          -0.3096942195462754, 0.02310700260711334,   -0.09988031168861021,
+          -1.92933111624657,   0.143951860639856,     -0.6222337424429958,
+          -0.5118896007916676, 0.0381932680480007,    -0.1650908853001384,
+          2.441220717038238,   -0.1821451286878567,   0.7873246277431342},
+         {-0.14124670932451,    0.06957225710897355,   -0.5484159040306494,
+          -0.03747553804549731, 0.01845889210918439,   -0.1455055567279687,
+          0.1787222473700073,   -0.08803114921815793,  0.6939214607586182,
+          0.06957225710897355,  -0.03426840159593864,  0.2701268755947555,
+          0.01845889210918439,  -0.009092082880433746, 0.07166998829123125,
+          -0.08803114921815793, 0.04336048447637238,   -0.3417968638859867,
+          -0.5484159040306494,  0.2701268755947555,    -2.129323969613816,
+          -0.1455055567279688,  0.07166998829123125,   -0.5649516496070678,
+          0.6939214607586183,   -0.3417968638859867,   2.694275619220884},
+         {0.06957225710897355,   -0.14124670932451,    -0.5484159040306494,
+          0.01845889210918439,   -0.03747553804549731, -0.1455055567279687,
+          -0.08803114921815793,  0.1787222473700073,   0.6939214607586182,
+          -0.03426840159593864,  0.06957225710897355,  0.2701268755947555,
+          -0.009092082880433746, 0.01845889210918439,  0.07166998829123125,
+          0.04336048447637238,   -0.08803114921815793, -0.3417968638859867,
+          0.2701268755947555,    -0.5484159040306494,  -2.129323969613816,
+          0.07166998829123125,   -0.1455055567279688,  -0.5649516496070678,
+          -0.3417968638859867,   0.6939214607586183,   2.694275619220884},
+         {0.03707537740441567,   -0.496906944828467,  -0.1602587888221346,
+          0.00983682892943156,   -0.1318392138482172, -0.04251981774549606,
+          -0.04691220633384723,  0.6287461586766842,  0.2027786065676307,
+          -0.01826178961285464,  0.2447557036207828,  0.07893681709986218,
+          -0.004845212994258729, 0.06493851592549255, 0.02094349458874807,
+          0.02310700260711336,   -0.3096942195462754, -0.09988031168861025,
+          0.1439518606398561,    -1.92933111624657,   -0.622233742442996,
+          0.03819326804800073,   -0.5118896007916676, -0.1650908853001384,
+          -0.1821451286878568,   2.441220717038238,   0.7873246277431345},
+         {-0.3066499736479458,  0.02287986437375382,  -0.098898503795562,
+          0.05841775733230405,  -0.00435868410123026, 0.0188404672810765,
+          0.2482322163156417,   -0.01852118027252356, 0.08005803651448552,
+          0.1510430289747839,   -0.01126967002942436, 0.04871329156383874,
+          -0.02877415872050639, 0.002146906589171534, -0.009280030947275343,
+          -0.1222688702542775,  0.009122763440252826, -0.0394332606165634,
+          -1.190624003372309,   0.08883521297337224,  -0.3839913342102202,
+          0.2268175120825935,   -0.01692337961848304, 0.07315152293263723,
+          0.9638064912897158,   -0.07191183335488921, 0.310839811277583},
+         {-0.08716581674496794, 0.04293425767365656,  -0.3384370539984425,
+          0.01660535453404476,  -0.0081791073261326,  0.06447329330423812,
+          0.07056046221092319,  -0.03475515034752396, 0.2739637606942045,
+          0.04293425767365656,  -0.02114763046827474, 0.1667000233038164,
+          -0.0081791073261326,  0.004028688247230147, -0.03175686399970775,
+          -0.03475515034752396, 0.0171189422210446,   -0.1349431593041087,
+          -0.3384370539984425,  0.1667000233038164,   -1.314043093914531,
+          0.06447329330423812,  -0.03175686399970774, 0.2503292260922173,
+          0.2739637606942045,   -0.1349431593041087,  1.063713867822314},
+         {0.04293425767365656,  -0.08716581674496794, -0.3384370539984425,
+          -0.0081791073261326,  0.01660535453404476,  0.06447329330423812,
+          -0.03475515034752396, 0.07056046221092319,  0.2739637606942045,
+          -0.02114763046827474, 0.04293425767365656,  0.1667000233038164,
+          0.004028688247230147, -0.0081791073261326,  -0.03175686399970775,
+          0.0171189422210446,   -0.03475515034752396, -0.1349431593041087,
+          0.1667000233038164,   -0.3384370539984425,  -1.314043093914531,
+          -0.03175686399970774, 0.06447329330423812,  0.2503292260922173,
+          -0.1349431593041087,  0.2739637606942045,   1.063713867822314},
+         {0.02287986437375384,   -0.3066499736479457,  -0.09889850379556206,
+          -0.004358684101230264, 0.05841775733230404,  0.01884046728107651,
+          -0.01852118027252358,  0.2482322163156417,   0.08005803651448555,
+          -0.01126967002942437,  0.1510430289747839,   0.04871329156383876,
+          0.002146906589171536,  -0.02877415872050639, -0.009280030947275348,
+          0.009122763440252835,  -0.1222688702542775,  -0.03943326061656341,
+          0.08883521297337232,   -1.190624003372309,   -0.3839913342102204,
+          -0.01692337961848306,  0.2268175120825935,   0.07315152293263726,
+          -0.07191183335488927,  0.9638064912897157,   0.3108398112775831},
+         {-0.05841775733230405, 0.00435868410123026,   -0.0188404672810765,
+          0.3066499736479458,   -0.02287986437375382,  0.098898503795562,
+          -0.2482322163156417,  0.01852118027252356,   -0.08005803651448552,
+          0.02877415872050639,  -0.002146906589171534, 0.009280030947275343,
+          -0.1510430289747839,  0.01126967002942436,   -0.04871329156383874,
+          0.1222688702542775,   -0.009122763440252826, 0.0394332606165634,
+          -0.2268175120825935,  0.01692337961848304,   -0.07315152293263723,
+          1.190624003372309,    -0.08883521297337224,  0.3839913342102202,
+          -0.9638064912897158,  0.07191183335488921,   -0.310839811277583},
+         {-0.01660535453404476, 0.0081791073261326,    -0.06447329330423812,
+          0.08716581674496794,  -0.04293425767365656,  0.3384370539984425,
+          -0.07056046221092319, 0.03475515034752396,   -0.2739637606942045,
+          0.0081791073261326,   -0.004028688247230147, 0.03175686399970775,
+          -0.04293425767365656, 0.02114763046827474,   -0.1667000233038164,
+          0.03475515034752396,  -0.0171189422210446,   0.1349431593041087,
+          -0.06447329330423812, 0.03175686399970774,   -0.2503292260922173,
+          0.3384370539984425,   -0.1667000233038164,   1.314043093914531,
+          -0.2739637606942045,  0.1349431593041087,    -1.063713867822314},
+         {0.0081791073261326,    -0.01660535453404476, -0.06447329330423812,
+          -0.04293425767365656,  0.08716581674496794,  0.3384370539984425,
+          0.03475515034752396,   -0.07056046221092319, -0.2739637606942045,
+          -0.004028688247230147, 0.0081791073261326,   0.03175686399970775,
+          0.02114763046827474,   -0.04293425767365656, -0.1667000233038164,
+          -0.0171189422210446,   0.03475515034752396,  0.1349431593041087,
+          0.03175686399970774,   -0.06447329330423812, -0.2503292260922173,
+          -0.1667000233038164,   0.3384370539984425,   1.314043093914531,
+          0.1349431593041087,    -0.2739637606942045,  -1.063713867822314},
+         {0.004358684101230264,  -0.05841775733230404, -0.01884046728107651,
+          -0.02287986437375384,  0.3066499736479457,   0.09889850379556206,
+          0.01852118027252358,   -0.2482322163156417,  -0.08005803651448555,
+          -0.002146906589171536, 0.02877415872050639,  0.009280030947275348,
+          0.01126967002942437,   -0.1510430289747839,  -0.04871329156383876,
+          -0.009122763440252835, 0.1222688702542775,   0.03943326061656341,
+          0.01692337961848306,   -0.2268175120825935,  -0.07315152293263726,
+          -0.08883521297337232,  1.190624003372309,    0.3839913342102204,
+          0.07191183335488927,   -0.9638064912897157,  -0.3108398112775831},
+         {0.1318392138482172,   -0.009836828929431551, 0.04251981774549605,
+          0.496906944828467,    -0.03707537740441563,  0.1602587888221346,
+          -0.6287461586766842,  0.04691220633384718,   -0.2027786065676306,
+          -0.06493851592549255, 0.004845212994258724,  -0.02094349458874806,
+          -0.2447557036207828,  0.01826178961285462,   -0.07893681709986215,
+          0.3096942195462754,   -0.02310700260711334,  0.09988031168861021,
+          0.5118896007916676,   -0.0381932680480007,   0.1650908853001384,
+          1.92933111624657,     -0.143951860639856,    0.6222337424429958,
+          -2.441220717038238,   0.1821451286878567,    -0.7873246277431342},
+         {0.03747553804549731,  -0.01845889210918439, 0.1455055567279687,
+          0.14124670932451,     -0.06957225710897355, 0.5484159040306494,
+          -0.1787222473700073,  0.08803114921815793,  -0.6939214607586182,
+          -0.01845889210918439, 0.009092082880433746, -0.07166998829123125,
+          -0.06957225710897355, 0.03426840159593864,  -0.2701268755947555,
+          0.08803114921815793,  -0.04336048447637238, 0.3417968638859867,
+          0.1455055567279688,   -0.07166998829123125, 0.5649516496070678,
+          0.5484159040306494,   -0.2701268755947555,  2.129323969613816,
+          -0.6939214607586183,  0.3417968638859867,   -2.694275619220884},
+         {-0.01845889210918439, 0.03747553804549731,  0.1455055567279687,
+          -0.06957225710897355, 0.14124670932451,     0.5484159040306494,
+          0.08803114921815793,  -0.1787222473700073,  -0.6939214607586182,
+          0.009092082880433746, -0.01845889210918439, -0.07166998829123125,
+          0.03426840159593864,  -0.06957225710897355, -0.2701268755947555,
+          -0.04336048447637238, 0.08803114921815793,  0.3417968638859867,
+          -0.07166998829123125, 0.1455055567279688,   0.5649516496070678,
+          -0.2701268755947555,  0.5484159040306494,   2.129323969613816,
+          0.3417968638859867,   -0.6939214607586183,  -2.694275619220884},
+         {-0.00983682892943156, 0.1318392138482172,   0.04251981774549606,
+          -0.03707537740441567, 0.496906944828467,    0.1602587888221346,
+          0.04691220633384723,  -0.6287461586766842,  -0.2027786065676307,
+          0.004845212994258729, -0.06493851592549255, -0.02094349458874807,
+          0.01826178961285464,  -0.2447557036207828,  -0.07893681709986218,
+          -0.02310700260711336, 0.3096942195462754,   0.09988031168861025,
+          -0.03819326804800073, 0.5118896007916676,   0.1650908853001384,
+          -0.1439518606398561,  1.92933111624657,     0.622233742442996,
+          0.1821451286878568,   -2.441220717038238,   -0.7873246277431345},
+         {0.2447557036207828,  -0.01826178961285462,  0.07893681709986215,
+          0.06493851592549255, -0.004845212994258724, 0.02094349458874806,
+          -0.3096942195462754, 0.02310700260711334,   -0.09988031168861021,
+          -0.496906944828467,  0.03707537740441563,   -0.1602587888221346,
+          -0.1318392138482172, 0.009836828929431551,  -0.04251981774549605,
+          0.6287461586766842,  -0.04691220633384718,  0.2027786065676306,
+          -1.92933111624657,   0.143951860639856,     -0.6222337424429958,
+          -0.5118896007916676, 0.0381932680480007,    -0.1650908853001384,
+          2.441220717038238,   -0.1821451286878567,   0.7873246277431342},
+         {0.06957225710897355,  -0.03426840159593864,  0.2701268755947555,
+          0.01845889210918439,  -0.009092082880433746, 0.07166998829123125,
+          -0.08803114921815793, 0.04336048447637238,   -0.3417968638859867,
+          -0.14124670932451,    0.06957225710897355,   -0.5484159040306494,
+          -0.03747553804549731, 0.01845889210918439,   -0.1455055567279687,
+          0.1787222473700073,   -0.08803114921815793,  0.6939214607586182,
+          -0.5484159040306494,  0.2701268755947555,    -2.129323969613816,
+          -0.1455055567279688,  0.07166998829123125,   -0.5649516496070678,
+          0.6939214607586183,   -0.3417968638859867,   2.694275619220884},
+         {-0.03426840159593864,  0.06957225710897355,  0.2701268755947555,
+          -0.009092082880433746, 0.01845889210918439,  0.07166998829123125,
+          0.04336048447637238,   -0.08803114921815793, -0.3417968638859867,
+          0.06957225710897355,   -0.14124670932451,    -0.5484159040306494,
+          0.01845889210918439,   -0.03747553804549731, -0.1455055567279687,
+          -0.08803114921815793,  0.1787222473700073,   0.6939214607586182,
+          0.2701268755947555,    -0.5484159040306494,  -2.129323969613816,
+          0.07166998829123125,   -0.1455055567279688,  -0.5649516496070678,
+          -0.3417968638859867,   0.6939214607586183,   2.694275619220884},
+         {-0.01826178961285464,  0.2447557036207828,  0.07893681709986218,
+          -0.004845212994258729, 0.06493851592549255, 0.02094349458874807,
+          0.02310700260711336,   -0.3096942195462754, -0.09988031168861025,
+          0.03707537740441567,   -0.496906944828467,  -0.1602587888221346,
+          0.00983682892943156,   -0.1318392138482172, -0.04251981774549606,
+          -0.04691220633384723,  0.6287461586766842,  0.2027786065676307,
+          0.1439518606398561,    -1.92933111624657,   -0.622233742442996,
+          0.03819326804800073,   -0.5118896007916676, -0.1650908853001384,
+          -0.1821451286878568,   2.441220717038238,   0.7873246277431345},
+         {0.1510430289747839,   -0.01126967002942436, 0.04871329156383874,
+          -0.02877415872050639, 0.002146906589171534, -0.009280030947275343,
+          -0.1222688702542775,  0.009122763440252826, -0.0394332606165634,
+          -0.3066499736479458,  0.02287986437375382,  -0.098898503795562,
+          0.05841775733230405,  -0.00435868410123026, 0.0188404672810765,
+          0.2482322163156417,   -0.01852118027252356, 0.08005803651448552,
+          -1.190624003372309,   0.08883521297337224,  -0.3839913342102202,
+          0.2268175120825935,   -0.01692337961848304, 0.07315152293263723,
+          0.9638064912897158,   -0.07191183335488921, 0.310839811277583},
+         {0.04293425767365656,  -0.02114763046827474, 0.1667000233038164,
+          -0.0081791073261326,  0.004028688247230147, -0.03175686399970775,
+          -0.03475515034752396, 0.0171189422210446,   -0.1349431593041087,
+          -0.08716581674496794, 0.04293425767365656,  -0.3384370539984425,
+          0.01660535453404476,  -0.0081791073261326,  0.06447329330423812,
+          0.07056046221092319,  -0.03475515034752396, 0.2739637606942045,
+          -0.3384370539984425,  0.1667000233038164,   -1.314043093914531,
+          0.06447329330423812,  -0.03175686399970774, 0.2503292260922173,
+          0.2739637606942045,   -0.1349431593041087,  1.063713867822314},
+         {-0.02114763046827474, 0.04293425767365656,  0.1667000233038164,
+          0.004028688247230147, -0.0081791073261326,  -0.03175686399970775,
+          0.0171189422210446,   -0.03475515034752396, -0.1349431593041087,
+          0.04293425767365656,  -0.08716581674496794, -0.3384370539984425,
+          -0.0081791073261326,  0.01660535453404476,  0.06447329330423812,
+          -0.03475515034752396, 0.07056046221092319,  0.2739637606942045,
+          0.1667000233038164,   -0.3384370539984425,  -1.314043093914531,
+          -0.03175686399970774, 0.06447329330423812,  0.2503292260922173,
+          -0.1349431593041087,  0.2739637606942045,   1.063713867822314},
+         {-0.01126967002942437,  0.1510430289747839,   0.04871329156383876,
+          0.002146906589171536,  -0.02877415872050639, -0.009280030947275348,
+          0.009122763440252835,  -0.1222688702542775,  -0.03943326061656341,
+          0.02287986437375384,   -0.3066499736479457,  -0.09889850379556206,
+          -0.004358684101230264, 0.05841775733230404,  0.01884046728107651,
+          -0.01852118027252358,  0.2482322163156417,   0.08005803651448555,
+          0.08883521297337232,   -1.190624003372309,   -0.3839913342102204,
+          -0.01692337961848306,  0.2268175120825935,   0.07315152293263726,
+          -0.07191183335488927,  0.9638064912897157,   0.3108398112775831},
+         {0.02877415872050639,  -0.002146906589171534, 0.009280030947275343,
+          -0.1510430289747839,  0.01126967002942436,   -0.04871329156383874,
+          0.1222688702542775,   -0.009122763440252826, 0.0394332606165634,
+          -0.05841775733230405, 0.00435868410123026,   -0.0188404672810765,
+          0.3066499736479458,   -0.02287986437375382,  0.098898503795562,
+          -0.2482322163156417,  0.01852118027252356,   -0.08005803651448552,
+          -0.2268175120825935,  0.01692337961848304,   -0.07315152293263723,
+          1.190624003372309,    -0.08883521297337224,  0.3839913342102202,
+          -0.9638064912897158,  0.07191183335488921,   -0.310839811277583},
+         {0.0081791073261326,   -0.004028688247230147, 0.03175686399970775,
+          -0.04293425767365656, 0.02114763046827474,   -0.1667000233038164,
+          0.03475515034752396,  -0.0171189422210446,   0.1349431593041087,
+          -0.01660535453404476, 0.0081791073261326,    -0.06447329330423812,
+          0.08716581674496794,  -0.04293425767365656,  0.3384370539984425,
+          -0.07056046221092319, 0.03475515034752396,   -0.2739637606942045,
+          -0.06447329330423812, 0.03175686399970774,   -0.2503292260922173,
+          0.3384370539984425,   -0.1667000233038164,   1.314043093914531,
+          -0.2739637606942045,  0.1349431593041087,    -1.063713867822314},
+         {-0.004028688247230147, 0.0081791073261326,   0.03175686399970775,
+          0.02114763046827474,   -0.04293425767365656, -0.1667000233038164,
+          -0.0171189422210446,   0.03475515034752396,  0.1349431593041087,
+          0.0081791073261326,    -0.01660535453404476, -0.06447329330423812,
+          -0.04293425767365656,  0.08716581674496794,  0.3384370539984425,
+          0.03475515034752396,   -0.07056046221092319, -0.2739637606942045,
+          0.03175686399970774,   -0.06447329330423812, -0.2503292260922173,
+          -0.1667000233038164,   0.3384370539984425,   1.314043093914531,
+          0.1349431593041087,    -0.2739637606942045,  -1.063713867822314},
+         {-0.002146906589171536, 0.02877415872050639,  0.009280030947275348,
+          0.01126967002942437,   -0.1510430289747839,  -0.04871329156383876,
+          -0.009122763440252835, 0.1222688702542775,   0.03943326061656341,
+          0.004358684101230264,  -0.05841775733230404, -0.01884046728107651,
+          -0.02287986437375384,  0.3066499736479457,   0.09889850379556206,
+          0.01852118027252358,   -0.2482322163156417,  -0.08005803651448555,
+          0.01692337961848306,   -0.2268175120825935,  -0.07315152293263726,
+          -0.08883521297337232,  1.190624003372309,    0.3839913342102204,
+          0.07191183335488927,   -0.9638064912897157,  -0.3108398112775831},
+         {-0.06493851592549255, 0.004845212994258724,  -0.02094349458874806,
+          -0.2447557036207828,  0.01826178961285462,   -0.07893681709986215,
+          0.3096942195462754,   -0.02310700260711334,  0.09988031168861021,
+          0.1318392138482172,   -0.009836828929431551, 0.04251981774549605,
+          0.496906944828467,    -0.03707537740441563,  0.1602587888221346,
+          -0.6287461586766842,  0.04691220633384718,   -0.2027786065676306,
+          0.5118896007916676,   -0.0381932680480007,   0.1650908853001384,
+          1.92933111624657,     -0.143951860639856,    0.6222337424429958,
+          -2.441220717038238,   0.1821451286878567,    -0.7873246277431342},
+         {-0.01845889210918439, 0.009092082880433746, -0.07166998829123125,
+          -0.06957225710897355, 0.03426840159593864,  -0.2701268755947555,
+          0.08803114921815793,  -0.04336048447637238, 0.3417968638859867,
+          0.03747553804549731,  -0.01845889210918439, 0.1455055567279687,
+          0.14124670932451,     -0.06957225710897355, 0.5484159040306494,
+          -0.1787222473700073,  0.08803114921815793,  -0.6939214607586182,
+          0.1455055567279688,   -0.07166998829123125, 0.5649516496070678,
+          0.5484159040306494,   -0.2701268755947555,  2.129323969613816,
+          -0.6939214607586183,  0.3417968638859867,   -2.694275619220884},
+         {0.009092082880433746, -0.01845889210918439, -0.07166998829123125,
+          0.03426840159593864,  -0.06957225710897355, -0.2701268755947555,
+          -0.04336048447637238, 0.08803114921815793,  0.3417968638859867,
+          -0.01845889210918439, 0.03747553804549731,  0.1455055567279687,
+          -0.06957225710897355, 0.14124670932451,     0.5484159040306494,
+          0.08803114921815793,  -0.1787222473700073,  -0.6939214607586182,
+          -0.07166998829123125, 0.1455055567279688,   0.5649516496070678,
+          -0.2701268755947555,  0.5484159040306494,   2.129323969613816,
+          0.3417968638859867,   -0.6939214607586183,  -2.694275619220884},
+         {0.004845212994258729, -0.06493851592549255, -0.02094349458874807,
+          0.01826178961285464,  -0.2447557036207828,  -0.07893681709986218,
+          -0.02310700260711336, 0.3096942195462754,   0.09988031168861025,
+          -0.00983682892943156, 0.1318392138482172,   0.04251981774549606,
+          -0.03707537740441567, 0.496906944828467,    0.1602587888221346,
+          0.04691220633384723,  -0.6287461586766842,  -0.2027786065676307,
+          -0.03819326804800073, 0.5118896007916676,   0.1650908853001384,
+          -0.1439518606398561,  1.92933111624657,     0.622233742442996,
+          0.1821451286878568,   -2.441220717038238,   -0.7873246277431345},
+         {0.1304314458191324,  -0.009731792098050161, 0.04206579471033493,
+          0.03460603530871726, -0.002582036401169901, 0.0111608850756262,
+          -0.1650374811278496, 0.01231382849922006,   -0.05322667978596114,
+          -1.748122225286523,  0.1304314458191322,    -0.5637915779868636,
+          -0.4638113077126144, 0.03460603530871722,   -0.149585026310495,
+          2.211933532999137,   -0.1650374811278494,   0.7133766042973586,
+          -0.563791577986864,  0.04206579471033492,   -0.1818299308887395,
+          -0.1495850263104951, 0.0111608850756262,    -0.0482430672220175,
+          0.7133766042973591,  -0.05322667978596111,  0.230072998110757},
+         {0.03707537740441567,  -0.01826178961285464,  0.1439518606398561,
+          0.00983682892943156,  -0.004845212994258729, 0.03819326804800072,
+          -0.04691220633384723, 0.02310700260711336,   -0.1821451286878568,
+          -0.4969069448284669,  0.2447557036207828,    -1.92933111624657,
+          -0.1318392138482172,  0.06493851592549255,   -0.5118896007916676,
+          0.628746158676684,    -0.3096942195462754,   2.441220717038238,
+          -0.1602587888221347,  0.07893681709986219,   -0.6222337424429961,
+          -0.04251981774549606, 0.02094349458874807,   -0.1650908853001384,
+          0.2027786065676307,   -0.09988031168861025,  0.7873246277431345},
+         {-0.01826178961285464,  0.03707537740441567,  0.1439518606398561,
+          -0.004845212994258729, 0.00983682892943156,  0.03819326804800072,
+          0.02310700260711336,   -0.04691220633384723, -0.1821451286878568,
+          0.2447557036207828,    -0.4969069448284669,  -1.92933111624657,
+          0.06493851592549255,   -0.1318392138482172,  -0.5118896007916676,
+          -0.3096942195462754,   0.628746158676684,    2.441220717038238,
+          0.07893681709986219,   -0.1602587888221347,  -0.6222337424429961,
+          0.02094349458874807,   -0.04251981774549606, -0.1650908853001384,
+          -0.09988031168861025,  0.2027786065676307,   0.7873246277431345},
+         {-0.00973179209805017,  0.1304314458191324,  0.04206579471033495,
+          -0.002582036401169903, 0.03460603530871725, 0.01116088507562621,
+          0.01231382849922007,   -0.1650374811278496, -0.05322667978596116,
+          0.1304314458191324,    -1.748122225286523,  -0.5637915779868639,
+          0.03460603530871725,   -0.4638113077126143, -0.1495850263104951,
+          -0.1650374811278496,   2.211933532999137,   0.7133766042973589,
+          0.04206579471033495,   -0.563791577986864,  -0.1818299308887396,
+          0.01116088507562621,   -0.1495850263104951, -0.04824306722201752,
+          -0.05322667978596116,  0.7133766042973589,  0.2300729981107571},
+         {0.08049152832248574,  -0.006005659251642251, 0.02595953824685832,
+          -0.01533388218792938, 0.001144096445238009,  -0.004945371387850415,
+          -0.06515764613455635, 0.004861562806404243,  -0.0210141668590079,
+          -1.078796824831156,   0.08049152832248564,   -0.3479256515368008,
+          0.2055140927427526,   -0.01533388218792936,  0.06628090013956785,
+          0.8732827320884032,   -0.06515764613455628,  0.2816447513972329,
+          -0.3479256515368009,  0.0259595382468583,    -0.112210433152001,
+          0.06628090013956789,  -0.004945371387850413, 0.02137643051472094,
+          0.2816447513972331,   -0.02101416685900789,  0.0908340026372801},
+         {0.02287986437375384,   -0.01126967002942437,  0.08883521297337232,
+          -0.004358684101230264, 0.002146906589171536,  -0.01692337961848306,
+          -0.01852118027252358,  0.009122763440252835,  -0.07191183335488927,
+          -0.3066499736479457,   0.1510430289747839,    -1.190624003372309,
+          0.05841775733230404,   -0.02877415872050639,  0.2268175120825935,
+          0.2482322163156417,    -0.1222688702542775,   0.9638064912897156,
+          -0.09889850379556206,  0.04871329156383876,   -0.3839913342102204,
+          0.01884046728107651,   -0.009280030947275348, 0.07315152293263726,
+          0.08005803651448555,   -0.03943326061656342,  0.3108398112775831},
+         {-0.01126967002942437,  0.02287986437375384,   0.08883521297337232,
+          0.002146906589171536,  -0.004358684101230264, -0.01692337961848306,
+          0.009122763440252835,  -0.01852118027252358,  -0.07191183335488927,
+          0.1510430289747839,    -0.3066499736479457,   -1.190624003372309,
+          -0.02877415872050639,  0.05841775733230404,   0.2268175120825935,
+          -0.1222688702542775,   0.2482322163156417,    0.9638064912897156,
+          0.04871329156383876,   -0.09889850379556206,  -0.3839913342102204,
+          -0.009280030947275348, 0.01884046728107651,   0.07315152293263726,
+          -0.03943326061656342,  0.08005803651448555,   0.3108398112775831},
+         {-0.006005659251642257, 0.08049152832248573,  0.02595953824685833,
+          0.001144096445238009,  -0.01533388218792938, -0.004945371387850417,
+          0.004861562806404248,  -0.06515764613455635, -0.02101416685900791,
+          0.08049152832248573,   -1.078796824831156,   -0.3479256515368009,
+          -0.01533388218792938,  0.2055140927427526,   0.06628090013956787,
+          -0.06515764613455635,  0.8732827320884031,   0.2816447513972331,
+          0.02595953824685833,   -0.3479256515368009,  -0.1122104331520011,
+          -0.004945371387850417, 0.06628090013956787,  0.02137643051472096,
+          -0.02101416685900791,  0.2816447513972331,   0.09083400263728013},
+         {0.01533388218792938,  -0.001144096445238009, 0.004945371387850415,
+          -0.08049152832248574, 0.006005659251642251,  -0.02595953824685832,
+          0.06515764613455635,  -0.004861562806404243, 0.0210141668590079,
+          -0.2055140927427526,  0.01533388218792936,   -0.06628090013956785,
+          1.078796824831156,    -0.08049152832248564,  0.3479256515368008,
+          -0.8732827320884032,  0.06515764613455628,   -0.2816447513972329,
+          -0.06628090013956789, 0.004945371387850413,  -0.02137643051472094,
+          0.3479256515368009,   -0.0259595382468583,   0.112210433152001,
+          -0.2816447513972331,  0.02101416685900789,   -0.0908340026372801},
+         {0.004358684101230264, -0.002146906589171536, 0.01692337961848306,
+          -0.02287986437375384, 0.01126967002942437,   -0.08883521297337232,
+          0.01852118027252358,  -0.009122763440252835, 0.07191183335488927,
+          -0.05841775733230404, 0.02877415872050639,   -0.2268175120825935,
+          0.3066499736479457,   -0.1510430289747839,   1.190624003372309,
+          -0.2482322163156417,  0.1222688702542775,    -0.9638064912897156,
+          -0.01884046728107651, 0.009280030947275348,  -0.07315152293263726,
+          0.09889850379556206,  -0.04871329156383876,  0.3839913342102204,
+          -0.08005803651448555, 0.03943326061656342,   -0.3108398112775831},
+         {-0.002146906589171536, 0.004358684101230264, 0.01692337961848306,
+          0.01126967002942437,   -0.02287986437375384, -0.08883521297337232,
+          -0.009122763440252835, 0.01852118027252358,  0.07191183335488927,
+          0.02877415872050639,   -0.05841775733230404, -0.2268175120825935,
+          -0.1510430289747839,   0.3066499736479457,   1.190624003372309,
+          0.1222688702542775,    -0.2482322163156417,  -0.9638064912897156,
+          0.009280030947275348,  -0.01884046728107651, -0.07315152293263726,
+          -0.04871329156383876,  0.09889850379556206,  0.3839913342102204,
+          0.03943326061656342,   -0.08005803651448555, -0.3108398112775831},
+         {-0.001144096445238009, 0.01533388218792938,  0.004945371387850417,
+          0.006005659251642257,  -0.08049152832248573, -0.02595953824685833,
+          -0.004861562806404248, 0.06515764613455635,  0.02101416685900791,
+          0.01533388218792938,   -0.2055140927427526,  -0.06628090013956787,
+          -0.08049152832248573,  1.078796824831156,    0.3479256515368009,
+          0.06515764613455635,   -0.8732827320884031,  -0.2816447513972331,
+          0.004945371387850417,  -0.06628090013956787, -0.02137643051472096,
+          -0.02595953824685833,  0.3479256515368009,   0.1122104331520011,
+          0.02101416685900791,   -0.2816447513972331,  -0.09083400263728013},
+         {-0.03460603530871726, 0.002582036401169901, -0.0111608850756262,
+          -0.1304314458191324,  0.009731792098050161, -0.04206579471033493,
+          0.1650374811278496,   -0.01231382849922006, 0.05322667978596114,
+          0.4638113077126144,   -0.03460603530871722, 0.149585026310495,
+          1.748122225286523,    -0.1304314458191322,  0.5637915779868636,
+          -2.211933532999137,   0.1650374811278494,   -0.7133766042973586,
+          0.1495850263104951,   -0.0111608850756262,  0.0482430672220175,
+          0.563791577986864,    -0.04206579471033492, 0.1818299308887395,
+          -0.7133766042973591,  0.05322667978596111,  -0.230072998110757},
+         {-0.00983682892943156, 0.004845212994258729, -0.03819326804800072,
+          -0.03707537740441567, 0.01826178961285464,  -0.1439518606398561,
+          0.04691220633384723,  -0.02310700260711336, 0.1821451286878568,
+          0.1318392138482172,   -0.06493851592549255, 0.5118896007916676,
+          0.4969069448284669,   -0.2447557036207828,  1.92933111624657,
+          -0.628746158676684,   0.3096942195462754,   -2.441220717038238,
+          0.04251981774549606,  -0.02094349458874807, 0.1650908853001384,
+          0.1602587888221347,   -0.07893681709986219, 0.6222337424429961,
+          -0.2027786065676307,  0.09988031168861025,  -0.7873246277431345},
+         {0.004845212994258729, -0.00983682892943156, -0.03819326804800072,
+          0.01826178961285464,  -0.03707537740441567, -0.1439518606398561,
+          -0.02310700260711336, 0.04691220633384723,  0.1821451286878568,
+          -0.06493851592549255, 0.1318392138482172,   0.5118896007916676,
+          -0.2447557036207828,  0.4969069448284669,   1.92933111624657,
+          0.3096942195462754,   -0.628746158676684,   -2.441220717038238,
+          -0.02094349458874807, 0.04251981774549606,  0.1650908853001384,
+          -0.07893681709986219, 0.1602587888221347,   0.6222337424429961,
+          0.09988031168861025,  -0.2027786065676307,  -0.7873246277431345},
+         {0.002582036401169903, -0.03460603530871725, -0.01116088507562621,
+          0.00973179209805017,  -0.1304314458191324,  -0.04206579471033495,
+          -0.01231382849922007, 0.1650374811278496,   0.05322667978596116,
+          -0.03460603530871725, 0.4638113077126143,   0.1495850263104951,
+          -0.1304314458191324,  1.748122225286523,    0.5637915779868639,
+          0.1650374811278496,   -2.211933532999137,   -0.7133766042973589,
+          -0.01116088507562621, 0.1495850263104951,   0.04824306722201752,
+          -0.04206579471033495, 0.563791577986864,    0.1818299308887396,
+          0.05322667978596116,  -0.7133766042973589,  -0.2300729981107571}}};
+    alignas(32) static const double FE29_C0_D100_Q64[1][64][27] = {
+        {{-1.748122225286523,  0.1304314458191323,    -0.5637915779868637,
+          0.1304314458191323,  -0.009731792098050153, 0.0420657947103349,
+          -0.5637915779868637, 0.0420657947103349,    -0.1818299308887394,
+          -0.4638113077126144, 0.03460603530871722,   -0.149585026310495,
+          0.03460603530871723, -0.002582036401169898, 0.01116088507562619,
+          -0.149585026310495,  0.01116088507562619,   -0.04824306722201748,
+          2.211933532999137,   -0.1650374811278495,   0.7133766042973587,
+          -0.1650374811278495, 0.01231382849922005,   -0.05322667978596109,
+          0.7133766042973588,  -0.05322667978596109,  0.2300729981107569},
+         {-0.496906944828467,   0.2447557036207829,    -1.92933111624657,
+          0.03707537740441563,  -0.01826178961285462,  0.143951860639856,
+          -0.1602587888221346,  0.07893681709986215,   -0.6222337424429958,
+          -0.1318392138482172,  0.06493851592549255,   -0.5118896007916676,
+          0.009836828929431551, -0.004845212994258725, 0.03819326804800069,
+          -0.04251981774549605, 0.02094349458874807,   -0.1650908853001384,
+          0.6287461586766842,   -0.3096942195462754,   2.441220717038238,
+          -0.04691220633384719, 0.02310700260711334,   -0.1821451286878567,
+          0.2027786065676306,   -0.09988031168861022,  0.7873246277431342},
+         {0.2447557036207829,    -0.496906944828467,   -1.92933111624657,
+          -0.01826178961285462,  0.03707537740441563,  0.143951860639856,
+          0.07893681709986215,   -0.1602587888221346,  -0.6222337424429958,
+          0.06493851592549255,   -0.1318392138482172,  -0.5118896007916676,
+          -0.004845212994258725, 0.009836828929431551, 0.03819326804800069,
+          0.02094349458874807,   -0.04251981774549605, -0.1650908853001384,
+          -0.3096942195462754,   0.6287461586766842,   2.441220717038238,
+          0.02310700260711334,   -0.04691220633384719, -0.1821451286878567,
+          -0.09988031168861022,  0.2027786065676306,   0.7873246277431342},
+         {0.1304314458191324,    -1.748122225286523,  -0.563791577986864,
+          -0.009731792098050161, 0.1304314458191322,  0.04206579471033492,
+          0.04206579471033493,   -0.5637915779868636, -0.1818299308887395,
+          0.03460603530871725,   -0.4638113077126143, -0.1495850263104951,
+          -0.0025820364011699,   0.03460603530871722, 0.0111608850756262,
+          0.0111608850756262,    -0.149585026310495,  -0.0482430672220175,
+          -0.1650374811278496,   2.211933532999137,   0.7133766042973591,
+          0.01231382849922006,   -0.1650374811278495, -0.05322667978596111,
+          -0.05322667978596114,  0.7133766042973587,  0.230072998110757},
+         {-0.496906944828467,  0.03707537740441563,   -0.1602587888221346,
+          0.2447557036207828,  -0.01826178961285462,  0.07893681709986215,
+          -1.92933111624657,   0.143951860639856,     -0.6222337424429958,
+          -0.1318392138482172, 0.009836828929431551,  -0.04251981774549605,
+          0.06493851592549255, -0.004845212994258724, 0.02094349458874806,
+          -0.5118896007916676, 0.0381932680480007,    -0.1650908853001384,
+          0.6287461586766842,  -0.04691220633384718,  0.2027786065676306,
+          -0.3096942195462754, 0.02310700260711334,   -0.09988031168861021,
+          2.441220717038238,   -0.1821451286878567,   0.7873246277431342},
+         {-0.14124670932451,    0.06957225710897355,   -0.5484159040306494,
+          0.06957225710897355,  -0.03426840159593864,  0.2701268755947555,
+          -0.5484159040306494,  0.2701268755947555,    -2.129323969613816,
+          -0.03747553804549731, 0.01845889210918439,   -0.1455055567279687,
+          0.01845889210918439,  -0.009092082880433746, 0.07166998829123125,
+          -0.1455055567279688,  0.07166998829123125,   -0.5649516496070678,
+          0.1787222473700073,   -0.08803114921815793,  0.6939214607586182,
+          -0.08803114921815793, 0.04336048447637238,   -0.3417968638859867,
+          0.6939214607586183,   -0.3417968638859867,   2.694275619220884},
+         {0.06957225710897355,   -0.14124670932451,    -0.5484159040306494,
+          -0.03426840159593864,  0.06957225710897355,  0.2701268755947555,
+          0.2701268755947555,    -0.5484159040306494,  -2.129323969613816,
+          0.01845889210918439,   -0.03747553804549731, -0.1455055567279687,
+          -0.009092082880433746, 0.01845889210918439,  0.07166998829123125,
+          0.07166998829123125,   -0.1455055567279688,  -0.5649516496070678,
+          -0.08803114921815793,  0.1787222473700073,   0.6939214607586182,
+          0.04336048447637238,   -0.08803114921815793, -0.3417968638859867,
+          -0.3417968638859867,   0.6939214607586183,   2.694275619220884},
+         {0.03707537740441567,   -0.496906944828467,  -0.1602587888221346,
+          -0.01826178961285464,  0.2447557036207828,  0.07893681709986218,
+          0.1439518606398561,    -1.92933111624657,   -0.622233742442996,
+          0.00983682892943156,   -0.1318392138482172, -0.04251981774549606,
+          -0.004845212994258729, 0.06493851592549255, 0.02094349458874807,
+          0.03819326804800073,   -0.5118896007916676, -0.1650908853001384,
+          -0.04691220633384723,  0.6287461586766842,  0.2027786065676307,
+          0.02310700260711336,   -0.3096942195462754, -0.09988031168861025,
+          -0.1821451286878568,   2.441220717038238,   0.7873246277431345},
+         {0.2447557036207828,  -0.01826178961285462,  0.07893681709986215,
+          -0.496906944828467,  0.03707537740441563,   -0.1602587888221346,
+          -1.92933111624657,   0.143951860639856,     -0.6222337424429958,
+          0.06493851592549255, -0.004845212994258724, 0.02094349458874806,
+          -0.1318392138482172, 0.009836828929431551,  -0.04251981774549605,
+          -0.5118896007916676, 0.0381932680480007,    -0.1650908853001384,
+          -0.3096942195462754, 0.02310700260711334,   -0.09988031168861021,
+          0.6287461586766842,  -0.04691220633384718,  0.2027786065676306,
+          2.441220717038238,   -0.1821451286878567,   0.7873246277431342},
+         {0.06957225710897355,  -0.03426840159593864,  0.2701268755947555,
+          -0.14124670932451,    0.06957225710897355,   -0.5484159040306494,
+          -0.5484159040306494,  0.2701268755947555,    -2.129323969613816,
+          0.01845889210918439,  -0.009092082880433746, 0.07166998829123125,
+          -0.03747553804549731, 0.01845889210918439,   -0.1455055567279687,
+          -0.1455055567279688,  0.07166998829123125,   -0.5649516496070678,
+          -0.08803114921815793, 0.04336048447637238,   -0.3417968638859867,
+          0.1787222473700073,   -0.08803114921815793,  0.6939214607586182,
+          0.6939214607586183,   -0.3417968638859867,   2.694275619220884},
+         {-0.03426840159593864,  0.06957225710897355,  0.2701268755947555,
+          0.06957225710897355,   -0.14124670932451,    -0.5484159040306494,
+          0.2701268755947555,    -0.5484159040306494,  -2.129323969613816,
+          -0.009092082880433746, 0.01845889210918439,  0.07166998829123125,
+          0.01845889210918439,   -0.03747553804549731, -0.1455055567279687,
+          0.07166998829123125,   -0.1455055567279688,  -0.5649516496070678,
+          0.04336048447637238,   -0.08803114921815793, -0.3417968638859867,
+          -0.08803114921815793,  0.1787222473700073,   0.6939214607586182,
+          -0.3417968638859867,   0.6939214607586183,   2.694275619220884},
+         {-0.01826178961285464,  0.2447557036207828,  0.07893681709986218,
+          0.03707537740441567,   -0.496906944828467,  -0.1602587888221346,
+          0.1439518606398561,    -1.92933111624657,   -0.622233742442996,
+          -0.004845212994258729, 0.06493851592549255, 0.02094349458874807,
+          0.00983682892943156,   -0.1318392138482172, -0.04251981774549606,
+          0.03819326804800073,   -0.5118896007916676, -0.1650908853001384,
+          0.02310700260711336,   -0.3096942195462754, -0.09988031168861025,
+          -0.04691220633384723,  0.6287461586766842,  0.2027786065676307,
+          -0.1821451286878568,   2.441220717038238,   0.7873246277431345},
+         {0.1304314458191324,  -0.009731792098050161, 0.04206579471033493,
+          -1.748122225286523,  0.1304314458191322,    -0.5637915779868636,
+          -0.563791577986864,  0.04206579471033492,   -0.1818299308887395,
+          0.03460603530871726, -0.002582036401169901, 0.0111608850756262,
+          -0.4638113077126144, 0.03460603530871722,   -0.149585026310495,
+          -0.1495850263104951, 0.0111608850756262,    -0.0482430672220175,
+          -0.1650374811278496, 0.01231382849922006,   -0.05322667978596114,
+          2.211933532999137,   -0.1650374811278494,   0.7133766042973586,
+          0.7133766042973591,  -0.05322667978596111,  0.230072998110757},
+         {0.03707537740441567,  -0.01826178961285464,  0.1439518606398561,
+          -0.4969069448284669,  0.2447557036207828,    -1.92933111624657,
+          -0.1602587888221347,  0.07893681709986219,   -0.6222337424429961,
+          0.00983682892943156,  -0.004845212994258729, 0.03819326804800072,
+          -0.1318392138482172,  0.06493851592549255,   -0.5118896007916676,
+          -0.04251981774549606, 0.02094349458874807,   -0.1650908853001384,
+          -0.04691220633384723, 0.02310700260711336,   -0.1821451286878568,
+          0.628746158676684,    -0.3096942195462754,   2.441220717038238,
+          0.2027786065676307,   -0.09988031168861025,  0.7873246277431345},
+         {-0.01826178961285464,  0.03707537740441567,  0.1439518606398561,
+          0.2447557036207828,    -0.4969069448284669,  -1.92933111624657,
+          0.07893681709986219,   -0.1602587888221347,  -0.6222337424429961,
+          -0.004845212994258729, 0.00983682892943156,  0.03819326804800072,
+          0.06493851592549255,   -0.1318392138482172,  -0.5118896007916676,
+          0.02094349458874807,   -0.04251981774549606, -0.1650908853001384,
+          0.02310700260711336,   -0.04691220633384723, -0.1821451286878568,
+          -0.3096942195462754,   0.628746158676684,    2.441220717038238,
+          -0.09988031168861025,  0.2027786065676307,   0.7873246277431345},
+         {-0.00973179209805017,  0.1304314458191324,  0.04206579471033495,
+          0.1304314458191324,    -1.748122225286523,  -0.5637915779868639,
+          0.04206579471033495,   -0.563791577986864,  -0.1818299308887396,
+          -0.002582036401169903, 0.03460603530871725, 0.01116088507562621,
+          0.03460603530871725,   -0.4638113077126143, -0.1495850263104951,
+          0.01116088507562621,   -0.1495850263104951, -0.04824306722201752,
+          0.01231382849922007,   -0.1650374811278496, -0.05322667978596116,
+          -0.1650374811278496,   2.211933532999137,   0.7133766042973589,
+          -0.05322667978596116,  0.7133766042973589,  0.2300729981107571},
+         {-1.078796824831156,   0.08049152832248566,   -0.3479256515368008,
+          0.08049152832248566,  -0.006005659251642246, 0.02595953824685829,
+          -0.3479256515368008,  0.02595953824685829,   -0.112210433152001,
+          0.2055140927427527,   -0.01533388218792937,  0.06628090013956786,
+          -0.01533388218792937, 0.001144096445238008,  -0.00494537138785041,
+          0.06628090013956786,  -0.00494537138785041,  0.02137643051472093,
+          0.8732827320884035,   -0.0651576461345563,   0.281644751397233,
+          -0.0651576461345563,  0.004861562806404238,  -0.02101416685900788,
+          0.2816447513972329,   -0.02101416685900788,  0.09083400263728005},
+         {-0.3066499736479458,  0.1510430289747839,    -1.190624003372309,
+          0.02287986437375382,  -0.01126967002942436,  0.08883521297337224,
+          -0.09889850379556202, 0.04871329156383874,   -0.3839913342102202,
+          0.05841775733230405,  -0.02877415872050639,  0.2268175120825935,
+          -0.00435868410123026, 0.002146906589171534,  -0.01692337961848304,
+          0.0188404672810765,   -0.009280030947275343, 0.07315152293263723,
+          0.2482322163156417,   -0.1222688702542775,   0.9638064912897158,
+          -0.01852118027252356, 0.009122763440252825,  -0.0719118333548892,
+          0.08005803651448552,  -0.0394332606165634,   0.310839811277583},
+         {0.1510430289747839,    -0.3066499736479458,  -1.190624003372309,
+          -0.01126967002942436,  0.02287986437375382,  0.08883521297337224,
+          0.04871329156383874,   -0.09889850379556202, -0.3839913342102202,
+          -0.02877415872050639,  0.05841775733230405,  0.2268175120825935,
+          0.002146906589171534,  -0.00435868410123026, -0.01692337961848304,
+          -0.009280030947275343, 0.0188404672810765,   0.07315152293263723,
+          -0.1222688702542775,   0.2482322163156417,   0.9638064912897158,
+          0.009122763440252825,  -0.01852118027252356, -0.0719118333548892,
+          -0.0394332606165634,   0.08005803651448552,  0.310839811277583},
+         {0.08049152832248574,   -1.078796824831156,   -0.3479256515368009,
+          -0.006005659251642251, 0.08049152832248566,  0.0259595382468583,
+          0.02595953824685832,   -0.3479256515368008,  -0.112210433152001,
+          -0.01533388218792938,  0.2055140927427526,   0.06628090013956789,
+          0.001144096445238009,  -0.01533388218792936, -0.004945371387850412,
+          -0.004945371387850415, 0.06628090013956785,  0.02137643051472094,
+          -0.06515764613455637,  0.8732827320884033,   0.2816447513972331,
+          0.004861562806404243,  -0.06515764613455628, -0.02101416685900789,
+          -0.0210141668590079,   0.2816447513972329,   0.09083400263728009},
+         {-0.3066499736479458,  0.02287986437375382,  -0.098898503795562,
+          0.1510430289747839,   -0.01126967002942436, 0.04871329156383874,
+          -1.190624003372309,   0.08883521297337224,  -0.3839913342102202,
+          0.05841775733230405,  -0.00435868410123026, 0.0188404672810765,
+          -0.02877415872050639, 0.002146906589171534, -0.009280030947275343,
+          0.2268175120825935,   -0.01692337961848304, 0.07315152293263723,
+          0.2482322163156417,   -0.01852118027252356, 0.08005803651448552,
+          -0.1222688702542775,  0.009122763440252826, -0.0394332606165634,
+          0.9638064912897158,   -0.07191183335488921, 0.310839811277583},
+         {-0.08716581674496794, 0.04293425767365656,  -0.3384370539984425,
+          0.04293425767365656,  -0.02114763046827474, 0.1667000233038164,
+          -0.3384370539984425,  0.1667000233038164,   -1.314043093914531,
+          0.01660535453404476,  -0.0081791073261326,  0.06447329330423812,
+          -0.0081791073261326,  0.004028688247230147, -0.03175686399970775,
+          0.06447329330423812,  -0.03175686399970774, 0.2503292260922173,
+          0.07056046221092319,  -0.03475515034752396, 0.2739637606942045,
+          -0.03475515034752396, 0.0171189422210446,   -0.1349431593041087,
+          0.2739637606942045,   -0.1349431593041087,  1.063713867822314},
+         {0.04293425767365656,  -0.08716581674496794, -0.3384370539984425,
+          -0.02114763046827474, 0.04293425767365656,  0.1667000233038164,
+          0.1667000233038164,   -0.3384370539984425,  -1.314043093914531,
+          -0.0081791073261326,  0.01660535453404476,  0.06447329330423812,
+          0.004028688247230147, -0.0081791073261326,  -0.03175686399970775,
+          -0.03175686399970774, 0.06447329330423812,  0.2503292260922173,
+          -0.03475515034752396, 0.07056046221092319,  0.2739637606942045,
+          0.0171189422210446,   -0.03475515034752396, -0.1349431593041087,
+          -0.1349431593041087,  0.2739637606942045,   1.063713867822314},
+         {0.02287986437375384,   -0.3066499736479457,  -0.09889850379556206,
+          -0.01126967002942437,  0.1510430289747839,   0.04871329156383876,
+          0.08883521297337232,   -1.190624003372309,   -0.3839913342102204,
+          -0.004358684101230264, 0.05841775733230404,  0.01884046728107651,
+          0.002146906589171536,  -0.02877415872050639, -0.009280030947275348,
+          -0.01692337961848306,  0.2268175120825935,   0.07315152293263726,
+          -0.01852118027252358,  0.2482322163156417,   0.08005803651448555,
+          0.009122763440252835,  -0.1222688702542775,  -0.03943326061656341,
+          -0.07191183335488927,  0.9638064912897157,   0.3108398112775831},
+         {0.1510430289747839,   -0.01126967002942436, 0.04871329156383874,
+          -0.3066499736479458,  0.02287986437375382,  -0.098898503795562,
+          -1.190624003372309,   0.08883521297337224,  -0.3839913342102202,
+          -0.02877415872050639, 0.002146906589171534, -0.009280030947275343,
+          0.05841775733230405,  -0.00435868410123026, 0.0188404672810765,
+          0.2268175120825935,   -0.01692337961848304, 0.07315152293263723,
+          -0.1222688702542775,  0.009122763440252826, -0.0394332606165634,
+          0.2482322163156417,   -0.01852118027252356, 0.08005803651448552,
+          0.9638064912897158,   -0.07191183335488921, 0.310839811277583},
+         {0.04293425767365656,  -0.02114763046827474, 0.1667000233038164,
+          -0.08716581674496794, 0.04293425767365656,  -0.3384370539984425,
+          -0.3384370539984425,  0.1667000233038164,   -1.314043093914531,
+          -0.0081791073261326,  0.004028688247230147, -0.03175686399970775,
+          0.01660535453404476,  -0.0081791073261326,  0.06447329330423812,
+          0.06447329330423812,  -0.03175686399970774, 0.2503292260922173,
+          -0.03475515034752396, 0.0171189422210446,   -0.1349431593041087,
+          0.07056046221092319,  -0.03475515034752396, 0.2739637606942045,
+          0.2739637606942045,   -0.1349431593041087,  1.063713867822314},
+         {-0.02114763046827474, 0.04293425767365656,  0.1667000233038164,
+          0.04293425767365656,  -0.08716581674496794, -0.3384370539984425,
+          0.1667000233038164,   -0.3384370539984425,  -1.314043093914531,
+          0.004028688247230147, -0.0081791073261326,  -0.03175686399970775,
+          -0.0081791073261326,  0.01660535453404476,  0.06447329330423812,
+          -0.03175686399970774, 0.06447329330423812,  0.2503292260922173,
+          0.0171189422210446,   -0.03475515034752396, -0.1349431593041087,
+          -0.03475515034752396, 0.07056046221092319,  0.2739637606942045,
+          -0.1349431593041087,  0.2739637606942045,   1.063713867822314},
+         {-0.01126967002942437,  0.1510430289747839,   0.04871329156383876,
+          0.02287986437375384,   -0.3066499736479457,  -0.09889850379556206,
+          0.08883521297337232,   -1.190624003372309,   -0.3839913342102204,
+          0.002146906589171536,  -0.02877415872050639, -0.009280030947275348,
+          -0.004358684101230264, 0.05841775733230404,  0.01884046728107651,
+          -0.01692337961848306,  0.2268175120825935,   0.07315152293263726,
+          0.009122763440252835,  -0.1222688702542775,  -0.03943326061656341,
+          -0.01852118027252358,  0.2482322163156417,   0.08005803651448555,
+          -0.07191183335488927,  0.9638064912897157,   0.3108398112775831},
+         {0.08049152832248574,  -0.006005659251642251, 0.02595953824685832,
+          -1.078796824831156,   0.08049152832248564,   -0.3479256515368008,
+          -0.3479256515368009,  0.0259595382468583,    -0.112210433152001,
+          -0.01533388218792938, 0.001144096445238009,  -0.004945371387850415,
+          0.2055140927427526,   -0.01533388218792936,  0.06628090013956785,
+          0.06628090013956789,  -0.004945371387850413, 0.02137643051472094,
+          -0.06515764613455635, 0.004861562806404243,  -0.0210141668590079,
+          0.8732827320884032,   -0.06515764613455628,  0.2816447513972329,
+          0.2816447513972331,   -0.02101416685900789,  0.0908340026372801},
+         {0.02287986437375384,   -0.01126967002942437,  0.08883521297337232,
+          -0.3066499736479457,   0.1510430289747839,    -1.190624003372309,
+          -0.09889850379556206,  0.04871329156383876,   -0.3839913342102204,
+          -0.004358684101230264, 0.002146906589171536,  -0.01692337961848306,
+          0.05841775733230404,   -0.02877415872050639,  0.2268175120825935,
+          0.01884046728107651,   -0.009280030947275348, 0.07315152293263726,
+          -0.01852118027252358,  0.009122763440252835,  -0.07191183335488927,
+          0.2482322163156417,    -0.1222688702542775,   0.9638064912897156,
+          0.08005803651448555,   -0.03943326061656342,  0.3108398112775831},
+         {-0.01126967002942437,  0.02287986437375384,   0.08883521297337232,
+          0.1510430289747839,    -0.3066499736479457,   -1.190624003372309,
+          0.04871329156383876,   -0.09889850379556206,  -0.3839913342102204,
+          0.002146906589171536,  -0.004358684101230264, -0.01692337961848306,
+          -0.02877415872050639,  0.05841775733230404,   0.2268175120825935,
+          -0.009280030947275348, 0.01884046728107651,   0.07315152293263726,
+          0.009122763440252835,  -0.01852118027252358,  -0.07191183335488927,
+          -0.1222688702542775,   0.2482322163156417,    0.9638064912897156,
+          -0.03943326061656342,  0.08005803651448555,   0.3108398112775831},
+         {-0.006005659251642257, 0.08049152832248573,  0.02595953824685833,
+          0.08049152832248573,   -1.078796824831156,   -0.3479256515368009,
+          0.02595953824685833,   -0.3479256515368009,  -0.1122104331520011,
+          0.001144096445238009,  -0.01533388218792938, -0.004945371387850417,
+          -0.01533388218792938,  0.2055140927427526,   0.06628090013956787,
+          -0.004945371387850417, 0.06628090013956787,  0.02137643051472096,
+          0.004861562806404248,  -0.06515764613455635, -0.02101416685900791,
+          -0.06515764613455635,  0.8732827320884031,   0.2816447513972331,
+          -0.02101416685900791,  0.2816447513972331,   0.09083400263728013},
+         {-0.2055140927427527,  0.01533388218792937,   -0.06628090013956786,
+          0.01533388218792937,  -0.001144096445238008, 0.00494537138785041,
+          -0.06628090013956786, 0.00494537138785041,   -0.02137643051472093,
+          1.078796824831156,    -0.08049152832248566,  0.3479256515368008,
+          -0.08049152832248566, 0.006005659251642246,  -0.02595953824685829,
+          0.3479256515368008,   -0.02595953824685829,  0.112210433152001,
+          -0.8732827320884035,  0.0651576461345563,    -0.281644751397233,
+          0.0651576461345563,   -0.004861562806404238, 0.02101416685900788,
+          -0.2816447513972329,  0.02101416685900788,   -0.09083400263728005},
+         {-0.05841775733230405, 0.02877415872050639,   -0.2268175120825935,
+          0.00435868410123026,  -0.002146906589171534, 0.01692337961848304,
+          -0.0188404672810765,  0.009280030947275343,  -0.07315152293263723,
+          0.3066499736479458,   -0.1510430289747839,   1.190624003372309,
+          -0.02287986437375382, 0.01126967002942436,   -0.08883521297337224,
+          0.09889850379556202,  -0.04871329156383874,  0.3839913342102202,
+          -0.2482322163156417,  0.1222688702542775,    -0.9638064912897158,
+          0.01852118027252356,  -0.009122763440252825, 0.0719118333548892,
+          -0.08005803651448552, 0.0394332606165634,    -0.310839811277583},
+         {0.02877415872050639,   -0.05841775733230405, -0.2268175120825935,
+          -0.002146906589171534, 0.00435868410123026,  0.01692337961848304,
+          0.009280030947275343,  -0.0188404672810765,  -0.07315152293263723,
+          -0.1510430289747839,   0.3066499736479458,   1.190624003372309,
+          0.01126967002942436,   -0.02287986437375382, -0.08883521297337224,
+          -0.04871329156383874,  0.09889850379556202,  0.3839913342102202,
+          0.1222688702542775,    -0.2482322163156417,  -0.9638064912897158,
+          -0.009122763440252825, 0.01852118027252356,  0.0719118333548892,
+          0.0394332606165634,    -0.08005803651448552, -0.310839811277583},
+         {0.01533388218792938,   -0.2055140927427526,  -0.06628090013956789,
+          -0.001144096445238009, 0.01533388218792936,  0.004945371387850412,
+          0.004945371387850415,  -0.06628090013956785, -0.02137643051472094,
+          -0.08049152832248574,  1.078796824831156,    0.3479256515368009,
+          0.006005659251642251,  -0.08049152832248566, -0.0259595382468583,
+          -0.02595953824685832,  0.3479256515368008,   0.112210433152001,
+          0.06515764613455637,   -0.8732827320884033,  -0.2816447513972331,
+          -0.004861562806404243, 0.06515764613455628,  0.02101416685900789,
+          0.0210141668590079,    -0.2816447513972329,  -0.09083400263728009},
+         {-0.05841775733230405, 0.00435868410123026,   -0.0188404672810765,
+          0.02877415872050639,  -0.002146906589171534, 0.009280030947275343,
+          -0.2268175120825935,  0.01692337961848304,   -0.07315152293263723,
+          0.3066499736479458,   -0.02287986437375382,  0.098898503795562,
+          -0.1510430289747839,  0.01126967002942436,   -0.04871329156383874,
+          1.190624003372309,    -0.08883521297337224,  0.3839913342102202,
+          -0.2482322163156417,  0.01852118027252356,   -0.08005803651448552,
+          0.1222688702542775,   -0.009122763440252826, 0.0394332606165634,
+          -0.9638064912897158,  0.07191183335488921,   -0.310839811277583},
+         {-0.01660535453404476, 0.0081791073261326,    -0.06447329330423812,
+          0.0081791073261326,   -0.004028688247230147, 0.03175686399970775,
+          -0.06447329330423812, 0.03175686399970774,   -0.2503292260922173,
+          0.08716581674496794,  -0.04293425767365656,  0.3384370539984425,
+          -0.04293425767365656, 0.02114763046827474,   -0.1667000233038164,
+          0.3384370539984425,   -0.1667000233038164,   1.314043093914531,
+          -0.07056046221092319, 0.03475515034752396,   -0.2739637606942045,
+          0.03475515034752396,  -0.0171189422210446,   0.1349431593041087,
+          -0.2739637606942045,  0.1349431593041087,    -1.063713867822314},
+         {0.0081791073261326,    -0.01660535453404476, -0.06447329330423812,
+          -0.004028688247230147, 0.0081791073261326,   0.03175686399970775,
+          0.03175686399970774,   -0.06447329330423812, -0.2503292260922173,
+          -0.04293425767365656,  0.08716581674496794,  0.3384370539984425,
+          0.02114763046827474,   -0.04293425767365656, -0.1667000233038164,
+          -0.1667000233038164,   0.3384370539984425,   1.314043093914531,
+          0.03475515034752396,   -0.07056046221092319, -0.2739637606942045,
+          -0.0171189422210446,   0.03475515034752396,  0.1349431593041087,
+          0.1349431593041087,    -0.2739637606942045,  -1.063713867822314},
+         {0.004358684101230264,  -0.05841775733230404, -0.01884046728107651,
+          -0.002146906589171536, 0.02877415872050639,  0.009280030947275348,
+          0.01692337961848306,   -0.2268175120825935,  -0.07315152293263726,
+          -0.02287986437375384,  0.3066499736479457,   0.09889850379556206,
+          0.01126967002942437,   -0.1510430289747839,  -0.04871329156383876,
+          -0.08883521297337232,  1.190624003372309,    0.3839913342102204,
+          0.01852118027252358,   -0.2482322163156417,  -0.08005803651448555,
+          -0.009122763440252835, 0.1222688702542775,   0.03943326061656341,
+          0.07191183335488927,   -0.9638064912897157,  -0.3108398112775831},
+         {0.02877415872050639,  -0.002146906589171534, 0.009280030947275343,
+          -0.05841775733230405, 0.00435868410123026,   -0.0188404672810765,
+          -0.2268175120825935,  0.01692337961848304,   -0.07315152293263723,
+          -0.1510430289747839,  0.01126967002942436,   -0.04871329156383874,
+          0.3066499736479458,   -0.02287986437375382,  0.098898503795562,
+          1.190624003372309,    -0.08883521297337224,  0.3839913342102202,
+          0.1222688702542775,   -0.009122763440252826, 0.0394332606165634,
+          -0.2482322163156417,  0.01852118027252356,   -0.08005803651448552,
+          -0.9638064912897158,  0.07191183335488921,   -0.310839811277583},
+         {0.0081791073261326,   -0.004028688247230147, 0.03175686399970775,
+          -0.01660535453404476, 0.0081791073261326,    -0.06447329330423812,
+          -0.06447329330423812, 0.03175686399970774,   -0.2503292260922173,
+          -0.04293425767365656, 0.02114763046827474,   -0.1667000233038164,
+          0.08716581674496794,  -0.04293425767365656,  0.3384370539984425,
+          0.3384370539984425,   -0.1667000233038164,   1.314043093914531,
+          0.03475515034752396,  -0.0171189422210446,   0.1349431593041087,
+          -0.07056046221092319, 0.03475515034752396,   -0.2739637606942045,
+          -0.2739637606942045,  0.1349431593041087,    -1.063713867822314},
+         {-0.004028688247230147, 0.0081791073261326,   0.03175686399970775,
+          0.0081791073261326,    -0.01660535453404476, -0.06447329330423812,
+          0.03175686399970774,   -0.06447329330423812, -0.2503292260922173,
+          0.02114763046827474,   -0.04293425767365656, -0.1667000233038164,
+          -0.04293425767365656,  0.08716581674496794,  0.3384370539984425,
+          -0.1667000233038164,   0.3384370539984425,   1.314043093914531,
+          -0.0171189422210446,   0.03475515034752396,  0.1349431593041087,
+          0.03475515034752396,   -0.07056046221092319, -0.2739637606942045,
+          0.1349431593041087,    -0.2739637606942045,  -1.063713867822314},
+         {-0.002146906589171536, 0.02877415872050639,  0.009280030947275348,
+          0.004358684101230264,  -0.05841775733230404, -0.01884046728107651,
+          0.01692337961848306,   -0.2268175120825935,  -0.07315152293263726,
+          0.01126967002942437,   -0.1510430289747839,  -0.04871329156383876,
+          -0.02287986437375384,  0.3066499736479457,   0.09889850379556206,
+          -0.08883521297337232,  1.190624003372309,    0.3839913342102204,
+          -0.009122763440252835, 0.1222688702542775,   0.03943326061656341,
+          0.01852118027252358,   -0.2482322163156417,  -0.08005803651448555,
+          0.07191183335488927,   -0.9638064912897157,  -0.3108398112775831},
+         {0.01533388218792938,  -0.001144096445238009, 0.004945371387850415,
+          -0.2055140927427526,  0.01533388218792936,   -0.06628090013956785,
+          -0.06628090013956789, 0.004945371387850413,  -0.02137643051472094,
+          -0.08049152832248574, 0.006005659251642251,  -0.02595953824685832,
+          1.078796824831156,    -0.08049152832248564,  0.3479256515368008,
+          0.3479256515368009,   -0.0259595382468583,   0.112210433152001,
+          0.06515764613455635,  -0.004861562806404243, 0.0210141668590079,
+          -0.8732827320884032,  0.06515764613455628,   -0.2816447513972329,
+          -0.2816447513972331,  0.02101416685900789,   -0.0908340026372801},
+         {0.004358684101230264, -0.002146906589171536, 0.01692337961848306,
+          -0.05841775733230404, 0.02877415872050639,   -0.2268175120825935,
+          -0.01884046728107651, 0.009280030947275348,  -0.07315152293263726,
+          -0.02287986437375384, 0.01126967002942437,   -0.08883521297337232,
+          0.3066499736479457,   -0.1510430289747839,   1.190624003372309,
+          0.09889850379556206,  -0.04871329156383876,  0.3839913342102204,
+          0.01852118027252358,  -0.009122763440252835, 0.07191183335488927,
+          -0.2482322163156417,  0.1222688702542775,    -0.9638064912897156,
+          -0.08005803651448555, 0.03943326061656342,   -0.3108398112775831},
+         {-0.002146906589171536, 0.004358684101230264, 0.01692337961848306,
+          0.02877415872050639,   -0.05841775733230404, -0.2268175120825935,
+          0.009280030947275348,  -0.01884046728107651, -0.07315152293263726,
+          0.01126967002942437,   -0.02287986437375384, -0.08883521297337232,
+          -0.1510430289747839,   0.3066499736479457,   1.190624003372309,
+          -0.04871329156383876,  0.09889850379556206,  0.3839913342102204,
+          -0.009122763440252835, 0.01852118027252358,  0.07191183335488927,
+          0.1222688702542775,    -0.2482322163156417,  -0.9638064912897156,
+          0.03943326061656342,   -0.08005803651448555, -0.3108398112775831},
+         {-0.001144096445238009, 0.01533388218792938,  0.004945371387850417,
+          0.01533388218792938,   -0.2055140927427526,  -0.06628090013956787,
+          0.004945371387850417,  -0.06628090013956787, -0.02137643051472096,
+          0.006005659251642257,  -0.08049152832248573, -0.02595953824685833,
+          -0.08049152832248573,  1.078796824831156,    0.3479256515368009,
+          -0.02595953824685833,  0.3479256515368009,   0.1122104331520011,
+          -0.004861562806404248, 0.06515764613455635,  0.02101416685900791,
+          0.06515764613455635,   -0.8732827320884031,  -0.2816447513972331,
+          0.02101416685900791,   -0.2816447513972331,  -0.09083400263728013},
+         {0.4638113077126144,   -0.03460603530871722, 0.149585026310495,
+          -0.03460603530871723, 0.002582036401169898, -0.01116088507562619,
+          0.149585026310495,    -0.01116088507562619, 0.04824306722201748,
+          1.748122225286523,    -0.1304314458191323,  0.5637915779868637,
+          -0.1304314458191323,  0.009731792098050153, -0.0420657947103349,
+          0.5637915779868637,   -0.0420657947103349,  0.1818299308887394,
+          -2.211933532999137,   0.1650374811278495,   -0.7133766042973587,
+          0.1650374811278495,   -0.01231382849922005, 0.05322667978596109,
+          -0.7133766042973588,  0.05322667978596109,  -0.2300729981107569},
+         {0.1318392138482172,    -0.06493851592549255, 0.5118896007916676,
+          -0.009836828929431551, 0.004845212994258725, -0.03819326804800069,
+          0.04251981774549605,   -0.02094349458874807, 0.1650908853001384,
+          0.496906944828467,     -0.2447557036207829,  1.92933111624657,
+          -0.03707537740441563,  0.01826178961285462,  -0.143951860639856,
+          0.1602587888221346,    -0.07893681709986215, 0.6222337424429958,
+          -0.6287461586766842,   0.3096942195462754,   -2.441220717038238,
+          0.04691220633384719,   -0.02310700260711334, 0.1821451286878567,
+          -0.2027786065676306,   0.09988031168861022,  -0.7873246277431342},
+         {-0.06493851592549255, 0.1318392138482172,    0.5118896007916676,
+          0.004845212994258725, -0.009836828929431551, -0.03819326804800069,
+          -0.02094349458874807, 0.04251981774549605,   0.1650908853001384,
+          -0.2447557036207829,  0.496906944828467,     1.92933111624657,
+          0.01826178961285462,  -0.03707537740441563,  -0.143951860639856,
+          -0.07893681709986215, 0.1602587888221346,    0.6222337424429958,
+          0.3096942195462754,   -0.6287461586766842,   -2.441220717038238,
+          -0.02310700260711334, 0.04691220633384719,   0.1821451286878567,
+          0.09988031168861022,  -0.2027786065676306,   -0.7873246277431342},
+         {-0.03460603530871725, 0.4638113077126143,   0.1495850263104951,
+          0.0025820364011699,   -0.03460603530871722, -0.0111608850756262,
+          -0.0111608850756262,  0.149585026310495,    0.0482430672220175,
+          -0.1304314458191324,  1.748122225286523,    0.563791577986864,
+          0.009731792098050161, -0.1304314458191322,  -0.04206579471033492,
+          -0.04206579471033493, 0.5637915779868636,   0.1818299308887395,
+          0.1650374811278496,   -2.211933532999137,   -0.7133766042973591,
+          -0.01231382849922006, 0.1650374811278495,   0.05322667978596111,
+          0.05322667978596114,  -0.7133766042973587,  -0.230072998110757},
+         {0.1318392138482172,   -0.009836828929431551, 0.04251981774549605,
+          -0.06493851592549255, 0.004845212994258724,  -0.02094349458874806,
+          0.5118896007916676,   -0.0381932680480007,   0.1650908853001384,
+          0.496906944828467,    -0.03707537740441563,  0.1602587888221346,
+          -0.2447557036207828,  0.01826178961285462,   -0.07893681709986215,
+          1.92933111624657,     -0.143951860639856,    0.6222337424429958,
+          -0.6287461586766842,  0.04691220633384718,   -0.2027786065676306,
+          0.3096942195462754,   -0.02310700260711334,  0.09988031168861021,
+          -2.441220717038238,   0.1821451286878567,    -0.7873246277431342},
+         {0.03747553804549731,  -0.01845889210918439, 0.1455055567279687,
+          -0.01845889210918439, 0.009092082880433746, -0.07166998829123125,
+          0.1455055567279688,   -0.07166998829123125, 0.5649516496070678,
+          0.14124670932451,     -0.06957225710897355, 0.5484159040306494,
+          -0.06957225710897355, 0.03426840159593864,  -0.2701268755947555,
+          0.5484159040306494,   -0.2701268755947555,  2.129323969613816,
+          -0.1787222473700073,  0.08803114921815793,  -0.6939214607586182,
+          0.08803114921815793,  -0.04336048447637238, 0.3417968638859867,
+          -0.6939214607586183,  0.3417968638859867,   -2.694275619220884},
+         {-0.01845889210918439, 0.03747553804549731,  0.1455055567279687,
+          0.009092082880433746, -0.01845889210918439, -0.07166998829123125,
+          -0.07166998829123125, 0.1455055567279688,   0.5649516496070678,
+          -0.06957225710897355, 0.14124670932451,     0.5484159040306494,
+          0.03426840159593864,  -0.06957225710897355, -0.2701268755947555,
+          -0.2701268755947555,  0.5484159040306494,   2.129323969613816,
+          0.08803114921815793,  -0.1787222473700073,  -0.6939214607586182,
+          -0.04336048447637238, 0.08803114921815793,  0.3417968638859867,
+          0.3417968638859867,   -0.6939214607586183,  -2.694275619220884},
+         {-0.00983682892943156, 0.1318392138482172,   0.04251981774549606,
+          0.004845212994258729, -0.06493851592549255, -0.02094349458874807,
+          -0.03819326804800073, 0.5118896007916676,   0.1650908853001384,
+          -0.03707537740441567, 0.496906944828467,    0.1602587888221346,
+          0.01826178961285464,  -0.2447557036207828,  -0.07893681709986218,
+          -0.1439518606398561,  1.92933111624657,     0.622233742442996,
+          0.04691220633384723,  -0.6287461586766842,  -0.2027786065676307,
+          -0.02310700260711336, 0.3096942195462754,   0.09988031168861025,
+          0.1821451286878568,   -2.441220717038238,   -0.7873246277431345},
+         {-0.06493851592549255, 0.004845212994258724,  -0.02094349458874806,
+          0.1318392138482172,   -0.009836828929431551, 0.04251981774549605,
+          0.5118896007916676,   -0.0381932680480007,   0.1650908853001384,
+          -0.2447557036207828,  0.01826178961285462,   -0.07893681709986215,
+          0.496906944828467,    -0.03707537740441563,  0.1602587888221346,
+          1.92933111624657,     -0.143951860639856,    0.6222337424429958,
+          0.3096942195462754,   -0.02310700260711334,  0.09988031168861021,
+          -0.6287461586766842,  0.04691220633384718,   -0.2027786065676306,
+          -2.441220717038238,   0.1821451286878567,    -0.7873246277431342},
+         {-0.01845889210918439, 0.009092082880433746, -0.07166998829123125,
+          0.03747553804549731,  -0.01845889210918439, 0.1455055567279687,
+          0.1455055567279688,   -0.07166998829123125, 0.5649516496070678,
+          -0.06957225710897355, 0.03426840159593864,  -0.2701268755947555,
+          0.14124670932451,     -0.06957225710897355, 0.5484159040306494,
+          0.5484159040306494,   -0.2701268755947555,  2.129323969613816,
+          0.08803114921815793,  -0.04336048447637238, 0.3417968638859867,
+          -0.1787222473700073,  0.08803114921815793,  -0.6939214607586182,
+          -0.6939214607586183,  0.3417968638859867,   -2.694275619220884},
+         {0.009092082880433746, -0.01845889210918439, -0.07166998829123125,
+          -0.01845889210918439, 0.03747553804549731,  0.1455055567279687,
+          -0.07166998829123125, 0.1455055567279688,   0.5649516496070678,
+          0.03426840159593864,  -0.06957225710897355, -0.2701268755947555,
+          -0.06957225710897355, 0.14124670932451,     0.5484159040306494,
+          -0.2701268755947555,  0.5484159040306494,   2.129323969613816,
+          -0.04336048447637238, 0.08803114921815793,  0.3417968638859867,
+          0.08803114921815793,  -0.1787222473700073,  -0.6939214607586182,
+          0.3417968638859867,   -0.6939214607586183,  -2.694275619220884},
+         {0.004845212994258729, -0.06493851592549255, -0.02094349458874807,
+          -0.00983682892943156, 0.1318392138482172,   0.04251981774549606,
+          -0.03819326804800073, 0.5118896007916676,   0.1650908853001384,
+          0.01826178961285464,  -0.2447557036207828,  -0.07893681709986218,
+          -0.03707537740441567, 0.496906944828467,    0.1602587888221346,
+          -0.1439518606398561,  1.92933111624657,     0.622233742442996,
+          -0.02310700260711336, 0.3096942195462754,   0.09988031168861025,
+          0.04691220633384723,  -0.6287461586766842,  -0.2027786065676307,
+          0.1821451286878568,   -2.441220717038238,   -0.7873246277431345},
+         {-0.03460603530871726, 0.002582036401169901, -0.0111608850756262,
+          0.4638113077126144,   -0.03460603530871722, 0.149585026310495,
+          0.1495850263104951,   -0.0111608850756262,  0.0482430672220175,
+          -0.1304314458191324,  0.009731792098050161, -0.04206579471033493,
+          1.748122225286523,    -0.1304314458191322,  0.5637915779868636,
+          0.563791577986864,    -0.04206579471033492, 0.1818299308887395,
+          0.1650374811278496,   -0.01231382849922006, 0.05322667978596114,
+          -2.211933532999137,   0.1650374811278494,   -0.7133766042973586,
+          -0.7133766042973591,  0.05322667978596111,  -0.230072998110757},
+         {-0.00983682892943156, 0.004845212994258729, -0.03819326804800072,
+          0.1318392138482172,   -0.06493851592549255, 0.5118896007916676,
+          0.04251981774549606,  -0.02094349458874807, 0.1650908853001384,
+          -0.03707537740441567, 0.01826178961285464,  -0.1439518606398561,
+          0.4969069448284669,   -0.2447557036207828,  1.92933111624657,
+          0.1602587888221347,   -0.07893681709986219, 0.6222337424429961,
+          0.04691220633384723,  -0.02310700260711336, 0.1821451286878568,
+          -0.628746158676684,   0.3096942195462754,   -2.441220717038238,
+          -0.2027786065676307,  0.09988031168861025,  -0.7873246277431345},
+         {0.004845212994258729, -0.00983682892943156, -0.03819326804800072,
+          -0.06493851592549255, 0.1318392138482172,   0.5118896007916676,
+          -0.02094349458874807, 0.04251981774549606,  0.1650908853001384,
+          0.01826178961285464,  -0.03707537740441567, -0.1439518606398561,
+          -0.2447557036207828,  0.4969069448284669,   1.92933111624657,
+          -0.07893681709986219, 0.1602587888221347,   0.6222337424429961,
+          -0.02310700260711336, 0.04691220633384723,  0.1821451286878568,
+          0.3096942195462754,   -0.628746158676684,   -2.441220717038238,
+          0.09988031168861025,  -0.2027786065676307,  -0.7873246277431345},
+         {0.002582036401169903, -0.03460603530871725, -0.01116088507562621,
+          -0.03460603530871725, 0.4638113077126143,   0.1495850263104951,
+          -0.01116088507562621, 0.1495850263104951,   0.04824306722201752,
+          0.00973179209805017,  -0.1304314458191324,  -0.04206579471033495,
+          -0.1304314458191324,  1.748122225286523,    0.5637915779868639,
+          -0.04206579471033495, 0.563791577986864,    0.1818299308887396,
+          -0.01231382849922007, 0.1650374811278496,   0.05322667978596116,
+          0.1650374811278496,   -2.211933532999137,   -0.7133766042973589,
+          0.05322667978596116,  -0.7133766042973589,  -0.2300729981107571}}};
+    alignas(32) static const double FE31_C3_D001_Q64[1][64][8] = {
+        {{-0.8659570925834785, 0.8659570925834785, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.004820780989426014, 0.004820780989426014},
+         {-0.8659570925834785, 0.8659570925834785, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.004820780989426014, 0.004820780989426014},
+         {-0.8659570925834785, 0.8659570925834785, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.004820780989426014, 0.004820780989426014},
+         {-0.8659570925834785, 0.8659570925834785, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.004820780989426014, 0.004820780989426014},
+         {-0.6234718442658671, 0.6234718442658671, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.3070963115311591, 0.3070963115311591, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.06461106321354769, 0.06461106321354769, -0.8659570925834785,
+          0.8659570925834785, -0.004820780989426014, 0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.8659570925834785,
+          0.8659570925834785, -0.004820780989426014, 0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.8659570925834785,
+          0.8659570925834785, -0.004820780989426014, 0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.8659570925834785,
+          0.8659570925834785, -0.004820780989426014, 0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.6234718442658671, 0.6234718442658671, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.6234718442658671, 0.6234718442658671, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.02291316667641278, 0.02291316667641278},
+         {-0.4488872992916901, 0.4488872992916901, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.1089062557068338, 0.1089062557068338},
+         {-0.4488872992916901, 0.4488872992916901, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.1089062557068338, 0.1089062557068338},
+         {-0.4488872992916901, 0.4488872992916901, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.1089062557068338, 0.1089062557068338},
+         {-0.4488872992916901, 0.4488872992916901, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.1089062557068338, 0.1089062557068338},
+         {-0.221103222500738, 0.221103222500738, -0.4488872992916901,
+          0.4488872992916901, -0.1089062557068338, 0.1089062557068338,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.4488872992916901,
+          0.4488872992916901, -0.1089062557068338, 0.1089062557068338,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.4488872992916901,
+          0.4488872992916901, -0.1089062557068338, 0.1089062557068338,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.4488872992916901,
+          0.4488872992916901, -0.1089062557068338, 0.1089062557068338,
+          -0.221103222500738, 0.221103222500738},
+         {-0.04651867752656094, 0.04651867752656094, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.6234718442658671,
+          0.6234718442658671, -0.02291316667641278, 0.02291316667641278,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.3070963115311591, 0.3070963115311591, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.3070963115311591, 0.3070963115311591, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.04651867752656094, 0.04651867752656094},
+         {-0.221103222500738, 0.221103222500738, -0.1089062557068338,
+          0.1089062557068338, -0.4488872992916901, 0.4488872992916901,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.1089062557068338,
+          0.1089062557068338, -0.4488872992916901, 0.4488872992916901,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.1089062557068338,
+          0.1089062557068338, -0.4488872992916901, 0.4488872992916901,
+          -0.221103222500738, 0.221103222500738},
+         {-0.221103222500738, 0.221103222500738, -0.1089062557068338,
+          0.1089062557068338, -0.4488872992916901, 0.4488872992916901,
+          -0.221103222500738, 0.221103222500738},
+         {-0.1089062557068338, 0.1089062557068338, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.4488872992916901, 0.4488872992916901},
+         {-0.1089062557068338, 0.1089062557068338, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.4488872992916901, 0.4488872992916901},
+         {-0.1089062557068338, 0.1089062557068338, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.4488872992916901, 0.4488872992916901},
+         {-0.1089062557068338, 0.1089062557068338, -0.221103222500738,
+          0.221103222500738, -0.221103222500738, 0.221103222500738,
+          -0.4488872992916901, 0.4488872992916901},
+         {-0.02291316667641278, 0.02291316667641278, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.3070963115311591,
+          0.3070963115311591, -0.04651867752656094, 0.04651867752656094,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.06461106321354769, 0.06461106321354769, -0.004820780989426014,
+          0.004820780989426014, -0.8659570925834785, 0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.004820780989426014,
+          0.004820780989426014, -0.8659570925834785, 0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.004820780989426014,
+          0.004820780989426014, -0.8659570925834785, 0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.06461106321354769, 0.06461106321354769, -0.004820780989426014,
+          0.004820780989426014, -0.8659570925834785, 0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769},
+         {-0.04651867752656094, 0.04651867752656094, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.04651867752656094, 0.04651867752656094, -0.02291316667641278,
+          0.02291316667641278, -0.6234718442658671, 0.6234718442658671,
+          -0.3070963115311591, 0.3070963115311591},
+         {-0.02291316667641278, 0.02291316667641278, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.02291316667641278, 0.02291316667641278, -0.04651867752656094,
+          0.04651867752656094, -0.3070963115311591, 0.3070963115311591,
+          -0.6234718442658671, 0.6234718442658671},
+         {-0.004820780989426014, 0.004820780989426014, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.8659570925834785, 0.8659570925834785},
+         {-0.004820780989426014, 0.004820780989426014, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.8659570925834785, 0.8659570925834785},
+         {-0.004820780989426014, 0.004820780989426014, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.8659570925834785, 0.8659570925834785},
+         {-0.004820780989426014, 0.004820780989426014, -0.06461106321354769,
+          0.06461106321354769, -0.06461106321354769, 0.06461106321354769,
+          -0.8659570925834785, 0.8659570925834785}}};
+    alignas(32) static const double FE31_C3_D010_Q64[1][64][8] = {
+        {{-0.8659570925834785, -0.06461106321354769, 0.8659570925834785,
+          0.06461106321354769, -0.06461106321354769, -0.004820780989426014,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, 0.6234718442658671,
+          0.3070963115311591, -0.04651867752656094, -0.02291316667641278,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, 0.3070963115311591,
+          0.6234718442658671, -0.02291316667641278, -0.04651867752656094,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, 0.06461106321354769,
+          0.8659570925834785, -0.004820780989426014, -0.06461106321354769,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.8659570925834785, -0.06461106321354769, 0.8659570925834785,
+          0.06461106321354769, -0.06461106321354769, -0.004820780989426014,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, 0.6234718442658671,
+          0.3070963115311591, -0.04651867752656094, -0.02291316667641278,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, 0.3070963115311591,
+          0.6234718442658671, -0.02291316667641278, -0.04651867752656094,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, 0.06461106321354769,
+          0.8659570925834785, -0.004820780989426014, -0.06461106321354769,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.8659570925834785, -0.06461106321354769, 0.8659570925834785,
+          0.06461106321354769, -0.06461106321354769, -0.004820780989426014,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, 0.6234718442658671,
+          0.3070963115311591, -0.04651867752656094, -0.02291316667641278,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, 0.3070963115311591,
+          0.6234718442658671, -0.02291316667641278, -0.04651867752656094,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, 0.06461106321354769,
+          0.8659570925834785, -0.004820780989426014, -0.06461106321354769,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.8659570925834785, -0.06461106321354769, 0.8659570925834785,
+          0.06461106321354769, -0.06461106321354769, -0.004820780989426014,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, 0.6234718442658671,
+          0.3070963115311591, -0.04651867752656094, -0.02291316667641278,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, 0.3070963115311591,
+          0.6234718442658671, -0.02291316667641278, -0.04651867752656094,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, 0.06461106321354769,
+          0.8659570925834785, -0.004820780989426014, -0.06461106321354769,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.6234718442658671, -0.04651867752656094, 0.6234718442658671,
+          0.04651867752656094, -0.3070963115311591, -0.02291316667641278,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, 0.4488872992916901,
+          0.221103222500738, -0.221103222500738, -0.1089062557068338,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, 0.221103222500738,
+          0.4488872992916901, -0.1089062557068338, -0.221103222500738,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, 0.04651867752656094,
+          0.6234718442658671, -0.02291316667641278, -0.3070963115311591,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.6234718442658671, -0.04651867752656094, 0.6234718442658671,
+          0.04651867752656094, -0.3070963115311591, -0.02291316667641278,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, 0.4488872992916901,
+          0.221103222500738, -0.221103222500738, -0.1089062557068338,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, 0.221103222500738,
+          0.4488872992916901, -0.1089062557068338, -0.221103222500738,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, 0.04651867752656094,
+          0.6234718442658671, -0.02291316667641278, -0.3070963115311591,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.6234718442658671, -0.04651867752656094, 0.6234718442658671,
+          0.04651867752656094, -0.3070963115311591, -0.02291316667641278,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, 0.4488872992916901,
+          0.221103222500738, -0.221103222500738, -0.1089062557068338,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, 0.221103222500738,
+          0.4488872992916901, -0.1089062557068338, -0.221103222500738,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, 0.04651867752656094,
+          0.6234718442658671, -0.02291316667641278, -0.3070963115311591,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.6234718442658671, -0.04651867752656094, 0.6234718442658671,
+          0.04651867752656094, -0.3070963115311591, -0.02291316667641278,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, 0.4488872992916901,
+          0.221103222500738, -0.221103222500738, -0.1089062557068338,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, 0.221103222500738,
+          0.4488872992916901, -0.1089062557068338, -0.221103222500738,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, 0.04651867752656094,
+          0.6234718442658671, -0.02291316667641278, -0.3070963115311591,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.3070963115311591, -0.02291316667641278, 0.3070963115311591,
+          0.02291316667641278, -0.6234718442658671, -0.04651867752656094,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, 0.221103222500738,
+          0.1089062557068338, -0.4488872992916901, -0.221103222500738,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, 0.1089062557068338,
+          0.221103222500738, -0.221103222500738, -0.4488872992916901,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, 0.02291316667641278,
+          0.3070963115311591, -0.04651867752656094, -0.6234718442658671,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.3070963115311591, -0.02291316667641278, 0.3070963115311591,
+          0.02291316667641278, -0.6234718442658671, -0.04651867752656094,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, 0.221103222500738,
+          0.1089062557068338, -0.4488872992916901, -0.221103222500738,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, 0.1089062557068338,
+          0.221103222500738, -0.221103222500738, -0.4488872992916901,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, 0.02291316667641278,
+          0.3070963115311591, -0.04651867752656094, -0.6234718442658671,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.3070963115311591, -0.02291316667641278, 0.3070963115311591,
+          0.02291316667641278, -0.6234718442658671, -0.04651867752656094,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, 0.221103222500738,
+          0.1089062557068338, -0.4488872992916901, -0.221103222500738,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, 0.1089062557068338,
+          0.221103222500738, -0.221103222500738, -0.4488872992916901,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, 0.02291316667641278,
+          0.3070963115311591, -0.04651867752656094, -0.6234718442658671,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.3070963115311591, -0.02291316667641278, 0.3070963115311591,
+          0.02291316667641278, -0.6234718442658671, -0.04651867752656094,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, 0.221103222500738,
+          0.1089062557068338, -0.4488872992916901, -0.221103222500738,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, 0.1089062557068338,
+          0.221103222500738, -0.221103222500738, -0.4488872992916901,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, 0.02291316667641278,
+          0.3070963115311591, -0.04651867752656094, -0.6234718442658671,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.06461106321354769, -0.004820780989426014, 0.06461106321354769,
+          0.004820780989426014, -0.8659570925834785, -0.06461106321354769,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, 0.04651867752656094,
+          0.02291316667641278, -0.6234718442658671, -0.3070963115311591,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, 0.02291316667641278,
+          0.04651867752656094, -0.3070963115311591, -0.6234718442658671,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, 0.004820780989426014,
+          0.06461106321354769, -0.06461106321354769, -0.8659570925834785,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.06461106321354769, -0.004820780989426014, 0.06461106321354769,
+          0.004820780989426014, -0.8659570925834785, -0.06461106321354769,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, 0.04651867752656094,
+          0.02291316667641278, -0.6234718442658671, -0.3070963115311591,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, 0.02291316667641278,
+          0.04651867752656094, -0.3070963115311591, -0.6234718442658671,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, 0.004820780989426014,
+          0.06461106321354769, -0.06461106321354769, -0.8659570925834785,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.06461106321354769, -0.004820780989426014, 0.06461106321354769,
+          0.004820780989426014, -0.8659570925834785, -0.06461106321354769,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, 0.04651867752656094,
+          0.02291316667641278, -0.6234718442658671, -0.3070963115311591,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, 0.02291316667641278,
+          0.04651867752656094, -0.3070963115311591, -0.6234718442658671,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, 0.004820780989426014,
+          0.06461106321354769, -0.06461106321354769, -0.8659570925834785,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.06461106321354769, -0.004820780989426014, 0.06461106321354769,
+          0.004820780989426014, -0.8659570925834785, -0.06461106321354769,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, 0.04651867752656094,
+          0.02291316667641278, -0.6234718442658671, -0.3070963115311591,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, 0.02291316667641278,
+          0.04651867752656094, -0.3070963115311591, -0.6234718442658671,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, 0.004820780989426014,
+          0.06461106321354769, -0.06461106321354769, -0.8659570925834785,
+          0.06461106321354769, 0.8659570925834785}}};
+    alignas(32) static const double FE31_C3_D100_Q64[1][64][8] = {
+        {{-0.8659570925834785, -0.06461106321354769, -0.06461106321354769,
+          -0.004820780989426014, 0.8659570925834785, 0.06461106321354769,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, -0.04651867752656094,
+          -0.02291316667641278, 0.6234718442658671, 0.3070963115311591,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, -0.02291316667641278,
+          -0.04651867752656094, 0.3070963115311591, 0.6234718442658671,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, -0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769, 0.8659570925834785,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.6234718442658671, -0.04651867752656094, -0.3070963115311591,
+          -0.02291316667641278, 0.6234718442658671, 0.04651867752656094,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, -0.221103222500738,
+          -0.1089062557068338, 0.4488872992916901, 0.221103222500738,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, -0.1089062557068338,
+          -0.221103222500738, 0.221103222500738, 0.4488872992916901,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, -0.02291316667641278,
+          -0.3070963115311591, 0.04651867752656094, 0.6234718442658671,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.3070963115311591, -0.02291316667641278, -0.6234718442658671,
+          -0.04651867752656094, 0.3070963115311591, 0.02291316667641278,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, -0.4488872992916901,
+          -0.221103222500738, 0.221103222500738, 0.1089062557068338,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, -0.221103222500738,
+          -0.4488872992916901, 0.1089062557068338, 0.221103222500738,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, -0.04651867752656094,
+          -0.6234718442658671, 0.02291316667641278, 0.3070963115311591,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.06461106321354769, -0.004820780989426014, -0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769, 0.004820780989426014,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, -0.6234718442658671,
+          -0.3070963115311591, 0.04651867752656094, 0.02291316667641278,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, -0.3070963115311591,
+          -0.6234718442658671, 0.02291316667641278, 0.04651867752656094,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, -0.06461106321354769,
+          -0.8659570925834785, 0.004820780989426014, 0.06461106321354769,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.8659570925834785, -0.06461106321354769, -0.06461106321354769,
+          -0.004820780989426014, 0.8659570925834785, 0.06461106321354769,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, -0.04651867752656094,
+          -0.02291316667641278, 0.6234718442658671, 0.3070963115311591,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, -0.02291316667641278,
+          -0.04651867752656094, 0.3070963115311591, 0.6234718442658671,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, -0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769, 0.8659570925834785,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.6234718442658671, -0.04651867752656094, -0.3070963115311591,
+          -0.02291316667641278, 0.6234718442658671, 0.04651867752656094,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, -0.221103222500738,
+          -0.1089062557068338, 0.4488872992916901, 0.221103222500738,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, -0.1089062557068338,
+          -0.221103222500738, 0.221103222500738, 0.4488872992916901,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, -0.02291316667641278,
+          -0.3070963115311591, 0.04651867752656094, 0.6234718442658671,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.3070963115311591, -0.02291316667641278, -0.6234718442658671,
+          -0.04651867752656094, 0.3070963115311591, 0.02291316667641278,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, -0.4488872992916901,
+          -0.221103222500738, 0.221103222500738, 0.1089062557068338,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, -0.221103222500738,
+          -0.4488872992916901, 0.1089062557068338, 0.221103222500738,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, -0.04651867752656094,
+          -0.6234718442658671, 0.02291316667641278, 0.3070963115311591,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.06461106321354769, -0.004820780989426014, -0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769, 0.004820780989426014,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, -0.6234718442658671,
+          -0.3070963115311591, 0.04651867752656094, 0.02291316667641278,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, -0.3070963115311591,
+          -0.6234718442658671, 0.02291316667641278, 0.04651867752656094,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, -0.06461106321354769,
+          -0.8659570925834785, 0.004820780989426014, 0.06461106321354769,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.8659570925834785, -0.06461106321354769, -0.06461106321354769,
+          -0.004820780989426014, 0.8659570925834785, 0.06461106321354769,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, -0.04651867752656094,
+          -0.02291316667641278, 0.6234718442658671, 0.3070963115311591,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, -0.02291316667641278,
+          -0.04651867752656094, 0.3070963115311591, 0.6234718442658671,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, -0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769, 0.8659570925834785,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.6234718442658671, -0.04651867752656094, -0.3070963115311591,
+          -0.02291316667641278, 0.6234718442658671, 0.04651867752656094,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, -0.221103222500738,
+          -0.1089062557068338, 0.4488872992916901, 0.221103222500738,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, -0.1089062557068338,
+          -0.221103222500738, 0.221103222500738, 0.4488872992916901,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, -0.02291316667641278,
+          -0.3070963115311591, 0.04651867752656094, 0.6234718442658671,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.3070963115311591, -0.02291316667641278, -0.6234718442658671,
+          -0.04651867752656094, 0.3070963115311591, 0.02291316667641278,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, -0.4488872992916901,
+          -0.221103222500738, 0.221103222500738, 0.1089062557068338,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, -0.221103222500738,
+          -0.4488872992916901, 0.1089062557068338, 0.221103222500738,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, -0.04651867752656094,
+          -0.6234718442658671, 0.02291316667641278, 0.3070963115311591,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.06461106321354769, -0.004820780989426014, -0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769, 0.004820780989426014,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, -0.6234718442658671,
+          -0.3070963115311591, 0.04651867752656094, 0.02291316667641278,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, -0.3070963115311591,
+          -0.6234718442658671, 0.02291316667641278, 0.04651867752656094,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, -0.06461106321354769,
+          -0.8659570925834785, 0.004820780989426014, 0.06461106321354769,
+          0.06461106321354769, 0.8659570925834785},
+         {-0.8659570925834785, -0.06461106321354769, -0.06461106321354769,
+          -0.004820780989426014, 0.8659570925834785, 0.06461106321354769,
+          0.06461106321354769, 0.004820780989426014},
+         {-0.6234718442658671, -0.3070963115311591, -0.04651867752656094,
+          -0.02291316667641278, 0.6234718442658671, 0.3070963115311591,
+          0.04651867752656094, 0.02291316667641278},
+         {-0.3070963115311591, -0.6234718442658671, -0.02291316667641278,
+          -0.04651867752656094, 0.3070963115311591, 0.6234718442658671,
+          0.02291316667641278, 0.04651867752656094},
+         {-0.06461106321354769, -0.8659570925834785, -0.004820780989426014,
+          -0.06461106321354769, 0.06461106321354769, 0.8659570925834785,
+          0.004820780989426014, 0.06461106321354769},
+         {-0.6234718442658671, -0.04651867752656094, -0.3070963115311591,
+          -0.02291316667641278, 0.6234718442658671, 0.04651867752656094,
+          0.3070963115311591, 0.02291316667641278},
+         {-0.4488872992916901, -0.221103222500738, -0.221103222500738,
+          -0.1089062557068338, 0.4488872992916901, 0.221103222500738,
+          0.221103222500738, 0.1089062557068338},
+         {-0.221103222500738, -0.4488872992916901, -0.1089062557068338,
+          -0.221103222500738, 0.221103222500738, 0.4488872992916901,
+          0.1089062557068338, 0.221103222500738},
+         {-0.04651867752656094, -0.6234718442658671, -0.02291316667641278,
+          -0.3070963115311591, 0.04651867752656094, 0.6234718442658671,
+          0.02291316667641278, 0.3070963115311591},
+         {-0.3070963115311591, -0.02291316667641278, -0.6234718442658671,
+          -0.04651867752656094, 0.3070963115311591, 0.02291316667641278,
+          0.6234718442658671, 0.04651867752656094},
+         {-0.221103222500738, -0.1089062557068338, -0.4488872992916901,
+          -0.221103222500738, 0.221103222500738, 0.1089062557068338,
+          0.4488872992916901, 0.221103222500738},
+         {-0.1089062557068338, -0.221103222500738, -0.221103222500738,
+          -0.4488872992916901, 0.1089062557068338, 0.221103222500738,
+          0.221103222500738, 0.4488872992916901},
+         {-0.02291316667641278, -0.3070963115311591, -0.04651867752656094,
+          -0.6234718442658671, 0.02291316667641278, 0.3070963115311591,
+          0.04651867752656094, 0.6234718442658671},
+         {-0.06461106321354769, -0.004820780989426014, -0.8659570925834785,
+          -0.06461106321354769, 0.06461106321354769, 0.004820780989426014,
+          0.8659570925834785, 0.06461106321354769},
+         {-0.04651867752656094, -0.02291316667641278, -0.6234718442658671,
+          -0.3070963115311591, 0.04651867752656094, 0.02291316667641278,
+          0.6234718442658671, 0.3070963115311591},
+         {-0.02291316667641278, -0.04651867752656094, -0.3070963115311591,
+          -0.6234718442658671, 0.02291316667641278, 0.04651867752656094,
+          0.3070963115311591, 0.6234718442658671},
+         {-0.004820780989426014, -0.06461106321354769, -0.06461106321354769,
+          -0.8659570925834785, 0.004820780989426014, 0.06461106321354769,
+          0.06461106321354769, 0.8659570925834785}}};
+    alignas(32) static const double FE31_C3_Q64[1][64][8] = {
+        {{0.8058320946447624, 0.06012499793871617, 0.06012499793871616,
+          0.004486065274831529, 0.06012499793871616, 0.004486065274831529,
+          0.00448606527483153, 0.0003347157145944845},
+         {0.5801830443098588, 0.2857740482736197, 0.04328879995600837,
+          0.02132226325753931, 0.04328879995600837, 0.02132226325753931,
+          0.003229877570552553, 0.001590903418873461},
+         {0.2857740482736197, 0.5801830443098588, 0.02132226325753931,
+          0.04328879995600837, 0.02132226325753931, 0.04328879995600837,
+          0.001590903418873461, 0.003229877570552553},
+         {0.06012499793871617, 0.8058320946447624, 0.004486065274831529,
+          0.06012499793871616, 0.004486065274831529, 0.06012499793871616,
+          0.0003347157145944845, 0.00448606527483153},
+         {0.5801830443098587, 0.04328879995600837, 0.2857740482736197,
+          0.02132226325753932, 0.04328879995600838, 0.003229877570552553,
+          0.02132226325753932, 0.001590903418873461},
+         {0.4177202262625758, 0.2057516180032913, 0.2057516180032913,
+          0.1013446935278677, 0.03116707302911426, 0.01535160449744667,
+          0.01535160449744667, 0.007561562178966105},
+         {0.2057516180032913, 0.4177202262625758, 0.1013446935278677,
+          0.2057516180032913, 0.01535160449744667, 0.03116707302911426,
+          0.007561562178966105, 0.01535160449744667},
+         {0.04328879995600837, 0.5801830443098587, 0.02132226325753932,
+          0.2857740482736197, 0.003229877570552553, 0.04328879995600838,
+          0.001590903418873461, 0.02132226325753932},
+         {0.2857740482736197, 0.02132226325753932, 0.5801830443098587,
+          0.04328879995600837, 0.02132226325753932, 0.001590903418873461,
+          0.04328879995600838, 0.003229877570552553},
+         {0.2057516180032913, 0.1013446935278677, 0.4177202262625758,
+          0.2057516180032913, 0.01535160449744667, 0.007561562178966105,
+          0.03116707302911426, 0.01535160449744667},
+         {0.1013446935278677, 0.2057516180032913, 0.2057516180032913,
+          0.4177202262625758, 0.007561562178966105, 0.01535160449744667,
+          0.01535160449744667, 0.03116707302911426},
+         {0.02132226325753932, 0.2857740482736197, 0.04328879995600837,
+          0.5801830443098587, 0.001590903418873461, 0.02132226325753932,
+          0.003229877570552553, 0.04328879995600838},
+         {0.06012499793871616, 0.004486065274831529, 0.8058320946447624,
+          0.06012499793871617, 0.00448606527483153, 0.0003347157145944845,
+          0.06012499793871616, 0.004486065274831529},
+         {0.04328879995600837, 0.02132226325753931, 0.5801830443098588,
+          0.2857740482736197, 0.003229877570552553, 0.001590903418873461,
+          0.04328879995600837, 0.02132226325753931},
+         {0.02132226325753931, 0.04328879995600837, 0.2857740482736197,
+          0.5801830443098588, 0.001590903418873461, 0.003229877570552553,
+          0.02132226325753931, 0.04328879995600837},
+         {0.004486065274831529, 0.06012499793871616, 0.06012499793871617,
+          0.8058320946447624, 0.0003347157145944845, 0.00448606527483153,
+          0.004486065274831529, 0.06012499793871616},
+         {0.5801830443098587, 0.04328879995600837, 0.04328879995600838,
+          0.003229877570552553, 0.2857740482736197, 0.02132226325753932,
+          0.02132226325753932, 0.001590903418873461},
+         {0.4177202262625758, 0.2057516180032913, 0.03116707302911426,
+          0.01535160449744667, 0.2057516180032913, 0.1013446935278677,
+          0.01535160449744667, 0.007561562178966105},
+         {0.2057516180032913, 0.4177202262625758, 0.01535160449744667,
+          0.03116707302911426, 0.1013446935278677, 0.2057516180032913,
+          0.007561562178966105, 0.01535160449744667},
+         {0.04328879995600837, 0.5801830443098587, 0.003229877570552553,
+          0.04328879995600838, 0.02132226325753932, 0.2857740482736197,
+          0.001590903418873461, 0.02132226325753932},
+         {0.4177202262625758, 0.03116707302911426, 0.2057516180032913,
+          0.01535160449744667, 0.2057516180032913, 0.01535160449744667,
+          0.1013446935278677, 0.007561562178966105},
+         {0.3007502358784333, 0.1481370634132568, 0.1481370634132568,
+          0.07296615908748122, 0.1481370634132568, 0.07296615908748122,
+          0.07296615908748122, 0.03594009661935264},
+         {0.1481370634132568, 0.3007502358784333, 0.07296615908748122,
+          0.1481370634132568, 0.07296615908748122, 0.1481370634132568,
+          0.03594009661935264, 0.07296615908748122},
+         {0.03116707302911426, 0.4177202262625758, 0.01535160449744667,
+          0.2057516180032913, 0.01535160449744667, 0.2057516180032913,
+          0.007561562178966105, 0.1013446935278677},
+         {0.2057516180032913, 0.01535160449744667, 0.4177202262625758,
+          0.03116707302911426, 0.1013446935278677, 0.007561562178966105,
+          0.2057516180032913, 0.01535160449744667},
+         {0.1481370634132568, 0.07296615908748122, 0.3007502358784333,
+          0.1481370634132568, 0.07296615908748122, 0.03594009661935264,
+          0.1481370634132568, 0.07296615908748122},
+         {0.07296615908748122, 0.1481370634132568, 0.1481370634132568,
+          0.3007502358784333, 0.03594009661935264, 0.07296615908748122,
+          0.07296615908748122, 0.1481370634132568},
+         {0.01535160449744667, 0.2057516180032913, 0.03116707302911426,
+          0.4177202262625758, 0.007561562178966105, 0.1013446935278677,
+          0.01535160449744667, 0.2057516180032913},
+         {0.04328879995600838, 0.003229877570552553, 0.5801830443098587,
+          0.04328879995600837, 0.02132226325753932, 0.001590903418873461,
+          0.2857740482736197, 0.02132226325753932},
+         {0.03116707302911426, 0.01535160449744667, 0.4177202262625758,
+          0.2057516180032913, 0.01535160449744667, 0.007561562178966105,
+          0.2057516180032913, 0.1013446935278677},
+         {0.01535160449744667, 0.03116707302911426, 0.2057516180032913,
+          0.4177202262625758, 0.007561562178966105, 0.01535160449744667,
+          0.1013446935278677, 0.2057516180032913},
+         {0.003229877570552553, 0.04328879995600838, 0.04328879995600837,
+          0.5801830443098587, 0.001590903418873461, 0.02132226325753932,
+          0.02132226325753932, 0.2857740482736197},
+         {0.2857740482736197, 0.02132226325753932, 0.02132226325753932,
+          0.001590903418873461, 0.5801830443098587, 0.04328879995600837,
+          0.04328879995600838, 0.003229877570552553},
+         {0.2057516180032913, 0.1013446935278677, 0.01535160449744667,
+          0.007561562178966105, 0.4177202262625758, 0.2057516180032913,
+          0.03116707302911426, 0.01535160449744667},
+         {0.1013446935278677, 0.2057516180032913, 0.007561562178966105,
+          0.01535160449744667, 0.2057516180032913, 0.4177202262625758,
+          0.01535160449744667, 0.03116707302911426},
+         {0.02132226325753932, 0.2857740482736197, 0.001590903418873461,
+          0.02132226325753932, 0.04328879995600837, 0.5801830443098587,
+          0.003229877570552553, 0.04328879995600838},
+         {0.2057516180032913, 0.01535160449744667, 0.1013446935278677,
+          0.007561562178966105, 0.4177202262625758, 0.03116707302911426,
+          0.2057516180032913, 0.01535160449744667},
+         {0.1481370634132568, 0.07296615908748122, 0.07296615908748122,
+          0.03594009661935264, 0.3007502358784333, 0.1481370634132568,
+          0.1481370634132568, 0.07296615908748122},
+         {0.07296615908748122, 0.1481370634132568, 0.03594009661935264,
+          0.07296615908748122, 0.1481370634132568, 0.3007502358784333,
+          0.07296615908748122, 0.1481370634132568},
+         {0.01535160449744667, 0.2057516180032913, 0.007561562178966105,
+          0.1013446935278677, 0.03116707302911426, 0.4177202262625758,
+          0.01535160449744667, 0.2057516180032913},
+         {0.1013446935278677, 0.007561562178966105, 0.2057516180032913,
+          0.01535160449744667, 0.2057516180032913, 0.01535160449744667,
+          0.4177202262625758, 0.03116707302911426},
+         {0.07296615908748122, 0.03594009661935264, 0.1481370634132568,
+          0.07296615908748122, 0.1481370634132568, 0.07296615908748122,
+          0.3007502358784333, 0.1481370634132568},
+         {0.03594009661935264, 0.07296615908748122, 0.07296615908748122,
+          0.1481370634132568, 0.07296615908748122, 0.1481370634132568,
+          0.1481370634132568, 0.3007502358784333},
+         {0.007561562178966105, 0.1013446935278677, 0.01535160449744667,
+          0.2057516180032913, 0.01535160449744667, 0.2057516180032913,
+          0.03116707302911426, 0.4177202262625758},
+         {0.02132226325753932, 0.001590903418873461, 0.2857740482736197,
+          0.02132226325753932, 0.04328879995600838, 0.003229877570552553,
+          0.5801830443098587, 0.04328879995600837},
+         {0.01535160449744667, 0.007561562178966105, 0.2057516180032913,
+          0.1013446935278677, 0.03116707302911426, 0.01535160449744667,
+          0.4177202262625758, 0.2057516180032913},
+         {0.007561562178966105, 0.01535160449744667, 0.1013446935278677,
+          0.2057516180032913, 0.01535160449744667, 0.03116707302911426,
+          0.2057516180032913, 0.4177202262625758},
+         {0.001590903418873461, 0.02132226325753932, 0.02132226325753932,
+          0.2857740482736197, 0.003229877570552553, 0.04328879995600838,
+          0.04328879995600837, 0.5801830443098587},
+         {0.06012499793871616, 0.004486065274831529, 0.00448606527483153,
+          0.0003347157145944845, 0.8058320946447624, 0.06012499793871617,
+          0.06012499793871616, 0.004486065274831529},
+         {0.04328879995600837, 0.02132226325753931, 0.003229877570552553,
+          0.001590903418873461, 0.5801830443098588, 0.2857740482736197,
+          0.04328879995600837, 0.02132226325753931},
+         {0.02132226325753931, 0.04328879995600837, 0.001590903418873461,
+          0.003229877570552553, 0.2857740482736197, 0.5801830443098588,
+          0.02132226325753931, 0.04328879995600837},
+         {0.004486065274831529, 0.06012499793871616, 0.0003347157145944845,
+          0.00448606527483153, 0.06012499793871617, 0.8058320946447624,
+          0.004486065274831529, 0.06012499793871616},
+         {0.04328879995600838, 0.003229877570552553, 0.02132226325753932,
+          0.001590903418873461, 0.5801830443098587, 0.04328879995600837,
+          0.2857740482736197, 0.02132226325753932},
+         {0.03116707302911426, 0.01535160449744667, 0.01535160449744667,
+          0.007561562178966105, 0.4177202262625758, 0.2057516180032913,
+          0.2057516180032913, 0.1013446935278677},
+         {0.01535160449744667, 0.03116707302911426, 0.007561562178966105,
+          0.01535160449744667, 0.2057516180032913, 0.4177202262625758,
+          0.1013446935278677, 0.2057516180032913},
+         {0.003229877570552553, 0.04328879995600838, 0.001590903418873461,
+          0.02132226325753932, 0.04328879995600837, 0.5801830443098587,
+          0.02132226325753932, 0.2857740482736197},
+         {0.02132226325753932, 0.001590903418873461, 0.04328879995600838,
+          0.003229877570552553, 0.2857740482736197, 0.02132226325753932,
+          0.5801830443098587, 0.04328879995600837},
+         {0.01535160449744667, 0.007561562178966105, 0.03116707302911426,
+          0.01535160449744667, 0.2057516180032913, 0.1013446935278677,
+          0.4177202262625758, 0.2057516180032913},
+         {0.007561562178966105, 0.01535160449744667, 0.01535160449744667,
+          0.03116707302911426, 0.1013446935278677, 0.2057516180032913,
+          0.2057516180032913, 0.4177202262625758},
+         {0.001590903418873461, 0.02132226325753932, 0.003229877570552553,
+          0.04328879995600838, 0.02132226325753932, 0.2857740482736197,
+          0.04328879995600837, 0.5801830443098587},
+         {0.00448606527483153, 0.0003347157145944845, 0.06012499793871616,
+          0.004486065274831529, 0.06012499793871616, 0.004486065274831529,
+          0.8058320946447624, 0.06012499793871617},
+         {0.003229877570552553, 0.001590903418873461, 0.04328879995600837,
+          0.02132226325753931, 0.04328879995600837, 0.02132226325753931,
+          0.5801830443098588, 0.2857740482736197},
+         {0.001590903418873461, 0.003229877570552553, 0.02132226325753931,
+          0.04328879995600837, 0.02132226325753931, 0.04328879995600837,
+          0.2857740482736197, 0.5801830443098588},
+         {0.0003347157145944845, 0.00448606527483153, 0.004486065274831529,
+          0.06012499793871616, 0.004486065274831529, 0.06012499793871616,
+          0.06012499793871617, 0.8058320946447624}}};
     alignas(32) double BF0[27][27] = {};
     alignas(32) double BF1[27][27] = {};
     alignas(32) double BF2[27][27] = {};
@@ -9449,422 +11487,424 @@ return enabled;
     alignas(32) double BF7[27][27] = {};
     alignas(32) double BF8[27][27] = {};
     alignas(32) double BF9[8][8] = {};
-    for (int iq = 0; iq < 64; ++iq)
-    {
-        // Quadrature loop body setup (num_points=64)
-        // Unstructured varying computations for num_points=64
-        const double J_c4 = coordinate_dofs[1] * FE31_C3_D010_Q64[0][iq][0] + coordinate_dofs[4] * FE31_C3_D010_Q64[0][iq][1] + coordinate_dofs[7] * FE31_C3_D010_Q64[0][iq][2] + coordinate_dofs[10] * FE31_C3_D010_Q64[0][iq][3] + coordinate_dofs[13] * FE31_C3_D010_Q64[0][iq][4] + coordinate_dofs[16] * FE31_C3_D010_Q64[0][iq][5] + coordinate_dofs[19] * FE31_C3_D010_Q64[0][iq][6] + coordinate_dofs[22] * FE31_C3_D010_Q64[0][iq][7];
-        const double J_c8 = coordinate_dofs[2] * FE31_C3_D001_Q64[0][iq][0] + coordinate_dofs[5] * FE31_C3_D001_Q64[0][iq][1] + coordinate_dofs[8] * FE31_C3_D001_Q64[0][iq][2] + coordinate_dofs[11] * FE31_C3_D001_Q64[0][iq][3] + coordinate_dofs[14] * FE31_C3_D001_Q64[0][iq][4] + coordinate_dofs[17] * FE31_C3_D001_Q64[0][iq][5] + coordinate_dofs[20] * FE31_C3_D001_Q64[0][iq][6] + coordinate_dofs[23] * FE31_C3_D001_Q64[0][iq][7];
-        const double J_c5 = coordinate_dofs[1] * FE31_C3_D001_Q64[0][iq][0] + coordinate_dofs[4] * FE31_C3_D001_Q64[0][iq][1] + coordinate_dofs[7] * FE31_C3_D001_Q64[0][iq][2] + coordinate_dofs[10] * FE31_C3_D001_Q64[0][iq][3] + coordinate_dofs[13] * FE31_C3_D001_Q64[0][iq][4] + coordinate_dofs[16] * FE31_C3_D001_Q64[0][iq][5] + coordinate_dofs[19] * FE31_C3_D001_Q64[0][iq][6] + coordinate_dofs[22] * FE31_C3_D001_Q64[0][iq][7];
-        const double J_c7 = coordinate_dofs[2] * FE31_C3_D010_Q64[0][iq][0] + coordinate_dofs[5] * FE31_C3_D010_Q64[0][iq][1] + coordinate_dofs[8] * FE31_C3_D010_Q64[0][iq][2] + coordinate_dofs[11] * FE31_C3_D010_Q64[0][iq][3] + coordinate_dofs[14] * FE31_C3_D010_Q64[0][iq][4] + coordinate_dofs[17] * FE31_C3_D010_Q64[0][iq][5] + coordinate_dofs[20] * FE31_C3_D010_Q64[0][iq][6] + coordinate_dofs[23] * FE31_C3_D010_Q64[0][iq][7];
-        const double J_c0 = coordinate_dofs[0] * FE31_C3_D100_Q64[0][iq][0] + coordinate_dofs[3] * FE31_C3_D100_Q64[0][iq][1] + coordinate_dofs[6] * FE31_C3_D100_Q64[0][iq][2] + coordinate_dofs[9] * FE31_C3_D100_Q64[0][iq][3] + coordinate_dofs[12] * FE31_C3_D100_Q64[0][iq][4] + coordinate_dofs[15] * FE31_C3_D100_Q64[0][iq][5] + coordinate_dofs[18] * FE31_C3_D100_Q64[0][iq][6] + coordinate_dofs[21] * FE31_C3_D100_Q64[0][iq][7];
-        const double J_c1 = coordinate_dofs[0] * FE31_C3_D010_Q64[0][iq][0] + coordinate_dofs[3] * FE31_C3_D010_Q64[0][iq][1] + coordinate_dofs[6] * FE31_C3_D010_Q64[0][iq][2] + coordinate_dofs[9] * FE31_C3_D010_Q64[0][iq][3] + coordinate_dofs[12] * FE31_C3_D010_Q64[0][iq][4] + coordinate_dofs[15] * FE31_C3_D010_Q64[0][iq][5] + coordinate_dofs[18] * FE31_C3_D010_Q64[0][iq][6] + coordinate_dofs[21] * FE31_C3_D010_Q64[0][iq][7];
-        const double J_c6 = coordinate_dofs[2] * FE31_C3_D100_Q64[0][iq][0] + coordinate_dofs[5] * FE31_C3_D100_Q64[0][iq][1] + coordinate_dofs[8] * FE31_C3_D100_Q64[0][iq][2] + coordinate_dofs[11] * FE31_C3_D100_Q64[0][iq][3] + coordinate_dofs[14] * FE31_C3_D100_Q64[0][iq][4] + coordinate_dofs[17] * FE31_C3_D100_Q64[0][iq][5] + coordinate_dofs[20] * FE31_C3_D100_Q64[0][iq][6] + coordinate_dofs[23] * FE31_C3_D100_Q64[0][iq][7];
-        const double J_c3 = coordinate_dofs[1] * FE31_C3_D100_Q64[0][iq][0] + coordinate_dofs[4] * FE31_C3_D100_Q64[0][iq][1] + coordinate_dofs[7] * FE31_C3_D100_Q64[0][iq][2] + coordinate_dofs[10] * FE31_C3_D100_Q64[0][iq][3] + coordinate_dofs[13] * FE31_C3_D100_Q64[0][iq][4] + coordinate_dofs[16] * FE31_C3_D100_Q64[0][iq][5] + coordinate_dofs[19] * FE31_C3_D100_Q64[0][iq][6] + coordinate_dofs[22] * FE31_C3_D100_Q64[0][iq][7];
-        const double J_c2 = coordinate_dofs[0] * FE31_C3_D001_Q64[0][iq][0] + coordinate_dofs[3] * FE31_C3_D001_Q64[0][iq][1] + coordinate_dofs[6] * FE31_C3_D001_Q64[0][iq][2] + coordinate_dofs[9] * FE31_C3_D001_Q64[0][iq][3] + coordinate_dofs[12] * FE31_C3_D001_Q64[0][iq][4] + coordinate_dofs[15] * FE31_C3_D001_Q64[0][iq][5] + coordinate_dofs[18] * FE31_C3_D001_Q64[0][iq][6] + coordinate_dofs[21] * FE31_C3_D001_Q64[0][iq][7];
-        alignas(32) double sv64[80];
-        sv64[0] = J_c4 * J_c8;
-        sv64[1] = J_c5 * J_c7;
-        sv64[2] = sv64[0] + -1 * sv64[1];
-        sv64[3] = J_c0 * sv64[2];
-        sv64[4] = J_c5 * J_c6;
-        sv64[5] = J_c3 * J_c8;
-        sv64[6] = sv64[4] + -1 * sv64[5];
-        sv64[7] = J_c1 * sv64[6];
-        sv64[8] = sv64[3] + sv64[7];
-        sv64[9] = J_c3 * J_c7;
-        sv64[10] = J_c4 * J_c6;
-        sv64[11] = sv64[9] + -1 * sv64[10];
-        sv64[12] = J_c2 * sv64[11];
-        sv64[13] = sv64[8] + sv64[12];
-        sv64[14] = sv64[2] / sv64[13];
-        sv64[15] = J_c3 * (-1 * J_c8);
-        sv64[16] = sv64[4] + sv64[15];
-        sv64[17] = sv64[16] / sv64[13];
-        sv64[18] = sv64[11] / sv64[13];
-        sv64[19] = sv64[14] * sv64[14];
-        sv64[20] = sv64[14] * sv64[17];
-        sv64[21] = sv64[18] * sv64[14];
-        sv64[22] = sv64[17] * sv64[17];
-        sv64[23] = sv64[18] * sv64[17];
-        sv64[24] = sv64[18] * sv64[18];
-        sv64[25] = J_c2 * J_c7;
-        sv64[26] = J_c8 * (-1 * J_c1);
-        sv64[27] = sv64[25] + sv64[26];
-        sv64[28] = sv64[27] / sv64[13];
-        sv64[29] = J_c0 * J_c8;
-        sv64[30] = J_c6 * (-1 * J_c2);
-        sv64[31] = sv64[29] + sv64[30];
-        sv64[32] = sv64[31] / sv64[13];
-        sv64[33] = J_c1 * J_c6;
-        sv64[34] = J_c0 * J_c7;
-        sv64[35] = sv64[33] + -1 * sv64[34];
-        sv64[36] = sv64[35] / sv64[13];
-        sv64[37] = sv64[28] * sv64[28];
-        sv64[38] = sv64[28] * sv64[32];
-        sv64[39] = sv64[28] * sv64[36];
-        sv64[40] = sv64[32] * sv64[32];
-        sv64[41] = sv64[32] * sv64[36];
-        sv64[42] = sv64[36] * sv64[36];
-        sv64[43] = sv64[37] + sv64[19];
-        sv64[44] = sv64[38] + sv64[20];
-        sv64[45] = sv64[39] + sv64[21];
-        sv64[46] = sv64[40] + sv64[22];
-        sv64[47] = sv64[41] + sv64[23];
-        sv64[48] = sv64[24] + sv64[42];
-        sv64[49] = J_c1 * J_c5;
-        sv64[50] = J_c2 * J_c4;
-        sv64[51] = sv64[49] + -1 * sv64[50];
-        sv64[52] = sv64[51] / sv64[13];
-        sv64[53] = J_c2 * J_c3;
-        sv64[54] = J_c0 * J_c5;
-        sv64[55] = sv64[53] + -1 * sv64[54];
-        sv64[56] = sv64[55] / sv64[13];
-        sv64[57] = J_c0 * J_c4;
-        sv64[58] = J_c1 * J_c3;
-        sv64[59] = sv64[57] + -1 * sv64[58];
-        sv64[60] = sv64[59] / sv64[13];
-        sv64[61] = sv64[52] * sv64[52];
-        sv64[62] = sv64[52] * sv64[56];
-        sv64[63] = sv64[60] * sv64[52];
-        sv64[64] = sv64[56] * sv64[56];
-        sv64[65] = sv64[60] * sv64[56];
-        sv64[66] = sv64[60] * sv64[60];
-        sv64[67] = sv64[43] + sv64[61];
-        sv64[68] = sv64[44] + sv64[62];
-        sv64[69] = sv64[45] + sv64[63];
-        sv64[70] = sv64[46] + sv64[64];
-        sv64[71] = sv64[47] + sv64[65];
-        sv64[72] = sv64[48] + sv64[66];
-        sv64[73] = std::abs(sv64[13]);
-        sv64[74] = sv64[67] * sv64[73];
-        sv64[75] = sv64[68] * sv64[73];
-        sv64[76] = sv64[69] * sv64[73];
-        sv64[77] = sv64[70] * sv64[73];
-        sv64[78] = sv64[71] * sv64[73];
-        sv64[79] = sv64[72] * sv64[73];
-        const double fw0 = sv64[74] * weights64[iq];
-        alignas(32) double TF0[27];
-        for (int i = 0; i < 27; ++i)
-            TF0[i] = fw0 * FE29_C0_D100_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF0[i][j] += TF0[i] * FE29_C0_D100_Q64[0][iq][j];
-        const double fw1 = sv64[75] * weights64[iq];
-        alignas(32) double TF1[27];
-        for (int i = 0; i < 27; ++i)
-            TF1[i] = fw1 * FE29_C0_D100_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF1[i][j] += TF1[i] * FE29_C0_D010_Q64[0][iq][j];
-        const double fw2 = sv64[76] * weights64[iq];
-        alignas(32) double TF2[27];
-        for (int i = 0; i < 27; ++i)
-            TF2[i] = fw2 * FE29_C0_D100_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF2[i][j] += TF2[i] * FE29_C0_D001_Q64[0][iq][j];
-        alignas(32) double TF3[27];
-        for (int i = 0; i < 27; ++i)
-            TF3[i] = fw1 * FE29_C0_D010_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF3[i][j] += TF3[i] * FE29_C0_D100_Q64[0][iq][j];
-        const double fw3 = sv64[77] * weights64[iq];
-        alignas(32) double TF4[27];
-        for (int i = 0; i < 27; ++i)
-            TF4[i] = fw3 * FE29_C0_D010_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF4[i][j] += TF4[i] * FE29_C0_D010_Q64[0][iq][j];
-        const double fw4 = sv64[78] * weights64[iq];
-        alignas(32) double TF5[27];
-        for (int i = 0; i < 27; ++i)
-            TF5[i] = fw4 * FE29_C0_D010_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF5[i][j] += TF5[i] * FE29_C0_D001_Q64[0][iq][j];
-        alignas(32) double TF6[27];
-        for (int i = 0; i < 27; ++i)
-            TF6[i] = fw2 * FE29_C0_D001_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF6[i][j] += TF6[i] * FE29_C0_D100_Q64[0][iq][j];
-        alignas(32) double TF7[27];
-        for (int i = 0; i < 27; ++i)
-            TF7[i] = fw4 * FE29_C0_D001_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF7[i][j] += TF7[i] * FE29_C0_D010_Q64[0][iq][j];
-        const double fw5 = sv64[79] * weights64[iq];
-        alignas(32) double TF8[27];
-        for (int i = 0; i < 27; ++i)
-            TF8[i] = fw5 * FE29_C0_D001_Q64[0][iq][i];
-        for (int i = 0; i < 27; ++i)
-            for (int j = 0; j < 27; ++j)
-                BF8[i][j] += TF8[i] * FE29_C0_D001_Q64[0][iq][j];
-        const double fw6 = sv64[73] * weights64[iq];
-        alignas(32) double TF9[8];
-        for (int i = 0; i < 8; ++i)
-            TF9[i] = fw6 * FE31_C3_Q64[0][iq][i];
-        for (int i = 0; i < 8; ++i)
-            for (int j = 0; j < 8; ++j)
-                BF9[i][j] += TF9[i] * FE31_C3_Q64[0][iq][j];
+    for (int iq = 0; iq < 64; ++iq) {
+      // Quadrature loop body setup (num_points=64)
+      // Unstructured varying computations for num_points=64
+      const double J_c4 = coordinate_dofs[1] * FE31_C3_D010_Q64[0][iq][0] +
+                          coordinate_dofs[4] * FE31_C3_D010_Q64[0][iq][1] +
+                          coordinate_dofs[7] * FE31_C3_D010_Q64[0][iq][2] +
+                          coordinate_dofs[10] * FE31_C3_D010_Q64[0][iq][3] +
+                          coordinate_dofs[13] * FE31_C3_D010_Q64[0][iq][4] +
+                          coordinate_dofs[16] * FE31_C3_D010_Q64[0][iq][5] +
+                          coordinate_dofs[19] * FE31_C3_D010_Q64[0][iq][6] +
+                          coordinate_dofs[22] * FE31_C3_D010_Q64[0][iq][7];
+      const double J_c8 = coordinate_dofs[2] * FE31_C3_D001_Q64[0][iq][0] +
+                          coordinate_dofs[5] * FE31_C3_D001_Q64[0][iq][1] +
+                          coordinate_dofs[8] * FE31_C3_D001_Q64[0][iq][2] +
+                          coordinate_dofs[11] * FE31_C3_D001_Q64[0][iq][3] +
+                          coordinate_dofs[14] * FE31_C3_D001_Q64[0][iq][4] +
+                          coordinate_dofs[17] * FE31_C3_D001_Q64[0][iq][5] +
+                          coordinate_dofs[20] * FE31_C3_D001_Q64[0][iq][6] +
+                          coordinate_dofs[23] * FE31_C3_D001_Q64[0][iq][7];
+      const double J_c5 = coordinate_dofs[1] * FE31_C3_D001_Q64[0][iq][0] +
+                          coordinate_dofs[4] * FE31_C3_D001_Q64[0][iq][1] +
+                          coordinate_dofs[7] * FE31_C3_D001_Q64[0][iq][2] +
+                          coordinate_dofs[10] * FE31_C3_D001_Q64[0][iq][3] +
+                          coordinate_dofs[13] * FE31_C3_D001_Q64[0][iq][4] +
+                          coordinate_dofs[16] * FE31_C3_D001_Q64[0][iq][5] +
+                          coordinate_dofs[19] * FE31_C3_D001_Q64[0][iq][6] +
+                          coordinate_dofs[22] * FE31_C3_D001_Q64[0][iq][7];
+      const double J_c7 = coordinate_dofs[2] * FE31_C3_D010_Q64[0][iq][0] +
+                          coordinate_dofs[5] * FE31_C3_D010_Q64[0][iq][1] +
+                          coordinate_dofs[8] * FE31_C3_D010_Q64[0][iq][2] +
+                          coordinate_dofs[11] * FE31_C3_D010_Q64[0][iq][3] +
+                          coordinate_dofs[14] * FE31_C3_D010_Q64[0][iq][4] +
+                          coordinate_dofs[17] * FE31_C3_D010_Q64[0][iq][5] +
+                          coordinate_dofs[20] * FE31_C3_D010_Q64[0][iq][6] +
+                          coordinate_dofs[23] * FE31_C3_D010_Q64[0][iq][7];
+      const double J_c0 = coordinate_dofs[0] * FE31_C3_D100_Q64[0][iq][0] +
+                          coordinate_dofs[3] * FE31_C3_D100_Q64[0][iq][1] +
+                          coordinate_dofs[6] * FE31_C3_D100_Q64[0][iq][2] +
+                          coordinate_dofs[9] * FE31_C3_D100_Q64[0][iq][3] +
+                          coordinate_dofs[12] * FE31_C3_D100_Q64[0][iq][4] +
+                          coordinate_dofs[15] * FE31_C3_D100_Q64[0][iq][5] +
+                          coordinate_dofs[18] * FE31_C3_D100_Q64[0][iq][6] +
+                          coordinate_dofs[21] * FE31_C3_D100_Q64[0][iq][7];
+      const double J_c1 = coordinate_dofs[0] * FE31_C3_D010_Q64[0][iq][0] +
+                          coordinate_dofs[3] * FE31_C3_D010_Q64[0][iq][1] +
+                          coordinate_dofs[6] * FE31_C3_D010_Q64[0][iq][2] +
+                          coordinate_dofs[9] * FE31_C3_D010_Q64[0][iq][3] +
+                          coordinate_dofs[12] * FE31_C3_D010_Q64[0][iq][4] +
+                          coordinate_dofs[15] * FE31_C3_D010_Q64[0][iq][5] +
+                          coordinate_dofs[18] * FE31_C3_D010_Q64[0][iq][6] +
+                          coordinate_dofs[21] * FE31_C3_D010_Q64[0][iq][7];
+      const double J_c6 = coordinate_dofs[2] * FE31_C3_D100_Q64[0][iq][0] +
+                          coordinate_dofs[5] * FE31_C3_D100_Q64[0][iq][1] +
+                          coordinate_dofs[8] * FE31_C3_D100_Q64[0][iq][2] +
+                          coordinate_dofs[11] * FE31_C3_D100_Q64[0][iq][3] +
+                          coordinate_dofs[14] * FE31_C3_D100_Q64[0][iq][4] +
+                          coordinate_dofs[17] * FE31_C3_D100_Q64[0][iq][5] +
+                          coordinate_dofs[20] * FE31_C3_D100_Q64[0][iq][6] +
+                          coordinate_dofs[23] * FE31_C3_D100_Q64[0][iq][7];
+      const double J_c3 = coordinate_dofs[1] * FE31_C3_D100_Q64[0][iq][0] +
+                          coordinate_dofs[4] * FE31_C3_D100_Q64[0][iq][1] +
+                          coordinate_dofs[7] * FE31_C3_D100_Q64[0][iq][2] +
+                          coordinate_dofs[10] * FE31_C3_D100_Q64[0][iq][3] +
+                          coordinate_dofs[13] * FE31_C3_D100_Q64[0][iq][4] +
+                          coordinate_dofs[16] * FE31_C3_D100_Q64[0][iq][5] +
+                          coordinate_dofs[19] * FE31_C3_D100_Q64[0][iq][6] +
+                          coordinate_dofs[22] * FE31_C3_D100_Q64[0][iq][7];
+      const double J_c2 = coordinate_dofs[0] * FE31_C3_D001_Q64[0][iq][0] +
+                          coordinate_dofs[3] * FE31_C3_D001_Q64[0][iq][1] +
+                          coordinate_dofs[6] * FE31_C3_D001_Q64[0][iq][2] +
+                          coordinate_dofs[9] * FE31_C3_D001_Q64[0][iq][3] +
+                          coordinate_dofs[12] * FE31_C3_D001_Q64[0][iq][4] +
+                          coordinate_dofs[15] * FE31_C3_D001_Q64[0][iq][5] +
+                          coordinate_dofs[18] * FE31_C3_D001_Q64[0][iq][6] +
+                          coordinate_dofs[21] * FE31_C3_D001_Q64[0][iq][7];
+      alignas(32) double sv64[80];
+      sv64[0] = J_c4 * J_c8;
+      sv64[1] = J_c5 * J_c7;
+      sv64[2] = sv64[0] + -1 * sv64[1];
+      sv64[3] = J_c0 * sv64[2];
+      sv64[4] = J_c5 * J_c6;
+      sv64[5] = J_c3 * J_c8;
+      sv64[6] = sv64[4] + -1 * sv64[5];
+      sv64[7] = J_c1 * sv64[6];
+      sv64[8] = sv64[3] + sv64[7];
+      sv64[9] = J_c3 * J_c7;
+      sv64[10] = J_c4 * J_c6;
+      sv64[11] = sv64[9] + -1 * sv64[10];
+      sv64[12] = J_c2 * sv64[11];
+      sv64[13] = sv64[8] + sv64[12];
+      sv64[14] = sv64[2] / sv64[13];
+      sv64[15] = J_c3 * (-1 * J_c8);
+      sv64[16] = sv64[4] + sv64[15];
+      sv64[17] = sv64[16] / sv64[13];
+      sv64[18] = sv64[11] / sv64[13];
+      sv64[19] = sv64[14] * sv64[14];
+      sv64[20] = sv64[14] * sv64[17];
+      sv64[21] = sv64[18] * sv64[14];
+      sv64[22] = sv64[17] * sv64[17];
+      sv64[23] = sv64[18] * sv64[17];
+      sv64[24] = sv64[18] * sv64[18];
+      sv64[25] = J_c2 * J_c7;
+      sv64[26] = J_c8 * (-1 * J_c1);
+      sv64[27] = sv64[25] + sv64[26];
+      sv64[28] = sv64[27] / sv64[13];
+      sv64[29] = J_c0 * J_c8;
+      sv64[30] = J_c6 * (-1 * J_c2);
+      sv64[31] = sv64[29] + sv64[30];
+      sv64[32] = sv64[31] / sv64[13];
+      sv64[33] = J_c1 * J_c6;
+      sv64[34] = J_c0 * J_c7;
+      sv64[35] = sv64[33] + -1 * sv64[34];
+      sv64[36] = sv64[35] / sv64[13];
+      sv64[37] = sv64[28] * sv64[28];
+      sv64[38] = sv64[28] * sv64[32];
+      sv64[39] = sv64[28] * sv64[36];
+      sv64[40] = sv64[32] * sv64[32];
+      sv64[41] = sv64[32] * sv64[36];
+      sv64[42] = sv64[36] * sv64[36];
+      sv64[43] = sv64[37] + sv64[19];
+      sv64[44] = sv64[38] + sv64[20];
+      sv64[45] = sv64[39] + sv64[21];
+      sv64[46] = sv64[40] + sv64[22];
+      sv64[47] = sv64[41] + sv64[23];
+      sv64[48] = sv64[24] + sv64[42];
+      sv64[49] = J_c1 * J_c5;
+      sv64[50] = J_c2 * J_c4;
+      sv64[51] = sv64[49] + -1 * sv64[50];
+      sv64[52] = sv64[51] / sv64[13];
+      sv64[53] = J_c2 * J_c3;
+      sv64[54] = J_c0 * J_c5;
+      sv64[55] = sv64[53] + -1 * sv64[54];
+      sv64[56] = sv64[55] / sv64[13];
+      sv64[57] = J_c0 * J_c4;
+      sv64[58] = J_c1 * J_c3;
+      sv64[59] = sv64[57] + -1 * sv64[58];
+      sv64[60] = sv64[59] / sv64[13];
+      sv64[61] = sv64[52] * sv64[52];
+      sv64[62] = sv64[52] * sv64[56];
+      sv64[63] = sv64[60] * sv64[52];
+      sv64[64] = sv64[56] * sv64[56];
+      sv64[65] = sv64[60] * sv64[56];
+      sv64[66] = sv64[60] * sv64[60];
+      sv64[67] = sv64[43] + sv64[61];
+      sv64[68] = sv64[44] + sv64[62];
+      sv64[69] = sv64[45] + sv64[63];
+      sv64[70] = sv64[46] + sv64[64];
+      sv64[71] = sv64[47] + sv64[65];
+      sv64[72] = sv64[48] + sv64[66];
+      sv64[73] = std::abs(sv64[13]);
+      sv64[74] = sv64[67] * sv64[73];
+      sv64[75] = sv64[68] * sv64[73];
+      sv64[76] = sv64[69] * sv64[73];
+      sv64[77] = sv64[70] * sv64[73];
+      sv64[78] = sv64[71] * sv64[73];
+      sv64[79] = sv64[72] * sv64[73];
+      const double fw0 = sv64[74] * weights64[iq];
+      alignas(32) double TF0[27];
+      for (int i = 0; i < 27; ++i)
+        TF0[i] = fw0 * FE29_C0_D100_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF0[i][j] += TF0[i] * FE29_C0_D100_Q64[0][iq][j];
+      const double fw1 = sv64[75] * weights64[iq];
+      alignas(32) double TF1[27];
+      for (int i = 0; i < 27; ++i)
+        TF1[i] = fw1 * FE29_C0_D100_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF1[i][j] += TF1[i] * FE29_C0_D010_Q64[0][iq][j];
+      const double fw2 = sv64[76] * weights64[iq];
+      alignas(32) double TF2[27];
+      for (int i = 0; i < 27; ++i)
+        TF2[i] = fw2 * FE29_C0_D100_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF2[i][j] += TF2[i] * FE29_C0_D001_Q64[0][iq][j];
+      alignas(32) double TF3[27];
+      for (int i = 0; i < 27; ++i)
+        TF3[i] = fw1 * FE29_C0_D010_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF3[i][j] += TF3[i] * FE29_C0_D100_Q64[0][iq][j];
+      const double fw3 = sv64[77] * weights64[iq];
+      alignas(32) double TF4[27];
+      for (int i = 0; i < 27; ++i)
+        TF4[i] = fw3 * FE29_C0_D010_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF4[i][j] += TF4[i] * FE29_C0_D010_Q64[0][iq][j];
+      const double fw4 = sv64[78] * weights64[iq];
+      alignas(32) double TF5[27];
+      for (int i = 0; i < 27; ++i)
+        TF5[i] = fw4 * FE29_C0_D010_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF5[i][j] += TF5[i] * FE29_C0_D001_Q64[0][iq][j];
+      alignas(32) double TF6[27];
+      for (int i = 0; i < 27; ++i)
+        TF6[i] = fw2 * FE29_C0_D001_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF6[i][j] += TF6[i] * FE29_C0_D100_Q64[0][iq][j];
+      alignas(32) double TF7[27];
+      for (int i = 0; i < 27; ++i)
+        TF7[i] = fw4 * FE29_C0_D001_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF7[i][j] += TF7[i] * FE29_C0_D010_Q64[0][iq][j];
+      const double fw5 = sv64[79] * weights64[iq];
+      alignas(32) double TF8[27];
+      for (int i = 0; i < 27; ++i)
+        TF8[i] = fw5 * FE29_C0_D001_Q64[0][iq][i];
+      for (int i = 0; i < 27; ++i)
+        for (int j = 0; j < 27; ++j)
+          BF8[i][j] += TF8[i] * FE29_C0_D001_Q64[0][iq][j];
+      const double fw6 = sv64[73] * weights64[iq];
+      alignas(32) double TF9[8];
+      for (int i = 0; i < 8; ++i)
+        TF9[i] = fw6 * FE31_C3_Q64[0][iq][i];
+      for (int i = 0; i < 8; ++i)
+        for (int j = 0; j < 8; ++j)
+          BF9[i][j] += TF9[i] * FE31_C3_Q64[0][iq][j];
     }
     std::fill_n(A, 7921, 0.0);
     for (int i = 0; i < 27; ++i)
-        for (int j = 0; j < 27; ++j)
-            A[89 * i + j] += BF0[i][j] + BF1[i][j] + BF2[i][j] + BF3[i][j] + BF4[i][j] + BF5[i][j] + BF6[i][j] + BF7[i][j] + BF8[i][j];
+      for (int j = 0; j < 27; ++j)
+        A[89 * i + j] += BF0[i][j] + BF1[i][j] + BF2[i][j] + BF3[i][j] +
+                         BF4[i][j] + BF5[i][j] + BF6[i][j] + BF7[i][j] +
+                         BF8[i][j];
     for (int i = 0; i < 27; ++i)
-        for (int j = 0; j < 27; ++j)
-            A[89 * (i + 27) + (j + 27)] += BF0[i][j] + BF1[i][j] + BF2[i][j] + BF3[i][j] + BF4[i][j] + BF5[i][j] + BF6[i][j] + BF7[i][j] + BF8[i][j];
+      for (int j = 0; j < 27; ++j)
+        A[89 * (i + 27) + (j + 27)] += BF0[i][j] + BF1[i][j] + BF2[i][j] +
+                                       BF3[i][j] + BF4[i][j] + BF5[i][j] +
+                                       BF6[i][j] + BF7[i][j] + BF8[i][j];
     for (int i = 0; i < 27; ++i)
-        for (int j = 0; j < 27; ++j)
-            A[89 * (i + 54) + (j + 54)] += BF0[i][j] + BF1[i][j] + BF2[i][j] + BF3[i][j] + BF4[i][j] + BF5[i][j] + BF6[i][j] + BF7[i][j] + BF8[i][j];
+      for (int j = 0; j < 27; ++j)
+        A[89 * (i + 54) + (j + 54)] += BF0[i][j] + BF1[i][j] + BF2[i][j] +
+                                       BF3[i][j] + BF4[i][j] + BF5[i][j] +
+                                       BF6[i][j] + BF7[i][j] + BF8[i][j];
     for (int i = 0; i < 8; ++i)
-        for (int j = 0; j < 8; ++j)
-            A[89 * (i + 81) + (j + 81)] += BF9[i][j];
+      for (int j = 0; j < 8; ++j)
+        A[89 * (i + 81) + (j + 81)] += BF9[i][j];
   }
-
 };
 
-
-class stokespreconditioner_form_0: public ufc::form
-{
+class stokespreconditioner_form_0 : public ufc::form {
 public:
-
-  stokespreconditioner_form_0() : ufc::form()
-  {
+  stokespreconditioner_form_0() : ufc::form() {
     // Do nothing
   }
 
-  ~stokespreconditioner_form_0() override
-  {
+  ~stokespreconditioner_form_0() override {
     // Do nothing
   }
 
-  const char * signature() const final override
-  {
-    return "3e5ffa088c9bc6786ce926b59819cf9568131a5641e61b35058f53e33d4a22bd06becec57e2dcd9f9f834f950475129824a67776166adf543d02bdab49fea705";
+  const char *signature() const final override {
+    return "3e5ffa088c9bc6786ce926b59819cf9568131a5641e61b35058f53e33d4a22bd06b"
+           "ecec57e2dcd9f9f834f950475129824a67776166adf543d02bdab49fea705";
   }
 
-  std::size_t rank() const final override
-  {
-    return 2;
-  }
+  std::size_t rank() const final override { return 2; }
 
-  std::size_t num_coefficients() const final override
-  {
-    return 0;
-  }
+  std::size_t num_coefficients() const final override { return 0; }
 
-  std::size_t original_coefficient_position(std::size_t i) const final override
-  {
+  std::size_t
+  original_coefficient_position(std::size_t i) const final override {
     throw std::runtime_error("Invalid original coefficient index.");
     return i;
   }
 
-  ufc::finite_element * create_coordinate_finite_element() const final override
-  {
+  ufc::finite_element *create_coordinate_finite_element() const final override {
     return new stokespreconditioner_finite_element_1();
   }
 
-  ufc::dofmap * create_coordinate_dofmap() const final override
-  {
+  ufc::dofmap *create_coordinate_dofmap() const final override {
     return new stokespreconditioner_dofmap_1();
-   }
+  }
 
-  ufc::coordinate_mapping * create_coordinate_mapping() const final override
-  {
+  ufc::coordinate_mapping *create_coordinate_mapping() const final override {
     return new stokespreconditioner_coordinate_mapping_1();
   }
 
-  ufc::finite_element * create_finite_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::finite_element *
+  create_finite_element(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_finite_element_4();
+      return new stokespreconditioner_finite_element_4();
     case 1:
-        return new stokespreconditioner_finite_element_4();
+      return new stokespreconditioner_finite_element_4();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  ufc::dofmap * create_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
+  ufc::dofmap *create_dofmap(std::size_t i) const final override {
+    switch (i) {
     case 0:
-        return new stokespreconditioner_dofmap_4();
+      return new stokespreconditioner_dofmap_4();
     case 1:
-        return new stokespreconditioner_dofmap_4();
+      return new stokespreconditioner_dofmap_4();
     default:
-        return nullptr;
+      return nullptr;
     }
   }
 
-  std::size_t max_cell_subdomain_id() const final override
-  {
+  std::size_t max_cell_subdomain_id() const final override { return 0; }
+
+  std::size_t max_exterior_facet_subdomain_id() const final override {
     return 0;
   }
 
-  std::size_t max_exterior_facet_subdomain_id() const final override
-  {
+  std::size_t max_interior_facet_subdomain_id() const final override {
     return 0;
   }
 
-  std::size_t max_interior_facet_subdomain_id() const final override
-  {
-    return 0;
-  }
+  std::size_t max_vertex_subdomain_id() const final override { return 0; }
 
-  std::size_t max_vertex_subdomain_id() const final override
-  {
-    return 0;
-  }
+  std::size_t max_custom_subdomain_id() const final override { return 0; }
 
-  std::size_t max_custom_subdomain_id() const final override
-  {
-    return 0;
-  }
+  std::size_t max_cutcell_subdomain_id() const final override { return 0; }
 
-  std::size_t max_cutcell_subdomain_id() const final override
-  {
-    return 0;
-  }
+  std::size_t max_interface_subdomain_id() const final override { return 0; }
 
-  std::size_t max_interface_subdomain_id() const final override
-  {
-    return 0;
-  }
+  std::size_t max_overlap_subdomain_id() const final override { return 0; }
 
-  std::size_t max_overlap_subdomain_id() const final override
-  {
-    return 0;
-  }
+  bool has_cell_integrals() const final override { return true; }
 
-  bool has_cell_integrals() const final override
-  {
-    return true;
-  }
+  bool has_exterior_facet_integrals() const final override { return false; }
 
-  bool has_exterior_facet_integrals() const final override
-  {
-    return false;
-  }
+  bool has_interior_facet_integrals() const final override { return false; }
 
-  bool has_interior_facet_integrals() const final override
-  {
-    return false;
-  }
+  bool has_vertex_integrals() const final override { return false; }
 
-  bool has_vertex_integrals() const final override
-  {
-    return false;
-  }
+  bool has_custom_integrals() const final override { return false; }
 
-  bool has_custom_integrals() const final override
-  {
-    return false;
-  }
+  bool has_cutcell_integrals() const final override { return false; }
 
-  bool has_cutcell_integrals() const final override
-  {
-    return false;
-  }
+  bool has_interface_integrals() const final override { return false; }
 
-  bool has_interface_integrals() const final override
-  {
-    return false;
-  }
+  bool has_overlap_integrals() const final override { return false; }
 
-  bool has_overlap_integrals() const final override
-  {
-    return false;
-  }
-
-  ufc::cell_integral * create_cell_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::cell_integral *
+  create_cell_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::exterior_facet_integral * create_exterior_facet_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::exterior_facet_integral *create_exterior_facet_integral(
+      std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::interior_facet_integral * create_interior_facet_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::interior_facet_integral *create_interior_facet_integral(
+      std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::vertex_integral * create_vertex_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::vertex_integral *
+  create_vertex_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::custom_integral * create_custom_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::custom_integral *
+  create_custom_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::cutcell_integral * create_cutcell_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::cutcell_integral *
+  create_cutcell_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::interface_integral * create_interface_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::interface_integral *
+  create_interface_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::overlap_integral * create_overlap_integral(std::size_t subdomain_id) const final override
-  {
+  ufc::overlap_integral *
+  create_overlap_integral(std::size_t subdomain_id) const final override {
     return nullptr;
   }
 
-  ufc::cell_integral * create_default_cell_integral() const final override
-  {
+  ufc::cell_integral *create_default_cell_integral() const final override {
     return new stokespreconditioner_cell_integral_0_otherwise();
   }
 
-  ufc::exterior_facet_integral * create_default_exterior_facet_integral() const final override
-  {
+  ufc::exterior_facet_integral *
+  create_default_exterior_facet_integral() const final override {
     return nullptr;
   }
 
-  ufc::interior_facet_integral * create_default_interior_facet_integral() const final override
-  {
+  ufc::interior_facet_integral *
+  create_default_interior_facet_integral() const final override {
     return nullptr;
   }
 
-  ufc::vertex_integral * create_default_vertex_integral() const final override
-  {
+  ufc::vertex_integral *create_default_vertex_integral() const final override {
     return nullptr;
   }
 
-  ufc::custom_integral * create_default_custom_integral() const final override
-  {
+  ufc::custom_integral *create_default_custom_integral() const final override {
     return nullptr;
   }
 
-  ufc::cutcell_integral * create_default_cutcell_integral() const final override
-  {
+  ufc::cutcell_integral *
+  create_default_cutcell_integral() const final override {
     return nullptr;
   }
 
-  ufc::interface_integral * create_default_interface_integral() const final override
-  {
+  ufc::interface_integral *
+  create_default_interface_integral() const final override {
     return nullptr;
   }
 
-  ufc::overlap_integral * create_default_overlap_integral() const final override
-  {
+  ufc::overlap_integral *
+  create_default_overlap_integral() const final override {
     return nullptr;
   }
-
 };
 
 // DOLFIN wrappers
@@ -9873,121 +11913,122 @@ public:
 #include <string>
 
 // DOLFIN includes
-#include <dolfin/common/NoDeleter.h>
-#include <dolfin/mesh/Mesh.h>
-#include <dolfin/mesh/MultiMesh.h>
-#include <dolfin/fem/FiniteElement.h>
-#include <dolfin/fem/DofMap.h>
-#include <dolfin/fem/Form.h>
-#include <dolfin/fem/MultiMeshForm.h>
-#include <dolfin/function/FunctionSpace.h>
-#include <dolfin/function/MultiMeshFunctionSpace.h>
-#include <dolfin/function/GenericFunction.h>
-#include <dolfin/function/CoefficientAssigner.h>
-#include <dolfin/function/MultiMeshCoefficientAssigner.h>
 #include <dolfin/adaptivity/ErrorControl.h>
 #include <dolfin/adaptivity/GoalFunctional.h>
+#include <dolfin/common/NoDeleter.h>
+#include <dolfin/fem/DofMap.h>
+#include <dolfin/fem/FiniteElement.h>
+#include <dolfin/fem/Form.h>
+#include <dolfin/fem/MultiMeshForm.h>
+#include <dolfin/function/CoefficientAssigner.h>
+#include <dolfin/function/FunctionSpace.h>
+#include <dolfin/function/GenericFunction.h>
+#include <dolfin/function/MultiMeshCoefficientAssigner.h>
+#include <dolfin/function/MultiMeshFunctionSpace.h>
 #include <dolfin/la/GenericVector.h>
+#include <dolfin/mesh/Mesh.h>
+#include <dolfin/mesh/MultiMesh.h>
 
-namespace StokesPreconditioner
-{
+namespace StokesPreconditioner {
 
-class Form_a_FunctionSpace_0: public dolfin::FunctionSpace
-{
+class Form_a_FunctionSpace_0 : public dolfin::FunctionSpace {
 public:
-
   // Constructor for standard function space
-  Form_a_FunctionSpace_0(std::shared_ptr<const dolfin::Mesh> mesh):
-    dolfin::FunctionSpace(mesh,
-                          std::make_shared<const dolfin::FiniteElement>(std::make_shared<stokespreconditioner_finite_element_4>()),
-                          std::make_shared<const dolfin::DofMap>(std::make_shared<stokespreconditioner_dofmap_4>(), *mesh))
-  {
+  Form_a_FunctionSpace_0(std::shared_ptr<const dolfin::Mesh> mesh)
+      : dolfin::FunctionSpace(
+            mesh,
+            std::make_shared<const dolfin::FiniteElement>(
+                std::make_shared<stokespreconditioner_finite_element_4>()),
+            std::make_shared<const dolfin::DofMap>(
+                std::make_shared<stokespreconditioner_dofmap_4>(), *mesh)) {
     // Do nothing
   }
 
   // Constructor for constrained function space
-  Form_a_FunctionSpace_0(std::shared_ptr<const dolfin::Mesh> mesh, std::shared_ptr<const dolfin::SubDomain> constrained_domain):
-    dolfin::FunctionSpace(mesh,
-                          std::make_shared<const dolfin::FiniteElement>(std::make_shared<stokespreconditioner_finite_element_4>()),
-                          std::make_shared<const dolfin::DofMap>(std::make_shared<stokespreconditioner_dofmap_4>(), *mesh, constrained_domain))
-  {
+  Form_a_FunctionSpace_0(
+      std::shared_ptr<const dolfin::Mesh> mesh,
+      std::shared_ptr<const dolfin::SubDomain> constrained_domain)
+      : dolfin::FunctionSpace(
+            mesh,
+            std::make_shared<const dolfin::FiniteElement>(
+                std::make_shared<stokespreconditioner_finite_element_4>()),
+            std::make_shared<const dolfin::DofMap>(
+                std::make_shared<stokespreconditioner_dofmap_4>(), *mesh,
+                constrained_domain)) {
     // Do nothing
   }
-
 };
 
-class Form_a_FunctionSpace_1: public dolfin::FunctionSpace
-{
+class Form_a_FunctionSpace_1 : public dolfin::FunctionSpace {
 public:
-
   // Constructor for standard function space
-  Form_a_FunctionSpace_1(std::shared_ptr<const dolfin::Mesh> mesh):
-    dolfin::FunctionSpace(mesh,
-                          std::make_shared<const dolfin::FiniteElement>(std::make_shared<stokespreconditioner_finite_element_4>()),
-                          std::make_shared<const dolfin::DofMap>(std::make_shared<stokespreconditioner_dofmap_4>(), *mesh))
-  {
+  Form_a_FunctionSpace_1(std::shared_ptr<const dolfin::Mesh> mesh)
+      : dolfin::FunctionSpace(
+            mesh,
+            std::make_shared<const dolfin::FiniteElement>(
+                std::make_shared<stokespreconditioner_finite_element_4>()),
+            std::make_shared<const dolfin::DofMap>(
+                std::make_shared<stokespreconditioner_dofmap_4>(), *mesh)) {
     // Do nothing
   }
 
   // Constructor for constrained function space
-  Form_a_FunctionSpace_1(std::shared_ptr<const dolfin::Mesh> mesh, std::shared_ptr<const dolfin::SubDomain> constrained_domain):
-    dolfin::FunctionSpace(mesh,
-                          std::make_shared<const dolfin::FiniteElement>(std::make_shared<stokespreconditioner_finite_element_4>()),
-                          std::make_shared<const dolfin::DofMap>(std::make_shared<stokespreconditioner_dofmap_4>(), *mesh, constrained_domain))
-  {
+  Form_a_FunctionSpace_1(
+      std::shared_ptr<const dolfin::Mesh> mesh,
+      std::shared_ptr<const dolfin::SubDomain> constrained_domain)
+      : dolfin::FunctionSpace(
+            mesh,
+            std::make_shared<const dolfin::FiniteElement>(
+                std::make_shared<stokespreconditioner_finite_element_4>()),
+            std::make_shared<const dolfin::DofMap>(
+                std::make_shared<stokespreconditioner_dofmap_4>(), *mesh,
+                constrained_domain)) {
     // Do nothing
   }
-
 };
 
-class Form_a_MultiMeshFunctionSpace_0: public dolfin::MultiMeshFunctionSpace
-{
+class Form_a_MultiMeshFunctionSpace_0 : public dolfin::MultiMeshFunctionSpace {
 public:
-
   // Constructor for multimesh function space
-  Form_a_MultiMeshFunctionSpace_0(std::shared_ptr<const dolfin::MultiMesh> multimesh): dolfin::MultiMeshFunctionSpace(multimesh)
-  {
+  Form_a_MultiMeshFunctionSpace_0(
+      std::shared_ptr<const dolfin::MultiMesh> multimesh)
+      : dolfin::MultiMeshFunctionSpace(multimesh) {
     // Create and add standard function spaces
-    for (std::size_t part = 0; part < multimesh->num_parts(); part++)
-    {
-      std::shared_ptr<const dolfin::FunctionSpace> V(new Form_a_FunctionSpace_0(multimesh->part(part)));
+    for (std::size_t part = 0; part < multimesh->num_parts(); part++) {
+      std::shared_ptr<const dolfin::FunctionSpace> V(
+          new Form_a_FunctionSpace_0(multimesh->part(part)));
       add(V);
     }
 
     // Build multimesh function space
     build();
   }
-
 };
 
-class Form_a_MultiMeshFunctionSpace_1: public dolfin::MultiMeshFunctionSpace
-{
+class Form_a_MultiMeshFunctionSpace_1 : public dolfin::MultiMeshFunctionSpace {
 public:
-
   // Constructor for multimesh function space
-  Form_a_MultiMeshFunctionSpace_1(std::shared_ptr<const dolfin::MultiMesh> multimesh): dolfin::MultiMeshFunctionSpace(multimesh)
-  {
+  Form_a_MultiMeshFunctionSpace_1(
+      std::shared_ptr<const dolfin::MultiMesh> multimesh)
+      : dolfin::MultiMeshFunctionSpace(multimesh) {
     // Create and add standard function spaces
-    for (std::size_t part = 0; part < multimesh->num_parts(); part++)
-    {
-      std::shared_ptr<const dolfin::FunctionSpace> V(new Form_a_FunctionSpace_1(multimesh->part(part)));
+    for (std::size_t part = 0; part < multimesh->num_parts(); part++) {
+      std::shared_ptr<const dolfin::FunctionSpace> V(
+          new Form_a_FunctionSpace_1(multimesh->part(part)));
       add(V);
     }
 
     // Build multimesh function space
     build();
   }
-
 };
 
-class Form_a: public dolfin::Form
-{
+class Form_a : public dolfin::Form {
 public:
-
   // Constructor
-  Form_a(std::shared_ptr<const dolfin::FunctionSpace> V1, std::shared_ptr<const dolfin::FunctionSpace> V0):
-    dolfin::Form(2, 0)
-  {
+  Form_a(std::shared_ptr<const dolfin::FunctionSpace> V1,
+         std::shared_ptr<const dolfin::FunctionSpace> V0)
+      : dolfin::Form(2, 0) {
     _function_spaces[0] = V0;
     _function_spaces[1] = V1;
 
@@ -9995,12 +12036,10 @@ public:
   }
 
   // Destructor
-  ~Form_a()
-  {}
+  ~Form_a() {}
 
   /// Return the number of the coefficient with this name
-  virtual std::size_t coefficient_number(const std::string& name) const
-  {
+  virtual std::size_t coefficient_number(const std::string &name) const {
 
     dolfin::dolfin_error("generated code for class Form",
                          "access coefficient data",
@@ -10009,8 +12048,7 @@ public:
   }
 
   /// Return the name of the coefficient with this number
-  virtual std::string coefficient_name(std::size_t i) const
-  {
+  virtual std::string coefficient_name(std::size_t i) const {
 
     dolfin::dolfin_error("generated code for class Form",
                          "access coefficient data",
@@ -10027,36 +12065,30 @@ public:
   // Coefficients
 };
 
-class MultiMeshForm_a: public dolfin::MultiMeshForm
-{
+class MultiMeshForm_a : public dolfin::MultiMeshForm {
 public:
-
   // Constructor
-  MultiMeshForm_a(std::shared_ptr<const dolfin::MultiMeshFunctionSpace> V1, std::shared_ptr<const dolfin::MultiMeshFunctionSpace> V0):
-    dolfin::MultiMeshForm(V1, V0)
-  {
+  MultiMeshForm_a(std::shared_ptr<const dolfin::MultiMeshFunctionSpace> V1,
+                  std::shared_ptr<const dolfin::MultiMeshFunctionSpace> V0)
+      : dolfin::MultiMeshForm(V1, V0) {
     // Create and add standard forms
     std::size_t num_parts = V0->num_parts(); // assume all equal and pick first
-    for (std::size_t part = 0; part < num_parts; part++)
-    {
-      std::shared_ptr<dolfin::Form> a(new Form_a(V1->part(part), V0->part(part)));
-    add(a);
-
+    for (std::size_t part = 0; part < num_parts; part++) {
+      std::shared_ptr<dolfin::Form> a(
+          new Form_a(V1->part(part), V0->part(part)));
+      add(a);
     }
     // Build multimesh form
     build();
 
     /// Assign coefficients
-
   }
 
   // Destructor
-  ~MultiMeshForm_a()
-  {}
+  ~MultiMeshForm_a() {}
 
   /// Return the number of the coefficient with this name
-  virtual std::size_t coefficient_number(const std::string& name) const
-  {
+  virtual std::size_t coefficient_number(const std::string &name) const {
 
     dolfin::dolfin_error("generated code for class Form",
                          "access coefficient data",
@@ -10065,8 +12097,7 @@ public:
   }
 
   /// Return the name of the coefficient with this number
-  virtual std::string coefficient_name(std::size_t i) const
-  {
+  virtual std::string coefficient_name(std::size_t i) const {
 
     dolfin::dolfin_error("generated code for class Form",
                          "access coefficient data",
@@ -10091,6 +12122,6 @@ typedef MultiMeshForm_a MultiMeshJacobianForm;
 typedef Form_a::TestSpace FunctionSpace;
 typedef Form_a::MultiMeshTestSpace MultiMeshFunctionSpace;
 
-}
+} // namespace StokesPreconditioner
 
 #endif

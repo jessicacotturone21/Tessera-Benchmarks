@@ -25,64 +25,52 @@
 // Note that the sign for the pressure has been flipped for symmetry.
 //
 
-#include <dolfin.h>
 #include "Stokes.h"
 #include "StokesPreconditioner.h"
+#include <dolfin.h>
 
 using namespace dolfin;
 
 #if defined(HAS_PETSC) || defined(HAS_TRILINOS)
 
-int main()
-{
+int main() {
   // Sub domain for left-hand side
-  class Left : public SubDomain
-  {
-    bool inside(const Array<double>& x, bool on_boundary) const
-    {
+  class Left : public SubDomain {
+    bool inside(const Array<double> &x, bool on_boundary) const {
       return x[0] < DOLFIN_EPS;
     }
   };
 
   // Sub domain for right-hand side
-  class Right : public SubDomain
-  {
-    bool inside(const Array<double>& x, bool on_boundary) const
-    {
+  class Right : public SubDomain {
+    bool inside(const Array<double> &x, bool on_boundary) const {
       return std::abs(1.0 - x[0]) < DOLFIN_EPS;
     }
   };
 
   // Sub domain for top and bottom
-  class TopBottom : public SubDomain
-  {
-    bool inside(const Array<double>& x, bool on_boundary) const
-    {
+  class TopBottom : public SubDomain {
+    bool inside(const Array<double> &x, bool on_boundary) const {
       return std::abs(1.0 - x[1]) < DOLFIN_EPS || std::abs(x[1]) < DOLFIN_EPS;
     }
   };
 
   // Function for inflow boundary condition for velocity
-  class Inflow : public Expression
-  {
+  class Inflow : public Expression {
   public:
-
     Inflow() : Expression(3) {}
 
-    void eval(Array<double>& values, const Array<double>& x) const
-    {
-      values[0] = -sin(x[1]*DOLFIN_PI);
+    void eval(Array<double> &values, const Array<double> &x) const {
+      values[0] = -sin(x[1] * DOLFIN_PI);
       values[1] = 0.0;
       values[2] = 0.0;
     }
-
   };
 
   // Check for available preconditioners
-  if (!has_krylov_solver_preconditioner("amg"))
-  {
+  if (!has_krylov_solver_preconditioner("amg")) {
     info("Sorry, this demo is only available when DOLFIN is compiled with AMG "
-	 "preconditioner, Hypre or ML.");
+         "preconditioner, Hypre or ML.");
     return 0;
   }
 
@@ -92,8 +80,7 @@ int main()
     krylov_method = "minres";
   else if (has_krylov_solver_method("tfqmr"))
     krylov_method = "tfqmr";
-  else
-  {
+  else {
     info("Default linear algebra backend was not compiled with MINRES or TFQMR "
          "Krylov subspace method. Terminating.");
     return 0;
@@ -101,7 +88,7 @@ int main()
 
   // Create mesh
   auto mesh = std::make_shared<Mesh>(
-    UnitCubeMesh::create({{16, 16, 16}}, CellType::Type::hexahedron));
+      UnitCubeMesh::create({{16, 16, 16}}, CellType::Type::hexahedron));
 
   // Create function space and subspaces
   auto W = std::make_shared<Stokes::FunctionSpace>(mesh);
@@ -109,14 +96,14 @@ int main()
   // Set-up infow boundary condition
   auto inflow_prfofile = std::make_shared<Inflow>();
   auto right = std::make_shared<Right>();
-  auto inflow = std::make_shared<DirichletBC>(W->sub(0), inflow_prfofile,
-                                              right);
+  auto inflow =
+      std::make_shared<DirichletBC>(W->sub(0), inflow_prfofile, right);
 
   // Set-up no-slip boundary condition
   auto zero_vector = std::make_shared<Constant>(0.0, 0.0, 0.0);
   auto top_bottom = std::make_shared<TopBottom>();
-  auto noslip = std::make_shared<DirichletBC>(W->sub(0), zero_vector,
-                                              top_bottom);
+  auto noslip =
+      std::make_shared<DirichletBC>(W->sub(0), zero_vector, top_bottom);
 
   // Create forms for the Stokes problem
   auto f = std::make_shared<Constant>(0.0, 0.0, 0.0);
@@ -164,8 +151,7 @@ int main()
 
 #else
 
-int main()
-{
+int main() {
   info("DOLFIN has not been configured with Trilinos or PETSc. Exiting.");
   return 0;
 }

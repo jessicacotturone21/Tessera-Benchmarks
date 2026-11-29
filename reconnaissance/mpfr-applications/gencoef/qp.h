@@ -9,13 +9,14 @@
 //
 
 #if 0
-#define N 15          // Degree of equation
-#define S 150         // Number of samples for phase 1
-#define L 0           // Number of high precision coefficients
+#define N 15  // Degree of equation
+#define S 150 // Number of samples for phase 1
+#define L 0   // Number of high precision coefficients
 #define P 0.37
-#define MIN 0.0       // Min argument
-#define MAX (M_PI/2)  // Max argument
-#define PMUL 2        // The form of polynomial is y = x^(PADD+PMUL*0) + x^(PADD+PMUL*1) + ...
+#define MIN 0.0        // Min argument
+#define MAX (M_PI / 2) // Max argument
+#define PMUL                                                                   \
+  2 // The form of polynomial is y = x^(PADD+PMUL*0) + x^(PADD+PMUL*1) + ...
 #define PADD 3
 void TARGET(mpfr_t ret, mpfr_t a) { // The function to approximate
   mpfr_sin(ret, a, GMP_RNDN);
@@ -29,7 +30,7 @@ void CFUNC(mpfr_t dst, mpfr_t src) { mpfr_set(dst, src, GMP_RNDN); }
 #define S 150
 #define L 0
 #define MIN 0.0
-#define MAX (M_PI/2)
+#define MAX (M_PI / 2)
 void TARGET(mpfr_t ret, mpfr_t a) { // cos(x) - 1
   mpfr_t x;
   mpfr_init(x);
@@ -44,7 +45,6 @@ void CFUNC(mpfr_t dst, mpfr_t src) { mpfr_set(dst, src, GMP_RNDN); }
 #define PADD 2
 //#define FIXCOEF0 (-0.5)
 #endif
-
 
 #if 0 // for xsincospi4_u05
 #define N 13
@@ -98,7 +98,7 @@ void CFUNC(mpfr_t dst, mpfr_t src) { mpfr_set(dst, src, GMP_RNDN); }
 #define P 1.7
 #define L 0
 #define MIN 0.0
-#define MAX (M_PI/4)
+#define MAX (M_PI / 4)
 #define PMUL 2
 #define PADD 1
 
@@ -111,7 +111,7 @@ void CFUNC(mpfr_t dst, mpfr_t src) { mpfr_set(dst, src, GMP_RNDN); }
 #define N 20
 #define S 110
 #define L 2
-#define MIN 1 //0.75
+#define MIN 1 // 0.75
 #define MAX 1.5
 #define PMUL 2
 #define PADD 1
@@ -142,7 +142,7 @@ void TARGET(mpfr_t ret, mpfr_t a) { mpfr_exp(ret, a, GMP_RNDN); }
 void CFUNC(mpfr_t dst, mpfr_t src) { mpfr_set(dst, src, GMP_RNDN); }
 #define FIXCOEF0 1.0
 #define FIXCOEF1 1.0
-//#define FIXCOEF2 0.5
+// #define FIXCOEF2 0.5
 #endif
 
 #if 0 // running

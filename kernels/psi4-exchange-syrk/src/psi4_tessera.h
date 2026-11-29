@@ -5,8 +5,8 @@
    operands are the same matrix with the same leading dimension. */
 #ifndef PSI4_TESSERA_H
 #define PSI4_TESSERA_H
-#include <stdlib.h>
 #include "blas_names.h"
+#include <stdlib.h>
 
 #ifdef PSI4_TESSERA
 __attribute__((tessera_op("blas.gemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)")))
@@ -14,8 +14,10 @@ __attribute__((tessera_op("blas.gemm(transa, transb, m, n, k, alpha, a, lda, b, 
 void C_DGEMM(char transa, char transb, int m, int n, int k, double alpha, double *a, int lda, double *b, int ldb,
              double beta, double *c, int ldc);
 
-extern void BLAS_FN(dsyrk)(const char *uplo, const char *trans, const int *n, const int *k, const double *alpha,
-                         const double *a, const int *lda, const double *beta, double *c, const int *ldc);
+extern void BLAS_FN(dsyrk)(const char *uplo, const char *trans, const int *n,
+                           const int *k, const double *alpha, const double *a,
+                           const int *lda, const double *beta, double *c,
+                           const int *ldc);
 
 /* C = alpha * A * A^T + beta * C for a row-major m x k matrix A, through dsyrk.
    C is not assumed symmetric: the product goes into a scratch buffer, which is
@@ -24,11 +26,13 @@ extern void BLAS_FN(dsyrk)(const char *uplo, const char *trans, const int *n, co
 #ifdef PSI4_TESSERA
 __attribute__((tessera_op("tl.gemm_aat(m, k, alpha, a, lda, beta, c, ldc)")))
 #endif
-__attribute__((noinline)) static void tl_gemm_aat(int m, int k, double alpha, double *a, int lda, double beta,
-                                                   double *c, int ldc) {
+__attribute__((noinline)) static void
+tl_gemm_aat(int m, int k, double alpha, double *a, int lda, double beta,
+            double *c, int ldc) {
   static double *scratch = NULL;
   static size_t capacity = 0;
-  if (m == 0 || k == 0) return;
+  if (m == 0 || k == 0)
+    return;
   if ((size_t)m * m > capacity) {
     free(scratch);
     capacity = (size_t)m * m;
@@ -48,13 +52,15 @@ __attribute__((noinline)) static void tl_gemm_aat(int m, int k, double alpha, do
         c[(size_t)j * ldc + i] = s;
       } else {
         c[(size_t)i * ldc + j] = s + beta * c[(size_t)i * ldc + j];
-        if (j != i) c[(size_t)j * ldc + i] = s + beta * c[(size_t)j * ldc + i];
+        if (j != i)
+          c[(size_t)j * ldc + i] = s + beta * c[(size_t)j * ldc + i];
       }
     }
 }
 
 #ifdef PSI4_TESSERA
 /* 78 is 'N' and 84 is 'T'. */
-#pragma optimize "if a == b && transa == 78 && transb == 84 && lda == ldb && m == n, blas.gemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) -> tl.gemm_aat(m, k, alpha, a, lda, beta, c, ldc)"
+#pragma optimize                                                               \
+    "if a == b && transa == 78 && transb == 84 && lda == ldb && m == n, blas.gemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) -> tl.gemm_aat(m, k, alpha, a, lda, beta, c, ldc)"
 #endif
 #endif

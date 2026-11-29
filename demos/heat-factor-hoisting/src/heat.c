@@ -26,7 +26,8 @@ static void build(int n, double dt, double *A) {
   double h = 1.0 / (n + 1), s = dt / (h * h);
   for (int i = 0; i < n; ++i)
     for (int j = 0; j < n; ++j)
-      A[(size_t)i * n + j] = i == j ? 1 + 2 * s : (i - j == 1 || j - i == 1 ? -s : 0);
+      A[(size_t)i * n + j] =
+          i == j ? 1 + 2 * s : (i - j == 1 || j - i == 1 ? -s : 0);
 }
 
 __attribute__((noinline)) static void

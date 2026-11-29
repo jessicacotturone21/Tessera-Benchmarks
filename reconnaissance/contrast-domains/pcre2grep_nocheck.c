@@ -1,6 +1,6 @@
 /*************************************************
-*               pcre2grep program                *
-*************************************************/
+ *               pcre2grep program                *
+ *************************************************/
 
 /* This is a grep program that uses the 8-bit PCRE regular expression library
 via the PCRE2 updated API to do its pattern matching. On Unix-like, Windows,
@@ -51,19 +51,19 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "pcre2_util.h"
 
 #include <ctype.h>
+#include <errno.h>
 #include <limits.h>
 #include <locale.h>
 #include <stddef.h>
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-#include <errno.h>
+#include <string.h>
 
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 
-#if (defined _WIN32 || (defined HAVE_WINDOWS_H && HAVE_WINDOWS_H)) && !defined WIN32 && \
-    !defined(__CYGWIN__)
+#if (defined _WIN32 || (defined HAVE_WINDOWS_H && HAVE_WINDOWS_H)) &&          \
+    !defined WIN32 && !defined(__CYGWIN__)
 #define WIN32
 #endif
 
@@ -79,11 +79,12 @@ POSSIBILITY OF SUCH DAMAGE.
 #endif
 
 #ifdef WIN32
-#include <io.h>    /* For _setmode() */
 #include <fcntl.h> /* For _O_BINARY */
+#include <io.h>    /* For _setmode() */
 #endif
 
-#if defined(SUPPORT_PCRE2GREP_CALLOUT) && defined(SUPPORT_PCRE2GREP_CALLOUT_FORK)
+#if defined(SUPPORT_PCRE2GREP_CALLOUT) &&                                      \
+    defined(SUPPORT_PCRE2GREP_CALLOUT_FORK)
 #ifdef WIN32
 #include <process.h>
 #else
@@ -118,11 +119,12 @@ MSVC 10/2010. Except for VC6 (which is missing some fundamentals and fails). */
 #define snprintf _snprintf
 #endif
 
-/* old VC and older compilers don't support %td or %zu, and even some that claim to
-be C99 don't support it (hence DISABLE_PERCENT_ZT). */
+/* old VC and older compilers don't support %td or %zu, and even some that claim
+to be C99 don't support it (hence DISABLE_PERCENT_ZT). */
 
 #if defined(DISABLE_PERCENT_ZT) || (defined(_MSC_VER) && (_MSC_VER < 1800)) || \
-    (!defined(_MSC_VER) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 199901L))
+    (!defined(_MSC_VER) &&                                                     \
+     (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 199901L))
 #ifdef _WIN64
 #define SIZ_FORM "llu"
 #else
@@ -133,7 +135,7 @@ be C99 don't support it (hence DISABLE_PERCENT_ZT). */
 #endif
 
 #define FALSE 0
-#define TRUE  1
+#define TRUE 1
 
 typedef int BOOL;
 
@@ -145,7 +147,7 @@ typedef int BOOL;
 #define MAXPATLEN 8192
 #endif
 
-#define FNBUFSIZ  2048
+#define FNBUFSIZ 2048
 #define ERRBUFSIZ 256
 
 /* Values for the "filenames" variable, which specifies options for file name
@@ -165,8 +167,8 @@ enum { DEE_READ, DEE_SKIP };
 
 /* Actions for special processing options (flag bits) */
 
-#define PO_WORD_MATCH    0x0001
-#define PO_LINE_MATCH    0x0002
+#define PO_WORD_MATCH 0x0001
+#define PO_LINE_MATCH 0x0002
 #define PO_FIXED_STRINGS 0x0004
 
 /* Binary file options */
@@ -183,9 +185,9 @@ Unfortunately, casting to (void) does not suppress the warning. To get round
 this, we use a macro that compiles a fudge. Oddly, this does not also seem to
 apply to fprintf(). */
 
-#define FWRITE_IGNORE(a, b, c, d) \
-  if (fwrite(a, b, c, d))         \
-  {}
+#define FWRITE_IGNORE(a, b, c, d)                                              \
+  if (fwrite(a, b, c, d)) {                                                    \
+  }
 
 /* Under Windows, we have to set stdout to be binary, so that it does not
 convert \r\n at the ends of output lines to \r\r\n. However, that means that
@@ -196,10 +198,10 @@ quote for the example, as single quotes aren't usually available. */
 #ifdef WIN32
 #define DEFAULT_STDOUT_IS_CRLF
 #define DEFAULT_STDOUT_NL "\r\n"
-#define QUOT              "\""
+#define QUOT "\""
 #else
 #define DEFAULT_STDOUT_NL "\n"
-#define QUOT              "'"
+#define QUOT "'"
 #endif
 
 /* This code is returned from decode_dollar_escape() when $n is encountered,
@@ -208,11 +210,9 @@ point. */
 
 #define STDOUT_NL_CODE 0x7fffffffu
 
-
-
 /*************************************************
-*               Global variables                 *
-*************************************************/
+ *               Global variables                 *
+ *************************************************/
 
 static const char *colour_string = "1;31";
 static const char *colour_option = NULL;
@@ -304,7 +304,6 @@ static BOOL posix_pattern_file = FALSE;
 
 static uint8_t utf8_buffer[8];
 
-
 /* Structure for list of --only-matching capturing numbers. */
 
 typedef struct omstr {
@@ -323,7 +322,7 @@ typedef struct omdatastr {
   omstr **lastptr;
 } omdatastr;
 
-static omdatastr only_matching_data = { &only_matching, &only_matching_last };
+static omdatastr only_matching_data = {&only_matching, &only_matching_last};
 
 /* Structure for list of file names (for -f and --{in,ex}clude-from) */
 
@@ -349,10 +348,10 @@ typedef struct fndatastr {
   fnstr **lastptr;
 } fndatastr;
 
-static fndatastr exclude_from_data = { &exclude_from, &exclude_from_last };
-static fndatastr include_from_data = { &include_from, &include_from_last };
-static fndatastr file_lists_data = { &file_lists, &file_lists_last };
-static fndatastr pattern_files_data = { &pattern_files, &pattern_files_last };
+static fndatastr exclude_from_data = {&exclude_from, &exclude_from_last};
+static fndatastr include_from_data = {&include_from, &include_from_last};
+static fndatastr file_lists_data = {&file_lists, &file_lists_last};
+static fndatastr pattern_files_data = {&pattern_files, &pattern_files_last};
 
 /* Structure for pattern and its compiled form; used for matching patterns and
 also for include/exclude patterns. */
@@ -383,16 +382,19 @@ typedef struct patdatastr {
   patstr **lastptr;
 } patdatastr;
 
-static patdatastr match_patdata = { &patterns, &patterns_last };
-static patdatastr include_patdata = { &include_patterns, &include_patterns_last };
-static patdatastr exclude_patdata = { &exclude_patterns, &exclude_patterns_last };
-static patdatastr include_dir_patdata = { &include_dir_patterns, &include_dir_patterns_last };
-static patdatastr exclude_dir_patdata = { &exclude_dir_patterns, &exclude_dir_patterns_last };
+static patdatastr match_patdata = {&patterns, &patterns_last};
+static patdatastr include_patdata = {&include_patterns, &include_patterns_last};
+static patdatastr exclude_patdata = {&exclude_patterns, &exclude_patterns_last};
+static patdatastr include_dir_patdata = {&include_dir_patterns,
+                                         &include_dir_patterns_last};
+static patdatastr exclude_dir_patdata = {&exclude_dir_patterns,
+                                         &exclude_dir_patterns_last};
 
-static patstr **incexlist[4] = { &include_patterns, &exclude_patterns, &include_dir_patterns,
-                                 &exclude_dir_patterns };
+static patstr **incexlist[4] = {&include_patterns, &exclude_patterns,
+                                &include_dir_patterns, &exclude_dir_patterns};
 
-static const char *incexname[4] = { "--include", "--exclude", "--include-dir", "--exclude-dir" };
+static const char *incexname[4] = {"--include", "--exclude", "--include-dir",
+                                   "--exclude-dir"};
 
 /* Structure for options and list of them */
 
@@ -414,174 +416,201 @@ typedef struct option_item {
 /* Options without a single-letter equivalent get a negative value. This can be
 used to identify them. */
 
-#define N_COLOUR             (-1)
-#define N_EXCLUDE            (-2)
-#define N_EXCLUDE_DIR        (-3)
-#define N_HELP               (-4)
-#define N_INCLUDE            (-5)
-#define N_INCLUDE_DIR        (-6)
-#define N_LABEL              (-7)
-#define N_LOCALE             (-8)
-#define N_NULL               (-9)
-#define N_LOFFSETS           (-10)
-#define N_FOFFSETS           (-11)
-#define N_LBUFFER            (-12)
-#define N_H_LIMIT            (-13)
-#define N_M_LIMIT            (-14)
-#define N_M_LIMIT_DEP        (-15)
-#define N_BUFSIZE            (-16)
-#define N_NOJIT              (-17)
-#define N_FILE_LIST          (-18)
-#define N_BINARY_FILES       (-19)
-#define N_EXCLUDE_FROM       (-20)
-#define N_INCLUDE_FROM       (-21)
-#define N_OM_SEPARATOR       (-22)
-#define N_MAX_BUFSIZE        (-23)
-#define N_OM_CAPTURE         (-24)
-#define N_ALLABSK            (-25)
-#define N_POSIX_DIGIT        (-26)
-#define N_GROUP_SEPARATOR    (-27)
+#define N_COLOUR (-1)
+#define N_EXCLUDE (-2)
+#define N_EXCLUDE_DIR (-3)
+#define N_HELP (-4)
+#define N_INCLUDE (-5)
+#define N_INCLUDE_DIR (-6)
+#define N_LABEL (-7)
+#define N_LOCALE (-8)
+#define N_NULL (-9)
+#define N_LOFFSETS (-10)
+#define N_FOFFSETS (-11)
+#define N_LBUFFER (-12)
+#define N_H_LIMIT (-13)
+#define N_M_LIMIT (-14)
+#define N_M_LIMIT_DEP (-15)
+#define N_BUFSIZE (-16)
+#define N_NOJIT (-17)
+#define N_FILE_LIST (-18)
+#define N_BINARY_FILES (-19)
+#define N_EXCLUDE_FROM (-20)
+#define N_INCLUDE_FROM (-21)
+#define N_OM_SEPARATOR (-22)
+#define N_MAX_BUFSIZE (-23)
+#define N_OM_CAPTURE (-24)
+#define N_ALLABSK (-25)
+#define N_POSIX_DIGIT (-26)
+#define N_GROUP_SEPARATOR (-27)
 #define N_NO_GROUP_SEPARATOR (-28)
-#define N_POSIX_PATFILE      (-29)
-#define N_LF                 (-30)
+#define N_POSIX_PATFILE (-29)
+#define N_LF (-30)
 
 static option_item optionlist[] = {
-  { OP_NODATA, N_NULL, NULL, "", "terminate options" },
-  { OP_NODATA, N_HELP, NULL, "help", "display this help and exit" },
-  { OP_NUMBER, 'A', &after_context, "after-context=number",
-    "set number of following context lines" },
-  { OP_NODATA, 'a', NULL, "text", "treat binary files as text" },
-  { OP_NUMBER, 'B', &before_context, "before-context=number", "set number of prior context lines" },
-  { OP_BINFILES, N_BINARY_FILES, NULL, "binary-files=word", "set treatment of binary files" },
-  { OP_SIZE, N_BUFSIZE, &bufthird, "buffer-size=number", "set processing buffer starting size" },
-  { OP_SIZE, N_MAX_BUFSIZE, &max_bufthird, "max-buffer-size=number",
-    "set processing buffer maximum size" },
-  { OP_OP_STRING, N_COLOUR, &colour_option, "color=option", "matched text color option" },
-  { OP_OP_STRING, N_COLOUR, &colour_option, "colour=option", "matched text colour option" },
-  { OP_NUMBER, 'C', &both_context, "context=number",
-    "set number of context lines, before & after" },
-  { OP_NODATA, 'c', NULL, "count", "print only a count of matching lines per FILE" },
-  { OP_STRING, 'D', &DEE_option, "devices=action", "how to handle devices, FIFOs, and sockets" },
-  { OP_STRING, 'd', &dee_option, "directories=action", "how to handle directories" },
-  { OP_NODATA, N_POSIX_DIGIT, NULL, "posix-digit",
-    "\\d always matches [0-9], even in UTF/UCP mode" },
-  { OP_NODATA, 'E', NULL, "case-restrict", "restrict case matching (no mix ASCII/non-ASCII)" },
-  { OP_PATLIST, 'e', &match_patdata, "regex(p)=pattern",
-    "specify pattern (may be used more than once)" },
-  { OP_NODATA, 'F', NULL, "fixed-strings", "patterns are sets of newline-separated strings" },
-  { OP_FILELIST, 'f', &pattern_files_data, "file=path", "read patterns from file" },
-  { OP_NODATA, N_POSIX_PATFILE, NULL, "posix-pattern-file",
-    "use POSIX semantics for pattern files" },
-  { OP_FILELIST, N_FILE_LIST, &file_lists_data, "file-list=path",
-    "read files to search from file" },
-  { OP_NODATA, N_FOFFSETS, NULL, "file-offsets", "output file offsets, not text" },
-  { OP_STRING, N_GROUP_SEPARATOR, &group_separator, "group-separator=text",
-    "set separator between groups of lines" },
-  { OP_NODATA, 'H', NULL, "with-filename", "force the prefixing filename on output" },
-  { OP_NODATA, 'h', NULL, "no-filename", "suppress the prefixing filename on output" },
-  { OP_NODATA, 'I', NULL, "", "treat binary files as not matching (ignore)" },
-  { OP_NODATA, 'i', NULL, "ignore-case", "ignore case distinctions" },
-  { OP_NODATA, 'l', NULL, "files-with-matches", "print only FILE names containing matches" },
-  { OP_NODATA, 'L', NULL, "files-without-match", "print only FILE names not containing matches" },
-  { OP_STRING, N_LABEL, &stdin_name, "label=name", "set name for standard input" },
-  { OP_NODATA, N_LBUFFER, NULL, "line-buffered", "use line buffering" },
+    {OP_NODATA, N_NULL, NULL, "", "terminate options"},
+    {OP_NODATA, N_HELP, NULL, "help", "display this help and exit"},
+    {OP_NUMBER, 'A', &after_context, "after-context=number",
+     "set number of following context lines"},
+    {OP_NODATA, 'a', NULL, "text", "treat binary files as text"},
+    {OP_NUMBER, 'B', &before_context, "before-context=number",
+     "set number of prior context lines"},
+    {OP_BINFILES, N_BINARY_FILES, NULL, "binary-files=word",
+     "set treatment of binary files"},
+    {OP_SIZE, N_BUFSIZE, &bufthird, "buffer-size=number",
+     "set processing buffer starting size"},
+    {OP_SIZE, N_MAX_BUFSIZE, &max_bufthird, "max-buffer-size=number",
+     "set processing buffer maximum size"},
+    {OP_OP_STRING, N_COLOUR, &colour_option, "color=option",
+     "matched text color option"},
+    {OP_OP_STRING, N_COLOUR, &colour_option, "colour=option",
+     "matched text colour option"},
+    {OP_NUMBER, 'C', &both_context, "context=number",
+     "set number of context lines, before & after"},
+    {OP_NODATA, 'c', NULL, "count",
+     "print only a count of matching lines per FILE"},
+    {OP_STRING, 'D', &DEE_option, "devices=action",
+     "how to handle devices, FIFOs, and sockets"},
+    {OP_STRING, 'd', &dee_option, "directories=action",
+     "how to handle directories"},
+    {OP_NODATA, N_POSIX_DIGIT, NULL, "posix-digit",
+     "\\d always matches [0-9], even in UTF/UCP mode"},
+    {OP_NODATA, 'E', NULL, "case-restrict",
+     "restrict case matching (no mix ASCII/non-ASCII)"},
+    {OP_PATLIST, 'e', &match_patdata, "regex(p)=pattern",
+     "specify pattern (may be used more than once)"},
+    {OP_NODATA, 'F', NULL, "fixed-strings",
+     "patterns are sets of newline-separated strings"},
+    {OP_FILELIST, 'f', &pattern_files_data, "file=path",
+     "read patterns from file"},
+    {OP_NODATA, N_POSIX_PATFILE, NULL, "posix-pattern-file",
+     "use POSIX semantics for pattern files"},
+    {OP_FILELIST, N_FILE_LIST, &file_lists_data, "file-list=path",
+     "read files to search from file"},
+    {OP_NODATA, N_FOFFSETS, NULL, "file-offsets",
+     "output file offsets, not text"},
+    {OP_STRING, N_GROUP_SEPARATOR, &group_separator, "group-separator=text",
+     "set separator between groups of lines"},
+    {OP_NODATA, 'H', NULL, "with-filename",
+     "force the prefixing filename on output"},
+    {OP_NODATA, 'h', NULL, "no-filename",
+     "suppress the prefixing filename on output"},
+    {OP_NODATA, 'I', NULL, "", "treat binary files as not matching (ignore)"},
+    {OP_NODATA, 'i', NULL, "ignore-case", "ignore case distinctions"},
+    {OP_NODATA, 'l', NULL, "files-with-matches",
+     "print only FILE names containing matches"},
+    {OP_NODATA, 'L', NULL, "files-without-match",
+     "print only FILE names not containing matches"},
+    {OP_STRING, N_LABEL, &stdin_name, "label=name",
+     "set name for standard input"},
+    {OP_NODATA, N_LBUFFER, NULL, "line-buffered", "use line buffering"},
 #ifdef DEFAULT_STDOUT_IS_CRLF
-  { OP_NODATA, N_LF, NULL, "lf", "use LF line endings in output" },
+    {OP_NODATA, N_LF, NULL, "lf", "use LF line endings in output"},
 #else
-  { OP_NODATA, N_LF, NULL, "lf", "ignored: this pcre2grep always use LF line endings" },
+    {OP_NODATA, N_LF, NULL, "lf",
+     "ignored: this pcre2grep always use LF line endings"},
 #endif
-  { OP_NODATA, N_LOFFSETS, NULL, "line-offsets", "output line numbers and offsets, not text" },
-  { OP_STRING, N_LOCALE, &locale, "locale=locale", "use the named locale" },
-  { OP_U32NUMBER, N_H_LIMIT, &heap_limit, "heap-limit=number",
-    "set PCRE2 heap limit option (kibibytes)" },
-  { OP_U32NUMBER, N_M_LIMIT, &match_limit, "match-limit=number", "set PCRE2 match limit option" },
-  { OP_U32NUMBER, N_M_LIMIT_DEP, &depth_limit, "depth-limit=number",
-    "set PCRE2 depth limit option" },
-  { OP_U32NUMBER, N_M_LIMIT_DEP, &depth_limit, "recursion-limit=number",
-    "obsolete synonym for depth-limit" },
-  { OP_NODATA, 'M', NULL, "multiline", "run in multiline mode" },
-  { OP_NUMBER, 'm', &count_limit, "max-count=number", "stop after <number> matched lines" },
-  { OP_STRING, 'N', &newline_arg, "newline=type",
-    "set newline type (CR, LF, CRLF, ANYCRLF, ANY, or NUL)" },
-  { OP_NODATA, 'n', NULL, "line-number", "print line number with output lines" },
+    {OP_NODATA, N_LOFFSETS, NULL, "line-offsets",
+     "output line numbers and offsets, not text"},
+    {OP_STRING, N_LOCALE, &locale, "locale=locale", "use the named locale"},
+    {OP_U32NUMBER, N_H_LIMIT, &heap_limit, "heap-limit=number",
+     "set PCRE2 heap limit option (kibibytes)"},
+    {OP_U32NUMBER, N_M_LIMIT, &match_limit, "match-limit=number",
+     "set PCRE2 match limit option"},
+    {OP_U32NUMBER, N_M_LIMIT_DEP, &depth_limit, "depth-limit=number",
+     "set PCRE2 depth limit option"},
+    {OP_U32NUMBER, N_M_LIMIT_DEP, &depth_limit, "recursion-limit=number",
+     "obsolete synonym for depth-limit"},
+    {OP_NODATA, 'M', NULL, "multiline", "run in multiline mode"},
+    {OP_NUMBER, 'm', &count_limit, "max-count=number",
+     "stop after <number> matched lines"},
+    {OP_STRING, 'N', &newline_arg, "newline=type",
+     "set newline type (CR, LF, CRLF, ANYCRLF, ANY, or NUL)"},
+    {OP_NODATA, 'n', NULL, "line-number",
+     "print line number with output lines"},
 #ifdef SUPPORT_PCRE2GREP_JIT
-  { OP_NODATA, N_NOJIT, NULL, "no-jit", "do not use just-in-time compiler optimization" },
+    {OP_NODATA, N_NOJIT, NULL, "no-jit",
+     "do not use just-in-time compiler optimization"},
 #else
-  { OP_NODATA, N_NOJIT, NULL, "no-jit", "ignored: this pcre2grep does not support JIT" },
+    {OP_NODATA, N_NOJIT, NULL, "no-jit",
+     "ignored: this pcre2grep does not support JIT"},
 #endif
-  { OP_NODATA, N_NO_GROUP_SEPARATOR, NULL, "no-group-separator",
-    "suppress separators between groups of lines" },
-  { OP_STRING, 'O', &output_text, "output=text", "show only this text (possibly expanded)" },
-  { OP_OP_NUMBERS, 'o', &only_matching_data, "only-matching=n",
-    "show only the part of the line that matched" },
-  { OP_STRING, N_OM_SEPARATOR, &om_separator, "om-separator=text",
-    "set separator for multiple -o output" },
-  { OP_U32NUMBER, N_OM_CAPTURE, &capture_max, "om-capture=n",
-    "set capture count for --only-matching" },
-  { OP_NODATA, 'P', NULL, "no-ucp", "do not enable UCP mode with Unicode" },
-  { OP_NODATA, 'q', NULL, "quiet", "suppress output, just set return code" },
-  { OP_NODATA, 'r', NULL, "recursive", "recursively scan sub-directories" },
-  { OP_PATLIST, N_EXCLUDE, &exclude_patdata, "exclude=pattern",
-    "exclude matching files when recursing" },
-  { OP_PATLIST, N_INCLUDE, &include_patdata, "include=pattern",
-    "include matching files when recursing" },
-  { OP_PATLIST, N_EXCLUDE_DIR, &exclude_dir_patdata, "exclude-dir=pattern",
-    "exclude matching directories when recursing" },
-  { OP_PATLIST, N_INCLUDE_DIR, &include_dir_patdata, "include-dir=pattern",
-    "include matching directories when recursing" },
-  { OP_FILELIST, N_EXCLUDE_FROM, &exclude_from_data, "exclude-from=path",
-    "read exclude list from file" },
-  { OP_FILELIST, N_INCLUDE_FROM, &include_from_data, "include-from=path",
-    "read include list from file" },
-  { OP_NODATA, 's', NULL, "no-messages", "suppress error messages" },
-  { OP_NODATA, 't', NULL, "total-count", "print total count of matching lines" },
-  { OP_NODATA, 'u', NULL, "utf", "use UTF/Unicode" },
-  { OP_NODATA, 'U', NULL, "utf-allow-invalid", "use UTF/Unicode, allow for invalid code units" },
-  { OP_NODATA, 'V', NULL, "version", "print version information and exit" },
-  { OP_NODATA, 'v', NULL, "invert-match", "select non-matching lines" },
-  { OP_NODATA, 'w', NULL, "word-regex(p)", "force patterns to match only as words" },
-  { OP_NODATA, 'x', NULL, "line-regex(p)", "force patterns to match only whole lines" },
-  { OP_NODATA, N_ALLABSK, NULL, "allow-lookaround-bsk", "allow \\K in lookarounds" },
-  { OP_NODATA, 'Z', NULL, "null", "output 0 byte after file names" },
-  { OP_NODATA, 0, NULL, NULL, NULL }
-};
+    {OP_NODATA, N_NO_GROUP_SEPARATOR, NULL, "no-group-separator",
+     "suppress separators between groups of lines"},
+    {OP_STRING, 'O', &output_text, "output=text",
+     "show only this text (possibly expanded)"},
+    {OP_OP_NUMBERS, 'o', &only_matching_data, "only-matching=n",
+     "show only the part of the line that matched"},
+    {OP_STRING, N_OM_SEPARATOR, &om_separator, "om-separator=text",
+     "set separator for multiple -o output"},
+    {OP_U32NUMBER, N_OM_CAPTURE, &capture_max, "om-capture=n",
+     "set capture count for --only-matching"},
+    {OP_NODATA, 'P', NULL, "no-ucp", "do not enable UCP mode with Unicode"},
+    {OP_NODATA, 'q', NULL, "quiet", "suppress output, just set return code"},
+    {OP_NODATA, 'r', NULL, "recursive", "recursively scan sub-directories"},
+    {OP_PATLIST, N_EXCLUDE, &exclude_patdata, "exclude=pattern",
+     "exclude matching files when recursing"},
+    {OP_PATLIST, N_INCLUDE, &include_patdata, "include=pattern",
+     "include matching files when recursing"},
+    {OP_PATLIST, N_EXCLUDE_DIR, &exclude_dir_patdata, "exclude-dir=pattern",
+     "exclude matching directories when recursing"},
+    {OP_PATLIST, N_INCLUDE_DIR, &include_dir_patdata, "include-dir=pattern",
+     "include matching directories when recursing"},
+    {OP_FILELIST, N_EXCLUDE_FROM, &exclude_from_data, "exclude-from=path",
+     "read exclude list from file"},
+    {OP_FILELIST, N_INCLUDE_FROM, &include_from_data, "include-from=path",
+     "read include list from file"},
+    {OP_NODATA, 's', NULL, "no-messages", "suppress error messages"},
+    {OP_NODATA, 't', NULL, "total-count",
+     "print total count of matching lines"},
+    {OP_NODATA, 'u', NULL, "utf", "use UTF/Unicode"},
+    {OP_NODATA, 'U', NULL, "utf-allow-invalid",
+     "use UTF/Unicode, allow for invalid code units"},
+    {OP_NODATA, 'V', NULL, "version", "print version information and exit"},
+    {OP_NODATA, 'v', NULL, "invert-match", "select non-matching lines"},
+    {OP_NODATA, 'w', NULL, "word-regex(p)",
+     "force patterns to match only as words"},
+    {OP_NODATA, 'x', NULL, "line-regex(p)",
+     "force patterns to match only whole lines"},
+    {OP_NODATA, N_ALLABSK, NULL, "allow-lookaround-bsk",
+     "allow \\K in lookarounds"},
+    {OP_NODATA, 'Z', NULL, "null", "output 0 byte after file names"},
+    {OP_NODATA, 0, NULL, NULL, NULL}};
 
 /* Table of names for newline types. Must be kept in step with the definitions
 of PCRE2_NEWLINE_xx in pcre2.h. */
 
-static const char *newlines[] = { "DEFAULT", "CR", "LF", "CRLF", "ANY", "ANYCRLF", "NUL" };
+static const char *newlines[] = {"DEFAULT", "CR",      "LF", "CRLF",
+                                 "ANY",     "ANYCRLF", "NUL"};
 
 /* UTF-8 tables  */
 
-const int utf8_table1[] = { 0x7f, 0x7ff, 0xffff, 0x1fffff, 0x3ffffff, 0x7fffffff };
+const int utf8_table1[] = {0x7f,     0x7ff,     0xffff,
+                           0x1fffff, 0x3ffffff, 0x7fffffff};
 const int utf8_table1_size = sizeof(utf8_table1) / sizeof(int);
 
-const int utf8_table2[] = { 0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc };
-const int utf8_table3[] = { 0xff, 0x1f, 0x0f, 0x07, 0x03, 0x01 };
+const int utf8_table2[] = {0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc};
+const int utf8_table3[] = {0xff, 0x1f, 0x0f, 0x07, 0x03, 0x01};
 
-const char utf8_table4[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-                             2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5 };
-
-
+const char utf8_table4[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                            2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+                            3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5};
 
 /*************************************************
-*           Convert code point to UTF-8          *
-*************************************************/
+ *           Convert code point to UTF-8          *
+ *************************************************/
 
 /* A static buffer is used. Returns the number of bytes. */
 
-static int
-ord2utf8(uint32_t value)
-{
+static int ord2utf8(uint32_t value) {
   int i, j;
   uint8_t *utf8bytes = utf8_buffer;
   for (i = 0; i < utf8_table1_size; i++)
     if (value <= (uint32_t)utf8_table1[i])
       break;
   utf8bytes += i;
-  for (j = i; j > 0; j--)
-  {
+  for (j = i; j > 0; j--) {
     *utf8bytes-- = 0x80 | (value & 0x3f);
     value >>= 6;
   }
@@ -590,18 +619,13 @@ ord2utf8(uint32_t value)
   return i + 1;
 }
 
-
-
 /*************************************************
-*         Case-independent string compare        *
-*************************************************/
+ *         Case-independent string compare        *
+ *************************************************/
 
-static int
-strcmpic(const char *str1, const char *str2)
-{
+static int strcmpic(const char *str1, const char *str2) {
   unsigned int c1, c2;
-  while (*str1 != '\0' || *str2 != '\0')
-  {
+  while (*str1 != '\0' || *str2 != '\0') {
     c1 = tolower(*str1++);
     c2 = tolower(*str2++);
     if (c1 != c2)
@@ -611,10 +635,9 @@ strcmpic(const char *str1, const char *str2)
   return 0;
 }
 
-
 /*************************************************
-*         Parse GREP_COLORS                      *
-*************************************************/
+ *         Parse GREP_COLORS                      *
+ *************************************************/
 
 /* Extract ms or mt from GREP_COLORS.
 
@@ -622,9 +645,7 @@ Argument:  the string, possibly NULL
 Returns:   the value of ms or mt, or NULL if neither present
 */
 
-static char *
-parse_grep_colors(const char *gc)
-{
+static char *parse_grep_colors(const char *gc) {
   static char seq[16];
   const char *col;
   uint32_t len;
@@ -643,10 +664,9 @@ parse_grep_colors(const char *gc)
   return seq;
 }
 
-
 /*************************************************
-*         Exit from the program                  *
-*************************************************/
+ *         Exit from the program                  *
+ *************************************************/
 
 /* If there has been a resource error, give a suitable message.
 
@@ -654,9 +674,7 @@ Argument:  the return code
 Returns:   does not return
 */
 
-static void
-pcre2grep_exit(int rc)
-{
+static void pcre2grep_exit(int rc) {
   /* VMS does exit codes differently: both exit(1) and exit(0) return with a
   status of 1, which is not helpful. To help with this problem, define a symbol
   (akin to an environment variable) called "PCRE2GREP_RC" and put the exit code
@@ -671,23 +689,22 @@ pcre2grep_exit(int rc)
   lib$set_symbol(&sym_nam, &sym_val);
 #endif
 
-  if (resource_error)
-  {
+  if (resource_error) {
     fprintf(stderr,
             "pcre2grep: Error %d, %d, %d or %d means that a resource "
             "limit was exceeded.\n",
-            PCRE2_ERROR_JIT_STACKLIMIT, PCRE2_ERROR_MATCHLIMIT, PCRE2_ERROR_DEPTHLIMIT,
-            PCRE2_ERROR_HEAPLIMIT);
-    fprintf(stderr, "pcre2grep: Check your regex for nested unlimited loops.\n");
+            PCRE2_ERROR_JIT_STACKLIMIT, PCRE2_ERROR_MATCHLIMIT,
+            PCRE2_ERROR_DEPTHLIMIT, PCRE2_ERROR_HEAPLIMIT);
+    fprintf(stderr,
+            "pcre2grep: Check your regex for nested unlimited loops.\n");
   }
 
   exit(rc);
 }
 
-
 /*************************************************
-*          Add item to chain of patterns         *
-*************************************************/
+ *          Add item to chain of patterns         *
+ *************************************************/
 
 /* Used to add an item onto a chain, or just return an unconnected item if the
 "after" argument is NULL.
@@ -700,22 +717,19 @@ Arguments:
 Returns:     new pattern block or NULL on error
 */
 
-static patstr *
-add_pattern(char *s, PCRE2_SIZE patlen, patstr *after)
-{
+static patstr *add_pattern(char *s, PCRE2_SIZE patlen, patstr *after) {
   patstr *p = (patstr *)malloc(sizeof(patstr));
 
   /* LCOV_EXCL_START - These won't be hit in normal testing. */
 
-  if (p == NULL)
-  {
+  if (p == NULL) {
     fprintf(stderr, "pcre2grep: malloc failed\n");
     pcre2grep_exit(2);
   }
 
-  if (patlen > MAXPATLEN)
-  {
-    fprintf(stderr, "pcre2grep: pattern is too long (limit is %d bytes)\n", MAXPATLEN);
+  if (patlen > MAXPATLEN) {
+    fprintf(stderr, "pcre2grep: pattern is too long (limit is %d bytes)\n",
+            MAXPATLEN);
     free(p);
     return NULL;
   }
@@ -727,8 +741,7 @@ add_pattern(char *s, PCRE2_SIZE patlen, patstr *after)
   p->length = patlen;
   p->compiled = NULL;
 
-  if (after != NULL)
-  {
+  if (after != NULL) {
     p->next = after->next;
     after->next = p;
   }
@@ -736,10 +749,9 @@ add_pattern(char *s, PCRE2_SIZE patlen, patstr *after)
   return p;
 }
 
-
 /*************************************************
-*           Free chain of patterns               *
-*************************************************/
+ *           Free chain of patterns               *
+ *************************************************/
 
 /* Used for several chains of patterns.
 
@@ -747,11 +759,8 @@ Argument: pointer to start of chain
 Returns:  nothing
 */
 
-static void
-free_pattern_chain(patstr *pc)
-{
-  while (pc != NULL)
-  {
+static void free_pattern_chain(patstr *pc) {
+  while (pc != NULL) {
     patstr *p = pc;
     pc = p->next;
     if (p->compiled != NULL)
@@ -760,31 +769,26 @@ free_pattern_chain(patstr *pc)
   }
 }
 
-
 /*************************************************
-*           Free chain of file names             *
-*************************************************/
+ *           Free chain of file names             *
+ *************************************************/
 
 /*
 Argument: pointer to start of chain
 Returns:  nothing
 */
 
-static void
-free_file_chain(fnstr *fn)
-{
-  while (fn != NULL)
-  {
+static void free_file_chain(fnstr *fn) {
+  while (fn != NULL) {
     fnstr *f = fn;
     fn = f->next;
     free(f);
   }
 }
 
-
 /*************************************************
-*            OS-specific functions               *
-*************************************************/
+ *            OS-specific functions               *
+ *************************************************/
 
 /* These definitions are needed in all Windows environments, even those where
 Unix-style directory scanning can be used (see below). */
@@ -809,14 +813,10 @@ static HANDLE hstdout;
 static CONSOLE_SCREEN_BUFFER_INFO csbi;
 static WORD match_colour;
 
-static WORD
-decode_ANSI_colour(const char *cs)
-{
+static WORD decode_ANSI_colour(const char *cs) {
   WORD result = csbi.wAttributes;
-  while (*cs)
-  {
-    if (isdigit((unsigned char)(*cs)))
-    {
+  while (*cs) {
+    if (isdigit((unsigned char)(*cs))) {
       int code = atoi(cs);
       if (code == 1)
         result |= 0x08;
@@ -849,18 +849,13 @@ decode_ANSI_colour(const char *cs)
   return result;
 }
 
-
-static void
-init_colour_output(void)
-{
-  if (do_colour)
-  {
+static void init_colour_output(void) {
+  if (do_colour) {
     hstdout = GetStdHandle(STD_OUTPUT_HANDLE);
     /* This fails when redirected to con; try again if so. */
-    if (!GetConsoleScreenBufferInfo(hstdout, &csbi) && !do_ansi)
-    {
-      HANDLE hcon = CreateFile("CONOUT$", GENERIC_READ | GENERIC_WRITE, FILE_SHARE_WRITE, NULL,
-                               OPEN_EXISTING, 0, NULL);
+    if (!GetConsoleScreenBufferInfo(hstdout, &csbi) && !do_ansi) {
+      HANDLE hcon = CreateFile("CONOUT$", GENERIC_READ | GENERIC_WRITE,
+                               FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
       GetConsoleScreenBufferInfo(hcon, &csbi);
       CloseHandle(hcon);
     }
@@ -874,20 +869,18 @@ init_colour_output(void)
 
 #endif /* WIN32 */
 
-
 /* The following sets of functions are defined so that they can be made system
 specific. At present there are versions for Unix-style environments, Windows,
 native z/OS, and "no support". */
 
-
 /************* Directory scanning Unix-style and z/OS ***********/
 
-#if !defined WIN32 &&                                                                     \
-        (defined HAVE_SYS_STAT_H && defined HAVE_DIRENT_H && defined HAVE_SYS_TYPES_H) || \
+#if !defined WIN32 && (defined HAVE_SYS_STAT_H && defined HAVE_DIRENT_H &&     \
+                       defined HAVE_SYS_TYPES_H) ||                            \
     defined NATIVE_ZOS
-#include <sys/types.h>
-#include <sys/stat.h>
 #include <dirent.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #if defined NATIVE_ZOS
 /************* Directory and PDS/E scanning for z/OS ***********/
@@ -903,26 +896,19 @@ native z/OS, and "no support". */
 typedef DIR directory_type;
 #define FILESEP '/'
 
-static int
-isdirectory(char *filename)
-{
+static int isdirectory(char *filename) {
   struct stat statbuf;
   if (stat(filename, &statbuf) < 0)
     return 0; // In the expectation that opening as a file will fail
   return S_ISDIR(statbuf.st_mode);
 }
 
-static directory_type *
-opendirectory(char *filename)
-{
+static directory_type *opendirectory(char *filename) {
   return opendir(filename);
 }
 
-static char *
-readdirectory(directory_type *dir)
-{
-  for (;;)
-  {
+static char *readdirectory(directory_type *dir) {
+  for (;;) {
     struct dirent *dent = readdir(dir);
     if (dent == NULL)
       break;
@@ -933,64 +919,36 @@ readdirectory(directory_type *dir)
   return NULL;
 }
 
-static void
-closedirectory(directory_type *dir)
-{
-  closedir(dir);
-}
-
+static void closedirectory(directory_type *dir) { closedir(dir); }
 
 /************* Test for regular file, Unix-style **********/
 
-static int
-isregfile(char *filename)
-{
+static int isregfile(char *filename) {
   struct stat statbuf;
   if (stat(filename, &statbuf) < 0)
     return 1; // In the expectation that opening as a file will fail
   return S_ISREG(statbuf.st_mode);
 }
 
-
 #if defined NATIVE_ZOS
 /************* Test for a terminal in z/OS **********/
 /* isatty() does not work in a TSO environment, so always give FALSE.*/
 
-static BOOL
-is_stdout_tty(void)
-{
-  return FALSE;
-}
+static BOOL is_stdout_tty(void) { return FALSE; }
 
-static BOOL
-is_file_tty(FILE *f)
-{
-  return FALSE;
-}
-
+static BOOL is_file_tty(FILE *f) { return FALSE; }
 
 /************* Test for a terminal, Unix-style **********/
 
 #else
-static BOOL
-is_stdout_tty(void)
-{
-  return isatty(fileno(stdout));
-}
+static BOOL is_stdout_tty(void) { return isatty(fileno(stdout)); }
 
-static BOOL
-is_file_tty(FILE *f)
-{
-  return isatty(fileno(f));
-}
+static BOOL is_file_tty(FILE *f) { return isatty(fileno(f)); }
 #endif
-
 
 /************* Print optionally coloured match Unix-style and z/OS **********/
 
-static void
-print_match(const void *buf, size_t length)
-{
+static void print_match(const void *buf, size_t length) {
   if (length == 0)
     return;
   if (do_colour)
@@ -1001,7 +959,6 @@ print_match(const void *buf, size_t length)
 }
 
 /* End of Unix-style or native z/OS environment functions. */
-
 
 /************* Directory scanning in Windows ***********/
 
@@ -1025,18 +982,14 @@ typedef struct directory_type {
 
 #define FILESEP '/'
 
-static int
-isdirectory(char *filename)
-{
+static int isdirectory(char *filename) {
   DWORD attr = GetFileAttributes(filename);
   if (attr == INVALID_FILE_ATTRIBUTES)
     return 0;
   return (attr & FILE_ATTRIBUTE_DIRECTORY) != 0;
 }
 
-static directory_type *
-opendirectory(char *filename)
-{
+static directory_type *opendirectory(char *filename) {
   size_t len;
   char *pattern;
   directory_type *dir;
@@ -1044,8 +997,7 @@ opendirectory(char *filename)
   len = strlen(filename);
   pattern = (char *)malloc(len + 3);
   dir = (directory_type *)malloc(sizeof(*dir));
-  if ((pattern == NULL) || (dir == NULL))
-  {
+  if ((pattern == NULL) || (dir == NULL)) {
     fprintf(stderr, "pcre2grep: malloc failed\n");
     pcre2grep_exit(2);
   }
@@ -1056,8 +1008,7 @@ opendirectory(char *filename)
   else
     memcpy(&(pattern[len]), "\\*", 3);
   dir->handle = FindFirstFile(pattern, &(dir->data));
-  if (dir->handle != INVALID_HANDLE_VALUE)
-  {
+  if (dir->handle != INVALID_HANDLE_VALUE) {
     free(pattern);
     dir->first = TRUE;
     return dir;
@@ -1070,22 +1021,17 @@ opendirectory(char *filename)
   return NULL;
 }
 
-static char *
-readdirectory(directory_type *dir)
-{
-  for (;;)
-  {
-    if (!dir->first)
-    {
+static char *readdirectory(directory_type *dir) {
+  for (;;) {
+    if (!dir->first) {
       if (!FindNextFile(dir->handle, &(dir->data)))
         return NULL;
-    }
-    else
-    {
+    } else {
       dir->first = FALSE;
     }
 
-    if (strcmp(dir->data.cFileName, ".") != 0 && strcmp(dir->data.cFileName, "..") != 0)
+    if (strcmp(dir->data.cFileName, ".") != 0 &&
+        strcmp(dir->data.cFileName, "..") != 0)
       return dir->data.cFileName;
   }
 #ifndef _MSC_VER
@@ -1093,50 +1039,30 @@ readdirectory(directory_type *dir)
 #endif
 }
 
-static void
-closedirectory(directory_type *dir)
-{
+static void closedirectory(directory_type *dir) {
   FindClose(dir->handle);
   free(dir);
 }
-
 
 /************* Test for regular file in Windows **********/
 
 /* I don't know how to do this, or if it can be done; assume all paths are
 regular if they are not directories. */
 
-static int
-isregfile(char *filename)
-{
-  return !isdirectory(filename);
-}
-
+static int isregfile(char *filename) { return !isdirectory(filename); }
 
 /************* Test for a terminal in Windows **********/
 
-static BOOL
-is_stdout_tty(void)
-{
-  return _isatty(_fileno(stdout));
-}
+static BOOL is_stdout_tty(void) { return _isatty(_fileno(stdout)); }
 
-static BOOL
-is_file_tty(FILE *f)
-{
-  return _isatty(_fileno(f));
-}
-
+static BOOL is_file_tty(FILE *f) { return _isatty(_fileno(f)); }
 
 /************* Print optionally coloured match in Windows **********/
 
-static void
-print_match(const void *buf, size_t length)
-{
+static void print_match(const void *buf, size_t length) {
   if (length == 0)
     return;
-  if (do_colour)
-  {
+  if (do_colour) {
     if (do_ansi)
       fprintf(stdout, "%c[%sm", 0x1b, colour_string);
     else
@@ -1144,8 +1070,7 @@ print_match(const void *buf, size_t length)
   }
 
   FWRITE_IGNORE(buf, 1, length, stdout);
-  if (do_colour)
-  {
+  if (do_colour) {
     if (do_ansi)
       fprintf(stdout, "%c[0m", 0x1b);
     else
@@ -1154,7 +1079,6 @@ print_match(const void *buf, size_t length)
 }
 
 /* End of Windows functions */
-
 
 /************* Directory scanning when we can't do it ***********/
 
@@ -1165,60 +1089,31 @@ print_match(const void *buf, size_t length)
 #define FILESEP 0
 typedef void directory_type;
 
-static int
-isdirectory(char *filename)
-{
-  return 0;
-}
+static int isdirectory(char *filename) { return 0; }
 
-static directory_type *
-opendirectory(char *filename)
-{
+static directory_type *opendirectory(char *filename) {
   return (directory_type *)0;
 }
 
-static char *
-readdirectory(directory_type *dir)
-{
-  return (char *)0;
-}
+static char *readdirectory(directory_type *dir) { return (char *)0; }
 
-static void
-closedirectory(directory_type *dir)
-{}
-
+static void closedirectory(directory_type *dir) {}
 
 /************* Test for regular file when we can't do it **********/
 
 /* Assume all files are regular. */
 
-static int
-isregfile(char *filename)
-{
-  return 1;
-}
-
+static int isregfile(char *filename) { return 1; }
 
 /************* Test for a terminal when we can't do it **********/
 
-static BOOL
-is_stdout_tty(void)
-{
-  return FALSE;
-}
+static BOOL is_stdout_tty(void) { return FALSE; }
 
-static BOOL
-is_file_tty(FILE *f)
-{
-  return FALSE;
-}
-
+static BOOL is_file_tty(FILE *f) { return FALSE; }
 
 /************* Print optionally coloured match when we can't do it **********/
 
-static void
-print_match(const void *buf, size_t length)
-{
+static void print_match(const void *buf, size_t length) {
   if (length == 0)
     return;
   FWRITE_IGNORE(buf, 1, length, stdout);
@@ -1226,19 +1121,14 @@ print_match(const void *buf, size_t length)
 
 #endif /* End of system-specific functions */
 
-
-
 /*************************************************
-*                Usage function                  *
-*************************************************/
+ *                Usage function                  *
+ *************************************************/
 
-static int
-usage(int rc)
-{
+static int usage(int rc) {
   option_item *op;
   fprintf(stderr, "Usage: pcre2grep [-");
-  for (op = optionlist; op->one_char != 0; op++)
-  {
+  for (op = optionlist; op->one_char != 0; op++) {
     if (op->one_char > 0)
       fprintf(stderr, "%c", op->one_char);
   }
@@ -1249,18 +1139,15 @@ usage(int rc)
   return rc;
 }
 
-
-
 /*************************************************
-*                Help function                   *
-*************************************************/
+ *                Help function                   *
+ *************************************************/
 
-static void
-help(void)
-{
+static void help(void) {
   option_item *op;
 
-  printf("Usage: pcre2grep [OPTION]... [PATTERN] [FILE1 FILE2 ...]%s", stdout_nl);
+  printf("Usage: pcre2grep [OPTION]... [PATTERN] [FILE1 FILE2 ...]%s",
+         stdout_nl);
   printf("Search for PATTERN in each FILE or standard input.%s", stdout_nl);
   printf("PATTERN must be present if neither -e nor -f is used.%s", stdout_nl);
 
@@ -1285,27 +1172,24 @@ help(void)
 #endif
 
 #if defined SUPPORT_LIBZ || defined SUPPORT_LIBBZ2
-  printf("Other files and the standard input are read as plain files.%s%s", stdout_nl, stdout_nl);
+  printf("Other files and the standard input are read as plain files.%s%s",
+         stdout_nl, stdout_nl);
 #else
-  printf("All files are read as plain files, without any interpretation.%s%s", stdout_nl,
-         stdout_nl);
+  printf("All files are read as plain files, without any interpretation.%s%s",
+         stdout_nl, stdout_nl);
 #endif
 
-  printf("Example: pcre2grep -i " QUOT "hello.*world" QUOT " menu.h main.c%s%s", stdout_nl,
-         stdout_nl);
+  printf("Example: pcre2grep -i " QUOT "hello.*world" QUOT " menu.h main.c%s%s",
+         stdout_nl, stdout_nl);
   printf("Options:%s", stdout_nl);
 
-  for (op = optionlist; op->one_char != 0; op++)
-  {
+  for (op = optionlist; op->one_char != 0; op++) {
     int n;
     char s[4];
 
-    if (op->one_char > 0 && (op->long_name)[0] == 0)
-    {
+    if (op->one_char > 0 && (op->long_name)[0] == 0) {
       n = 31 - printf("  -%c", op->one_char);
-    }
-    else
-    {
+    } else {
       if (op->one_char > 0)
         snprintf(s, sizeof(s), "-%c,", op->one_char);
       else
@@ -1315,27 +1199,33 @@ help(void)
 
     if (n < 1)
       n = 1;
-    printf("%.*s%s%s", n, "                           ", op->help_text, stdout_nl);
+    printf("%.*s%s%s", n, "                           ", op->help_text,
+           stdout_nl);
   }
 
-  printf("%sNumbers may be followed by K or M, e.g. --max-buffer-size=100K.%s", stdout_nl,
-         stdout_nl);
-  printf("The default value for --buffer-size is %d.%s", PCRE2GREP_BUFSIZE, stdout_nl);
-  printf("The default value for --max-buffer-size is %d.%s", PCRE2GREP_MAX_BUFSIZE, stdout_nl);
-  printf("When reading patterns or file names from a file, trailing white%s", stdout_nl);
-  printf("space is removed and blank lines are ignored.%s", stdout_nl);
-  printf("The maximum size of any pattern is %d bytes.%s", MAXPATLEN, stdout_nl);
-
-  printf("%sWith no FILEs, read standard input. If fewer than two FILEs given, assume -h.%s",
+  printf("%sNumbers may be followed by K or M, e.g. --max-buffer-size=100K.%s",
          stdout_nl, stdout_nl);
-  printf("Exit status is 0 if any matches, 1 if no matches, and 2 if trouble.%s", stdout_nl);
+  printf("The default value for --buffer-size is %d.%s", PCRE2GREP_BUFSIZE,
+         stdout_nl);
+  printf("The default value for --max-buffer-size is %d.%s",
+         PCRE2GREP_MAX_BUFSIZE, stdout_nl);
+  printf("When reading patterns or file names from a file, trailing white%s",
+         stdout_nl);
+  printf("space is removed and blank lines are ignored.%s", stdout_nl);
+  printf("The maximum size of any pattern is %d bytes.%s", MAXPATLEN,
+         stdout_nl);
+
+  printf("%sWith no FILEs, read standard input. If fewer than two FILEs given, "
+         "assume -h.%s",
+         stdout_nl, stdout_nl);
+  printf(
+      "Exit status is 0 if any matches, 1 if no matches, and 2 if trouble.%s",
+      stdout_nl);
 }
 
-
-
 /*************************************************
-*            Test exclude/includes               *
-*************************************************/
+ *            Test exclude/includes               *
+ *************************************************/
 
 /* If any exclude pattern matches, the path is excluded. Otherwise, unless
 there are no includes, the path must match an include pattern.
@@ -1348,34 +1238,30 @@ Arguments:
 Returns:    TRUE if the path is not excluded
 */
 
-static BOOL
-test_incexc(char *path, patstr *ip, patstr *ep)
-{
+static BOOL test_incexc(char *path, patstr *ip, patstr *ep) {
   size_t plen = strlen((const char *)path);
 
-  for (; ep != NULL; ep = ep->next)
-  {
-    if (pcre2_match(ep->compiled, (PCRE2_SPTR)path, plen, 0, 0, match_data, NULL) >= 0)
+  for (; ep != NULL; ep = ep->next) {
+    if (pcre2_match(ep->compiled, (PCRE2_SPTR)path, plen, 0, 0, match_data,
+                    NULL) >= 0)
       return FALSE;
   }
 
   if (ip == NULL)
     return TRUE;
 
-  for (; ip != NULL; ip = ip->next)
-  {
-    if (pcre2_match(ip->compiled, (PCRE2_SPTR)path, plen, 0, 0, match_data, NULL) >= 0)
+  for (; ip != NULL; ip = ip->next) {
+    if (pcre2_match(ip->compiled, (PCRE2_SPTR)path, plen, 0, 0, match_data,
+                    NULL) >= 0)
       return TRUE;
   }
 
   return FALSE;
 }
 
-
-
 /*************************************************
-*         Decode integer argument value          *
-*************************************************/
+ *         Decode integer argument value          *
+ *************************************************/
 
 /* Integer arguments can be followed by K or M. Avoid the use of strtoul()
 because SunOS4 doesn't have it. This is used only for unpicking arguments, so
@@ -1389,38 +1275,32 @@ Arguments:
 Returns:        a long integer
 */
 
-static long int
-decode_number(char *option_data, option_item *op, BOOL longop)
-{
+static long int decode_number(char *option_data, option_item *op, BOOL longop) {
   unsigned long int n = 0;
   char *endptr = option_data;
   while (*endptr != 0 && isspace((unsigned char)(*endptr)))
     endptr++;
   while (isdigit((unsigned char)(*endptr)))
     n = n * 10 + (int)(*endptr++ - '0');
-  if (toupper(*endptr) == 'K')
-  {
+  if (toupper(*endptr) == 'K') {
     n *= 1024;
     endptr++;
-  }
-  else if (toupper(*endptr) == 'M')
-  {
+  } else if (toupper(*endptr) == 'M') {
     n *= 1024 * 1024;
     endptr++;
   }
 
   if (*endptr != 0) // Error
   {
-    if (longop)
-    {
+    if (longop) {
       const char *equals = strchr(op->long_name, '=');
-      int nlen = (equals == NULL) ? (int)strlen(op->long_name) : (int)(equals - op->long_name);
-      fprintf(stderr, "pcre2grep: Malformed number \"%s\" after --%.*s\n", option_data, nlen,
-              op->long_name);
-    }
-    else
-    {
-      fprintf(stderr, "pcre2grep: Malformed number \"%s\" after -%c\n", option_data, op->one_char);
+      int nlen = (equals == NULL) ? (int)strlen(op->long_name)
+                                  : (int)(equals - op->long_name);
+      fprintf(stderr, "pcre2grep: Malformed number \"%s\" after --%.*s\n",
+              option_data, nlen, op->long_name);
+    } else {
+      fprintf(stderr, "pcre2grep: Malformed number \"%s\" after -%c\n",
+              option_data, op->one_char);
     }
 
     pcre2grep_exit(usage(2));
@@ -1429,11 +1309,9 @@ decode_number(char *option_data, option_item *op, BOOL longop)
   return n;
 }
 
-
-
 /*************************************************
-*       Add item to a chain of numbers           *
-*************************************************/
+ *       Add item to a chain of numbers           *
+ *************************************************/
 
 /* Used to add an item onto a chain, or just return an unconnected item if the
 "after" argument is NULL.
@@ -1445,15 +1323,12 @@ Arguments:
 Returns:     new number block
 */
 
-static omstr *
-add_number(int n, omstr *after)
-{
+static omstr *add_number(int n, omstr *after) {
   omstr *om = (omstr *)malloc(sizeof(omstr));
 
   /* LCOV_EXCL_START - These lines won't be hit in normal testing. */
 
-  if (om == NULL)
-  {
+  if (om == NULL) {
     fprintf(stderr, "pcre2grep: malloc failed\n");
     pcre2grep_exit(2);
   }
@@ -1463,8 +1338,7 @@ add_number(int n, omstr *after)
   om->next = NULL;
   om->groupnum = n;
 
-  if (after != NULL)
-  {
+  if (after != NULL) {
     om->next = after->next;
     after->next = om;
   }
@@ -1472,11 +1346,9 @@ add_number(int n, omstr *after)
   return om;
 }
 
-
-
 /*************************************************
-*            Read one line of input              *
-*************************************************/
+ *            Read one line of input              *
+ *************************************************/
 
 /* Normally, input that is to be scanned is read using fread() (or gzread, or
 BZ2_read) into a large buffer, so many lines may be read at once. However,
@@ -1495,13 +1367,10 @@ Arguments:
 Returns:     the number of characters read, zero at end of file
 */
 
-static PCRE2_SIZE
-read_one_line(char *buffer, PCRE2_SIZE length, FILE *f)
-{
+static PCRE2_SIZE read_one_line(char *buffer, PCRE2_SIZE length, FILE *f) {
   int c;
   PCRE2_SIZE yield = 0;
-  while ((c = fgetc(f)) != EOF)
-  {
+  while ((c = fgetc(f)) != EOF) {
     buffer[yield++] = c;
     if (c == '\n' || yield >= length)
       break;
@@ -1511,8 +1380,8 @@ read_one_line(char *buffer, PCRE2_SIZE length, FILE *f)
 }
 
 /*************************************************
-*           Read one pattern from file           *
-*************************************************/
+ *           Read one pattern from file           *
+ *************************************************/
 
 /* Wrap around read_one_line() to make sure any terminating '\n' is not
 included in the pattern and empty patterns are correctly identified.
@@ -1525,15 +1394,12 @@ Arguments:
 Returns:     TRUE if a pattern was read into buffer
 */
 
-static BOOL
-read_pattern(char *buffer, PCRE2_SIZE *length, FILE *f)
-{
+static BOOL read_pattern(char *buffer, PCRE2_SIZE *length, FILE *f) {
   *buffer = '\0';
   *length = read_one_line(buffer, *length, f);
   if (*length > 0 && buffer[*length - 1] == '\n')
     *length = *length - 1;
-  if (posix_pattern_file && *length > 0 && buffer[*length - 1] == '\r')
-  {
+  if (posix_pattern_file && *length > 0 && buffer[*length - 1] == '\r') {
     *length = *length - 1;
     if (*length == 0)
       return TRUE;
@@ -1543,8 +1409,8 @@ read_pattern(char *buffer, PCRE2_SIZE *length, FILE *f)
 }
 
 /*************************************************
-*             Find end of line                   *
-*************************************************/
+ *             Find end of line                   *
+ *************************************************/
 
 /* The length of the endline sequence that is found is set via lenptr. This may
 be zero at the very end of the file if there is no line-ending sequence there.
@@ -1558,17 +1424,13 @@ Returns:    pointer after the last byte of the line,
             including the newline byte(s)
 */
 
-static char *
-end_of_line(char *p, char *endptr, int *lenptr)
-{
-  switch (endlinetype)
-  {
+static char *end_of_line(char *p, char *endptr, int *lenptr) {
+  switch (endlinetype) {
   default: // Just in case
   case PCRE2_NEWLINE_LF:
     while (p < endptr && *p != '\n')
       p++;
-    if (p < endptr)
-    {
+    if (p < endptr) {
       *lenptr = 1;
       return p + 1;
     }
@@ -1579,8 +1441,7 @@ end_of_line(char *p, char *endptr, int *lenptr)
   case PCRE2_NEWLINE_CR:
     while (p < endptr && *p != '\r')
       p++;
-    if (p < endptr)
-    {
+    if (p < endptr) {
       *lenptr = 1;
       return p + 1;
     }
@@ -1591,8 +1452,7 @@ end_of_line(char *p, char *endptr, int *lenptr)
   case PCRE2_NEWLINE_NUL:
     while (p < endptr && *p != '\0')
       p++;
-    if (p < endptr)
-    {
+    if (p < endptr) {
       *lenptr = 1;
       return p + 1;
     }
@@ -1601,19 +1461,16 @@ end_of_line(char *p, char *endptr, int *lenptr)
     return endptr;
 
   case PCRE2_NEWLINE_CRLF:
-    for (;;)
-    {
+    for (;;) {
       while (p < endptr && *p != '\r')
         p++;
-      if (p == endptr)
-      {
+      if (p == endptr) {
         *lenptr = 0;
         return endptr;
       }
 
       p++;
-      if (p < endptr && *p == '\n')
-      {
+      if (p < endptr && *p == '\n') {
         *lenptr = 2;
         return p + 1;
       }
@@ -1622,18 +1479,14 @@ end_of_line(char *p, char *endptr, int *lenptr)
     break;
 
   case PCRE2_NEWLINE_ANYCRLF:
-    while (p < endptr)
-    {
-      if (*p == '\n')
-      {
+    while (p < endptr) {
+      if (*p == '\n') {
         *lenptr = 1;
         return p + 1;
       }
 
-      if (*p == '\r')
-      {
-        if (p + 1 < endptr && p[1] == '\n')
-        {
+      if (*p == '\r') {
+        if (p + 1 < endptr && p[1] == '\n') {
           *lenptr = 2;
           return p + 2;
         }
@@ -1649,25 +1502,21 @@ end_of_line(char *p, char *endptr, int *lenptr)
     return endptr;
 
   case PCRE2_NEWLINE_ANY:
-    while (p < endptr)
-    {
+    while (p < endptr) {
       int extra = 0;
       int c = *((unsigned char *)p);
 
-      if (utf && c >= 0xc0)
-      {
+      if (utf && c >= 0xc0) {
         int gcii, gcss;
         extra = utf8_table4[c & 0x3f]; // Number of additional bytes
-        if (endptr - p < 1 + extra)
-        {
+        if (endptr - p < 1 + extra) {
           *lenptr = 0; // Hit the end, halfway through a character
           return endptr;
         }
 
         gcss = 6 * extra;
         c = (c & utf8_table3[extra]) << gcss;
-        for (gcii = 1; gcii <= extra; gcii++)
-        {
+        for (gcii = 1; gcii <= extra; gcii++) {
           gcss -= 6;
           c |= (p[gcii] & 0x3f) << gcss;
         }
@@ -1675,8 +1524,7 @@ end_of_line(char *p, char *endptr, int *lenptr)
 
       p += 1 + extra;
 
-      switch (c)
-      {
+      switch (c) {
       case '\n': // LF
       case '\v': // VT
       case '\f': // FF
@@ -1684,13 +1532,10 @@ end_of_line(char *p, char *endptr, int *lenptr)
         return p;
 
       case '\r': // CR
-        if (extra == 0 && p < endptr && *p == '\n')
-        {
+        if (extra == 0 && p < endptr && *p == '\n') {
           *lenptr = 2;
           p++;
-        }
-        else
-        {
+        } else {
           *lenptr = 1 + extra;
         }
 
@@ -1717,11 +1562,9 @@ end_of_line(char *p, char *endptr, int *lenptr)
   } // End of overall switch
 }
 
-
-
 /*************************************************
-*         Find start of previous line            *
-*************************************************/
+ *         Find start of previous line            *
+ *************************************************/
 
 /* This is called when looking back for before lines to print.
 
@@ -1732,11 +1575,8 @@ Arguments:
 Returns:    pointer to the start of the previous line
 */
 
-static char *
-previous_line(char *p, char *startptr)
-{
-  switch (endlinetype)
-  {
+static char *previous_line(char *p, char *startptr) {
+  switch (endlinetype) {
   default: // Just in case
   case PCRE2_NEWLINE_LF:
     p--;
@@ -1758,8 +1598,7 @@ previous_line(char *p, char *startptr)
 
   case PCRE2_NEWLINE_CRLF:
     p -= 2;
-    for (;;)
-    {
+    for (;;) {
       while (p > startptr && p[-1] != '\n')
         p--;
       if (p == startptr)
@@ -1776,8 +1615,7 @@ previous_line(char *p, char *startptr)
       p -= 2;
     else
       p--;
-    while (p > startptr)
-    {
+    while (p > startptr) {
       if (p[-1] == '\n' || p[-1] == '\r')
         break;
       p--;
@@ -1786,12 +1624,9 @@ previous_line(char *p, char *startptr)
     return p;
 
   case PCRE2_NEWLINE_ANY:
-    if (p - startptr >= 2 && p[-2] == '\r' && p[-1] == '\n')
-    {
+    if (p - startptr >= 2 && p[-2] == '\r' && p[-1] == '\n') {
       p -= 2;
-    }
-    else
-    {
+    } else {
       if (utf)
         while (p > startptr && (p[-1] & 0xc0) == 0x80)
           p--;
@@ -1799,43 +1634,35 @@ previous_line(char *p, char *startptr)
         p--;
     }
 
-    while (p > startptr)
-    {
+    while (p > startptr) {
       int c;
       char *pp = p - 1;
 
-      if (utf)
-      {
+      if (utf) {
         int extra = 0;
         while (pp > startptr && (*pp & 0xc0) == 0x80)
           pp--;
         c = *((unsigned char *)pp);
-        if (c >= 0xc0)
-        {
+        if (c >= 0xc0) {
           int gcii, gcss;
           extra = utf8_table4[c & 0x3f]; // Number of additional bytes
-          if (p - pp < 1 + extra)
-          {
+          if (p - pp < 1 + extra) {
             p = pp; // Rewind over the broken character
             continue;
           }
 
           gcss = 6 * extra;
           c = (c & utf8_table3[extra]) << gcss;
-          for (gcii = 1; gcii <= extra; gcii++)
-          {
+          for (gcii = 1; gcii <= extra; gcii++) {
             gcss -= 6;
             c |= (pp[gcii] & 0x3f) << gcss;
           }
         }
-      }
-      else
-      {
+      } else {
         c = *((unsigned char *)pp);
       }
 
-      switch (c)
-      {
+      switch (c) {
       case '\n': // LF
       case '\v': // VT
       case '\f': // FF
@@ -1858,11 +1685,9 @@ previous_line(char *p, char *startptr)
   } // End of overall switch
 }
 
-
-
 /*************************************************
-*              Output newline at end             *
-*************************************************/
+ *              Output newline at end             *
+ *************************************************/
 
 /* This function is called if the final line of a file has been written to
 stdout, but it does not have a terminating newline.
@@ -1871,11 +1696,8 @@ Arguments:  none
 Returns:    nothing
 */
 
-static void
-write_final_newline(void)
-{
-  switch (endlinetype)
-  {
+static void write_final_newline(void) {
+  switch (endlinetype) {
   default: // Just in case
   case PCRE2_NEWLINE_LF:
   case PCRE2_NEWLINE_ANY:
@@ -1897,10 +1719,9 @@ write_final_newline(void)
   }
 }
 
-
 /*************************************************
-*       Print the previous "after" lines         *
-*************************************************/
+ *       Print the previous "after" lines         *
+ *************************************************/
 
 /* This is called if we are about to lose said lines because of buffer filling,
 and at the end of the file. The data in the line is written using fwrite() so
@@ -1915,16 +1736,13 @@ Arguments:
 Returns:            nothing
 */
 
-static void
-do_after_lines(unsigned long int lastmatchnumber, char *lastmatchrestart, char *endptr,
-               const char *printname)
-{
-  if (after_context > 0 && lastmatchnumber > 0)
-  {
+static void do_after_lines(unsigned long int lastmatchnumber,
+                           char *lastmatchrestart, char *endptr,
+                           const char *printname) {
+  if (after_context > 0 && lastmatchnumber > 0) {
     int count = 0;
     int ellength = 0;
-    while (lastmatchrestart < endptr && count < after_context)
-    {
+    while (lastmatchrestart < endptr && count < after_context) {
       char *pp = end_of_line(lastmatchrestart, endptr, &ellength);
       if (ellength == 0 && pp == main_buffer + bufsize)
         break;
@@ -1938,11 +1756,10 @@ do_after_lines(unsigned long int lastmatchnumber, char *lastmatchrestart, char *
     }
 
     /* If we have printed any lines, arrange for a hyphen separator if anything
-    else follows. Also, if the last line is the final line in the file and it had
-    no newline, add one. */
+    else follows. Also, if the last line is the final line in the file and it
+    had no newline, add one. */
 
-    if (count > 0)
-    {
+    if (count > 0) {
       hyphenpending = TRUE;
       if (ellength == 0 && lastmatchrestart >= endptr)
         write_final_newline();
@@ -1950,11 +1767,9 @@ do_after_lines(unsigned long int lastmatchnumber, char *lastmatchrestart, char *
   }
 }
 
-
-
 /*************************************************
-*   Apply patterns to subject till one matches   *
-*************************************************/
+ *   Apply patterns to subject till one matches   *
+ *************************************************/
 
 /* This function is called to run through all the patterns, looking for a
 match. When all possible matches are required, for example, for colouring, it
@@ -1973,43 +1788,39 @@ Returns:       TRUE if there was a match, match_data and offsets are set
                invert if there was a non-fatal error
 */
 
-static BOOL
-match_patterns(char *matchptr, PCRE2_SIZE length, unsigned int options, PCRE2_SIZE startoffset,
-               int *mrc)
-{
+static BOOL match_patterns(char *matchptr, PCRE2_SIZE length,
+                           unsigned int options, PCRE2_SIZE startoffset,
+                           int *mrc) {
   PCRE2_SIZE slen = length;
   int first = -1;
   int firstrc = 0;
   patstr *p = patterns;
   const char *msg = "this text:\n\n";
 
-  if (slen > 200)
-  {
+  if (slen > 200) {
     slen = 200;
     msg = "text that starts:\n\n";
   }
 
-  for (int i = 1; p != NULL; p = p->next, i++)
-  {
-    int rc = pcre2_match(p->compiled, (PCRE2_SPTR)matchptr, length, startoffset, options | PCRE2_NO_UTF_CHECK,
-                         match_data, match_context);
+  for (int i = 1; p != NULL; p = p->next, i++) {
+    int rc =
+        pcre2_match(p->compiled, (PCRE2_SPTR)matchptr, length, startoffset,
+                    options | PCRE2_NO_UTF_CHECK, match_data, match_context);
     if (rc == PCRE2_ERROR_NOMATCH)
       continue;
 
     /* Handle a successful match. When all_matches is false, we are done.
     Otherwise we must save the earliest match. */
 
-    if (rc >= 0)
-    {
-      if (!all_matches)
-      {
+    if (rc >= 0) {
+      if (!all_matches) {
         *mrc = rc;
         return TRUE;
       }
 
       if (first < 0 || offsets[0] < offsets_pair[first][0] ||
-          (offsets[0] == offsets_pair[first][0] && offsets[1] > offsets_pair[first][1]))
-      {
+          (offsets[0] == offsets_pair[first][0] &&
+           offsets[1] > offsets_pair[first][1])) {
         first = match_data_toggle;
         firstrc = rc;
         match_data_toggle ^= 1;
@@ -2022,14 +1833,14 @@ match_patterns(char *matchptr, PCRE2_SIZE length, unsigned int options, PCRE2_SI
 
     /* Deal with PCRE2 error. */
 
-    fprintf(stderr, "pcre2grep: pcre2_match() gave error %d while matching ", rc);
+    fprintf(stderr, "pcre2grep: pcre2_match() gave error %d while matching ",
+            rc);
     if (patterns->next != NULL)
       fprintf(stderr, "pattern number %d to ", i);
     fprintf(stderr, "%s", msg);
     FWRITE_IGNORE(matchptr, 1, slen, stderr); // In case binary zero included
     fprintf(stderr, "\n\n");
-    if (rc <= PCRE2_ERROR_UTF8_ERR1 && rc >= PCRE2_ERROR_UTF8_ERR21)
-    {
+    if (rc <= PCRE2_ERROR_UTF8_ERR1 && rc >= PCRE2_ERROR_UTF8_ERR21) {
       unsigned char mbuffer[256];
       PCRE2_SIZE startchar = pcre2_get_startchar(match_data);
       (void)pcre2_get_error_message(rc, mbuffer, sizeof(mbuffer));
@@ -2039,8 +1850,7 @@ match_patterns(char *matchptr, PCRE2_SIZE length, unsigned int options, PCRE2_SI
     if (rc == PCRE2_ERROR_MATCHLIMIT || rc == PCRE2_ERROR_DEPTHLIMIT ||
         rc == PCRE2_ERROR_HEAPLIMIT || rc == PCRE2_ERROR_JIT_STACKLIMIT)
       resource_error = TRUE;
-    if (error_count++ > 20)
-    {
+    if (error_count++ > 20) {
       fprintf(stderr, "pcre2grep: Too many errors - abandoned.\n");
       pcre2grep_exit(2);
     }
@@ -2063,11 +1873,9 @@ match_patterns(char *matchptr, PCRE2_SIZE length, unsigned int options, PCRE2_SI
   return TRUE;
 }
 
-
-
 /*************************************************
-*          Decode dollar escape sequence         *
-*************************************************/
+ *          Decode dollar escape sequence         *
+ *************************************************/
 
 /* Called from various places to decode $ escapes in output strings. The escape
 sequences are as follows:
@@ -2106,22 +1914,20 @@ Returns:     DDE_ERROR    after a syntax error
              DDE_CHAR     if *value is a character code
 */
 
-static int
-decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t *value,
-                     PCRE2_SPTR *last)
-{
+static int decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string,
+                                BOOL callout, uint32_t *value,
+                                PCRE2_SPTR *last) {
   uint32_t c = 0;
   int base = 10;
   int dcount;
   int rc = DDE_CHAR;
   BOOL brace = FALSE;
 
-  switch (*(++string))
-  {
+  switch (*(++string)) {
   case 0: // Syntax error:   a character must be present after $.
     if (!callout)
-      fprintf(stderr, "pcre2grep: Error in output text at offset %d: %s\n", (int)(string - begin),
-              "no character after $");
+      fprintf(stderr, "pcre2grep: Error in output text at offset %d: %s\n",
+              (int)(string - begin), "no character after $");
     *last = string;
     return DDE_ERROR;
 
@@ -2129,12 +1935,9 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
     /* In a callout, no capture is available. Return the character '0' for
     consistency with $0. */
 
-    if (callout)
-    {
+    if (callout) {
       *value = '0';
-    }
-    else
-    {
+    } else {
       *value = 0;
       rc = DDE_CAPTURE;
     }
@@ -2144,23 +1947,22 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
   case '{':
     brace = TRUE;
     string++;
-    if (!isdigit((unsigned char)(*string)))
-    {
+    if (!isdigit((unsigned char)(*string))) {
       /* Syntax error: a decimal number required. */
       if (!callout)
-        fprintf(stderr, "pcre2grep: Error in output text at offset %d: %s\n", (int)(string - begin),
-                "decimal number expected");
+        fprintf(stderr, "pcre2grep: Error in output text at offset %d: %s\n",
+                (int)(string - begin), "decimal number expected");
       rc = DDE_ERROR;
       break;
     }
 
-    PCRE2_FALLTHROUGH /* Fall through */
+  PCRE2_FALLTHROUGH /* Fall through */
 
-    /* The maximum capture number is 65535, so any number greater than that will
-    always be an unknown capture number. We just stop incrementing, in order to
-    avoid overflow. */
+      /* The maximum capture number is 65535, so any number greater than that
+      will always be an unknown capture number. We just stop incrementing, in
+      order to avoid overflow. */
 
-  case '0':
+      case '0':
   case '1':
   case '2':
   case '3':
@@ -2170,8 +1972,7 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
   case '7':
   case '8':
   case '9':
-    do
-    {
+    do {
       if (c <= 65535)
         c = c * 10 + (*string - '0');
       string++;
@@ -2182,12 +1983,9 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
     /* In a callout, capture number 0 is not available. No error can be given,
     so just return the character '0'. */
 
-    if (callout && c == 0)
-    {
+    if (callout && c == 0) {
       *value = '0';
-    }
-    else
-    {
+    } else {
       *value = c;
       rc = DDE_CAPTURE;
     }
@@ -2200,19 +1998,15 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
   case 'o':
     base = 8;
     string++;
-    if (*string == '{')
-    {
+    if (*string == '{') {
       brace = TRUE;
       string++;
       dcount = 7;
-    }
-    else
-    {
+    } else {
       dcount = 3;
     }
 
-    for (; dcount > 0; dcount--)
-    {
+    for (; dcount > 0; dcount--) {
       if (*string < '0' || *string > '7')
         break;
       c = c * 8 + (*string++ - '0');
@@ -2228,19 +2022,15 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
   case 'x':
     base = 16;
     string++;
-    if (*string == '{')
-    {
+    if (*string == '{') {
       brace = TRUE;
       string++;
       dcount = 6;
-    }
-    else
-    {
+    } else {
       dcount = 2;
     }
 
-    for (; dcount > 0; dcount--)
-    {
+    for (; dcount > 0; dcount--) {
       if (!isxdigit(*string))
         break;
       if (*string >= '0' && *string <= '9')
@@ -2289,41 +2079,32 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
     break;
   }
 
-  if (brace)
-  {
+  if (brace) {
     c = string[1];
-    if (c != '}')
-    {
+    if (c != '}') {
       rc = DDE_ERROR;
-      if (!callout)
-      {
-        if ((base == 8 && c >= '0' && c <= '7') || (base == 16 && isxdigit(c)))
-        {
+      if (!callout) {
+        if ((base == 8 && c >= '0' && c <= '7') ||
+            (base == 16 && isxdigit(c))) {
           fprintf(stderr,
                   "pcre2grep: Error in output text at offset %d: "
                   "too many %s digits\n",
                   (int)(string - begin), (base == 8) ? "octal" : "hex");
-        }
-        else
-        {
+        } else {
           fprintf(stderr, "pcre2grep: Error in output text at offset %d: %s\n",
                   (int)(string - begin), "missing closing brace");
         }
       }
-    }
-    else
-    {
+    } else {
       string++;
     }
   }
 
   /* Check maximum code point values, but take note of STDOUT_NL_CODE. */
 
-  if (rc == DDE_CHAR && *value != STDOUT_NL_CODE)
-  {
+  if (rc == DDE_CHAR && *value != STDOUT_NL_CODE) {
     uint32_t max = utf ? 0x0010ffffu : 0xffu;
-    if (*value > max)
-    {
+    if (*value > max) {
       if (!callout)
         fprintf(stderr,
                 "pcre2grep: Error in output text at offset %d: "
@@ -2337,11 +2118,9 @@ decode_dollar_escape(PCRE2_SPTR begin, PCRE2_SPTR string, BOOL callout, uint32_t
   return rc;
 }
 
-
-
 /*************************************************
-*          Check output text for errors          *
-*************************************************/
+ *          Check output text for errors          *
+ *************************************************/
 
 /* Called early, to get errors before doing anything for -O text; also called
 from callouts to check before outputting.
@@ -2353,26 +2132,22 @@ Arguments:
 Returns:    TRUE if OK, FALSE on error
 */
 
-static BOOL
-syntax_check_output_text(PCRE2_SPTR string, BOOL callout)
-{
+static BOOL syntax_check_output_text(PCRE2_SPTR string, BOOL callout) {
   uint32_t value;
   PCRE2_SPTR begin = string;
 
-  for (; *string != 0; string++)
-  {
-    if (*string == '$' &&
-        decode_dollar_escape(begin, string, callout, &value, &string) == DDE_ERROR)
+  for (; *string != 0; string++) {
+    if (*string == '$' && decode_dollar_escape(begin, string, callout, &value,
+                                               &string) == DDE_ERROR)
       return FALSE;
   }
 
   return TRUE;
 }
 
-
 /*************************************************
-*              Display output text               *
-*************************************************/
+ *              Display output text               *
+ *************************************************/
 
 /* Display the output text, which is assumed to have already been syntax
 checked. Output may contain escape sequences started by the dollar sign.
@@ -2388,23 +2163,18 @@ Returns:        TRUE if something was output, other than newline
                 FALSE if nothing was output, or newline was last output
 */
 
-static BOOL
-display_output_text(PCRE2_SPTR string, BOOL callout, PCRE2_SPTR subject, PCRE2_SIZE *ovector,
-                    PCRE2_SIZE capture_top)
-{
+static BOOL display_output_text(PCRE2_SPTR string, BOOL callout,
+                                PCRE2_SPTR subject, PCRE2_SIZE *ovector,
+                                PCRE2_SIZE capture_top) {
   uint32_t value;
   BOOL printed = FALSE;
   PCRE2_SPTR begin = string;
 
-  for (; *string != 0; string++)
-  {
-    if (*string == '$')
-    {
-      switch (decode_dollar_escape(begin, string, callout, &value, &string))
-      {
+  for (; *string != 0; string++) {
+    if (*string == '$') {
+      switch (decode_dollar_escape(begin, string, callout, &value, &string)) {
       case DDE_CHAR:
-        if (value == STDOUT_NL_CODE)
-        {
+        if (value == STDOUT_NL_CODE) {
           fprintf(stdout, "%s", stdout_nl);
           printed = FALSE;
           continue;
@@ -2413,8 +2183,7 @@ display_output_text(PCRE2_SPTR string, BOOL callout, PCRE2_SPTR subject, PCRE2_S
         break; // Will print value
 
       case DDE_CAPTURE:
-        if (value < capture_top)
-        {
+        if (value < capture_top) {
           PCRE2_SIZE capturesize, start, end;
           value *= 2;
           start = ovector[value];
@@ -2423,16 +2192,14 @@ display_output_text(PCRE2_SPTR string, BOOL callout, PCRE2_SPTR subject, PCRE2_S
           /* The use of \K may make the end offset earlier than the start. In
           this situation, swap them round. */
 
-          if (start > end)
-          {
+          if (start > end) {
             PCRE2_SIZE temp = start;
             start = end;
             end = temp;
           }
 
           capturesize = end - start;
-          if (capturesize > 0)
-          {
+          if (capturesize > 0) {
             print_match(subject + start, capturesize);
             printed = TRUE;
           }
@@ -2452,12 +2219,9 @@ display_output_text(PCRE2_SPTR string, BOOL callout, PCRE2_SPTR subject, PCRE2_S
     else
       value = *string; // Not a $ escape
 
-    if (!utf || value <= 127)
-    {
+    if (!utf || value <= 127) {
       fprintf(stdout, "%c", value);
-    }
-    else
-    {
+    } else {
       int n = ord2utf8(value);
       for (int i = 0; i < n; i++)
         fputc(utf8_buffer[i], stdout);
@@ -2469,12 +2233,11 @@ display_output_text(PCRE2_SPTR string, BOOL callout, PCRE2_SPTR subject, PCRE2_S
   return printed;
 }
 
-
 #ifdef SUPPORT_PCRE2GREP_CALLOUT
 
 /*************************************************
-*        Parse and execute callout scripts       *
-*************************************************/
+ *        Parse and execute callout scripts       *
+ *************************************************/
 
 /* If SUPPORT_PCRE2GREP_CALLOUT_FORK is defined, this function parses a callout
 string block and executes the program specified by the string. The string is a
@@ -2518,9 +2281,7 @@ Arguments:
 Returns:       currently it always returns with 0
 */
 
-static int
-pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
-{
+static int pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused) {
   PCRE2_SIZE length = calloutptr->callout_string_length;
   PCRE2_SPTR string = calloutptr->callout_string;
   PCRE2_SPTR subject = calloutptr->subject;
@@ -2549,8 +2310,7 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
 
   /* If there's no command, output the remainder directly. */
 
-  if (*string == '|')
-  {
+  if (*string == '|') {
     string++;
     if (!syntax_check_output_text(string, TRUE))
       return 0;
@@ -2565,31 +2325,27 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
   /* Checking syntax and compute the number of string fragments. Callout strings
   are silently ignored in the event of a syntax error. */
 
-  while (length > 0)
-  {
-    if (*string == '|')
-    {
+  while (length > 0) {
+    if (*string == '|') {
       argsvectorlen++;
       if (argsvectorlen > 10000)
         return 0; // Too many args
     }
 
-    else if (*string == '$')
-    {
+    else if (*string == '$') {
       uint32_t value;
       PCRE2_SPTR begin = string;
 
-      switch (decode_dollar_escape(begin, string, TRUE, &value, &string))
-      {
+      switch (decode_dollar_escape(begin, string, TRUE, &value, &string)) {
       case DDE_CAPTURE:
-        if (value < capture_top)
-        {
+        if (value < capture_top) {
           value *= 2;
 
           /* The use of \K may make the end offset earlier than the start. */
 
-          argslen += (ovector[value + 1] > ovector[value]) ? ovector[value + 1] - ovector[value]
-                                                           : ovector[value] - ovector[value + 1];
+          argslen += (ovector[value + 1] > ovector[value])
+                         ? ovector[value + 1] - ovector[value]
+                         : ovector[value] - ovector[value + 1];
         }
 
         argslen--; // Negate the effect of argslen++ below.
@@ -2627,8 +2383,7 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
     return 0;
 
   argsvector = (char **)malloc(argsvectorlen * sizeof(char *));
-  if (argsvector == NULL)
-  {
+  if (argsvector == NULL) {
     /* LCOV_EXCL_START */
     free(args);
     return 0;
@@ -2644,24 +2399,19 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
   length = calloutptr->callout_string_length;
   string = calloutptr->callout_string;
 
-  while (length > 0)
-  {
-    if (*string == '|')
-    {
+  while (length > 0) {
+    if (*string == '|') {
       *argsptr++ = '\0';
       *argsvectorptr++ = argsptr;
     }
 
-    else if (*string == '$')
-    {
+    else if (*string == '$') {
       uint32_t value;
       PCRE2_SPTR begin = string;
 
-      switch (decode_dollar_escape(begin, string, TRUE, &value, &string))
-      {
+      switch (decode_dollar_escape(begin, string, TRUE, &value, &string)) {
       case DDE_CAPTURE:
-        if (value < capture_top)
-        {
+        if (value < capture_top) {
           PCRE2_SIZE capturesize, start, end;
           value *= 2;
           start = ovector[value];
@@ -2670,8 +2420,7 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
           /* The use of \K may make the end offset earlier than the start. In
           this situation, swap them round. */
 
-          if (start > end)
-          {
+          if (start > end) {
             PCRE2_SIZE temp = start;
             start = end;
             end = temp;
@@ -2685,19 +2434,14 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
         break;
 
       case DDE_CHAR:
-        if (value == STDOUT_NL_CODE)
-        {
+        if (value == STDOUT_NL_CODE) {
           memcpy(argsptr, stdout_nl, strlen(stdout_nl));
           argsptr += strlen(stdout_nl);
-        }
-        else if (utf && value > 127)
-        {
+        } else if (utf && value > 127) {
           int n = ord2utf8(value);
           memcpy(argsptr, utf8_buffer, n);
           argsptr += n;
-        }
-        else
-        {
+        } else {
           *argsptr++ = value;
         }
 
@@ -2706,8 +2450,9 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
         /* LCOV_EXCL_START */
       case DDE_ERROR:
       default:
-        /* Even though this should not occur, the string having been checked above,
-         * we need to include the free() calls so that source checkers do not complain. */
+        /* Even though this should not occur, the string having been checked
+         * above, we need to include the free() calls so that source checkers do
+         * not complain. */
         free(args);
         free(argsvector);
         abort();
@@ -2735,18 +2480,19 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
 
 #ifdef WIN32
   (void)fflush(stdout);
-  result = _spawnvp(_P_WAIT, argsvector[0], (const char *const *)argsvector) != 0;
+  result =
+      _spawnvp(_P_WAIT, argsvector[0], (const char *const *)argsvector) != 0;
 
 #elif defined __VMS
   {
     char cmdbuf[500];
     short i = 0;
-    int flags = CLI$M_NOCLISYM | CLI$M_NOLOGNAM | CLI$M_NOKEYPAD, status, retstat;
+    int flags = CLI$M_NOCLISYM | CLI$M_NOLOGNAM | CLI$M_NOKEYPAD, status,
+        retstat;
     $DESCRIPTOR(cmd, cmdbuf);
 
     cmdbuf[0] = 0;
-    while (argsvector[i])
-    {
+    while (argsvector[i]) {
       strcat(cmdbuf, argsvector[i]);
       strcat(cmdbuf, " ");
       i++;
@@ -2763,14 +2509,11 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
 #else  /* Neither Windows nor VMS */
   (void)fflush(stdout);
   pid = fork();
-  if (pid == 0)
-  {
+  if (pid == 0) {
     (void)execv(argsvector[0], argsvector);
     /* Control gets here if there is an error, e.g. a non-existent program */
     exit(1);
-  }
-  else if (pid > 0)
-  {
+  } else if (pid > 0) {
     (void)waitpid(pid, &result, 0);
   }
 #endif /* End Windows/VMS/other handling */
@@ -2786,27 +2529,26 @@ pcre2grep_callout(pcre2_callout_block *calloutptr, void *unused)
 }
 #endif /* SUPPORT_PCRE2GREP_CALLOUT */
 
-
-
 /*************************************************
-*     Read a portion of the file into buffer     *
-*************************************************/
+ *     Read a portion of the file into buffer     *
+ *************************************************/
 
-static ptrdiff_t
-fill_buffer(void *handle, int frtype, char *buffer, PCRE2_SIZE length, BOOL input_line_buffered)
-{
+static ptrdiff_t fill_buffer(void *handle, int frtype, char *buffer,
+                             PCRE2_SIZE length, BOOL input_line_buffered) {
   PCRE2_SIZE nread;
   (void)frtype; // Avoid warning when not used
 
 #ifdef SUPPORT_LIBZ
   if (frtype == FR_LIBZ)
-    return gzread((gzFile)handle, buffer, (length > UINT_MAX) ? UINT_MAX : (unsigned)length);
+    return gzread((gzFile)handle, buffer,
+                  (length > UINT_MAX) ? UINT_MAX : (unsigned)length);
   else
 #endif
 
 #ifdef SUPPORT_LIBBZ2
       if (frtype == FR_LIBBZ2)
-    return BZ2_bzread((BZFILE *)handle, buffer, (length > UINT_MAX) ? UINT_MAX : (unsigned)length);
+    return BZ2_bzread((BZFILE *)handle, buffer,
+                      (length > UINT_MAX) ? UINT_MAX : (unsigned)length);
   else
 #endif
 
@@ -2823,11 +2565,9 @@ fill_buffer(void *handle, int frtype, char *buffer, PCRE2_SIZE length, BOOL inpu
   return (ptrdiff_t)nread;
 }
 
-
-
 /*************************************************
-*            Grep an individual file             *
-*************************************************/
+ *            Grep an individual file             *
+ *************************************************/
 
 /* This is called from grep_or_recurse() below. It uses a buffer that is three
 times the value of bufthird. The matching point is never allowed to stray into
@@ -2852,9 +2592,8 @@ Returns:       0 if there was at least one match
                3 if there is a read error on a .bz2 file
 */
 
-static int
-pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
-{
+static int pcre2grep(void *handle, int frtype, const char *filename,
+                     const char *printname) {
   int rc = 1;
   int filepos = 0;
   unsigned long int linenumber = 1;
@@ -2873,32 +2612,27 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
   FILE *in = NULL;        // Ensure initialized
   long stream_start = -1; // Only non-negative if relevant
 
-  /* Do the first read into the start of the buffer and set up the pointer to end
-  of what we have. In the case of libz, a non-zipped .gz file will be read as a
-  plain file. However, if a .bz2 file isn't actually bzipped, the first read will
-  fail. */
+  /* Do the first read into the start of the buffer and set up the pointer to
+  end of what we have. In the case of libz, a non-zipped .gz file will be read
+  as a plain file. However, if a .bz2 file isn't actually bzipped, the first
+  read will fail. */
 
-  if (frtype != FR_LIBZ && frtype != FR_LIBBZ2)
-  {
+  if (frtype != FR_LIBZ && frtype != FR_LIBBZ2) {
     in = (FILE *)handle;
     if (feof(in))
       return 1;
-    if (is_file_tty(in))
-    {
+    if (is_file_tty(in)) {
       input_line_buffered = TRUE;
-    }
-    else
-    {
+    } else {
       if (count_limit >= 0 && filename == stdin_name)
         stream_start = ftell(in);
     }
-  }
-  else
-  {
+  } else {
     input_line_buffered = FALSE;
   }
 
-  buffrc = fill_buffer(handle, frtype, main_buffer, bufsize, input_line_buffered);
+  buffrc =
+      fill_buffer(handle, frtype, main_buffer, bufsize, input_line_buffered);
 
 #if defined SUPPORT_LIBZ
   if (frtype == FR_LIBZ && buffrc < 0)
@@ -2913,24 +2647,24 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
   endptr = main_buffer + bufflength;
 
   /* Unless binary-files=text, see if we have a binary file. This uses the same
-  rule as GNU grep, namely, a search for a binary zero byte near the start of the
-  file. However, when the newline convention is binary zero, we can't do this. */
+  rule as GNU grep, namely, a search for a binary zero byte near the start of
+  the file. However, when the newline convention is binary zero, we can't do
+  this. */
 
-  if (binary_files != BIN_TEXT)
-  {
+  if (binary_files != BIN_TEXT) {
     if (endlinetype != PCRE2_NEWLINE_NUL)
-      binary = memchr(main_buffer, 0, (bufflength > 1024) ? 1024 : bufflength) != NULL;
+      binary = memchr(main_buffer, 0,
+                      (bufflength > 1024) ? 1024 : bufflength) != NULL;
     if (binary && binary_files == BIN_NOMATCH)
       return 1;
   }
 
   /* Loop while the current pointer is not at the end of the file. For large
-  files, endptr will be at the end of the buffer when we are in the middle of the
-  file, but ptr will never get there, because as soon as it gets over 2/3 of the
-  way, the buffer is shifted left and re-filled. */
+  files, endptr will be at the end of the buffer when we are in the middle of
+  the file, but ptr will never get there, because as soon as it gets over 2/3 of
+  the way, the buffer is shifted left and re-filled. */
 
-  while (ptr < endptr)
-  {
+  while (ptr < endptr) {
     int endlinelength;
     int mrc = 0;
     unsigned int options = 0;
@@ -2944,8 +2678,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     lines, check it here. A limit of zero means that no matching is ever done.
     For stdin from a file, set the file position. */
 
-    if (count_limit >= 0 && count_matched_lines >= count_limit)
-    {
+    if (count_limit >= 0 && count_matched_lines >= count_limit) {
       if (stream_start >= 0)
         (void)fseek(handle, stream_start + (long int)filepos, SEEK_SET);
       rc = (count_limit == 0) ? 1 : 0;
@@ -2956,9 +2689,9 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     of the subject string to pass to pcre2_match(). In multiline mode, it is the
     length remainder of the data in the buffer. Otherwise, it is the length of
     the next line, excluding the terminating newline. After matching, we always
-    advance by the length of the next line. In multiline mode the PCRE2_FIRSTLINE
-    option is used for compiling, so that any match is constrained to be in the
-    first line. */
+    advance by the length of the next line. In multiline mode the
+    PCRE2_FIRSTLINE option is used for compiling, so that any match is
+    constrained to be in the first line. */
 
     t = end_of_line(t, endptr, &endlinelength);
     linelength = t - ptr - endlinelength;
@@ -2966,13 +2699,11 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
     /* Check to see if the line we are looking at extends right to the very end
     of the buffer without a line terminator. This means the line is too long to
-    handle at the current buffer size. Until the buffer reaches its maximum size,
-    try doubling it and reading more data. */
+    handle at the current buffer size. Until the buffer reaches its maximum
+    size, try doubling it and reading more data. */
 
-    if (endlinelength == 0 && t == main_buffer + bufsize)
-    {
-      if (bufthird < max_bufthird)
-      {
+    if (endlinelength == 0 && t == main_buffer + bufsize) {
+      if (bufthird < max_bufthird) {
         char *new_buffer;
         PCRE2_SIZE new_bufthird = 2 * bufthird;
 
@@ -2980,14 +2711,15 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
           new_bufthird = max_bufthird;
         new_buffer = (char *)malloc(3 * new_bufthird);
 
-        if (new_buffer == NULL)
-        {
+        if (new_buffer == NULL) {
           /* LCOV_EXCL_START */
-          fprintf(stderr,
-                  "pcre2grep: line %lu%s%s is too long for the internal buffer\n"
-                  "pcre2grep: not enough memory to increase the buffer size to %" SIZ_FORM "\n",
-                  linenumber, (filename == NULL) ? "" : " of file ",
-                  (filename == NULL) ? "" : filename, new_bufthird);
+          fprintf(
+              stderr,
+              "pcre2grep: line %lu%s%s is too long for the internal buffer\n"
+              "pcre2grep: not enough memory to increase the buffer size to "
+              "%" SIZ_FORM "\n",
+              linenumber, (filename == NULL) ? "" : " of file ",
+              (filename == NULL) ? "" : filename, new_bufthird);
           return 2;
           /* LCOV_EXCL_STOP */
         }
@@ -3005,8 +2737,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         /* Read more data into the buffer and then try to find the line ending
         again. */
 
-        buffrc = fill_buffer(handle, frtype, main_buffer + bufflength, bufsize - bufflength,
-                             input_line_buffered);
+        buffrc = fill_buffer(handle, frtype, main_buffer + bufflength,
+                             bufsize - bufflength, input_line_buffered);
 
 #if defined SUPPORT_LIBZ
         if (frtype == FR_LIBZ && buffrc < 0)
@@ -3020,9 +2752,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         bufflength += (PCRE2_SIZE)buffrc;
         endptr = main_buffer + bufflength;
         continue;
-      }
-      else
-      {
+      } else {
         fprintf(stderr,
                 "pcre2grep: line %lu%s%s is too long for the internal buffer\n"
                 "pcre2grep: the maximum buffer size is %" SIZ_FORM "\n"
@@ -3050,11 +2780,10 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
     /* If it's a match or a not-match (as required), do what's wanted. NOTE: Use
     only FWRITE_IGNORE() - which is just a packaged fwrite() that ignores its
-    return code - to output data lines, so that binary zeroes are treated as just
-    another data character. */
+    return code - to output data lines, so that binary zeroes are treated as
+    just another data character. */
 
-    if (match != invert)
-    {
+    if (match != invert) {
       BOOL hyphenprinted = FALSE;
 
       /* We've failed if we want a file that doesn't have any matches. */
@@ -3078,10 +2807,10 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
       /* When handling a binary file and binary-files==binary, the "binary"
       variable will be set true (it's false in all other cases). In this
-      situation we just want to output the file name. No need to scan further. */
+      situation we just want to output the file name. No need to scan further.
+    */
 
-      else if (binary)
-      {
+      else if (binary) {
         fprintf(stdout, "Binary file %s matches%s", filename, stdout_nl);
         return 0;
       }
@@ -3089,8 +2818,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
       /* Likewise, if all we want is a file name, there is no need to scan any
       more lines in the file. */
 
-      else if (filenames == FN_MATCH_ONLY)
-      {
+      else if (filenames == FN_MATCH_ONLY) {
         fprintf(stdout, "%s", printname);
         if (printname_nl == NULL)
           fprintf(stdout, "%c", 0);
@@ -3101,17 +2829,16 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
       /* The --only-matching option prints just the substring that matched,
       and/or one or more captured portions of it, as long as these strings are
-      not empty. The --file-offsets and --line-offsets options output offsets for
-      the matching substring (all three set only_matching_count non-zero). None
-      of these mutually exclusive options prints any context. Afterwards, adjust
-      the start and then jump back to look for further matches in the same line.
-      If we are in invert mode, however, nothing is printed and we do not restart
+      not empty. The --file-offsets and --line-offsets options output offsets
+      for the matching substring (all three set only_matching_count non-zero).
+      None of these mutually exclusive options prints any context. Afterwards,
+      adjust the start and then jump back to look for further matches in the
+      same line. If we are in invert mode, however, nothing is printed and we do
+      not restart
       - this could still be useful because the return code is set. */
 
-      else if (only_matching_count != 0)
-      {
-        if (!invert)
-        {
+      else if (only_matching_count != 0) {
+        if (!invert) {
           PCRE2_SIZE oldstartoffset;
 
           if (printname != NULL)
@@ -3123,45 +2850,41 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
           the end offset earlier than the start. In this situation, swap them
           round. */
 
-          if (line_offsets || file_offsets)
-          {
+          if (line_offsets || file_offsets) {
             PCRE2_SIZE start = offsets[0];
             PCRE2_SIZE end = offsets[1];
 
-            if (start > end)
-            {
+            if (start > end) {
               PCRE2_SIZE temp = start;
               start = end;
               end = temp;
             }
 
             if (line_offsets)
-              fprintf(stdout, "%d,%d%s", (int)start, (int)(end - start), stdout_nl);
+              fprintf(stdout, "%d,%d%s", (int)start, (int)(end - start),
+                      stdout_nl);
             else
-              fprintf(stdout, "%d,%d%s", (int)(filepos + start), (int)(end - start), stdout_nl);
+              fprintf(stdout, "%d,%d%s", (int)(filepos + start),
+                      (int)(end - start), stdout_nl);
           }
 
           /* Handle --output (which has already been syntax checked) */
 
-          else if (output_text != NULL)
-          {
-            (void)display_output_text((PCRE2_SPTR)output_text, FALSE, (PCRE2_SPTR)ptr, offsets,
-                                      mrc);
+          else if (output_text != NULL) {
+            (void)display_output_text((PCRE2_SPTR)output_text, FALSE,
+                                      (PCRE2_SPTR)ptr, offsets, mrc);
             fprintf(stdout, "%s", stdout_nl);
           }
 
           /* Handle --only-matching, which may occur many times */
 
-          else
-          {
+          else {
             BOOL printed = FALSE;
             omstr *om;
 
-            for (om = only_matching; om != NULL; om = om->next)
-            {
+            for (om = only_matching; om != NULL; om = om->next) {
               int n = om->groupnum;
-              if (n == 0 || n < mrc)
-              {
+              if (n == 0 || n < mrc) {
                 PCRE2_SIZE start = offsets[2 * n];
                 PCRE2_SIZE end = offsets[2 * n + 1];
                 size_t plen;
@@ -3169,16 +2892,14 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
                 /* The use of \K may make the end offset earlier than the start.
                 In this situation, swap them round. */
 
-                if (start > end)
-                {
+                if (start > end) {
                   PCRE2_SIZE temp = start;
                   start = end;
                   end = temp;
                 }
 
                 plen = end - start;
-                if (plen > 0)
-                {
+                if (plen > 0) {
                   if (printed && om_separator != NULL)
                     fprintf(stdout, "%s", om_separator);
                   print_match(ptr + start, plen);
@@ -3193,7 +2914,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
           /* Prepare to repeat to find the next match in the line. */
 
-          //match = FALSE;
+          // match = FALSE;
           if (line_buffered)
             fflush(stdout);
           rc = 0; // Had some success
@@ -3205,8 +2926,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
           startoffset = offsets[1]; // Restart after the match
           oldstartoffset = pcre2_get_startchar(match_data);
-          if (startoffset <= oldstartoffset)
-          {
+          if (startoffset <= oldstartoffset) {
             if (oldstartoffset >= length)
               goto END_ONE_MATCH; // We're at end
             startoffset = oldstartoffset + 1;
@@ -3220,8 +2940,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
           before searching for more matches. An offset that is within a line's
           terminating CRLF sequence still belongs to that line. */
 
-          while (endlinelength != 0 && startoffset >= linelength + endlinelength)
-          {
+          while (endlinelength != 0 &&
+                 startoffset >= linelength + endlinelength) {
             ptr += linelength + endlinelength;
             filepos += (int)(linelength + endlinelength);
             linenumber++;
@@ -3235,25 +2955,22 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         }
       }
 
-      /* This is the default case when none of the above options is set. We print
-      the matching lines(s), possibly preceded and/or followed by other lines of
-      context. */
+      /* This is the default case when none of the above options is set. We
+      print the matching lines(s), possibly preceded and/or followed by other
+      lines of context. */
 
-      else
-      {
+      else {
         lines_printed = TRUE;
 
         /* See if there is a requirement to print some "after" lines from a
         previous match. We never print any overlaps. */
 
-        if (after_context > 0 && lastmatchnumber > 0)
-        {
+        if (after_context > 0 && lastmatchnumber > 0) {
           int ellength;
           int linecount = 0;
           char *p = lastmatchrestart;
 
-          while (p < ptr && linecount < after_context)
-          {
+          while (p < ptr && linecount < after_context) {
             p = end_of_line(p, ptr, &ellength);
             linecount++;
           }
@@ -3262,8 +2979,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
           that it interacts correctly with any "before" printing below. Print
           each line's data using fwrite() in case there are binary zeroes. */
 
-          while (lastmatchrestart < p)
-          {
+          while (lastmatchrestart < p) {
             char *pp = lastmatchrestart;
             if (printname != NULL)
               fprintf(stdout, "%s%c", printname, printname_hyphen);
@@ -3278,12 +2994,11 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
             hyphenpending = TRUE;
         }
 
-        /* If hyphenpending is TRUE when there is no "after" context, it means we
-        are at the start of a new file, having output something from the previous
-        file. Output a separator if enabled.*/
+        /* If hyphenpending is TRUE when there is no "after" context, it means
+        we are at the start of a new file, having output something from the
+        previous file. Output a separator if enabled.*/
 
-        else if (hyphenpending)
-        {
+        else if (hyphenpending) {
           if (group_separator != NULL)
             fprintf(stdout, "%s%s", group_separator, stdout_nl);
           hyphenpending = FALSE;
@@ -3293,14 +3008,13 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         /* See if there is a requirement to print some "before" lines for this
         match. Again, don't print overlaps. */
 
-        if (before_context > 0)
-        {
+        if (before_context > 0) {
           int linecount = 0;
           char *p = ptr;
 
-          while (p > main_buffer && (lastmatchnumber == 0 || p > lastmatchrestart) &&
-                 linecount < before_context)
-          {
+          while (p > main_buffer &&
+                 (lastmatchnumber == 0 || p > lastmatchrestart) &&
+                 linecount < before_context) {
             linecount++;
             p = previous_line(p, main_buffer);
           }
@@ -3310,8 +3024,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
             fprintf(stdout, "%s%s", group_separator, stdout_nl);
           hyphenpending = FALSE;
 
-          while (p < ptr)
-          {
+          while (p < ptr) {
             int ellength;
             char *pp = p;
             if (printname != NULL)
@@ -3327,19 +3040,17 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         /* If hyphenpending is TRUE here, it was set after outputting some
         "after" lines (and there are no "before" lines). */
 
-        else if (hyphenpending)
-        {
+        else if (hyphenpending) {
           if (group_separator != NULL)
             fprintf(stdout, "%s%s", group_separator, stdout_nl);
           hyphenpending = FALSE;
         }
 
-        /* Now print the matching line(s); ensure we set hyphenpending at the end
-        of the file if any context lines are being output. */
+        /* Now print the matching line(s); ensure we set hyphenpending at the
+        end of the file if any context lines are being output. */
 
         if (after_context > 0 || before_context > 0)
           endhyphenpending = TRUE;
-
 
         if (printname != NULL)
           fprintf(stdout, "%s%c", printname, printname_colon);
@@ -3352,16 +3063,14 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
         match that spans the end of the current line. When colouring we want to
         colour all matches. */
 
-        if ((multiline || do_colour) && !invert)
-        {
+        if ((multiline || do_colour) && !invert) {
           int plength;
           PCRE2_SIZE endprevious;
 
           /* The use of \K may make the end offset earlier than the start. In
           this situation, swap them round. */
 
-          if (offsets[0] > offsets[1])
-          {
+          if (offsets[0] > offsets[1]) {
             PCRE2_SIZE temp = offsets[0];
             offsets[0] = offsets[1];
             offsets[1] = temp;
@@ -3370,8 +3079,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
           FWRITE_IGNORE(ptr, 1, offsets[0], stdout);
           print_match(ptr + offsets[0], offsets[1] - offsets[0]);
 
-          for (;;)
-          {
+          for (;;) {
             PCRE2_SIZE oldstartoffset = pcre2_get_startchar(match_data);
 
             endprevious = offsets[1];
@@ -3382,33 +3090,30 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
             starting offset we have just used. In this case, start one character
             further on. */
 
-            if (startoffset <= oldstartoffset)
-            {
+            if (startoffset <= oldstartoffset) {
               if (oldstartoffset >= length)
                 break; // We're at end
               startoffset = oldstartoffset + 1;
               if (utf)
-                while (startoffset < length && (ptr[startoffset] & 0xc0) == 0x80)
+                while (startoffset < length &&
+                       (ptr[startoffset] & 0xc0) == 0x80)
                   startoffset++;
             }
 
-            /* If the current match ended past the end of the line (only possible
-            in multiline mode), we must move on to the line in which it did end
-            before searching for more matches. Because the PCRE2_FIRSTLINE option
-            is set, the start of the match will always be before the first
-            newline sequence. */
+            /* If the current match ended past the end of the line (only
+            possible in multiline mode), we must move on to the line in which it
+            did end before searching for more matches. Because the
+            PCRE2_FIRSTLINE option is set, the start of the match will always be
+            before the first newline sequence. */
 
-            while (startoffset > linelength + endlinelength)
-            {
+            while (startoffset > linelength + endlinelength) {
               PCRE2_SIZE lineadvance = linelength + endlinelength;
 
-              if (endprevious < lineadvance)
-              {
-                FWRITE_IGNORE(ptr + endprevious, 1, lineadvance - endprevious, stdout);
+              if (endprevious < lineadvance) {
+                FWRITE_IGNORE(ptr + endprevious, 1, lineadvance - endprevious,
+                              stdout);
                 endprevious = 0;
-              }
-              else
-              {
+              } else {
                 endprevious -= lineadvance;
               }
 
@@ -3437,14 +3142,14 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
             /* The use of \K may make the end offset earlier than the start. In
             this situation, swap them round. */
 
-            if (offsets[0] > offsets[1])
-            {
+            if (offsets[0] > offsets[1]) {
               PCRE2_SIZE temp = offsets[0];
               offsets[0] = offsets[1];
               offsets[1] = temp;
             }
 
-            FWRITE_IGNORE(ptr + endprevious, 1, offsets[0] - endprevious, stdout);
+            FWRITE_IGNORE(ptr + endprevious, 1, offsets[0] - endprevious,
+                          stdout);
             print_match(ptr + offsets[0], offsets[1] - offsets[0]);
           }
 
@@ -3476,8 +3181,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
       lastmatchrestart = ptr + linelength + endlinelength;
       lastmatchnumber = linenumber + 1;
 
-      /* If a line was printed and we are now at the end of the file and the last
-      line had no newline, output one. */
+      /* If a line was printed and we are now at the end of the file and the
+      last line had no newline, output one. */
 
       if (lines_printed && lastmatchrestart >= endptr && endlinelength == 0)
         write_final_newline();
@@ -3487,13 +3192,11 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     anything to be printed), we have to move on to the end of the match before
     proceeding. */
 
-    if (multiline && invert && match)
-    {
+    if (multiline && invert && match) {
       int ellength;
       char *endmatch = ptr + offsets[1];
       t = ptr;
-      while (t < endmatch)
-      {
+      while (t < endmatch) {
         t = end_of_line(t, endptr, &ellength);
         if (t <= endmatch)
           linenumber++;
@@ -3513,8 +3216,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     filepos += (int)(linelength + endlinelength);
     linenumber++;
 
-    /* If there was at least one match (or a non-match, as required) in the line,
-    increment the count for the -m option. */
+    /* If there was at least one match (or a non-match, as required) in the
+    line, increment the count for the -m option. */
 
     if (line_matched)
       count_matched_lines++;
@@ -3522,8 +3225,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     /* If input is line buffered, and the buffer is not yet full, read another
     line and add it into the buffer. */
 
-    if (input_line_buffered && bufflength < (PCRE2_SIZE)bufsize)
-    {
+    if (input_line_buffered && bufflength < (PCRE2_SIZE)bufsize) {
       PCRE2_SIZE add = read_one_line(ptr, bufsize - (ptr - main_buffer), in);
       bufflength += add;
       endptr += add;
@@ -3534,10 +3236,9 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
     1/3 and refill it. Before we do this, if some unprinted "after" lines are
     about to be lost, print them. */
 
-    if (bufflength >= (PCRE2_SIZE)bufsize && ptr > main_buffer + 2 * bufthird)
-    {
-      if (after_context > 0 && lastmatchnumber > 0 && lastmatchrestart < main_buffer + bufthird)
-      {
+    if (bufflength >= (PCRE2_SIZE)bufsize && ptr > main_buffer + 2 * bufthird) {
+      if (after_context > 0 && lastmatchnumber > 0 &&
+          lastmatchrestart < main_buffer + bufthird) {
         do_after_lines(lastmatchnumber, lastmatchrestart, endptr, printname);
         lastmatchnumber = 0; // Indicates no after lines pending
       }
@@ -3547,8 +3248,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
       (void)memmove(main_buffer, main_buffer + bufthird, 2 * bufthird);
       ptr -= bufthird;
 
-      buffrc =
-          fill_buffer(handle, frtype, main_buffer + 2 * bufthird, bufthird, input_line_buffered);
+      buffrc = fill_buffer(handle, frtype, main_buffer + 2 * bufthird, bufthird,
+                           input_line_buffered);
 
 #if defined SUPPORT_LIBZ
       if (frtype == FR_LIBZ && buffrc < 0)
@@ -3572,8 +3273,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
   /* End of file; print final "after" lines if wanted; do_after_lines sets
   hyphenpending if it prints something. */
 
-  if (only_matching_count == 0 && !(count_only | show_total_count))
-  {
+  if (only_matching_count == 0 && !(count_only | show_total_count)) {
     do_after_lines(lastmatchnumber, lastmatchrestart, endptr, printname);
     hyphenpending |= endhyphenpending;
   }
@@ -3581,8 +3281,7 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
   /* Print the file name if we are looking for those without matches and there
   were none. If we found a match, we won't have got this far. */
 
-  if (filenames == FN_NOMATCH_ONLY)
-  {
+  if (filenames == FN_NOMATCH_ONLY) {
     fprintf(stdout, "%s", printname);
     if (printname_nl == NULL)
       fprintf(stdout, "%c", 0);
@@ -3593,10 +3292,8 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
 
   /* Print the match count if wanted */
 
-  if (count_only && !quiet)
-  {
-    if (count > 0 || !omit_zero_count)
-    {
+  if (count_only && !quiet) {
+    if (count > 0 || !omit_zero_count) {
       if (printname != NULL && filenames != FN_NONE)
         fprintf(stdout, "%s%c", printname, printname_colon);
       fprintf(stdout, "%lu%s", count, stdout_nl);
@@ -3608,11 +3305,9 @@ pcre2grep(void *handle, int frtype, const char *filename, const char *printname)
   return rc;
 }
 
-
-
 /*************************************************
-*     Grep a file or recurse into a directory    *
-*************************************************/
+ *     Grep a file or recurse into a directory    *
+ *************************************************/
 
 /* Given a path name, if it's a directory, scan all the files if we are
 recursing; if it's a file, grep it.
@@ -3630,9 +3325,8 @@ Returns:  -1 the file/directory was skipped
 However, file opening failures are suppressed if "silent" is set.
 */
 
-static int
-grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
-{
+static int grep_or_recurse(char *pathname, BOOL dir_recurse,
+                           BOOL only_one_at_top) {
   int rc = 1;
   int frtype;
   void *handle;
@@ -3658,37 +3352,36 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
 
   /* If the file name is "-" we scan stdin */
 
-  if (strcmp(pathname, "-") == 0)
-  {
+  if (strcmp(pathname, "-") == 0) {
     if (count_limit >= 0)
       setbuf(stdin, NULL);
     return pcre2grep(stdin, FR_PLAIN, stdin_name,
-                     (filenames > FN_DEFAULT || (filenames == FN_DEFAULT && !only_one_at_top))
+                     (filenames > FN_DEFAULT ||
+                      (filenames == FN_DEFAULT && !only_one_at_top))
                          ? stdin_name
                          : NULL);
   }
 
   /* Inclusion and exclusion: --include-dir and --exclude-dir apply only to
-  directories, whereas --include and --exclude apply to everything else. The test
-  is against the final component of the path. */
+  directories, whereas --include and --exclude apply to everything else. The
+  test is against the final component of the path. */
 
   lastcomp = strrchr(pathname, FILESEP);
   lastcomp = (lastcomp == NULL) ? pathname : lastcomp + 1;
 
-  /* If the file is a directory, skip if not recursing or if explicitly excluded.
-  Otherwise, scan the directory and recurse for each path within it. The scanning
-  code is localized so it can be made system-specific. */
-
+  /* If the file is a directory, skip if not recursing or if explicitly
+  excluded. Otherwise, scan the directory and recurse for each path within it.
+  The scanning code is localized so it can be made system-specific. */
 
   /* For z/OS, determine the file type. */
 
 #if defined NATIVE_ZOS
   zos_test_file = fopen(pathname, "rb");
 
-  if (zos_test_file == NULL)
-  {
+  if (zos_test_file == NULL) {
     if (!silent)
-      fprintf(stderr, "pcre2grep: failed to test next file %s\n", pathname, strerror(errno));
+      fprintf(stderr, "pcre2grep: failed to test next file %s\n", pathname,
+              strerror(errno));
     return -1;
   }
 
@@ -3697,8 +3390,7 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
 
   /* Handle a PDS in separate code */
 
-  if (zos_type == __ZOS_PDS || zos_type == __ZOS_PDSE)
-  {
+  if (zos_type == __ZOS_PDS || zos_type == __ZOS_PDSE) {
     return travelonpdsdir(pathname, only_one_at_top);
   }
 
@@ -3714,44 +3406,38 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
 
 #endif /* NATIVE_ZOS */
 
-
   /* Handle directories: common code for all OS */
 
   if (
 #if defined NATIVE_ZOS
       zos_type == __ZOS_HFS &&
 #endif
-      isdirectory(pathname))
-  {
+      isdirectory(pathname)) {
     if (dee_action == dee_SKIP ||
         !test_incexc(lastcomp, include_dir_patterns, exclude_dir_patterns))
       return -1;
 
-    if (dee_action == dee_RECURSE)
-    {
+    if (dee_action == dee_RECURSE) {
       char childpath[FNBUFSIZ];
       char *nextfile;
       directory_type *dir = opendirectory(pathname);
 
-      if (dir == NULL)
-      {
+      if (dir == NULL) {
         /* LCOV_EXCL_START - this is a "never" event */
         if (!silent)
-          fprintf(stderr, "pcre2grep: Failed to open directory %s: %s\n", pathname,
-                  strerror(errno));
+          fprintf(stderr, "pcre2grep: Failed to open directory %s: %s\n",
+                  pathname, strerror(errno));
         return 2;
         /* LCOV_EXCL_STOP */
       }
 
-      while ((nextfile = readdirectory(dir)) != NULL)
-      {
+      while ((nextfile = readdirectory(dir)) != NULL) {
         int frc;
         int prc;
         if (strlen(pathname) + strlen(nextfile) + 2 > sizeof(childpath) ||
-            (prc = snprintf(childpath, sizeof(childpath), "%s%c%s", pathname, FILESEP, nextfile)) <
-                0 ||
-            prc >= (int)sizeof(childpath))
-        {
+            (prc = snprintf(childpath, sizeof(childpath), "%s%c%s", pathname,
+                            FILESEP, nextfile)) < 0 ||
+            prc >= (int)sizeof(childpath)) {
           /* LCOV_EXCL_START - this is a "never" event */
           fprintf(stderr, "pcre2grep: recursive filename is too long\n");
           rc = 2;
@@ -3759,12 +3445,12 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
           /* LCOV_EXCL_STOP */
         }
 
-        /* If the realpath() function is available, we can try to prevent endless
-        recursion caused by a symlink pointing to a parent directory (GitHub
-        issue #2 (old Bugzilla #2794). Original patch from Thomas Tempelmann.
-        Modified to avoid using strlcat() because that isn't a standard C
-        function, and also modified not to copy back the fully resolved path,
-        because that affects the output from pcre2grep. */
+        /* If the realpath() function is available, we can try to prevent
+        endless recursion caused by a symlink pointing to a parent directory
+        (GitHub issue #2 (old Bugzilla #2794). Original patch from Thomas
+        Tempelmann. Modified to avoid using strlcat() because that isn't a
+        standard C function, and also modified not to copy back the fully
+        resolved path, because that affects the output from pcre2grep. */
 
 #ifdef HAVE_REALPATH
         {
@@ -3779,8 +3465,7 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
           if (isSame)
             continue; // We have a recursion
           rlen = strlen(resolvedpath);
-          if (rlen++ < sizeof(resolvedpath) - 3)
-          {
+          if (rlen++ < sizeof(resolvedpath) - 3) {
             BOOL contained;
             strcat(resolvedpath, "/");
             contained = strncmp(pathname, resolvedpath, rlen) == 0;
@@ -3803,8 +3488,7 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
   }
 
 #ifdef WIN32
-  if (iswild(pathname))
-  {
+  if (iswild(pathname)) {
     char buffer[1024];
     char *nextfile;
     char *name;
@@ -3818,14 +3502,13 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
         name = nextfile + 1;
     *name = 0;
 
-    while ((nextfile = readdirectory(dir)) != NULL)
-    {
+    while ((nextfile = readdirectory(dir)) != NULL) {
       int frc;
       int prc;
       if (strlen(pathname) + strlen(nextfile) + 1 > sizeof(buffer) ||
-          (prc = snprintf(buffer, sizeof(buffer), "%s%s", pathname, nextfile)) < 0 ||
-          prc >= (int)sizeof(buffer))
-      {
+          (prc = snprintf(buffer, sizeof(buffer), "%s%s", pathname, nextfile)) <
+              0 ||
+          prc >= (int)sizeof(buffer)) {
         /* LCOV_EXCL_START - this is a "never" event */
         fprintf(stderr, "pcre2grep: wildcard filename is too long\n");
         rc = 2;
@@ -3846,8 +3529,8 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
 #endif
 
   /* If the file is not a directory, check for a regular file, and if it is not,
-  skip it if that's been requested. Otherwise, check for an explicit inclusion or
-  exclusion. */
+  skip it if that's been requested. Otherwise, check for an explicit inclusion
+  or exclusion. */
 
   else if (
 #if defined NATIVE_ZOS
@@ -3858,11 +3541,11 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
       !test_incexc(lastcomp, include_patterns, exclude_patterns))
     return -1; // File skipped
 
-  /* Control reaches here if we have a regular file, or if we have a directory
-  and recursion or skipping was not requested, or if we have anything else and
-  skipping was not requested. The scan proceeds. If this is the first and only
-  argument at top level, we don't show the file name, unless we are only showing
-  the file name, or the filename was forced (-H). */
+    /* Control reaches here if we have a regular file, or if we have a directory
+    and recursion or skipping was not requested, or if we have anything else and
+    skipping was not requested. The scan proceeds. If this is the first and only
+    argument at top level, we don't show the file name, unless we are only
+    showing the file name, or the filename was forced (-H). */
 
 #if defined SUPPORT_LIBZ || defined SUPPORT_LIBBZ2
   pathlen = (int)(strlen(pathname));
@@ -3871,34 +3554,31 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
   /* Open using zlib if it is supported and the file name ends with .gz. */
 
 #ifdef SUPPORT_LIBZ
-  if (pathlen > 3 && strcmp(pathname + pathlen - 3, ".gz") == 0)
-  {
+  if (pathlen > 3 && strcmp(pathname + pathlen - 3, ".gz") == 0) {
     ingz = gzopen(pathname, "rb");
-    if (ingz == NULL)
-    {
+    if (ingz == NULL) {
       /* LCOV_EXCL_START */
       if (!silent)
-        fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", pathname, strerror(errno));
+        fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", pathname,
+                strerror(errno));
       return 2;
       /* LCOV_EXCL_STOP */
     }
 
     handle = (void *)ingz;
     frtype = FR_LIBZ;
-  }
-  else
+  } else
 #endif
 
-  /* Otherwise open with bz2lib if it is supported and the name ends with .bz2. */
+  /* Otherwise open with bz2lib if it is supported and the name ends with .bz2.
+   */
 
 #ifdef SUPPORT_LIBBZ2
-      if (pathlen > 4 && strcmp(pathname + pathlen - 4, ".bz2") == 0)
-  {
+      if (pathlen > 4 && strcmp(pathname + pathlen - 4, ".bz2") == 0) {
     inbz2 = BZ2_bzopen(pathname, "rb");
     handle = (void *)inbz2;
     frtype = FR_LIBBZ2;
-  }
-  else
+  } else
 #endif
 
   /* Otherwise use plain fopen(). The label is so that we can come back here if
@@ -3913,66 +3593,63 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
     frtype = FR_PLAIN;
   }
 
-  /* All the opening methods return errno when they fail. */
+    /* All the opening methods return errno when they fail. */
 
-  if (handle == NULL)
-  {
-    if (!silent)
-      fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", pathname, strerror(errno));
-    return 2;
-  }
+    if (handle == NULL) {
+      if (!silent)
+        fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", pathname,
+                strerror(errno));
+      return 2;
+    }
 
   /* Now grep the file */
 
   rc = pcre2grep(
       handle, frtype, pathname,
-      (filenames > FN_DEFAULT || (filenames == FN_DEFAULT && !only_one_at_top)) ? pathname : NULL);
+      (filenames > FN_DEFAULT || (filenames == FN_DEFAULT && !only_one_at_top))
+          ? pathname
+          : NULL);
 
   /* Close in an appropriate manner. */
 
 #ifdef SUPPORT_LIBZ
-  if (frtype == FR_LIBZ)
-  {
-    if (rc == 3)
-    {
+  if (frtype == FR_LIBZ) {
+    if (rc == 3) {
       int errnum;
       const char *err = gzerror(ingz, &errnum);
       if (!silent)
-        fprintf(stderr, "pcre2grep: Failed to read %s using zlib: %s\n", pathname, err);
+        fprintf(stderr, "pcre2grep: Failed to read %s using zlib: %s\n",
+                pathname, err);
       rc = 2; // The normal "something went wrong" code
     }
 
     gzclose(ingz);
-  }
-  else
+  } else
 #endif
 
-  /* If it is a .bz2 file and the result is 3, it means that the first attempt to
-  read failed. If the error indicates that the file isn't in fact bzipped, try
-  again as a normal file. */
+  /* If it is a .bz2 file and the result is 3, it means that the first attempt
+  to read failed. If the error indicates that the file isn't in fact bzipped,
+  try again as a normal file. */
 
 #ifdef SUPPORT_LIBBZ2
-      if (frtype == FR_LIBBZ2)
-  {
-    if (rc == 3)
-    {
+      if (frtype == FR_LIBBZ2) {
+    if (rc == 3) {
       int errnum;
       const char *err = BZ2_bzerror(inbz2, &errnum);
-      if (errnum == BZ_DATA_ERROR_MAGIC)
-      {
+      if (errnum == BZ_DATA_ERROR_MAGIC) {
         BZ2_bzclose(inbz2);
         goto PLAIN_FILE;
       }
       /* LCOV_EXCL_START */
       else if (!silent)
-        fprintf(stderr, "pcre2grep: Failed to read %s using bzlib: %s\n", pathname, err);
+        fprintf(stderr, "pcre2grep: Failed to read %s using bzlib: %s\n",
+                pathname, err);
       rc = 2; // The normal "something went wrong" code
       /* LCOV_EXCL_STOP */
     }
 
     BZ2_bzclose(inbz2);
-  }
-  else
+  } else
 #endif
 
     /* Normal file close */
@@ -3984,19 +3661,14 @@ grep_or_recurse(char *pathname, BOOL dir_recurse, BOOL only_one_at_top)
   return rc;
 }
 
-
-
 /*************************************************
-*          Handle a no-data option               *
-*************************************************/
+ *          Handle a no-data option               *
+ *************************************************/
 
 /* This is called when a known option has been identified. */
 
-static int
-handle_option(int letter, int options)
-{
-  switch (letter)
-  {
+static int handle_option(int letter, int options) {
+  switch (letter) {
   case N_FOFFSETS:
     file_offsets = TRUE;
     break;
@@ -4101,12 +3773,11 @@ handle_option(int letter, int options)
     invert = TRUE;
     break;
 
-  case 'V':
-    {
-      unsigned char buffer[128];
-      (void)pcre2_config(PCRE2_CONFIG_VERSION, buffer);
-      fprintf(stdout, "pcre2grep version %s%s", buffer, stdout_nl);
-    }
+  case 'V': {
+    unsigned char buffer[128];
+    (void)pcre2_config(PCRE2_CONFIG_VERSION, buffer);
+    fprintf(stdout, "pcre2grep version %s%s", buffer, stdout_nl);
+  }
 
     pcre2grep_exit(0);
     break; // LCOV_EXCL_LINE - statement kept to avoid compiler warning
@@ -4132,17 +3803,13 @@ handle_option(int letter, int options)
   return options;
 }
 
-
-
 /*************************************************
-*          Construct printed ordinal             *
-*************************************************/
+ *          Construct printed ordinal             *
+ *************************************************/
 
 /* This turns a number into "1st", "3rd", etc. */
 
-static char *
-ordin(int n)
-{
+static char *ordin(int n) {
   static char buffer[14];
   char *p = buffer;
   snprintf(p, sizeof(buffer), "%d", n);
@@ -4151,8 +3818,7 @@ ordin(int n)
   n %= 100;
   if (n >= 11 && n <= 13)
     n = 0;
-  switch (n % 10)
-  {
+  switch (n % 10) {
   case 1:
     snprintf(p, (buffer + sizeof(buffer)) - p, "st");
     break;
@@ -4170,11 +3836,9 @@ ordin(int n)
   return buffer;
 }
 
-
-
 /*************************************************
-*          Compile a single pattern              *
-*************************************************/
+ *          Compile a single pattern              *
+ *************************************************/
 
 /* Do nothing if the pattern has already been compiled. This is the case for
 include/exclude patterns read from a file.
@@ -4196,9 +3860,8 @@ Arguments:
 Returns:         TRUE on success, FALSE after an error
 */
 
-static BOOL
-compile_pattern(patstr *p, int options, int fromfile, const char *fromtext, int count)
-{
+static BOOL compile_pattern(patstr *p, int options, int fromfile,
+                            const char *fromtext, int count) {
   char *ps;
   int errcode;
   PCRE2_SIZE patlen, erroffset;
@@ -4209,29 +3872,26 @@ compile_pattern(patstr *p, int options, int fromfile, const char *fromtext, int 
   ps = p->string;
   patlen = p->length;
 
-  if ((options & PCRE2_LITERAL) != 0)
-  {
+  if ((options & PCRE2_LITERAL) != 0) {
     int ellength;
     char *eop = ps + patlen;
     char *pe = end_of_line(ps, eop, &ellength);
 
-    if (ellength != 0)
-    {
+    if (ellength != 0) {
       patlen = pe - ps - ellength;
       if (add_pattern(pe, p->length - patlen - ellength, p) == NULL)
         return FALSE;
     }
   }
 
-  p->compiled =
-      pcre2_compile((PCRE2_SPTR)ps, patlen, options, &errcode, &erroffset, compile_context);
+  p->compiled = pcre2_compile((PCRE2_SPTR)ps, patlen, options, &errcode,
+                              &erroffset, compile_context);
 
   /* Handle successful compile. Try JIT-compiling if supported and enabled. We
   ignore any JIT compiler errors, relying falling back to interpreting if
   anything goes wrong with JIT. */
 
-  if (p->compiled != NULL)
-  {
+  if (p->compiled != NULL) {
 #ifdef SUPPORT_PCRE2GREP_JIT
     if (use_jit)
       (void)pcre2_jit_compile(p->compiled, PCRE2_JIT_COMPLETE);
@@ -4245,31 +3905,26 @@ compile_pattern(patstr *p, int options, int fromfile, const char *fromtext, int 
     erroffset = patlen;
   pcre2_get_error_message(errcode, errmessbuffer, sizeof(errmessbuffer));
 
-  if (fromfile)
-  {
+  if (fromfile) {
     fprintf(stderr,
             "pcre2grep: Error in regex in line %d of %s "
             "at offset %d: %s\n",
             count, fromtext, (int)erroffset, errmessbuffer);
-  }
-  else
-  {
+  } else {
     if (count == 0)
-      fprintf(stderr, "pcre2grep: Error in %s regex at offset %d: %s\n", fromtext, (int)erroffset,
-              errmessbuffer);
+      fprintf(stderr, "pcre2grep: Error in %s regex at offset %d: %s\n",
+              fromtext, (int)erroffset, errmessbuffer);
     else
-      fprintf(stderr, "pcre2grep: Error in %s %s regex at offset %d: %s\n", ordin(count), fromtext,
-              (int)erroffset, errmessbuffer);
+      fprintf(stderr, "pcre2grep: Error in %s %s regex at offset %d: %s\n",
+              ordin(count), fromtext, (int)erroffset, errmessbuffer);
   }
 
   return FALSE;
 }
 
-
-
 /*************************************************
-*     Read and compile a file of patterns        *
-*************************************************/
+ *     Read and compile a file of patterns        *
+ *************************************************/
 
 /* This is used for --filelist, --include-from, and --exclude-from.
 
@@ -4281,40 +3936,34 @@ Arguments:
 Returns:       TRUE if all went well
 */
 
-static BOOL
-read_pattern_file(char *name, patstr **patptr, patstr **patlastptr)
-{
+static BOOL read_pattern_file(char *name, patstr **patptr,
+                              patstr **patlastptr) {
   int linenumber = 0;
   PCRE2_SIZE patlen;
   FILE *f;
   const char *filename;
   char buffer[MAXPATLEN + 20];
 
-  if (strcmp(name, "-") == 0)
-  {
+  if (strcmp(name, "-") == 0) {
     f = stdin;
     filename = stdin_name;
-  }
-  else
-  {
+  } else {
     f = fopen(name, "r");
-    if (f == NULL)
-    {
-      fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", name, strerror(errno));
+    if (f == NULL) {
+      fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", name,
+              strerror(errno));
       return FALSE;
     }
 
     filename = name;
   }
 
-  while (TRUE)
-  {
+  while (TRUE) {
     patlen = sizeof(buffer);
     if (!read_pattern(buffer, &patlen, f))
       break;
 
-    if (!posix_pattern_file)
-    {
+    if (!posix_pattern_file) {
       while (patlen > 0 && isspace((unsigned char)(buffer[patlen - 1])))
         patlen--;
     }
@@ -4329,8 +3978,7 @@ read_pattern_file(char *name, patstr **patptr, patstr **patlastptr)
     afterwards, as a precaution against any later code trying to use it. */
 
     *patlastptr = add_pattern(buffer, patlen, *patlastptr);
-    if (*patlastptr == NULL)
-    {
+    if (*patlastptr == NULL) {
       /* LCOV_EXCL_START - won't happen in testing */
       if (f != stdin)
         fclose(f);
@@ -4347,10 +3995,9 @@ read_pattern_file(char *name, patstr **patptr, patstr **patlastptr)
     However, the -N option can be used to give pcre2grep a different newline
     setting. */
 
-    for (;;)
-    {
-      if (!compile_pattern(*patlastptr, pcre2_options, TRUE, filename, linenumber))
-      {
+    for (;;) {
+      if (!compile_pattern(*patlastptr, pcre2_options, TRUE, filename,
+                           linenumber)) {
         if (f != stdin)
           fclose(f);
         return FALSE;
@@ -4368,17 +4015,13 @@ read_pattern_file(char *name, patstr **patptr, patstr **patlastptr)
   return TRUE;
 }
 
-
-
 /*************************************************
-*                Main program                    *
-*************************************************/
+ *                Main program                    *
+ *************************************************/
 
 /* Returns 0 if something matched, 1 if nothing matched, 2 after an error. */
 
-int
-main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
   int i, j;
   int rc = 1;
   BOOL only_one_at_top;
@@ -4403,8 +4046,7 @@ main(int argc, char **argv)
 
   /* Process the options */
 
-  for (i = 1; i < argc; i++)
-  {
+  for (i = 1; i < argc; i++) {
     option_item *op = NULL;
     char *option_data = (char *)""; // default to keep compiler happy
     BOOL longop;
@@ -4416,8 +4058,7 @@ main(int argc, char **argv)
     /* If we hit an argument that is just "-", it may be a reference to STDIN,
     but only if we have previously had -e or -f to define the patterns. */
 
-    if (argv[i][1] == 0)
-    {
+    if (argv[i][1] == 0) {
       if (pattern_files != NULL || patterns != NULL)
         break;
       else
@@ -4426,8 +4067,7 @@ main(int argc, char **argv)
 
     /* Handle a long name option, or -- to terminate the options */
 
-    if (argv[i][1] == '-')
-    {
+    if (argv[i][1] == '-') {
       char *arg = argv[i] + 2;
       char *argequals = strchr(arg, '=');
 
@@ -4440,15 +4080,14 @@ main(int argc, char **argv)
 
       longop = TRUE;
 
-      /* Some long options have data that follows after =, for example file=name.
-      Some options have variations in the long name spelling: specifically, we
-      allow "regexp" because GNU grep allows it, though I personally go along
-      with Jeffrey Friedl and Larry Wall in preferring "regex" without the "p".
-      These options are entered in the table as "regex(p)". Options can be in
-      both these categories. */
+      /* Some long options have data that follows after =, for example
+      file=name. Some options have variations in the long name spelling:
+      specifically, we allow "regexp" because GNU grep allows it, though I
+      personally go along with Jeffrey Friedl and Larry Wall in preferring
+      "regex" without the "p". These options are entered in the table as
+      "regex(p)". Options can be in both these categories. */
 
-      for (op = optionlist; op->one_char != 0; op++)
-      {
+      for (op = optionlist; op->one_char != 0; op++) {
         const char *opbra = strchr(op->long_name, '(');
         const char *equals = strchr(op->long_name, '=');
 
@@ -4460,16 +4099,14 @@ main(int argc, char **argv)
           {
             if (strcmp(arg, op->long_name) == 0)
               break;
-          }
-          else // Special case xxx=data
+          } else // Special case xxx=data
           {
             int oplen = (int)(equals - op->long_name);
-            int arglen = (argequals == NULL) ? (int)strlen(arg) : (int)(argequals - arg);
-            if (oplen == arglen && strncmp(arg, op->long_name, oplen) == 0)
-            {
+            int arglen =
+                (argequals == NULL) ? (int)strlen(arg) : (int)(argequals - arg);
+            if (oplen == arglen && strncmp(arg, op->long_name, oplen) == 0) {
               option_data = arg + arglen;
-              if (*option_data == '=')
-              {
+              if (*option_data == '=') {
                 option_data++;
                 longopwasequals = TRUE;
               }
@@ -4481,36 +4118,36 @@ main(int argc, char **argv)
 
         /* Handle options with an alternate spelling of the name */
 
-        else
-        {
+        else {
           char buff1[24];
           char buff2[24];
           int ret;
 
           int baselen = (int)(opbra - op->long_name);
           int fulllen = (int)(strchr(op->long_name, ')') - op->long_name + 1);
-          int arglen =
-              (argequals == NULL || equals == NULL) ? (int)strlen(arg) : (int)(argequals - arg);
+          int arglen = (argequals == NULL || equals == NULL)
+                           ? (int)strlen(arg)
+                           : (int)(argequals - arg);
 
-          if ((ret = snprintf(buff1, sizeof(buff1), "%.*s", baselen, op->long_name),
+          if ((ret = snprintf(buff1, sizeof(buff1), "%.*s", baselen,
+                              op->long_name),
                ret < 0 || ret >= (int)sizeof(buff1)) ||
-              (ret = snprintf(buff2, sizeof(buff2), "%s%.*s", buff1, fulllen - baselen - 2,
-                              opbra + 1),
-               ret < 0 || ret >= (int)sizeof(buff2)))
-          {
+              (ret = snprintf(buff2, sizeof(buff2), "%s%.*s", buff1,
+                              fulllen - baselen - 2, opbra + 1),
+               ret < 0 || ret >= (int)sizeof(buff2))) {
             /* LCOV_EXCL_START - this is a "never" event */
-            fprintf(stderr, "pcre2grep: Buffer overflow when parsing %s option\n", op->long_name);
+            fprintf(stderr,
+                    "pcre2grep: Buffer overflow when parsing %s option\n",
+                    op->long_name);
             pcre2grep_exit(2);
             /* LCOV_EXCL_STOP */
           }
 
-          if (strncmp(arg, buff1, arglen) == 0 || strncmp(arg, buff2, arglen) == 0)
-          {
-            if (equals != NULL && argequals != NULL)
-            {
+          if (strncmp(arg, buff1, arglen) == 0 ||
+              strncmp(arg, buff2, arglen) == 0) {
+            if (equals != NULL && argequals != NULL) {
               option_data = argequals;
-              if (*option_data == '=')
-              {
+              if (*option_data == '=') {
                 option_data++;
                 longopwasequals = TRUE;
               }
@@ -4521,8 +4158,7 @@ main(int argc, char **argv)
         }
       }
 
-      if (op->one_char == 0)
-      {
+      if (op->one_char == 0) {
         fprintf(stderr, "pcre2grep: Unknown option %s\n", argv[i]);
         pcre2grep_exit(usage(2));
       }
@@ -4531,22 +4167,19 @@ main(int argc, char **argv)
     /* One-char options; many that have no data may be in a single argument; we
     continue till we hit the last one or one that needs data. */
 
-    else
-    {
+    else {
       char *s = argv[i] + 1;
       longop = FALSE;
 
-      while (*s != 0)
-      {
-        for (op = optionlist; op->one_char != 0; op++)
-        {
+      while (*s != 0) {
+        for (op = optionlist; op->one_char != 0; op++) {
           if (*s == op->one_char)
             break;
         }
 
-        if (op->one_char == 0)
-        {
-          fprintf(stderr, "pcre2grep: Unknown option letter '%c' in \"%s\"\n", *s, argv[i]);
+        if (op->one_char == 0) {
+          fprintf(stderr, "pcre2grep: Unknown option letter '%c' in \"%s\"\n",
+                  *s, argv[i]);
           pcre2grep_exit(usage(2));
         }
 
@@ -4560,15 +4193,13 @@ main(int argc, char **argv)
 
         /* Check for a single-character option that has data: OP_OP_NUMBER(S)
         are used for ones that either have a numerical number or defaults, i.e.
-        the data is optional. If a digit follows, there is data; if not, carry on
-        with other single-character options in the same string. */
+        the data is optional. If a digit follows, there is data; if not, carry
+        on with other single-character options in the same string. */
 
-        if (op->type == OP_OP_NUMBER || op->type == OP_OP_NUMBERS)
-        {
+        if (op->type == OP_OP_NUMBER || op->type == OP_OP_NUMBERS) {
           if (isdigit((unsigned char)(s[1])))
             break;
-        }
-        else // Check for an option with data
+        } else // Check for an option with data
         {
           if (op->type != OP_NODATA)
             break;
@@ -4585,22 +4216,20 @@ main(int argc, char **argv)
     is NO_DATA, it means that there is no data, and the option might set
     something in the PCRE options. */
 
-    if (op->type == OP_NODATA)
-    {
+    if (op->type == OP_NODATA) {
       pcre2_options = handle_option(op->one_char, pcre2_options);
       continue;
     }
 
-    /* If the option type is OP_OP_STRING or OP_OP_NUMBER(S), it's an option that
-    either has a value or defaults to something. It cannot have data in a
+    /* If the option type is OP_OP_STRING or OP_OP_NUMBER(S), it's an option
+    that either has a value or defaults to something. It cannot have data in a
     separate item. At the moment, the only such options are "colo(u)r",
     and "only-matching". */
 
     if (*option_data == 0 &&
-        (op->type == OP_OP_STRING || op->type == OP_OP_NUMBER || op->type == OP_OP_NUMBERS))
-    {
-      switch (op->one_char)
-      {
+        (op->type == OP_OP_STRING || op->type == OP_OP_NUMBER ||
+         op->type == OP_OP_NUMBERS)) {
+      switch (op->one_char) {
       case N_COLOUR:
         colour_option = "auto";
         break;
@@ -4617,10 +4246,8 @@ main(int argc, char **argv)
 
     /* Otherwise, find the data string for the option. */
 
-    if (*option_data == 0)
-    {
-      if (i >= argc - 1 || longopwasequals)
-      {
+    if (*option_data == 0) {
+      if (i >= argc - 1 || longopwasequals) {
         fprintf(stderr, "pcre2grep: Data missing after %s\n", argv[i]);
         pcre2grep_exit(usage(2));
       }
@@ -4631,8 +4258,7 @@ main(int argc, char **argv)
     /* If the option type is OP_OP_NUMBERS, the value is a number that is to be
     added to a chain of numbers. */
 
-    if (op->type == OP_OP_NUMBERS)
-    {
+    if (op->type == OP_OP_NUMBERS) {
       unsigned long int n = decode_number(option_data, op, longop);
       omdatastr *omd = (omdatastr *)op->dataptr;
       *(omd->lastptr) = add_number((int)n, *(omd->lastptr));
@@ -4644,10 +4270,10 @@ main(int argc, char **argv)
     include/exclude options, which can be called multiple times to create lists
     of patterns. */
 
-    else if (op->type == OP_PATLIST)
-    {
+    else if (op->type == OP_PATLIST) {
       patdatastr *pd = (patdatastr *)op->dataptr;
-      *(pd->lastptr) = add_pattern(option_data, (PCRE2_SIZE)strlen(option_data), *(pd->lastptr));
+      *(pd->lastptr) = add_pattern(option_data, (PCRE2_SIZE)strlen(option_data),
+                                   *(pd->lastptr));
       if (*(pd->lastptr) == NULL)
         goto EXIT2;
       if (*(pd->anchor) == NULL)
@@ -4657,12 +4283,10 @@ main(int argc, char **argv)
     /* If the option type is OP_FILELIST, it's one of the options that names a
     file. */
 
-    else if (op->type == OP_FILELIST)
-    {
+    else if (op->type == OP_FILELIST) {
       fndatastr *fd = (fndatastr *)op->dataptr;
       fn = (fnstr *)malloc(sizeof(fnstr));
-      if (fn == NULL)
-      {
+      if (fn == NULL) {
         /* LCOV_EXCL_START */
         fprintf(stderr, "pcre2grep: malloc failed\n");
         goto EXIT2;
@@ -4680,36 +4304,26 @@ main(int argc, char **argv)
 
     /* Handle OP_BINARY_FILES */
 
-    else if (op->type == OP_BINFILES)
-    {
-      if (strcmp(option_data, "binary") == 0)
-      {
+    else if (op->type == OP_BINFILES) {
+      if (strcmp(option_data, "binary") == 0) {
         binary_files = BIN_BINARY;
-      }
-      else if (strcmp(option_data, "without-match") == 0)
-      {
+      } else if (strcmp(option_data, "without-match") == 0) {
         binary_files = BIN_NOMATCH;
-      }
-      else if (strcmp(option_data, "text") == 0)
-      {
+      } else if (strcmp(option_data, "text") == 0) {
         binary_files = BIN_TEXT;
-      }
-      else
-      {
-        fprintf(stderr, "pcre2grep: unknown value \"%s\" for binary-files\n", option_data);
+      } else {
+        fprintf(stderr, "pcre2grep: unknown value \"%s\" for binary-files\n",
+                option_data);
         pcre2grep_exit(usage(2));
       }
     }
 
     /* Otherwise, deal with a single string or numeric data value. */
 
-    else if (op->type != OP_NUMBER && op->type != OP_U32NUMBER && op->type != OP_OP_NUMBER &&
-             op->type != OP_SIZE)
-    {
+    else if (op->type != OP_NUMBER && op->type != OP_U32NUMBER &&
+             op->type != OP_OP_NUMBER && op->type != OP_SIZE) {
       *((char **)op->dataptr) = option_data;
-    }
-    else
-    {
+    } else {
       unsigned long int n = decode_number(option_data, op, longop);
       if (op->type == OP_U32NUMBER)
         *((uint32_t *)op->dataptr) = (uint32_t)n;
@@ -4723,13 +4337,11 @@ main(int argc, char **argv)
   /* GNU grep also recognizes -- after positional arguments. If option parsing
   has not already been terminated, remove the first such delimiter. */
 
-  if (!options_terminated)
-  {
-    for (j = i; j < argc; j++)
-    {
-      if (strcmp(argv[j], "--") == 0)
-      {
-        /* Move the (argc - j - 1) remaining arguments and the terminating NULL */
+  if (!options_terminated) {
+    for (j = i; j < argc; j++) {
+      if (strcmp(argv[j], "--") == 0) {
+        /* Move the (argc - j - 1) remaining arguments and the terminating NULL
+         */
         memmove(argv + j, argv + j + 1, (argc - j) * sizeof(*argv));
         argc--;
         break;
@@ -4740,8 +4352,7 @@ main(int argc, char **argv)
   /* Options have been decoded. If -C was used, its value is used as a default
   for -A and -B. */
 
-  if (both_context > 0)
-  {
+  if (both_context > 0) {
     if (after_context == 0)
       after_context = both_context;
     if (before_context == 0)
@@ -4749,14 +4360,14 @@ main(int argc, char **argv)
   }
 
   /* Only one of --only-matching, --output, --file-offsets, or --line-offsets is
-  permitted. They display, each in their own way, only the data that has matched.
+  permitted. They display, each in their own way, only the data that has
+  matched.
   */
 
-  only_matching_count =
-      (only_matching != NULL) + (output_text != NULL) + file_offsets + line_offsets;
+  only_matching_count = (only_matching != NULL) + (output_text != NULL) +
+                        file_offsets + line_offsets;
 
-  if (only_matching_count > 1)
-  {
+  if (only_matching_count > 1) {
     fprintf(stderr, "pcre2grep: Cannot mix --only-matching, --output, "
                     "--file-offsets and/or --line-offsets\n");
     pcre2grep_exit(usage(2));
@@ -4764,20 +4375,20 @@ main(int argc, char **argv)
 
   /* Check that there is a big enough ovector for all -o settings. */
 
-  for (om = only_matching; om != NULL; om = om->next)
-  {
+  for (om = only_matching; om != NULL; om = om->next) {
     int n = om->groupnum;
-    if (n > (int)capture_max)
-    {
+    if (n > (int)capture_max) {
       fprintf(stderr, "pcre2grep: Requested group %d cannot be captured.\n", n);
-      fprintf(stderr, "pcre2grep: Use --om-capture to increase the size of the capture vector.\n");
+      fprintf(stderr, "pcre2grep: Use --om-capture to increase the size of the "
+                      "capture vector.\n");
       goto EXIT2;
     }
   }
 
   /* Check the text supplied to --output for errors. */
 
-  if (output_text != NULL && !syntax_check_output_text((PCRE2_SPTR)output_text, FALSE))
+  if (output_text != NULL &&
+      !syntax_check_output_text((PCRE2_SPTR)output_text, FALSE))
     goto EXIT2;
 
   /* Set up default compile and match contexts and match data blocks. */
@@ -4814,14 +4425,12 @@ main(int argc, char **argv)
   /* If a locale has not been provided as an option, see if the LC_CTYPE or
   LC_ALL environment variable is set, and if so, use it. */
 
-  if (locale == NULL)
-  {
+  if (locale == NULL) {
     locale = getenv("LC_ALL");
     locale_from = "LC_ALL";
   }
 
-  if (locale == NULL)
-  {
+  if (locale == NULL) {
     locale = getenv("LC_CTYPE");
     locale_from = "LC_CTYPE";
   }
@@ -4829,12 +4438,10 @@ main(int argc, char **argv)
   /* If a locale is set, use it to generate the tables the PCRE needs. Passing
   NULL to pcre2_maketables() means that malloc() is used to get the memory. */
 
-  if (locale != NULL)
-  {
-    if (setlocale(LC_CTYPE, locale) == NULL)
-    {
-      fprintf(stderr, "pcre2grep: Failed to set locale %s (obtained from %s)\n", locale,
-              locale_from);
+  if (locale != NULL) {
+    if (setlocale(LC_CTYPE, locale) == NULL) {
+      fprintf(stderr, "pcre2grep: Failed to set locale %s (obtained from %s)\n",
+              locale, locale_from);
       goto EXIT2;
     }
 
@@ -4844,8 +4451,7 @@ main(int argc, char **argv)
 
   /* Sort out colouring */
 
-  if (colour_option != NULL && strcmp(colour_option, "never") != 0)
-  {
+  if (colour_option != NULL && strcmp(colour_option, "never") != 0) {
     if (strcmp(colour_option, "always") == 0)
 #ifdef WIN32
       do_ansi = !is_stdout_tty(),
@@ -4853,14 +4459,13 @@ main(int argc, char **argv)
       do_colour = TRUE;
     else if (strcmp(colour_option, "auto") == 0)
       do_colour = is_stdout_tty();
-    else
-    {
-      fprintf(stderr, "pcre2grep: Unknown colour setting \"%s\"\n", colour_option);
+    else {
+      fprintf(stderr, "pcre2grep: Unknown colour setting \"%s\"\n",
+              colour_option);
       goto EXIT2;
     }
 
-    if (do_colour)
-    {
+    if (do_colour) {
       char *cs = getenv("PCRE2GREP_COLOUR");
       if (cs == NULL)
         cs = getenv("PCRE2GREP_COLOR");
@@ -4872,8 +4477,7 @@ main(int argc, char **argv)
         cs = parse_grep_colors(getenv("GREP_COLORS"));
       if (cs == NULL)
         cs = getenv("GREP_COLOR");
-      if (cs != NULL)
-      {
+      if (cs != NULL) {
         if (strspn(cs, ";0123456789") == strlen(cs))
           colour_string = cs;
       }
@@ -4883,74 +4487,57 @@ main(int argc, char **argv)
     }
   }
 
-  /* When colouring or otherwise identifying matching substrings, we need to find
-  all possible matches when there are multiple patterns. */
+  /* When colouring or otherwise identifying matching substrings, we need to
+  find all possible matches when there are multiple patterns. */
 
   all_matches = do_colour || only_matching_count != 0;
 
   /* Sort out a newline setting. */
 
-  if (newline_arg != NULL)
-  {
-    for (endlinetype = 1; endlinetype < (int)(sizeof(newlines) / sizeof(char *)); endlinetype++)
-    {
+  if (newline_arg != NULL) {
+    for (endlinetype = 1;
+         endlinetype < (int)(sizeof(newlines) / sizeof(char *));
+         endlinetype++) {
       if (strcmpic(newline_arg, newlines[endlinetype]) == 0)
         break;
     }
 
-    if (endlinetype < (int)(sizeof(newlines) / sizeof(char *)))
-    {
+    if (endlinetype < (int)(sizeof(newlines) / sizeof(char *))) {
       pcre2_set_newline(compile_context, endlinetype);
-    }
-    else
-    {
-      fprintf(stderr, "pcre2grep: Invalid newline specifier \"%s\"\n", newline_arg);
+    } else {
+      fprintf(stderr, "pcre2grep: Invalid newline specifier \"%s\"\n",
+              newline_arg);
       goto EXIT2;
     }
   }
 
   /* Find default newline convention */
 
-  else
-  {
+  else {
     (void)pcre2_config(PCRE2_CONFIG_NEWLINE, &endlinetype);
   }
 
   /* Interpret the text values for -d and -D */
 
-  if (dee_option != NULL)
-  {
-    if (strcmp(dee_option, "read") == 0)
-    {
+  if (dee_option != NULL) {
+    if (strcmp(dee_option, "read") == 0) {
       dee_action = dee_READ;
-    }
-    else if (strcmp(dee_option, "recurse") == 0)
-    {
+    } else if (strcmp(dee_option, "recurse") == 0) {
       dee_action = dee_RECURSE;
-    }
-    else if (strcmp(dee_option, "skip") == 0)
-    {
+    } else if (strcmp(dee_option, "skip") == 0) {
       dee_action = dee_SKIP;
-    }
-    else
-    {
+    } else {
       fprintf(stderr, "pcre2grep: Invalid value \"%s\" for -d\n", dee_option);
       goto EXIT2;
     }
   }
 
-  if (DEE_option != NULL)
-  {
-    if (strcmp(DEE_option, "read") == 0)
-    {
+  if (DEE_option != NULL) {
+    if (strcmp(DEE_option, "read") == 0) {
       DEE_action = DEE_READ;
-    }
-    else if (strcmp(DEE_option, "skip") == 0)
-    {
+    } else if (strcmp(DEE_option, "skip") == 0) {
       DEE_action = DEE_SKIP;
-    }
-    else
-    {
+    } else {
       fprintf(stderr, "pcre2grep: Invalid value \"%s\" for -D\n", DEE_option);
       goto EXIT2;
     }
@@ -4977,8 +4564,7 @@ main(int argc, char **argv)
   /* If use_jit is set, check whether JIT is available. If not, do not try
   to use JIT. */
 
-  if (use_jit)
-  {
+  if (use_jit) {
     uint32_t answer;
     (void)pcre2_config(PCRE2_CONFIG_JIT, &answer);
     if (!answer)
@@ -4987,8 +4573,7 @@ main(int argc, char **argv)
 
   /* Get memory for the main buffer. */
 
-  if (bufthird <= 0)
-  {
+  if (bufthird <= 0) {
     fprintf(stderr, "pcre2grep: --buffer-size must be greater than zero\n");
     goto EXIT2;
   }
@@ -4996,8 +4581,7 @@ main(int argc, char **argv)
   bufsize = 3 * bufthird;
   main_buffer = (char *)malloc(bufsize);
 
-  if (main_buffer == NULL)
-  {
+  if (main_buffer == NULL) {
     /* LCOV_EXCL_START */
     fprintf(stderr, "pcre2grep: malloc failed\n");
     goto EXIT2;
@@ -5007,11 +4591,11 @@ main(int argc, char **argv)
   /* If no patterns were provided by -e, and there are no files provided by -f,
   the first argument is the one and only pattern, and it must exist. */
 
-  if (patterns == NULL && pattern_files == NULL)
-  {
+  if (patterns == NULL && pattern_files == NULL) {
     if (i >= argc)
       return usage(2);
-    patterns = patterns_last = add_pattern(argv[i], (PCRE2_SIZE)strlen(argv[i]), NULL);
+    patterns = patterns_last =
+        add_pattern(argv[i], (PCRE2_SIZE)strlen(argv[i]), NULL);
     i++;
     if (patterns == NULL)
       goto EXIT2;
@@ -5023,8 +4607,7 @@ main(int argc, char **argv)
   to use. When -F is used, compile_pattern() may add another block into the
   chain, so we must not access the next pointer till after the compile. */
 
-  for (j = 1, cp = patterns; cp != NULL; j++, cp = cp->next)
-  {
+  for (j = 1, cp = patterns; cp != NULL; j++, cp = cp->next) {
     if (!compile_pattern(cp, pcre2_options, FALSE, "command-line",
                          (j == 1 && patterns->next == NULL) ? 0 : j))
       goto EXIT2;
@@ -5032,8 +4615,7 @@ main(int argc, char **argv)
 
   /* Read and compile the regular expressions that are provided in files. */
 
-  for (fn = pattern_files; fn != NULL; fn = fn->next)
-  {
+  for (fn = pattern_files; fn != NULL; fn = fn->next) {
     if (!read_pattern_file(fn->name, &patterns, &patterns_last))
       goto EXIT2;
   }
@@ -5041,8 +4623,7 @@ main(int argc, char **argv)
   /* Unless JIT has been explicitly disabled, arrange a stack for it to use. */
 
 #ifdef SUPPORT_PCRE2GREP_JIT
-  if (use_jit)
-  {
+  if (use_jit) {
     jit_stack = pcre2_jit_stack_create(32 * 1024, 1024 * 1024, NULL);
     if (jit_stack != NULL)
       pcre2_jit_stack_assign(match_context, NULL, jit_stack);
@@ -5055,14 +4636,12 @@ main(int argc, char **argv)
   pcre2_options &= ~PCRE2_LITERAL;
   (void)pcre2_set_compile_extra_options(compile_context, 0);
 
-  /* If there are include or exclude patterns read from the command line, compile
-  them. */
+  /* If there are include or exclude patterns read from the command line,
+  compile them. */
 
-  for (j = 0; j < 4; j++)
-  {
+  for (j = 0; j < 4; j++) {
     int k;
-    for (k = 1, cp = *(incexlist[j]); cp != NULL; k++, cp = cp->next)
-    {
+    for (k = 1, cp = *(incexlist[j]); cp != NULL; k++, cp = cp->next) {
       if (!compile_pattern(cp, pcre2_options, FALSE, incexname[j],
                            (k == 1 && cp->next == NULL) ? 0 : k))
         goto EXIT2;
@@ -5071,14 +4650,12 @@ main(int argc, char **argv)
 
   /* Read and compile include/exclude patterns from files. */
 
-  for (fn = include_from; fn != NULL; fn = fn->next)
-  {
+  for (fn = include_from; fn != NULL; fn = fn->next) {
     if (!read_pattern_file(fn->name, &include_patterns, &include_patterns_last))
       goto EXIT2;
   }
 
-  for (fn = exclude_from; fn != NULL; fn = fn->next)
-  {
+  for (fn = exclude_from; fn != NULL; fn = fn->next) {
     if (!read_pattern_file(fn->name, &exclude_patterns, &exclude_patterns_last))
       goto EXIT2;
   }
@@ -5086,47 +4663,41 @@ main(int argc, char **argv)
   /* If there are no files that contain lists of files to search, and there are
   no file arguments, search stdin, and then exit. */
 
-  if (file_lists == NULL && i >= argc)
-  {
+  if (file_lists == NULL && i >= argc) {
     /* Using a buffered stdin, that then is seek is not portable,
        so attempt to remove the buffer, to workaround reported issues
        affecting several BSD and AIX */
     if (count_limit >= 0)
       setbuf(stdin, NULL);
-    rc = pcre2grep(stdin, FR_PLAIN, stdin_name, (filenames > FN_DEFAULT) ? stdin_name : NULL);
+    rc = pcre2grep(stdin, FR_PLAIN, stdin_name,
+                   (filenames > FN_DEFAULT) ? stdin_name : NULL);
     goto EXIT;
   }
 
   /* If any files that contains a list of files to search have been specified,
   read them line by line and search the given files. */
 
-  for (fn = file_lists; fn != NULL; fn = fn->next)
-  {
+  for (fn = file_lists; fn != NULL; fn = fn->next) {
     char buffer[FNBUFSIZ];
     FILE *fl;
-    if (strcmp(fn->name, "-") == 0)
-    {
+    if (strcmp(fn->name, "-") == 0) {
       fl = stdin;
-    }
-    else
-    {
+    } else {
       fl = fopen(fn->name, "rb");
-      if (fl == NULL)
-      {
-        fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", fn->name, strerror(errno));
+      if (fl == NULL) {
+        fprintf(stderr, "pcre2grep: Failed to open %s: %s\n", fn->name,
+                strerror(errno));
         goto EXIT2;
       }
     }
 
-    while (fgets(buffer, sizeof(buffer), fl) != NULL)
-    {
+    while (fgets(buffer, sizeof(buffer), fl) != NULL) {
       int frc;
       char *end = buffer + (int)strlen(buffer);
       while (end > buffer && isspace((unsigned char)(end[-1])))
         end--;
       *end = 0;
-      if (*buffer != 0)
-      {
+      if (*buffer != 0) {
         frc = grep_or_recurse(buffer, dee_action == dee_RECURSE, FALSE);
         if (frc > 1)
           rc = frc;
@@ -5139,15 +4710,16 @@ main(int argc, char **argv)
       fclose(fl);
   }
 
-  /* After handling file-list, work through remaining arguments. Pass in the fact
-  that there is only one argument at top level - this suppresses the file name if
-  the argument is not a directory and filenames are not otherwise forced. */
+  /* After handling file-list, work through remaining arguments. Pass in the
+  fact that there is only one argument at top level - this suppresses the file
+  name if the argument is not a directory and filenames are not otherwise
+  forced. */
 
   only_one_at_top = i == argc - 1 && file_lists == NULL;
 
-  for (; i < argc; i++)
-  {
-    int frc = grep_or_recurse(argv[i], dee_action == dee_RECURSE, only_one_at_top);
+  for (; i < argc; i++) {
+    int frc =
+        grep_or_recurse(argv[i], dee_action == dee_RECURSE, only_one_at_top);
     if (frc > 1)
       rc = frc;
     else if (frc == 0 && rc == 1)
@@ -5157,8 +4729,7 @@ main(int argc, char **argv)
   /* Show the total number of matches if requested, but not if only one file's
   count was printed. */
 
-  if (show_total_count && counts_printed != 1 && filenames != FN_NOMATCH_ONLY)
-  {
+  if (show_total_count && counts_printed != 1 && filenames != FN_NOMATCH_ONLY) {
     if (counts_printed != 0 && filenames >= FN_DEFAULT)
       fprintf(stdout, "TOTAL:");
     fprintf(stdout, "%lu%s", total_count, stdout_nl);
@@ -5191,8 +4762,7 @@ EXIT:
   free_file_chain(pattern_files);
   free_file_chain(file_lists);
 
-  while (only_matching != NULL)
-  {
+  while (only_matching != NULL) {
     omstr *this = only_matching;
     only_matching = this->next;
     free(this);

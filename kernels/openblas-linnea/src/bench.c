@@ -60,9 +60,8 @@ __attribute__((noinline)) void ols(int n, int m, const double *X,
 // R is n x (m+1) holding [X y]; it becomes S^-1 [X y]. M (m x m) and z (m)
 // receive the normal equations X^T S^-1 X z = X^T S^-1 y, and z the solution.
 __attribute__((noinline)) void gls(int n, int m, const double *X,
-                                   const double *S, const double *y,
-                                   double *Sc, double *R, double *M, double *z,
-                                   int *ipiv) {
+                                   const double *S, const double *y, double *Sc,
+                                   double *R, double *M, double *z, int *ipiv) {
   int m1 = m + 1;
   memcpy(Sc, S, (size_t)n * n * sizeof(double));
   FACT("SPD(Sc)")
@@ -155,7 +154,8 @@ static int cmp(const void *a, const void *b) {
 
 int main(int argc, char **argv) {
   if (argc != 5 && argc != 6) {
-    fprintf(stderr, "usage: %s ols|gls|opt|tri|diag n m reps [nocheck]\n", argv[0]);
+    fprintf(stderr, "usage: %s ols|gls|opt|tri|diag n m reps [nocheck]\n",
+            argv[0]);
     return 2;
   }
   const char *k = argv[1];
@@ -180,11 +180,11 @@ int main(int argc, char **argv) {
     double *b = alloc(m), *G = alloc((size_t)m * m);
     TIME(ols(n, m, X, y, b, G, ipiv));
     if (check) {
-    double *G0 = gram(n, m, X), *rhs = calloc(m, sizeof(double));
-    for (int r = 0; r < n; ++r)
-      for (int j = 0; j < m; ++j)
-        rhs[j] += X[(size_t)r * m + j] * y[r];
-    err = residual(m, 1, G0, b, rhs);
+      double *G0 = gram(n, m, X), *rhs = calloc(m, sizeof(double));
+      for (int r = 0; r < n; ++r)
+        for (int j = 0; j < m; ++j)
+          rhs[j] += X[(size_t)r * m + j] * y[r];
+      err = residual(m, 1, G0, b, rhs);
     }
   } else if (!strcmp(k, "gls")) {
     double *X = rand_mat(n, m), *y = rand_mat(n, 1), *Z = rand_mat(n, n);
@@ -200,53 +200,55 @@ int main(int argc, char **argv) {
     double *M = alloc((size_t)m * m), *z = alloc(m);
     TIME(gls(n, m, X, S, y, Sc, R, M, z, ipiv));
     if (check) {
-    // Check S R = [X y] for the first solve and the normal equations for z.
-    double *XY = alloc((size_t)n * (m + 1));
-    for (int i = 0; i < n; ++i) {
-      memcpy(XY + (size_t)i * (m + 1), X + (size_t)i * m, m * sizeof(double));
-      XY[(size_t)i * (m + 1) + m] = y[i];
-    }
-    double e1 = residual(n, m + 1, S, R, XY);
-    double *Ms = alloc((size_t)m * m), *rhs = alloc(m);
-    for (int i = 0; i < m; ++i) { // recompute X^T R independently
-      for (int j = 0; j <= m; ++j) {
-        double s = 0;
-        for (int l = 0; l < n; ++l)
-          s += X[(size_t)l * m + i] * R[(size_t)l * (m + 1) + j];
-        if (j < m)
-          Ms[(size_t)i * m + j] = s;
-        else
-          rhs[i] = s;
+      // Check S R = [X y] for the first solve and the normal equations for z.
+      double *XY = alloc((size_t)n * (m + 1));
+      for (int i = 0; i < n; ++i) {
+        memcpy(XY + (size_t)i * (m + 1), X + (size_t)i * m, m * sizeof(double));
+        XY[(size_t)i * (m + 1) + m] = y[i];
       }
-    }
-    double e2 = residual(m, 1, Ms, z, rhs);
-    err = e1 > e2 ? e1 : e2;
+      double e1 = residual(n, m + 1, S, R, XY);
+      double *Ms = alloc((size_t)m * m), *rhs = alloc(m);
+      for (int i = 0; i < m; ++i) { // recompute X^T R independently
+        for (int j = 0; j <= m; ++j) {
+          double s = 0;
+          for (int l = 0; l < n; ++l)
+            s += X[(size_t)l * m + i] * R[(size_t)l * (m + 1) + j];
+          if (j < m)
+            Ms[(size_t)i * m + j] = s;
+          else
+            rhs[i] = s;
+        }
+      }
+      double e2 = residual(m, 1, Ms, z, rhs);
+      err = e1 > e2 ? e1 : e2;
     }
   } else if (!strcmp(k, "opt")) { // A is m x n with m < n
     double *A = rand_mat(m, n), *bv = rand_mat(m, 1), *c = rand_mat(n, 1);
     double *W = calloc((size_t)n * n, sizeof(double));
     for (int i = 0; i < n; ++i)
       W[(size_t)i * n + i] = 1.0 + (urand() + 0.5);
-    double *x = alloc(n), *AW = alloc((size_t)m * n), *Mm = alloc((size_t)m * m);
+    double *x = alloc(n), *AW = alloc((size_t)m * n),
+           *Mm = alloc((size_t)m * m);
     double *t = alloc(m), *u = alloc(n);
     TIME(opt(n, m, A, W, bv, c, x, AW, Mm, t, u, ipiv));
     if (check) {
-    // Reference: M = A W A^T, check M t = b, then x = W (A^T t - c).
-    double *M0 = calloc((size_t)m * m, sizeof(double)), *x0 = alloc(n);
-    for (int i = 0; i < m; ++i)
-      for (int j = 0; j < m; ++j)
-        for (int l = 0; l < n; ++l)
-          M0[(size_t)i * m + j] += A[(size_t)i * n + l] *
-                                   W[(size_t)l * n + l] * A[(size_t)j * n + l];
-    double e1 = residual(m, 1, M0, t, bv);
-    for (int l = 0; l < n; ++l) {
-      double s = -c[l];
+      // Reference: M = A W A^T, check M t = b, then x = W (A^T t - c).
+      double *M0 = calloc((size_t)m * m, sizeof(double)), *x0 = alloc(n);
       for (int i = 0; i < m; ++i)
-        s += A[(size_t)i * n + l] * t[i];
-      x0[l] = W[(size_t)l * n + l] * s;
-    }
-    double e2 = rel(x, x0, n);
-    err = e1 > e2 ? e1 : e2;
+        for (int j = 0; j < m; ++j)
+          for (int l = 0; l < n; ++l)
+            M0[(size_t)i * m + j] += A[(size_t)i * n + l] *
+                                     W[(size_t)l * n + l] *
+                                     A[(size_t)j * n + l];
+      double e1 = residual(m, 1, M0, t, bv);
+      for (int l = 0; l < n; ++l) {
+        double s = -c[l];
+        for (int i = 0; i < m; ++i)
+          s += A[(size_t)i * n + l] * t[i];
+        x0[l] = W[(size_t)l * n + l] * s;
+      }
+      double e2 = rel(x, x0, n);
+      err = e1 > e2 ? e1 : e2;
     }
   } else if (!strcmp(k, "tri")) {
     double *L = rand_mat(n, n), *U = rand_mat(n, n), *B = rand_mat(n, m);
@@ -274,14 +276,15 @@ int main(int argc, char **argv) {
       (void)ts;
     }
     if (check) {
-    double e1 = residual(n, m, L0, X, B);
-    double *Y0 = calloc((size_t)n * m, sizeof(double));
-    for (int i = 0; i < n; ++i)
-      for (int l = i; l < n; ++l)
-        for (int j = 0; j < m; ++j)
-          Y0[(size_t)i * m + j] += U[(size_t)i * n + l] * B[(size_t)l * m + j];
-    double e2 = rel(Y, Y0, (size_t)n * m);
-    err = e1 > e2 ? e1 : e2;
+      double e1 = residual(n, m, L0, X, B);
+      double *Y0 = calloc((size_t)n * m, sizeof(double));
+      for (int i = 0; i < n; ++i)
+        for (int l = i; l < n; ++l)
+          for (int j = 0; j < m; ++j)
+            Y0[(size_t)i * m + j] +=
+                U[(size_t)i * n + l] * B[(size_t)l * m + j];
+      double e2 = rel(Y, Y0, (size_t)n * m);
+      err = e1 > e2 ? e1 : e2;
     }
   } else if (!strcmp(k, "diag")) {
     double *D = calloc((size_t)n * n, sizeof(double)), *B = rand_mat(n, m);

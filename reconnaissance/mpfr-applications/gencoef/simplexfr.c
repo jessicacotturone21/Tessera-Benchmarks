@@ -1,17 +1,17 @@
-// The original code for simplex algorithm is taken from Haruhiko Okumura's book.
-// https://oku.edu.mie-u.ac.jp/~okumura/algo/
-// The code is distributed under the Creative Commons Attribution 4.0 International License.
+// The original code for simplex algorithm is taken from Haruhiko Okumura's
+// book. https://oku.edu.mie-u.ac.jp/~okumura/algo/ The code is distributed
+// under the Creative Commons Attribution 4.0 International License.
 // https://creativecommons.org/licenses/by/4.0/
 
 // The code is modified by Naoki Shibata to process arbitrary precision numbers.
 
+#include <float.h>
+#include <math.h>
+#include <mpfr.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdint.h>
-#include <math.h>
-#include <float.h>
 #include <time.h>
-#include <mpfr.h>
 
 #define PREC 4096
 #define EPS 1e-50
@@ -40,10 +40,13 @@ void mpfr_zinit(mpfr_t m) {
 static void init(int n0, int m0) {
   int i, j;
 
-  m = m0; n = n0;
+  m = m0;
+  n = n0;
 
-  mpfr_init(zero); mpfr_set_d(zero, 0, GMP_RNDN);
-  mpfr_init(one); mpfr_set_d(one, 1, GMP_RNDN);
+  mpfr_init(zero);
+  mpfr_set_d(zero, 0, GMP_RNDN);
+  mpfr_init(one);
+  mpfr_set_d(one, 1, GMP_RNDN);
 
   mpfr_init(eps);
   mpfr_set_d(eps, EPS, GMP_RNDN);
@@ -55,35 +58,35 @@ static void init(int n0, int m0) {
   mpfr_set_d(large, 1.0 / EPS, GMP_RNDN);
 
   a = malloc(sizeof(mpfr_t *) * (m + 1));
-  for(i=0;i < m+1;i++) {
+  for (i = 0; i < m + 1; i++) {
     a[i] = malloc(sizeof(mpfr_t) * (n + 1));
-    for(j=0;j < (n+1);j++) {
+    for (j = 0; j < (n + 1); j++) {
       mpfr_zinit(a[i][j]);
     }
   }
 
   q = malloc(sizeof(mpfr_t *) * (m + 1));
-  for(i=0;i < m+1;i++) {
+  for (i = 0; i < m + 1; i++) {
     q[i] = malloc(sizeof(mpfr_t) * (m + 1));
-    for(j=0;j < m+1;j++) {
+    for (j = 0; j < m + 1; j++) {
       mpfr_zinit(q[i][j]);
     }
   }
 
   c = malloc(sizeof(mpfr_t) * (n + 1));
-  for(j=0;j < (n+1);j++) {
+  for (j = 0; j < (n + 1); j++) {
     mpfr_zinit(c[j]);
   }
 
   pivotcolumn = malloc(sizeof(mpfr_t) * (m + 1));
-  for(j=0;j < (m+1);j++) {
+  for (j = 0; j < (m + 1); j++) {
     mpfr_zinit(pivotcolumn[j]);
   }
 
-  col = calloc(m+1, sizeof(int));
-  row = calloc(n+2*m+1, sizeof(int));
-  nonzero_row = calloc(n+2*m+1, sizeof(int));
-  inequality = calloc(m+1, sizeof(int));
+  col = calloc(m + 1, sizeof(int));
+  row = calloc(n + 2 * m + 1, sizeof(int));
+  nonzero_row = calloc(n + 2 * m + 1, sizeof(int));
+  inequality = calloc(m + 1, sizeof(int));
 }
 
 static void dispose() {
@@ -91,28 +94,28 @@ static void dispose() {
 
   int i, j;
 
-  for(i=0;i < m+1;i++) {
-    for(j=0;j < m+1;j++) {
+  for (i = 0; i < m + 1; i++) {
+    for (j = 0; j < m + 1; j++) {
       mpfr_clear(q[i][j]);
     }
     free(q[i]);
   }
   free(q);
 
-  for(i=0;i < m+1;i++) {
-    for(j=0;j < n+1;j++) {
+  for (i = 0; i < m + 1; i++) {
+    for (j = 0; j < n + 1; j++) {
       mpfr_clear(a[i][j]);
     }
     free(a[i]);
   }
   free(a);
 
-  for(j=0;j < n+1;j++) {
+  for (j = 0; j < n + 1; j++) {
     mpfr_clear(c[j]);
   }
   free(c);
 
-  for(j=0;j < m+1;j++) {
+  for (j = 0; j < m + 1; j++) {
     mpfr_clear(pivotcolumn[j]);
   }
   free(pivotcolumn);
@@ -129,18 +132,21 @@ static void prepare() {
   n1 = n;
   for (i = 1; i <= m; i++)
     if (inequality[i] == GEQ) {
-      n1++;  nonzero_row[n1] = i;
+      n1++;
+      nonzero_row[n1] = i;
     }
   n2 = n1;
   for (i = 1; i <= m; i++)
     if (inequality[i] == LEQ) {
-      n2++;  col[i] = n2;
+      n2++;
+      col[i] = n2;
       nonzero_row[n2] = row[n2] = i;
     }
   n3 = n2;
   for (i = 1; i <= m; i++)
     if (inequality[i] != LEQ) {
-      n3++;  col[i] = n3;
+      n3++;
+      col[i] = n3;
       nonzero_row[n3] = row[n3] = i;
     }
 
@@ -152,7 +158,10 @@ static void prepare() {
 static void tableau(mpfr_t ret, int i, int j) {
   int k;
 
-  if (col[i] < 0) { mpfr_set_d(ret, 0, GMP_RNDN); return; }
+  if (col[i] < 0) {
+    mpfr_set_d(ret, 0, GMP_RNDN);
+    return;
+  }
 
   if (j <= n) {
     mpfr_t s;
@@ -166,7 +175,7 @@ static void tableau(mpfr_t ret, int i, int j) {
       ptab[k] = (mpfr_ptr)&tab[k];
       mpfr_mul(tab[k], q[i][k], a[k][j], GMP_RNDN);
     }
-    mpfr_sum(s, ptab, m+1, GMP_RNDN);
+    mpfr_sum(s, ptab, m + 1, GMP_RNDN);
     for (k = 0; k <= m; k++) {
       mpfr_clear(tab[k]);
     }
@@ -180,8 +189,12 @@ static void tableau(mpfr_t ret, int i, int j) {
 
   mpfr_set(ret, q[i][nonzero_row[j]], GMP_RNDN);
 
-  if (j <= n1) { mpfr_neg(ret, ret, GMP_RNDN); return; }
-  if (j <= n2 || i != 0) return;
+  if (j <= n1) {
+    mpfr_neg(ret, ret, GMP_RNDN);
+    return;
+  }
+  if (j <= n2 || i != 0)
+    return;
 
   mpfr_add(ret, ret, one, GMP_RNDN);
   return;
@@ -202,14 +215,15 @@ static void pivot(int ipivot, int jpivot) {
       mpfr_set(u, pivotcolumn[i], GMP_RNDN);
 
       for (j = 1; j <= m; j++) {
-	mpfr_fms(q[i][j], q[ipivot][j], u, q[i][j], GMP_RNDN);
-	mpfr_neg(q[i][j], q[i][j], GMP_RNDN);
+        mpfr_fms(q[i][j], q[ipivot][j], u, q[i][j], GMP_RNDN);
+        mpfr_neg(q[i][j], q[i][j], GMP_RNDN);
       }
     }
 
   row[col[ipivot]] = 0;
 
-  col[ipivot] = jpivot;  row[jpivot] = ipivot;
+  col[ipivot] = jpivot;
+  row[jpivot] = ipivot;
 
   mpfr_clear(u);
 }
@@ -222,8 +236,9 @@ static int minimize() {
   for (;;) {
     for (jpivot = 1; jpivot <= jmax; jpivot++) {
       if (row[jpivot] == 0) {
-	tableau(pivotcolumn[0], 0, jpivot);
-	if (mpfr_cmp(pivotcolumn[0], minuseps) < 0) break;
+        tableau(pivotcolumn[0], 0, jpivot);
+        if (mpfr_cmp(pivotcolumn[0], minuseps) < 0)
+          break;
       }
     }
     if (jpivot > jmax) {
@@ -236,9 +251,12 @@ static int minimize() {
     for (i = 1; i <= m; i++) {
       tableau(pivotcolumn[i], i, jpivot);
       if (mpfr_cmp(pivotcolumn[i], eps) > 0) {
-	tableau(t, i, 0);
-	mpfr_div(t, t, pivotcolumn[i], GMP_RNDN);
-	if (mpfr_cmp(t, u) < 0) { ipivot = i; mpfr_set(u, t, GMP_RNDN); }
+        tableau(t, i, 0);
+        mpfr_div(t, t, pivotcolumn[i], GMP_RNDN);
+        if (mpfr_cmp(t, u) < 0) {
+          ipivot = i;
+          mpfr_set(u, t, GMP_RNDN);
+        }
       }
     }
     if (ipivot == 0) {
@@ -257,7 +275,8 @@ static int phase1() {
 
   jmax = n3;
   for (i = 0; i <= m; i++) {
-    if (col[i] > n2) mpfr_set_d(q[0][i], -1, GMP_RNDN);
+    if (col[i] > n2)
+      mpfr_set_d(q[0][i], -1, GMP_RNDN);
   }
 
   minimize();
@@ -273,16 +292,16 @@ static int phase1() {
     }
   }
   mpfr_set_d(q[0][0], 1, GMP_RNDN);
-  for (j = 1; j <= m; j++) mpfr_set_d(q[0][j], 0, GMP_RNDN);
+  for (j = 1; j <= m; j++)
+    mpfr_set_d(q[0][j], 0, GMP_RNDN);
   for (i = 1; i <= m; i++) {
     if ((j = col[i]) > 0 && j <= n && mpfr_cmp_d(c[j], 0) != 0) {
       mpfr_set(u, c[j], GMP_RNDN);
       for (j = 1; j <= m; j++) {
-	mpfr_fms(q[0][j], q[i][j], u, q[0][j], GMP_RNDN);
-	mpfr_neg(q[0][j], q[0][j], GMP_RNDN);
+        mpfr_fms(q[0][j], q[i][j], u, q[0][j], GMP_RNDN);
+        mpfr_neg(q[0][j], q[0][j], GMP_RNDN);
       }
     }
-
   }
 
   mpfr_clear(u);
@@ -299,11 +318,12 @@ static int phase2() {
   return minimize();
 }
 
-int solve_fr(mpfr_t *result, int n0, int m0, mpfr_t **a0, int *ineq0, mpfr_t *c0) {
-  int i,j;
+int solve_fr(mpfr_t *result, int n0, int m0, mpfr_t **a0, int *ineq0,
+             mpfr_t *c0) {
+  int i, j;
 
-  m = m0;   // number of inequations
-  n = n0+1; // number of variables
+  m = m0;     // number of inequations
+  n = n0 + 1; // number of variables
 
   init(n, m);
 
@@ -311,45 +331,51 @@ int solve_fr(mpfr_t *result, int n0, int m0, mpfr_t **a0, int *ineq0, mpfr_t *c0
   mpfr_init(csum);
   mpfr_set_d(csum, 0, GMP_RNDN);
 
-  for(j=0;j<n0+1;j++) {
+  for (j = 0; j < n0 + 1; j++) {
     mpfr_set(c[j], c0[j], GMP_RNDN);
   }
 
-  for(j=1;j<n0+1;j++) {
+  for (j = 1; j < n0 + 1; j++) {
     mpfr_add(csum, csum, c0[j], GMP_RNDN);
   }
 
   mpfr_set(c[n], csum, GMP_RNDN);
   mpfr_neg(c[n], c[n], GMP_RNDN);
 
-  for(i=0;i<m;i++) {
+  for (i = 0; i < m; i++) {
     mpfr_set_d(csum, 0, GMP_RNDN);
 
-    for(j=0;j<n0+1;j++) mpfr_set(a[i+1][j], a0[i][j], GMP_RNDN);
-    mpfr_neg(a[i+1][0], a[i+1][0], GMP_RNDN);
+    for (j = 0; j < n0 + 1; j++)
+      mpfr_set(a[i + 1][j], a0[i][j], GMP_RNDN);
+    mpfr_neg(a[i + 1][0], a[i + 1][0], GMP_RNDN);
 
-    for(j=1;j<n0+1;j++) {
+    for (j = 1; j < n0 + 1; j++) {
       mpfr_add(csum, csum, a0[i][j], GMP_RNDN);
     }
 
-    mpfr_set(a[i+1][n], csum, GMP_RNDN);
-    mpfr_neg(a[i+1][n], a[i+1][n], GMP_RNDN);
-    inequality[i+1] = ineq0[i];
+    mpfr_set(a[i + 1][n], csum, GMP_RNDN);
+    mpfr_neg(a[i + 1][n], a[i + 1][n], GMP_RNDN);
+    inequality[i + 1] = ineq0[i];
 
-    if (mpfr_cmp_d(a[i+1][0], 0) < 0) {
-      if      (inequality[i+1] == GEQ) inequality[i+1] = LEQ;
-      else if (inequality[i+1] == LEQ) inequality[i+1] = GEQ;
-      for (j = 0; j <= n; j++) mpfr_neg(a[i+1][j], a[i+1][j], GMP_RNDN);
-    } else if (mpfr_cmp_d(a[i+1][0], 0) == 0 && inequality[i+1] == GEQ) {
-      inequality[i+1] = LEQ;
-      for (j = 1; j <= n; j++) mpfr_neg(a[i+1][j], a[i+1][j], GMP_RNDN);
+    if (mpfr_cmp_d(a[i + 1][0], 0) < 0) {
+      if (inequality[i + 1] == GEQ)
+        inequality[i + 1] = LEQ;
+      else if (inequality[i + 1] == LEQ)
+        inequality[i + 1] = GEQ;
+      for (j = 0; j <= n; j++)
+        mpfr_neg(a[i + 1][j], a[i + 1][j], GMP_RNDN);
+    } else if (mpfr_cmp_d(a[i + 1][0], 0) == 0 && inequality[i + 1] == GEQ) {
+      inequality[i + 1] = LEQ;
+      for (j = 1; j <= n; j++)
+        mpfr_neg(a[i + 1][j], a[i + 1][j], GMP_RNDN);
     }
   }
 
   int p1r = 1;
 
   prepare();
-  if (n3 != n2) p1r = phase1();
+  if (n3 != n2)
+    p1r = phase1();
 
   if (!p1r) {
     dispose();
@@ -359,7 +385,7 @@ int solve_fr(mpfr_t *result, int n0, int m0, mpfr_t **a0, int *ineq0, mpfr_t *c0
   int b = phase2();
 
   mpfr_t *s = calloc(sizeof(mpfr_t), n);
-  for(j=0;j<n;j++) {
+  for (j = 0; j < n; j++) {
     mpfr_zinit(s[j]);
   }
 
@@ -372,19 +398,21 @@ int solve_fr(mpfr_t *result, int n0, int m0, mpfr_t **a0, int *ineq0, mpfr_t *c0
   mpfr_t cs;
   mpfr_init(cs);
   mpfr_set_d(cs, 0, GMP_RNDN);
-  if (row[n] != 0) tableau(cs, row[n], 0);
+  if (row[n] != 0)
+    tableau(cs, row[n], 0);
 
   for (j = 1; j < n; j++) {
     mpfr_sub(s[j], s[j], cs, GMP_RNDN);
   }
 
-  for(j=0;j<n;j++) {
+  for (j = 0; j < n; j++) {
     mpfr_set(result[j], s[j], GMP_RNDN);
   }
 
   mpfr_clear(cs);
 
-  for(j=0;j<n;j++) mpfr_clear(s[j]);
+  for (j = 0; j < n; j++)
+    mpfr_clear(s[j]);
   free(s);
 
   dispose();
@@ -398,49 +426,51 @@ void regressMinRelError_fr(int n, int m, mpfr_t **x, mpfr_t *result) {
   int in0[m0];
 
   a0 = malloc(sizeof(mpfr_t *) * m0);
-  for(i=0;i<m0;i++) {
-    a0[i] = calloc(n0+1, sizeof(mpfr_t));
-    for(j=0;j<n0+1;j++) mpfr_zinit(a0[i][j]);
+  for (i = 0; i < m0; i++) {
+    a0[i] = calloc(n0 + 1, sizeof(mpfr_t));
+    for (j = 0; j < n0 + 1; j++)
+      mpfr_zinit(a0[i][j]);
   }
 
-  c0 = calloc(n0+1, sizeof(mpfr_t));
-  result0 = calloc(n0+1, sizeof(mpfr_t));
+  c0 = calloc(n0 + 1, sizeof(mpfr_t));
+  result0 = calloc(n0 + 1, sizeof(mpfr_t));
 
-  for(j=0;j<n0+1;j++) {
+  for (j = 0; j < n0 + 1; j++) {
     mpfr_zinit(c0[j]);
     mpfr_zinit(result0[j]);
   }
-  
-  for(i=0;i<n;i++) {
+
+  for (i = 0; i < n; i++) {
     long double ld = mpfr_get_ld(x[m][i], GMP_RNDN);
-    if (ld < DBL_MIN) ld = 1;
+    if (ld < DBL_MIN)
+      ld = 1;
 
 #if 1
-    mpfr_set_ld(c0[m+i  +1], 1.0/fabsl(ld), GMP_RNDN);
-    mpfr_set_ld(c0[m+n+i+1], 1.0/fabsl(ld), GMP_RNDN);
+    mpfr_set_ld(c0[m + i + 1], 1.0 / fabsl(ld), GMP_RNDN);
+    mpfr_set_ld(c0[m + n + i + 1], 1.0 / fabsl(ld), GMP_RNDN);
 #else
     int e;
     frexpl(ld, &e);
     ld = 1.0 / ldexpl(1.0, e);
-    mpfr_set_ld(c0[m+i  +1], ld, GMP_RNDN);
-    mpfr_set_ld(c0[m+n+i+1], ld, GMP_RNDN);
+    mpfr_set_ld(c0[m + i + 1], ld, GMP_RNDN);
+    mpfr_set_ld(c0[m + n + i + 1], ld, GMP_RNDN);
 #endif
-    
-    mpfr_set_d(a0[i*3+0][m+i+1], 1, GMP_RNDN);
-    in0[i*3+0] = GEQ;
 
-    mpfr_set_d(a0[i*3+1][m+n+i+1], 1, GMP_RNDN);
-    in0[i*3+1] = GEQ;
+    mpfr_set_d(a0[i * 3 + 0][m + i + 1], 1, GMP_RNDN);
+    in0[i * 3 + 0] = GEQ;
 
-    for(j=0;j<m;j++) {
-      mpfr_set(a0[i*3+2][j+1], x[j][i], GMP_RNDN);
+    mpfr_set_d(a0[i * 3 + 1][m + n + i + 1], 1, GMP_RNDN);
+    in0[i * 3 + 1] = GEQ;
+
+    for (j = 0; j < m; j++) {
+      mpfr_set(a0[i * 3 + 2][j + 1], x[j][i], GMP_RNDN);
     }
 
-    mpfr_set_d(a0[i*3+2][m+i+1], 1, GMP_RNDN);
-    mpfr_set_d(a0[i*3+2][m+n+i+1], -1, GMP_RNDN);
-    in0[i*3+2] = EQU;
-    mpfr_set(a0[i*3+2][0], x[m][i], GMP_RNDN);
-    mpfr_neg(a0[i*3+2][0], a0[i*3+2][0], GMP_RNDN);
+    mpfr_set_d(a0[i * 3 + 2][m + i + 1], 1, GMP_RNDN);
+    mpfr_set_d(a0[i * 3 + 2][m + n + i + 1], -1, GMP_RNDN);
+    in0[i * 3 + 2] = EQU;
+    mpfr_set(a0[i * 3 + 2][0], x[m][i], GMP_RNDN);
+    mpfr_neg(a0[i * 3 + 2][0], a0[i * 3 + 2][0], GMP_RNDN);
   }
 
   int status = solve_fr(result0, n0, m0, a0, in0, c0);
@@ -448,11 +478,12 @@ void regressMinRelError_fr(int n, int m, mpfr_t **x, mpfr_t *result) {
   if (status == NOT_FEASIBLE) {
     printf("not feasible\n");
   } else {
-    if (status == MAXIMIZABLE_TO_INFINITY) printf("maximizable to inf\n");
+    if (status == MAXIMIZABLE_TO_INFINITY)
+      printf("maximizable to inf\n");
   }
 
-  for(i=0;i<m;i++) {
-    mpfr_set(result[i], result0[i+1], GMP_RNDN);
+  for (i = 0; i < m; i++) {
+    mpfr_set(result[i], result0[i + 1], GMP_RNDN);
   }
 
   free(result0);

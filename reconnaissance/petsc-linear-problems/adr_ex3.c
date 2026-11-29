@@ -12,7 +12,8 @@ static char help[] = "Model Equations for Advection-Diffusion\n";
 
 /*
      Helpful runtime linear solver options:
-           -pc_type mg -da_refine 2 -snes_monitor -ksp_monitor -ts_view   (geometric multigrid with three levels)
+           -pc_type mg -da_refine 2 -snes_monitor -ksp_monitor -ts_view
+   (geometric multigrid with three levels)
 
 */
 
@@ -26,9 +27,9 @@ static char help[] = "Model Equations for Advection-Diffusion\n";
      petscksp.h   - linear solvers        petscsnes.h - nonlinear solvers
 */
 
-#include <petscts.h>
 #include <petscdm.h>
 #include <petscdmda.h>
+#include <petscts.h>
 
 /*
    User-defined application context - contains data needed by the
@@ -36,7 +37,7 @@ static char help[] = "Model Equations for Advection-Diffusion\n";
 */
 typedef struct {
   PetscScalar a, d; /* advection and diffusion strength */
-  PetscBool   upwind;
+  PetscBool upwind;
 } AppCtx;
 
 /*
@@ -46,14 +47,13 @@ extern PetscErrorCode InitialConditions(TS, Vec, AppCtx *);
 extern PetscErrorCode RHSMatrixHeat(TS, PetscReal, Vec, Mat, Mat, void *);
 extern PetscErrorCode Solution(TS, PetscReal, Vec, AppCtx *);
 
-int main(int argc, char **argv)
-{
-  AppCtx    appctx; /* user-defined application context */
-  TS        ts;     /* timestepping context */
-  Vec       U;      /* approximate solution vector */
+int main(int argc, char **argv) {
+  AppCtx appctx; /* user-defined application context */
+  TS ts;         /* timestepping context */
+  Vec U;         /* approximate solution vector */
   PetscReal dt;
-  DM        da;
-  PetscInt  M;
+  DM da;
+  PetscInt M;
 
   /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      Initialize program and set problem parameters
@@ -68,7 +68,8 @@ int main(int argc, char **argv)
   appctx.upwind = PETSC_TRUE;
   PetscCall(PetscOptionsGetBool(NULL, NULL, "-upwind", &appctx.upwind, NULL));
 
-  PetscCall(DMDACreate1d(PETSC_COMM_WORLD, DM_BOUNDARY_PERIODIC, 60, 1, 1, NULL, &da));
+  PetscCall(DMDACreate1d(PETSC_COMM_WORLD, DM_BOUNDARY_PERIODIC, 60, 1, 1, NULL,
+                         &da));
   PetscCall(DMSetFromOptions(da));
   PetscCall(DMSetUp(da));
   /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -94,7 +95,8 @@ int main(int argc, char **argv)
   */
   PetscCall(TSSetRHSFunction(ts, NULL, TSComputeRHSFunctionLinear, &appctx));
   PetscCall(TSSetRHSJacobian(ts, NULL, NULL, RHSMatrixHeat, &appctx));
-  PetscCall(TSSetSolutionFunction(ts, (PetscErrorCode(*)(TS, PetscReal, Vec, void *))Solution, &appctx));
+  PetscCall(TSSetSolutionFunction(
+      ts, (PetscErrorCode(*)(TS, PetscReal, Vec, void *))Solution, &appctx));
 
   /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      Customize timestepping solver:
@@ -153,17 +155,16 @@ int main(int argc, char **argv)
    Output Parameter:
    u - vector with solution at initial time (global)
 */
-PetscErrorCode InitialConditions(TS ts, Vec U, AppCtx *appctx)
-{
+PetscErrorCode InitialConditions(TS ts, Vec U, AppCtx *appctx) {
   PetscScalar *u, h;
-  PetscInt     i, mstart, mend, xm, M;
-  DM           da;
+  PetscInt i, mstart, mend, xm, M;
+  DM da;
 
   PetscFunctionBeginUser;
   PetscCall(TSGetDM(ts, &da));
   PetscCall(DMDAGetCorners(da, &mstart, 0, 0, &xm, 0, 0));
   PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &M, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
-  h    = 1.0 / M;
+  h = 1.0 / M;
   mend = mstart + xm;
   /*
     Get a pointer to vector data.
@@ -181,7 +182,9 @@ PetscErrorCode InitialConditions(TS ts, Vec U, AppCtx *appctx)
      directly into the array locations.  Alternatively, we could use
      VecSetValues() or VecSetValuesLocal().
   */
-  for (i = mstart; i < mend; i++) u[i] = PetscSinScalar(PETSC_PI * i * 6. * h) + 3. * PetscSinScalar(PETSC_PI * i * 2. * h);
+  for (i = mstart; i < mend; i++)
+    u[i] = PetscSinScalar(PETSC_PI * i * 6. * h) +
+           3. * PetscSinScalar(PETSC_PI * i * 2. * h);
 
   /*
      Restore vector
@@ -201,17 +204,16 @@ PetscErrorCode InitialConditions(TS ts, Vec U, AppCtx *appctx)
    Output Parameter:
    solution - vector with the newly computed exact solution
 */
-PetscErrorCode Solution(TS ts, PetscReal t, Vec U, AppCtx *appctx)
-{
+PetscErrorCode Solution(TS ts, PetscReal t, Vec U, AppCtx *appctx) {
   PetscScalar *u, ex1, ex2, sc1, sc2, h;
-  PetscInt     i, mstart, mend, xm, M;
-  DM           da;
+  PetscInt i, mstart, mend, xm, M;
+  DM da;
 
   PetscFunctionBeginUser;
   PetscCall(TSGetDM(ts, &da));
   PetscCall(DMDAGetCorners(da, &mstart, 0, 0, &xm, 0, 0));
   PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &M, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
-  h    = 1.0 / M;
+  h = 1.0 / M;
   mend = mstart + xm;
   /*
      Get a pointer to vector data.
@@ -226,7 +228,13 @@ PetscErrorCode Solution(TS ts, PetscReal t, Vec U, AppCtx *appctx)
   ex2 = PetscExpScalar(-4. * PETSC_PI * PETSC_PI * appctx->d * t);
   sc1 = PETSC_PI * 6. * h;
   sc2 = PETSC_PI * 2. * h;
-  for (i = mstart; i < mend; i++) u[i] = PetscSinScalar(sc1 * (PetscReal)i + appctx->a * PETSC_PI * 6. * t) * ex1 + 3. * PetscSinScalar(sc2 * (PetscReal)i + appctx->a * PETSC_PI * 2. * t) * ex2;
+  for (i = mstart; i < mend; i++)
+    u[i] =
+        PetscSinScalar(sc1 * (PetscReal)i + appctx->a * PETSC_PI * 6. * t) *
+            ex1 +
+        3. *
+            PetscSinScalar(sc2 * (PetscReal)i + appctx->a * PETSC_PI * 2. * t) *
+            ex2;
 
   /*
      Restore vector
@@ -255,20 +263,20 @@ PetscErrorCode Solution(TS ts, PetscReal t, Vec U, AppCtx *appctx)
    Recall that MatSetValues() uses 0-based row and column numbers
    in Fortran as well as in C.
 */
-PetscErrorCode RHSMatrixHeat(TS ts, PetscReal t, Vec U, Mat AA, Mat BB, void *ctx)
-{
-  Mat         A      = AA;            /* Jacobian matrix */
-  AppCtx     *appctx = (AppCtx *)ctx; /* user-defined application context */
-  PetscInt    mstart, mend;
-  PetscInt    i, idx[3], M, xm;
+PetscErrorCode RHSMatrixHeat(TS ts, PetscReal t, Vec U, Mat AA, Mat BB,
+                             void *ctx) {
+  Mat A = AA;                     /* Jacobian matrix */
+  AppCtx *appctx = (AppCtx *)ctx; /* user-defined application context */
+  PetscInt mstart, mend;
+  PetscInt i, idx[3], M, xm;
   PetscScalar v[3], h;
-  DM          da;
+  DM da;
 
   PetscFunctionBeginUser;
   PetscCall(TSGetDM(ts, &da));
   PetscCall(DMDAGetInfo(da, 0, &M, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
   PetscCall(DMDAGetCorners(da, &mstart, 0, 0, &xm, 0, 0));
-  h    = 1.0 / M;
+  h = 1.0 / M;
   mend = mstart + xm;
   /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      Compute entries for the locally owned part of the matrix
@@ -383,16 +391,13 @@ PetscErrorCode RHSMatrixHeat(TS ts, PetscReal t, Vec U, Mat AA, Mat BB, void *ct
 /*TEST
 
    test:
-      args: -pc_type mg -da_refine 2  -ts_view  -ts_monitor -ts_max_time .3 -mg_levels_ksp_max_it 3
-      requires: double
-      filter: grep -v "total number of"
+      args: -pc_type mg -da_refine 2  -ts_view  -ts_monitor -ts_max_time .3
+-mg_levels_ksp_max_it 3 requires: double filter: grep -v "total number of"
 
    test:
       suffix: 2
-      args:  -pc_type mg -da_refine 2  -ts_view  -ts_monitor_draw_solution -ts_monitor -ts_max_time .3 -mg_levels_ksp_max_it 3
-      requires: x
-      output_file: output/ex3_1.out
-      requires: double
-      filter: grep -v "total number of"
+      args:  -pc_type mg -da_refine 2  -ts_view  -ts_monitor_draw_solution
+-ts_monitor -ts_max_time .3 -mg_levels_ksp_max_it 3 requires: x output_file:
+output/ex3_1.out requires: double filter: grep -v "total number of"
 
 TEST*/

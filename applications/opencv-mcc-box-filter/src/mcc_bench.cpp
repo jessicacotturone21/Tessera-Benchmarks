@@ -5,16 +5,21 @@
 // and what was found (box corners and the mean of the chart colors), so arms
 // can be compared.
 //   mcc_bench <image.bgr> <width> <height> [reps]
-#include <opencv2/core.hpp>
-#include <opencv2/objdetect/mcc_checker_detector.hpp>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
+#include <opencv2/core.hpp>
+#include <opencv2/objdetect/mcc_checker_detector.hpp>
 #include <vector>
 using namespace cv;
-static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+static double now() {
+  return std::chrono::duration<double>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
 int main(int argc, char **argv) {
-  int w = atoi(argv[2]), h = atoi(argv[3]), reps = argc > 4 ? atoi(argv[4]) : 20;
+  int w = atoi(argv[2]), h = atoi(argv[3]),
+      reps = argc > 4 ? atoi(argv[4]) : 20;
   std::vector<char> buf((size_t)w * h * 3);
   std::ifstream(argv[1], std::ios::binary).read(buf.data(), buf.size());
   Mat img(h, w, CV_8UC3, buf.data());
@@ -27,12 +32,14 @@ int main(int argc, char **argv) {
     found = detector->process(img, 1);
     best = std::min(best, now() - t0);
   }
-  printf("process: best %.3f ms over %d calls, found %d", best * 1e3, reps, found);
+  printf("process: best %.3f ms over %d calls, found %d", best * 1e3, reps,
+         found);
   if (found) {
     Ptr<mcc::CChecker> c = detector->getBestColorChecker();
     std::vector<Point2f> box = c->getBox();
     printf("  box");
-    for (auto &p : box) printf(" (%.3f,%.3f)", p.x, p.y);
+    for (auto &p : box)
+      printf(" (%.3f,%.3f)", p.x, p.y);
     Mat rgb = c->getChartsRGB(false);
     printf("  charts mean %.6f", mean(rgb)[0]);
   }

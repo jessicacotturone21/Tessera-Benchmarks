@@ -7,9 +7,9 @@
 // THE RULES
 // ---------------------------------------------------------------------------
 //
-// Each rule matches MFEM's AddDomainIntegrator (annotated in fem/bilinearform.hpp
-// and fem/linearform.hpp) and needs two things before it sets a smaller rule
-// on the integrator being added:
+// Each rule matches MFEM's AddDomainIntegrator (annotated in
+// fem/bilinearform.hpp and fem/linearform.hpp) and needs two things before it
+// sets a smaller rule on the integrator being added:
 //
 //   a fact about the integrator, stated by MFEM's constructor that built it
 //   (fem/bilininteg.hpp, fem/lininteg.hpp; annotations/mfem.patch):
@@ -29,10 +29,11 @@
 //   left alone. None of this can be checked at run time: a FunctionCoefficient
 //   is arbitrary code.
 //
-//   a check of the mesh, run when the program reaches the add (quad.affine_hexes
-//   below): every element is a hexahedron, and the image of the reference cube
-//   under an affine map. A trilinear hex, MFEM's usual "linear" mesh, need not
-//   be; Mesh::IsAffine (added by annotations/mfem.patch) tests it.
+//   a check of the mesh, run when the program reaches the add
+//   (quad.affine_hexes below): every element is a hexahedron, and the image of
+//   the reference cube under an affine map. A trilinear hex, MFEM's usual
+//   "linear" mesh, need not be; Mesh::IsAffine (added by
+//   annotations/mfem.patch) tests it.
 //
 // ---------------------------------------------------------------------------
 // WHY THE REWRITES ARE EXACT
@@ -59,10 +60,12 @@
 #include "mfem.hpp"
 
 // Mass and diffusion with an affine coefficient: order 2p + 1.
-#pragma optimize "if affine_coefficient(i) && quad.affine_hexes(f) != 0, mfem.add_domain_integrator(f, i) -> quad.use_exact_rule(i, f); mfem.add_domain_integrator(f, i)"
+#pragma optimize                                                               \
+    "if affine_coefficient(i) && quad.affine_hexes(f) != 0, mfem.add_domain_integrator(f, i) -> quad.use_exact_rule(i, f); mfem.add_domain_integrator(f, i)"
 
 // A constant source: order p.
-#pragma optimize "if constant_source(i) && quad.affine_hexes_lf(b) != 0, mfem.add_domain_lf_integrator(b, i) -> quad.use_exact_lf_rule(i, b); mfem.add_domain_lf_integrator(b, i)"
+#pragma optimize                                                               \
+    "if constant_source(i) && quad.affine_hexes_lf(b) != 0, mfem.add_domain_lf_integrator(b, i) -> quad.use_exact_lf_rule(i, b); mfem.add_domain_lf_integrator(b, i)"
 
 // ---------------------------------------------------------------------------
 // The helpers the rules name. They only call MFEM's own functions.
@@ -77,10 +80,15 @@ static bool tq_affine_hexes(const mfem::FiniteElementSpace &fes) {
 }
 
 __attribute__((pure_tessera_op("quad.affine_hexes(f)"), noinline)) static bool
-tq_affine_hexes_bf(mfem::BilinearForm *f) { return tq_affine_hexes(*f->FESpace()); }
+tq_affine_hexes_bf(mfem::BilinearForm *f) {
+  return tq_affine_hexes(*f->FESpace());
+}
 
-__attribute__((pure_tessera_op("quad.affine_hexes_lf(b)"), noinline)) static bool
-tq_affine_hexes_lf(mfem::LinearForm *b) { return tq_affine_hexes(*b->FESpace()); }
+__attribute__((pure_tessera_op("quad.affine_hexes_lf(b)"),
+               noinline)) static bool
+tq_affine_hexes_lf(mfem::LinearForm *b) {
+  return tq_affine_hexes(*b->FESpace());
+}
 
 // The Gauss rule of order 2p + 1 on the cube, p the order of f's space.
 __attribute__((tessera_op("quad.use_exact_rule(i, f)"), noinline)) static void
@@ -90,7 +98,8 @@ tq_use_exact_rule(mfem::BilinearFormIntegrator *i, mfem::BilinearForm *f) {
 }
 
 // The Gauss rule of order p on the cube, p the order of b's space.
-__attribute__((tessera_op("quad.use_exact_lf_rule(i, b)"), noinline)) static void
+__attribute__((tessera_op("quad.use_exact_lf_rule(i, b)"),
+               noinline)) static void
 tq_use_exact_lf_rule(mfem::LinearFormIntegrator *i, mfem::LinearForm *b) {
   const int p = b->FESpace()->FEColl()->GetOrder();
   i->SetIntegrationRule(mfem::IntRules.Get(mfem::Geometry::CUBE, p));

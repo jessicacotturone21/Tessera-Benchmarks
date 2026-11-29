@@ -18,15 +18,21 @@ HYPRE_Int hypre_ParCSRRelax(hypre_ParCSRMatrix *A, hypre_ParVector *f,
                             HYPRE_Real min_eig_est, HYPRE_Int cheby_order,
                             HYPRE_Real cheby_fraction, hypre_ParVector *u,
                             hypre_ParVector *v, hypre_ParVector *z)
-    __attribute__((tessera_op("hypre.relax(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z)")));
+    __attribute__((
+        tessera_op("hypre.relax(A, f, relax_type, relax_times, l1_norms, "
+                   "relax_weight, omega, max_eig_est, min_eig_est, "
+                   "cheby_order, cheby_fraction, u, v, z)")));
 
 /* The original, called through a pointer so the rule doesn't match it. */
 static HYPRE_Int (*volatile tl_relax_impl)(
     hypre_ParCSRMatrix *, hypre_ParVector *, HYPRE_Int, HYPRE_Int, HYPRE_Real *,
     HYPRE_Real, HYPRE_Real, HYPRE_Real, HYPRE_Real, HYPRE_Int, HYPRE_Real,
-    hypre_ParVector *, hypre_ParVector *, hypre_ParVector *) = hypre_ParCSRRelax;
+    hypre_ParVector *, hypre_ParVector *,
+    hypre_ParVector *) = hypre_ParCSRRelax;
 
-__attribute__((tessera_op("tl.relax_zero_guess(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z)"),
+__attribute__((tessera_op("tl.relax_zero_guess(A, f, relax_type, relax_times, "
+                          "l1_norms, relax_weight, omega, max_eig_est, "
+                          "min_eig_est, cheby_order, cheby_fraction, u, v, z)"),
                noinline)) static HYPRE_Int
 tl_relax_zero_guess(hypre_ParCSRMatrix *A, hypre_ParVector *f,
                     HYPRE_Int relax_type, HYPRE_Int relax_times,
@@ -53,6 +59,7 @@ tl_relax_zero_guess(hypre_ParCSRMatrix *A, hypre_ParVector *f,
                        cheby_fraction, u, v, z);
 }
 
-#pragma optimize "if relax_type == 1 && relax_times == 1, hypre.relax(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z) -> tl.relax_zero_guess(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z)"
+#pragma optimize                                                               \
+    "if relax_type == 1 && relax_times == 1, hypre.relax(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z) -> tl.relax_zero_guess(A, f, relax_type, relax_times, l1_norms, relax_weight, omega, max_eig_est, min_eig_est, cheby_order, cheby_fraction, u, v, z)"
 #endif
 #endif

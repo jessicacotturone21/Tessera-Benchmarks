@@ -21,11 +21,11 @@
 
 #ifdef TESSERA_FACTOR
 
-__attribute__((tessera_op(
-    "lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb)")))
-lapack_int LAPACKE(dgesv)(int layout, lapack_int n, lapack_int nrhs,
-                               double *a, lapack_int lda, lapack_int *ipiv,
-                               double *b, lapack_int ldb);
+__attribute__((
+    tessera_op("lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb)")))
+lapack_int LAPACKE(dgesv)(int layout, lapack_int n, lapack_int nrhs, double *a,
+                          lapack_int lda, lapack_int *ipiv, double *b,
+                          lapack_int ldb);
 
 // The C library's free, so a rule can release what tl.factor returns.
 __attribute__((tessera_op("c.free(p)"))) void free(void *p);
@@ -41,9 +41,9 @@ struct tl_factorization {
 // Factor the n x n row-major matrix at a (leading dimension lda) into new
 // memory: Cholesky if a is exactly symmetric and positive definite, else LU.
 // a is only read. Returns null if a is singular.
-__attribute__((pure_tessera_op("tl.factor(layout, n, a, lda)"), noinline))
-static struct tl_factorization *tl_factor(int layout, lapack_int n,
-                                          const double *a, lapack_int lda) {
+__attribute__((pure_tessera_op("tl.factor(layout, n, a, lda)"),
+               noinline)) static struct tl_factorization *
+tl_factor(int layout, lapack_int n, const double *a, lapack_int lda) {
   size_t cells = (size_t)n * n;
   struct tl_factorization *f = (struct tl_factorization *)malloc(
       sizeof(*f) + sizeof(double) * cells + sizeof(lapack_int) * n);
@@ -58,8 +58,8 @@ static struct tl_factorization *tl_factor(int layout, lapack_int n,
       if (j < i && a[i * lda + j] != a[j * lda + i])
         symmetric = 0;
     }
-  f->cholesky = symmetric && LAPACKE(dpotrf)(LAPACK_ROW_MAJOR, 'L', n,
-                                                  f->lu, n) == 0;
+  f->cholesky =
+      symmetric && LAPACKE(dpotrf)(LAPACK_ROW_MAJOR, 'L', n, f->lu, n) == 0;
   if (!f->cholesky) {
     for (lapack_int i = 0; i < n; ++i)
       memcpy(f->lu + (size_t)i * n, a + (size_t)i * lda, sizeof(double) * n);
@@ -73,20 +73,19 @@ static struct tl_factorization *tl_factor(int layout, lapack_int n,
 
 // Solve with a factorization: b := A^-1 b for nrhs right-hand sides.
 __attribute__((tessera_op("tl.solve_factored(f, nrhs, b, ldb)"),
-               tessera_readonly("f"), noinline))
-static lapack_int tl_solve_factored(struct tl_factorization *f,
-                                    lapack_int nrhs, double *b,
-                                    lapack_int ldb) {
+               tessera_readonly("f"), noinline)) static lapack_int
+tl_solve_factored(struct tl_factorization *f, lapack_int nrhs, double *b,
+                  lapack_int ldb) {
   if (!f)
     return 1;
-  return f->cholesky
-             ? LAPACKE(dpotrs)(LAPACK_ROW_MAJOR, 'L', f->n, nrhs, f->lu,
-                                    f->n, b, ldb)
-             : LAPACKE(dgetrs)(LAPACK_ROW_MAJOR, 'N', f->n, nrhs, f->lu,
-                                    f->n, f->ipiv, b, ldb);
+  return f->cholesky ? LAPACKE(dpotrs)(LAPACK_ROW_MAJOR, 'L', f->n, nrhs, f->lu,
+                                       f->n, b, ldb)
+                     : LAPACKE(dgetrs)(LAPACK_ROW_MAJOR, 'N', f->n, nrhs, f->lu,
+                                       f->n, f->ipiv, b, ldb);
 }
 
-#pragma optimize "lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb) -> f = tl.factor(layout, n, a, lda); r = tl.solve_factored(f, nrhs, b, ldb); c.free(f); r"
+#pragma optimize                                                               \
+    "lapack.gesv(layout, n, nrhs, a, lda, ipiv, b, ldb) -> f = tl.factor(layout, n, a, lda); r = tl.solve_factored(f, nrhs, b, ldb); c.free(f); r"
 
 #endif /* TESSERA_FACTOR */
 #endif

@@ -1,14 +1,15 @@
 
-static char help[] = "Time-dependent PDE in 2d. Simplified from ex7.c for illustrating how to use TS on a structured domain. \n";
+static char help[] = "Time-dependent PDE in 2d. Simplified from ex7.c for "
+                     "illustrating how to use TS on a structured domain. \n";
 /*
    u_t = uxx + uyy
    0 < x < 1, 0 < y < 1;
-   At t=0: u(x,y) = exp(c*r*r*r), if r=PetscSqrtReal((x-.5)*(x-.5) + (y-.5)*(y-.5)) < .125
-           u(x,y) = 0.0           if r >= .125
+   At t=0: u(x,y) = exp(c*r*r*r), if r=PetscSqrtReal((x-.5)*(x-.5) +
+   (y-.5)*(y-.5)) < .125 u(x,y) = 0.0           if r >= .125
 
-    mpiexec -n 2 ./ex13 -da_grid_x 40 -da_grid_y 40 -ts_max_steps 2 -snes_monitor -ksp_monitor
-    mpiexec -n 1 ./ex13 -snes_fd_color -ts_monitor_draw_solution
-    mpiexec -n 2 ./ex13 -ts_type sundials -ts_monitor
+    mpiexec -n 2 ./ex13 -da_grid_x 40 -da_grid_y 40 -ts_max_steps 2
+   -snes_monitor -ksp_monitor mpiexec -n 1 ./ex13 -snes_fd_color
+   -ts_monitor_draw_solution mpiexec -n 2 ./ex13 -ts_type sundials -ts_monitor
 */
 
 #include <petscdm.h>
@@ -26,22 +27,23 @@ extern PetscErrorCode RHSFunction(TS, PetscReal, Vec, Vec, void *);
 extern PetscErrorCode RHSJacobian(TS, PetscReal, Vec, Mat, Mat, void *);
 extern PetscErrorCode FormInitialSolution(DM, Vec, void *);
 
-int main(int argc, char **argv)
-{
-  TS        ts;    /* nonlinear solver */
-  Vec       u, r;  /* solution, residual vector */
-  Mat       J;     /* Jacobian matrix */
-  PetscInt  steps; /* iterations for convergence */
-  DM        da;
+int main(int argc, char **argv) {
+  TS ts;          /* nonlinear solver */
+  Vec u, r;       /* solution, residual vector */
+  Mat J;          /* Jacobian matrix */
+  PetscInt steps; /* iterations for convergence */
+  DM da;
   PetscReal ftime, dt;
-  AppCtx    user; /* user-defined work context */
+  AppCtx user; /* user-defined work context */
 
   PetscFunctionBeginUser;
   PetscCall(PetscInitialize(&argc, &argv, (char *)0, help));
   /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      Create distributed array (DMDA) to manage parallel grid and vectors
   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-  PetscCall(DMDACreate2d(PETSC_COMM_WORLD, DM_BOUNDARY_NONE, DM_BOUNDARY_NONE, DMDA_STENCIL_STAR, 8, 8, PETSC_DECIDE, PETSC_DECIDE, 1, 1, NULL, NULL, &da));
+  PetscCall(DMDACreate2d(PETSC_COMM_WORLD, DM_BOUNDARY_NONE, DM_BOUNDARY_NONE,
+                         DMDA_STENCIL_STAR, 8, 8, PETSC_DECIDE, PETSC_DECIDE, 1,
+                         1, NULL, NULL, &da));
   PetscCall(DMSetFromOptions(da));
   PetscCall(DMSetUp(da));
 
@@ -115,19 +117,21 @@ int main(int argc, char **argv)
    Output Parameter:
 .  F - function vector
  */
-PetscErrorCode RHSFunction(TS ts, PetscReal ftime, Vec U, Vec F, void *ptr)
-{
+PetscErrorCode RHSFunction(TS ts, PetscReal ftime, Vec U, Vec F, void *ptr) {
   /* PETSC_UNUSED AppCtx *user=(AppCtx*)ptr; */
-  DM          da;
-  PetscInt    i, j, Mx, My, xs, ys, xm, ym;
-  PetscReal   two = 2.0, hx, hy, sx, sy;
+  DM da;
+  PetscInt i, j, Mx, My, xs, ys, xm, ym;
+  PetscReal two = 2.0, hx, hy, sx, sy;
   PetscScalar u, uxx, uyy, **uarray, **f;
-  Vec         localU;
+  Vec localU;
 
   PetscFunctionBeginUser;
   PetscCall(TSGetDM(ts, &da));
   PetscCall(DMGetLocalVector(da, &localU));
-  PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &Mx, &My, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE));
+  PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &Mx, &My, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE));
 
   hx = 1.0 / (PetscReal)(Mx - 1);
   sx = 1.0 / (hx * hx);
@@ -157,9 +161,9 @@ PetscErrorCode RHSFunction(TS ts, PetscReal ftime, Vec U, Vec F, void *ptr)
         f[j][i] = uarray[j][i];
         continue;
       }
-      u       = uarray[j][i];
-      uxx     = (-two * u + uarray[j][i - 1] + uarray[j][i + 1]) * sx;
-      uyy     = (-two * u + uarray[j - 1][i] + uarray[j + 1][i]) * sy;
+      u = uarray[j][i];
+      uxx = (-two * u + uarray[j][i - 1] + uarray[j][i + 1]) * sx;
+      uyy = (-two * u + uarray[j - 1][i] + uarray[j + 1][i]) * sy;
       f[j][i] = uxx + uyy;
     }
   }
@@ -188,12 +192,12 @@ PetscErrorCode RHSFunction(TS ts, PetscReal ftime, Vec U, Vec F, void *ptr)
    Jpre - optionally different preconditioning matrix
    str - flag indicating matrix structure
 */
-PetscErrorCode RHSJacobian(TS ts, PetscReal t, Vec U, Mat J, Mat Jpre, void *ctx)
-{
-  DM            da;
+PetscErrorCode RHSJacobian(TS ts, PetscReal t, Vec U, Mat J, Mat Jpre,
+                           void *ctx) {
+  DM da;
   DMDALocalInfo info;
-  PetscInt      i, j;
-  PetscReal     hx, hy, sx, sy;
+  PetscInt i, j;
+  PetscReal hx, hy, sx, sy;
 
   PetscFunctionBeginUser;
   PetscCall(TSGetDM(ts, &da));
@@ -204,8 +208,8 @@ PetscErrorCode RHSJacobian(TS ts, PetscReal t, Vec U, Mat J, Mat Jpre, void *ctx
   sy = 1.0 / (hy * hy);
   for (j = info.ys; j < info.ys + info.ym; j++) {
     for (i = info.xs; i < info.xs + info.xm; i++) {
-      PetscInt    nc = 0;
-      MatStencil  row, col[5];
+      PetscInt nc = 0;
+      MatStencil row, col[5];
       PetscScalar val[5];
       row.i = i;
       row.j = j;
@@ -230,7 +234,8 @@ PetscErrorCode RHSJacobian(TS ts, PetscReal t, Vec U, Mat J, Mat Jpre, void *ctx
         col[nc].j = j;
         val[nc++] = -2 * sx - 2 * sy;
       }
-      PetscCall(MatSetValuesStencil(Jpre, 1, &row, nc, col, val, INSERT_VALUES));
+      PetscCall(
+          MatSetValuesStencil(Jpre, 1, &row, nc, col, val, INSERT_VALUES));
     }
   }
   PetscCall(MatAssemblyBegin(Jpre, MAT_FINAL_ASSEMBLY));
@@ -243,16 +248,18 @@ PetscErrorCode RHSJacobian(TS ts, PetscReal t, Vec U, Mat J, Mat Jpre, void *ctx
 }
 
 /* ------------------------------------------------------------------- */
-PetscErrorCode FormInitialSolution(DM da, Vec U, void *ptr)
-{
-  AppCtx       *user = (AppCtx *)ptr;
-  PetscReal     c    = user->c;
-  PetscInt      i, j, xs, ys, xm, ym, Mx, My;
+PetscErrorCode FormInitialSolution(DM da, Vec U, void *ptr) {
+  AppCtx *user = (AppCtx *)ptr;
+  PetscReal c = user->c;
+  PetscInt i, j, xs, ys, xm, ym, Mx, My;
   PetscScalar **u;
-  PetscReal     hx, hy, x, y, r;
+  PetscReal hx, hy, x, y, r;
 
   PetscFunctionBeginUser;
-  PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &Mx, &My, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE));
+  PetscCall(DMDAGetInfo(da, PETSC_IGNORE, &Mx, &My, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE, PETSC_IGNORE, PETSC_IGNORE,
+                        PETSC_IGNORE));
 
   hx = 1.0 / (PetscReal)(Mx - 1);
   hy = 1.0 / (PetscReal)(My - 1);
@@ -269,8 +276,10 @@ PetscErrorCode FormInitialSolution(DM da, Vec U, void *ptr)
     for (i = xs; i < xs + xm; i++) {
       x = i * hx;
       r = PetscSqrtReal((x - .5) * (x - .5) + (y - .5) * (y - .5));
-      if (r < .125) u[j][i] = PetscExpReal(c * r * r * r);
-      else u[j][i] = 0.0;
+      if (r < .125)
+        u[j][i] = PetscExpReal(c * r * r * r);
+      else
+        u[j][i] = 0.0;
     }
   }
 
