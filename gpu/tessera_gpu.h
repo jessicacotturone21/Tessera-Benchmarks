@@ -64,6 +64,26 @@ tessera_cublas_dgemm(const enum CBLAS_ORDER Order,
                      const blasint ldb, const double beta, double *C,
                      const blasint ldc);
 
+size_t tessera_cublas_sgemm_bytes(int arg, const enum CBLAS_ORDER Order,
+                                  const enum CBLAS_TRANSPOSE TransA,
+                                  const enum CBLAS_TRANSPOSE TransB,
+                                  const blasint M, const blasint N,
+                                  const blasint K, const float alpha,
+                                  const float *A, const blasint lda,
+                                  const float *B, const blasint ldb,
+                                  const float beta, float *C,
+                                  const blasint ldc);
+
+size_t tessera_cublas_dgemm_bytes(int arg, const enum CBLAS_ORDER Order,
+                                  const enum CBLAS_TRANSPOSE TransA,
+                                  const enum CBLAS_TRANSPOSE TransB,
+                                  const blasint M, const blasint N,
+                                  const blasint K, const double alpha,
+                                  const double *A, const blasint lda,
+                                  const double *B, const blasint ldb,
+                                  const double beta, double *C,
+                                  const blasint ldc);
+
 // --------------- Optimization rules -------------------------------------
 #pragma optimize                                                               \
     "if gpu.available(), blas.sgemm(layout, ta, tb, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc) -> cublas.sgemm(layout, ta, tb, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc)"

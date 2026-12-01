@@ -94,6 +94,68 @@ void tessera_cublas_dgemm(const enum CBLAS_ORDER Order,
   }
 }
 
+static size_t tessera_matrix_bytes(enum CBLAS_ORDER order,
+                                   enum CBLAS_TRANSPOSE trans, blasint rows,
+                                   blasint cols, blasint ld, size_t elem) {
+  if (rows <= 0 || cols <= 0)
+    return 0; // cuBLAS touches nothing.
+  if (trans == CblasTrans || trans == CblasConjTrans) {
+    blasint tmp = rows;
+    rows = cols;
+    cols = tmp;
+  }
+  blasint nlines = order == CblasColMajor ? cols : rows;
+  blasint len = order == CblasColMajor ? rows : cols;
+  return ((size_t)(nlines - 1) * ld + len) * elem;
+}
+
+size_t tessera_cublas_sgemm_bytes(int arg, const enum CBLAS_ORDER Order,
+                                  const enum CBLAS_TRANSPOSE TransA,
+                                  const enum CBLAS_TRANSPOSE TransB,
+                                  const blasint M, const blasint N,
+                                  const blasint K, const float alpha,
+                                  const float *A, const blasint lda,
+                                  const float *B, const blasint ldb,
+                                  const float beta, float *C,
+                                  const blasint ldc) {
+  switch (arg) {
+  case 7: // A: op(A) is M x K.
+    return tessera_matrix_bytes(Order, TransA, M, K, lda, sizeof(float));
+  case 9: // B: op(B) is K x N.
+    return tessera_matrix_bytes(Order, TransB, K, N, ldb, sizeof(float));
+  case 12: // C: M x N.
+    return tessera_matrix_bytes(Order, CblasNoTrans, M, N, ldc, sizeof(float));
+  }
+  fprintf(stderr, "tessera_cublas_sgemm_bytes: no size for argument %d\n",
+          arg);
+  abort();
+}
+
+// The bytes of tessera_cublas_dgemm's argument `arg` that the call reads or
+// writes. `arg` counts from 0, as in the annotation.
+size_t tessera_cublas_dgemm_bytes(int arg, const enum CBLAS_ORDER Order,
+                                  const enum CBLAS_TRANSPOSE TransA,
+                                  const enum CBLAS_TRANSPOSE TransB,
+                                  const blasint M, const blasint N,
+                                  const blasint K, const double alpha,
+                                  const double *A, const blasint lda,
+                                  const double *B, const blasint ldb,
+                                  const double beta, double *C,
+                                  const blasint ldc) {
+  switch (arg) {
+  case 7: // A: op(A) is M x K.
+    return tessera_matrix_bytes(Order, TransA, M, K, lda, sizeof(double));
+  case 9: // B: op(B) is K x N.
+    return tessera_matrix_bytes(Order, TransB, K, N, ldb, sizeof(double));
+  case 12: // C: M x N.
+    return tessera_matrix_bytes(Order, CblasNoTrans, M, N, ldc,
+                                sizeof(double));
+  }
+  fprintf(stderr, "tessera_cublas_dgemm_bytes: no size for argument %d\n",
+          arg);
+  abort();
+}
+
 /*
 cublasStatus_t cublasCgemm(cublasHandle_t handle,
                            cublasOperation_t transa, cublasOperation_t transb,
