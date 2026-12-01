@@ -156,6 +156,9 @@ size_t tessera_cublas_dgemm_bytes(int arg, const enum CBLAS_ORDER Order,
   abort();
 }
 
+bool dgemm_is_profitable(const void *host, size_t bytes) {
+  return (bytes > 200); // if more than 200 bytes -> we should pay the cost of copying
+}
 /*
 cublasStatus_t cublasCgemm(cublasHandle_t handle,
                            cublasOperation_t transa, cublasOperation_t transb,
