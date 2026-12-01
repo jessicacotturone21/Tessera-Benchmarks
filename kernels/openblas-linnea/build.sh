@@ -19,7 +19,8 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../../env.sh"
 cd "$HERE"
 
-require "scipy-openblas32" "$SCIPY_OPENBLAS_DIR/lib/libscipy_openblas.so"
+require "scipy-openblas32" "$SCIPY_OPENBLAS_DIR/lib/libscipy_openblas.so" \
+  "run setup_scipy_openblas.sh at the top of the repository, or set SCIPY_OPENBLAS_DIR"
 require "enzymexlamlir-opt" "$ENZYMEXLA_OPT"
 require "mlir-translate" "$MLIR_TRANSLATE"
 FLAGS=(-O2 -std=gnu11 -Isrc -I"$SCIPY_OPENBLAS_DIR/include")

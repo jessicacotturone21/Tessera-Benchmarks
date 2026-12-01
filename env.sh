@@ -8,7 +8,10 @@
 # Several of the library trees below carry the Tessera annotations as local
 # edits; annotations/ has each one as a patch against upstream.
 
-ROOT="${ROOT:-/mnt2/jessicacotturone21}"
+# This repository, and the directory holding it. ROOT defaults to the latter:
+# the toolchain and library checkouts below sit beside Tessera-Benchmarks.
+TESSERA_BENCH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="${ROOT:-$(dirname "$TESSERA_BENCH_ROOT")}"
 
 # --- compilers ---------------------------------------------------------------
 # reactant-clang and its plugin, from a Reactant checkout whose
@@ -27,8 +30,7 @@ FILECHECK="${FILECHECK:-$ROOT/llvm-project/build/bin/FileCheck}"
 OPENBLAS_DIR="${OPENBLAS_DIR:-$ROOT/opt/openblas}"
 # OpenBLAS as a binary distribution (kernels/openblas-linnea): the
 # scipy-openblas32 0.3.34.0.0 wheel, unpacked; its symbols carry a scipy_ prefix.
-#   pip download --no-deps --only-binary=:all: scipy-openblas32==0.3.34.0.0
-#   python3 -m zipfile -e scipy_openblas32-0.3.34.0.0-*.whl <dir>
+# ./setup_scipy_openblas.sh fetches it from PyPI into this directory.
 SCIPY_OPENBLAS_DIR="${SCIPY_OPENBLAS_DIR:-$ROOT/tessera-bench-deps/scipy-openblas32-0.3.34.0.0/scipy_openblas32}"
 # The CUDA toolkit, for cuBLAS and the CUDA runtime (gpu/).
 CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
@@ -151,7 +153,6 @@ RC=("$REACTANT_BIN/reactant-clang" "-resource-dir=$REACTANT_BIN/reactant-clang-r
 # its load. "+N modified" counts tracked files with local edits, such as the
 # annotations in the library trees (annotations/ has them as patches).
 #   tessera_stamp >> "$RES"
-TESSERA_BENCH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 tessera_stamp() {
   local name dir n
   _tessera_rev() {
@@ -183,8 +184,10 @@ tessera_stamp() {
        "$(mpirun --version 2>/dev/null | head -1)"
 }
 
-# Fails early, by name, if a dependency is missing.
-require() { [[ -e "$2" ]] || { echo "$1 not found: $2 (set it in env.sh)" >&2; exit 1; }; }
+# Fails early, by name, if a dependency is missing; the optional third
+# argument says how to get it (default: set its path in env.sh).
+#   require <name> <path> [hint]
+require() { [[ -e "$2" ]] || { echo "$1 not found: $2 (${3:-set it in env.sh})" >&2; exit 1; }; }
 
 # Checks that two source arms differ only in lines matching a pattern, so a
 # copy cannot drift from the file it was made from without the build saying so.
