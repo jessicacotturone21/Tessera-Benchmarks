@@ -14,7 +14,7 @@ mkdir -p build
 gcc -O2 -std=gnu11 -Wall -Wno-attributes -Wno-unknown-pragmas -I. \
   -I"$CUDA_HOME/include" -I"$SCIPY_OPENBLAS_DIR/include" \
   test_gemm.c tessera_gpu.c -o build/test_gemm \
-  -L"$CUDA_HOME/lib64" -lcublas -lcudart -Wl,-rpath,"$CUDA_HOME/lib64" \
+  -L"$CUDA_HOME/lib64" -lcusolver -lcublas -lcudart -Wl,-rpath,"$CUDA_HOME/lib64" \
   -L"$SCIPY_OPENBLAS_DIR/lib" -lscipy_openblas \
   -Wl,-rpath,"$SCIPY_OPENBLAS_DIR/lib" -lm
 ./build/test_gemm

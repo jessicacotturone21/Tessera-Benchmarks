@@ -26,7 +26,7 @@ require "cuBLAS" "$CUDA_HOME/lib64/libcublas.so"
 require "enzymexlamlir-opt" "$ENZYMEXLA_OPT"
 require "mlir-translate" "$MLIR_TRANSLATE"
 FLAGS=(-O2 -std=gnu11 -I. -I"$SCIPY_OPENBLAS_DIR/include")
-LIBS=(-L"$CUDA_HOME/lib64" -lcublas -lcudart -Wl,-rpath,"$CUDA_HOME/lib64"
+LIBS=(-L"$CUDA_HOME/lib64" -lcusolver -lcublas -lcudart -Wl,-rpath,"$CUDA_HOME/lib64"
       -L"$SCIPY_OPENBLAS_DIR/lib" -lscipy_openblas
       -Wl,-rpath,"$SCIPY_OPENBLAS_DIR/lib" -lm)
 

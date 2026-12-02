@@ -1,7 +1,10 @@
 # Everything build.sh writes. Rebuild with ./build.sh in each benchmark.
 build/
 build_dgemm/
+build_check/
 build_sgemm/
+build_linnea/
+build_psi4/
 *.o
 *.ll
 *.log
